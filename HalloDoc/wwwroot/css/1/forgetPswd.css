@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+}
+
+section {
+  height: 95vh;
+}
+
+#doc-img {
+  min-height: 100vh;
+}
+
+#right {
+  min-height: 100vh;
+}
+
+#btn1 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+#btn2 {
+  font-size: 15px;
+  font-weight: bold;
+  color: #00bafa;
+  border: none;
+}
+
+#dark {
+  border: 1px solid #00bafa;
+  width: max-content;
+  border-radius: 4px;
+  margin-left: auto;
+  margin-top: auto;
+}
+#terms {
+  border-right: 1px solid #aaaaaa;
+  height: 20px;
+}
+
+#terms-policy {
+  margin-top: 80px;
+  font-weight: 500;
+}
+
+#username {
+  display: flex;
+  position: relative;
+}
+i {
+  position: relative;
+  bottom: 45px;
+  right: 10px;
+  font-size: 20px;
+  width: fit-content;
+  cursor: pointer;
+}
+#back {
+  visibility: hidden;
+}
+
+@media only screen and (max-width: 767px) {
+  section {
+    background-color: rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.4);
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+  }
+  main {
+    margin-top: 50px;
+  }
+  #header {
+    text-align: start;
+    margin-left: 20px;
+  }
+  #back {
+    visibility: visible;
+    position: relative;
+    text-decoration: none;
+    color: #00bafa;
+    font-weight: 500;
+  }
+  #back::before {
+    content: '<';
+    font-weight: 500;
+  }
+  #btn2::before {
+    content: '<';
+    font-weight: 500;
+  }
+  #floatingInput {
+    background-color: transparent;
+  }
+  .form-floating > label:focus {
+    color: #00bafa;
+  }
+  #floatingInput:focus {
+    background-color: #ffffff;
+  }
+  #btn,
+  #terms-policy,
+  h2,
+  #dark {
+    position: relative;
+  }
+  #terms-policy {
+    margin-top: 120px;
+  }
+  #btn2 {
+    color: #111111;
+  }
+  #doc-img {
+    position: absolute;
+    opacity: 0.8;
+    filter: blur(8px);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin: auto;
+  }
+  .form-floating > label {
+    font-size: 13px;
+  }
+  #logo {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  #dark {
+    margin-top: 15px;
+  }
+}

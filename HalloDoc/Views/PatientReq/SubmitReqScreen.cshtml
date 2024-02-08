@@ -1,0 +1,48 @@
+@{
+
+    ViewData["Title"] = "Patient Request Site";
+    Layout = "~/Views/Shared/_ReqLayout.cshtml";
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/1/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/1/submitReq.css" asp-append-version="true" />
+}
+<section class="d-flex flex-column justify-content-center align-items-center">
+    <div class="w-75 mx-auto">
+        <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
+            <a asp-area="" asp-controller="Home" asp-action="Index">
+                <button class="btn fw-bold" id="back">
+                    <img width="15px" src="~/assets/back sign.png" alt="" />
+                    Back
+                </button>
+            </a>
+        </div>
+        <div class="mx-auto mb-5" id="top">
+            <h2 class="fw-bold">I am a ...</h2>
+        </div>
+    </div>
+    <div id="btn-grp" class="d-flex flex-column">
+        <a asp-area="" asp-controller="PatientReq" asp-action="CreatePatientReq">
+            <button type="button" id="btn1" class="btn btnn fw-bold ps-4 py-3 me-5 my-2">
+                PATIENT
+            </button>
+        </a>
+        <a asp-area="" asp-controller="PatientReq" asp-action="FriendReq">
+            <button type="button" id="btn2" class="btn btnn fw-bold ps-4 py-3 me-5 my-2">
+                FAMILY/FRIEND
+            </button>
+        </a>
+        <a asp-area="" asp-controller="PatientReq" asp-action="ConciergeReq">
+            <button type="button" id="btn3" class="btn btnn fw-bold ps-4 py-3 me-5 my-2">
+                CONCIERGE
+            </button>
+        </a>
+        <a asp-area="" asp-controller="PatientReq" asp-action="BusinessReq">
+            <button type="button" id="btn4" class="btn btnn fw-bold ps-4 py-3 me-5 my-2">
+                BUSINESS PARTNERS
+            </button>
+        </a>
+    </div>
+</section>

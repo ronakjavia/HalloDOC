@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS LINK *@
+    <link rel="stylesheet" href="~/css/1/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/1/patientLogin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HalloDoc.styles.css" asp-append-version="true" />
+
+    @* BOOTSTRAP JS FILE *@
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+
+    @* LOCAL JS FILE *@
+    <script src="~/js/darkMode.js" asp-append-version="true"></script>
+</head>
+
+<body>
+    <section class="row w-100">
+        <div class="col-md-6 col-sm-12 col-12 mx-auto my-auto" id="left">
+            <img class="img-fluid" id="doc-img" src="~/assets/1.jpg" alt="Img" />
+        </div>
+        <div class="col-md-6 col-sm-12 col-12 text-center" id="right">
+            <div class="mt-sm-3" id="dark">
+                <button id="btnSwitch" onclick="darkmode()" class="border-0 btn">
+                    <img src="~/assets/dark mode.svg" alt="Img" />
+                </button>
+            </div>
+            <main class="mb-sm-5 py-4">
+                <div id="logo" class="my-3">
+                    <a asp-area="" asp-controller="Login" asp-action="PatientLoginPage">
+                        <img src="~/assets/2.jpg" alt="Img" />
+                    </a>
+                </div>
+                @RenderBody()
+            </main>
+            <div id="terms-policy" class="mb-sm-3">
+                <a class="text-decoration-none" id="terms">
+                    <button type="button" class="btn fw-bold text-secondary">
+                        Terms of Conditions
+                    </button>
+                </a>
+                <a class="text-decoration-none">
+                    <button type="button" class="btn fw-bold text-secondary">
+                        Privacy Policy
+                    </button>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    @RenderSection("EyePswd", false)
+</body>
+
+</html>

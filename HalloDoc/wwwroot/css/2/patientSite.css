@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+header {
+    height: 23vh;
+    text-align: center;
+}
+
+#dark {
+    border: 1px solid #00bafa;
+    border-radius: 4px;
+    margin-top: 30px;
+    margin-right: 30px;
+    height: fit-content;
+}
+
+section {
+    height: 60vh;
+    font-family: "Roboto";
+}
+#logo img{
+    width: 20vw;
+}
+
+.btnn {
+    width: 50vw;
+    font-size: 1.5vw;
+}
+
+#btn1 {
+    color: #ffffff;
+}
+
+#btn2 {
+    color: #ffffff;
+    background-color: #08199c;
+}
+
+#btn1:hover {
+    color: #ffffff;
+    background-color: #009ed3;
+}
+
+#btn2:hover {
+    color: #ffffff;
+    background-color: #3342b1;
+}
+
+footer {
+    height: 5vh;
+
+}
+
+#terms {
+    border-right: 1px solid #aaaaaa;
+}
+
+.foot {
+    font-size: 1vw;
+}
+
+#terms-policy {
+    font-weight: 500;
+}
+
+#bckImg{
+    display: none;
+}
+@media only screen and (max-width:1250px) {
+    #back {
+        width: 5vw;
+        font-size: 1.2vw;
+    }
+    #logo img{
+        width: 50vh;
+    }
+}
+
+@media only screen and (max-width:1000px) {
+    #back {
+        width: 5vw;
+        font-size: 1.3vw;
+    }
+
+    .foot {
+        font-size: 1.2vw;
+    }
+
+    .btnn {
+        width: 33vh;
+        font-size: 1.8vw;
+    }
+}
+
+@media only screen and (max-width:800px) {
+    #bckImg{
+        visibility: visible;
+        display: block;
+        position: absolute;
+        height: 98vh;
+        width: 100vw;
+        background-size: cover;
+        filter: blur(3px);
+        opacity: 0.1;
+    }
+    main{
+        position: relative;
+        text-align: center;
+        height: 100vh;
+    }
+    
+    #back {
+        width: 5vw;
+        font-size: 1.4vw;
+    }
+
+    .foot {
+        font-size: 1.5vw;
+
+    }
+
+    .btnn {
+        width: 33vh;
+        font-size: 1.9vw;
+        margin-left: 10vw;
+    }
+    section{
+        height: 44vh;
+    }
+
+    
+}
+
+@media only screen and (max-width:700px) {
+
+    .btnn {
+        width: 33vh;
+        font-size: 2.4vw;
+    }
+    #logo img{
+        width: 38vh;
+    }
+
+    .foot {
+        font-size: 1.8vw;
+    }
+
+    section {
+        height: 48vh;
+    }
+}
+
+@media only screen and (max-width:550px) {
+
+    #logo img{
+        width: 35vh;
+    }
+    .btnn {
+        width: 33vh;
+        font-size: 2.7vw;
+    }
+
+    #dark {
+        width: 10%;
+    }
+
+    .foot {
+        font-size: 2.5vw;
+    }
+
+    section {
+        height: 43vh;
+    }
+}
+
+
+@media only screen and (max-width:475px) {
+    #dark {
+        width: 15%;
+    }
+    #bckImg{
+        height: 90vh;
+    }
+    #logo img{
+        width: 32vh;
+    }
+}
+
+@media only screen and (max-width:400px) {
+    .btnn {
+        width: 33vh;
+        font-size: 2.8vw;
+        margin-left: 20vw;
+    }
+    #logo img{
+        width: 27vh;
+    }
+
+    .foot {
+        font-size: 3vw;
+    }
+
+    section {
+        height: 40vh;
+    }
+}
+
+@media only screen and (max-width:350px) {
+
+    .btnn {
+        width: 30vh;
+        font-size: 3vw;
+        margin-left: 15vw;
+    }
+    #logo img{
+        width: 23vh;
+    }
+
+    .foot {
+        font-size: 3.4vw;
+    }
+
+    section {
+        height: 38vh;
+    }
+}

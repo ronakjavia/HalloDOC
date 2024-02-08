@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+*{
+  padding: 0;
+  margin: 0;
+  outline: 0;
+}
+body {
+  height: 90vh;
+  font-family: 'Roboto';
+}
+
+header {
+  box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.2);
+  height: 88px;
+}
+
+#dark {
+  border: 1px solid #00bafa;
+  border-radius: 4px;
+  margin-right: 20px;
+  width: auto;
+}
+
+section {
+  height: 40em;
+}
+
+
+#top {
+  width: 20vw;
+}
+
+#back {
+  color: #00bafa;
+  border: 0.1em solid #00bafa;
+}
+
+
+.btnn {
+  text-align: left;
+  width: 25vw;
+  font-size: 1.5vw;
+}
+
+#btn1 {
+  color: #6943d3;
+  background-color: #e8eaf1;
+}
+
+#btn2 {
+  color: #00adef;
+  background-color: #e5f3f8;
+}
+
+#btn3 {
+  color: #228b22;
+  background-color: #e8f0e8;
+}
+
+#btn4 {
+  color: #af146c;
+  background-color: #ffebf6;
+}
+
+#btn1:hover {
+  color: #673ed8;
+  background-color: #d9dae0;
+}
+
+#btn2:hover {
+  color: #00adef;
+  background-color: #d6e3e7;
+}
+
+#btn3:hover {
+  color: #228b22;
+  background-color: #d5ddd5;
+}
+
+#btn4:hover {
+  color: #af146c;
+  background-color: #ecdce5;
+}
+
+footer {
+  height: 33px;
+  background-color: #111111;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+.foot {
+  font-size: 13px;
+}
+
+#terms {
+  border-right: 1px solid #aaaaaa;
+  height: 20px;
+}
+
+@media only screen and (max-width:1550px){
+  section{
+    height: 46.5em;
+  }
+}
+@media only screen and (max-width:1300px){
+  section{
+    height: 46.5em;
+  }
+}
+
+
+@media only screen and (max-width: 1000px) {
+
+  .btnn {
+    width: 33vh;
+    font-size: 1.8vw;
+  }
+}
+
+@media only screen and (max-width: 800px) {
+
+  .btnn {
+    width: 33vh;
+    font-size: 1.9vw;
+    margin-left: 10vw;
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  .btnn {
+    width: 33vh;
+    font-size: 2.5vw;
+  }
+  #top h2{
+    font-size: 4vw;;
+  }
+}
+
+@media only screen and (max-width: 400px) {
+  .btnn {
+    width: 33vh;
+    font-size: 3vw;
+    margin-left: 20vw;
+  }
+  #top h2{
+    font-size: 5vw;
+  }
+  section{
+    height: 46em;
+  }
+}
+
+@media only screen and (max-width: 350px) {
+  .btnn {
+    width: 30vh;
+    font-size: 2.8vw;
+    margin-left: 15vw;
+  }
+}

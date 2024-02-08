@@ -1,0 +1,179 @@
+@{
+    ViewData["Title"] = "Friend Request Page";
+    Layout = "~/Views/Shared/_ReqLayout.cshtml";
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* International No. *@
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.7/js/intlTelInput.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.6/css/intlTelInput.css" rel="stylesheet" />
+
+    @* LOCAL JS FILE *@
+    @section InternationalNum {
+        <script src="~/js/numValidation.js" asp-append-version="true"></script>
+    }
+
+    @section PopUp{
+        <script src="~/js/PopUp.js" asp-append-version="true"></script>
+    }
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/3/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/3/familyInfo.css" asp-append-version="true" />
+}
+<!-- POPUP MENU  -->
+
+<div class="modal" id="myModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="d-flex justify-content-center">
+                    <i class="bi bi-exclamation-circle"></i>
+                </div>
+                <div class="d-flex justify-content-center mt-2">
+                    <h4>Information</h4>
+                </div>
+                <div class="row d-flex justify-content-center">
+                    <div class="col-9 justify-content-center text-justify d-flex  mt-4">
+                        <p>
+                            When submitting a request you must provide the correct contact
+                            Information for the patient or the reponsiry party. Failure to
+                            provide correct email and phone number will delay service or
+                            be declined.
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-center mb-4 mt-3">
+                    <button type="button" class="btn btn-info" data-bs-dismiss="modal">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
+    <a asp-area=""  asp-controller="PatientReq" asp-action="SubmitReqScreen">
+        <button class="btn fw-bold" id="back">
+            <img width="15px" src="~/assets/back sign.png" alt="" />
+            Back
+        </button>
+    </a>
+</div>
+
+<main class="m-4 p-4 mx-auto">
+    <form action="">
+        <div>
+            <h3 class="mb-4">Family/Friend Information</h3>
+            <div class="row g-3">
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="text" required="" class="form-control" id="floatingInput1" placeholder="FirstName">
+                    <label for="floatingInput1">Your First Name</label>
+                </div>
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="text" required="" class="form-control" id="floatingInput2" placeholder="LastName">
+                    <label for="floatingInput2">Your Last Name</label>
+                </div>
+                <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="tel" id="number" required="" class="form-control py-3 " id="floatingInput3">
+                </div>
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
+                    <label for="floatingEmail">Your Email</label>
+                </div>
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="text" required="" class="form-control" id="floatingInput5"
+                        placeholder="Relation with Patient">
+                    <label for="floatingInput5">Relation With Patient</label>
+                </div>
+            </div>
+        </div>
+        <div class="my-5">
+            <h3 class="mb-4">Patient Information</h3>
+            <div class="form-floating mb-3">
+                <textarea class="form-control" placeholder="textarea" id="floatingTextarea"></textarea>
+                <label class="text-wrap" for="floatingTextarea">Enter Brief Details of Symptons</label>
+            </div>
+            <div class="row g-3">
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="text" required="" class="form-control" id="floatingInput1" placeholder="FirstName">
+                    <label for="floatingInput1">First Name</label>
+                </div>
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="text" required="" class="form-control" id="floatingInput2" placeholder="LastName">
+                    <label for="floatingInput2">Last Name</label>
+                </div>
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="date" required="" class="form-control" id="floatingInput3" placeholder="LastName">
+                    <label for="floatingInput3">Date of Birth</label>
+                </div>
+            </div>
+        </div>
+        <div class="my-5">
+            <h3 class="mb-4">Patient Contact Information</h3>
+            <div class="row g-3">
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
+                    <label for="floatingEmail">Email</label>
+                </div>
+                <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="tel" id="number1" required="" class="form-control py-3 " id="floatingInput4">
+                </div>
+            </div>
+        </div>
+        <div>
+            <h3 class="mb-4">Patient Location</h3>
+            <div class="row g-3">
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="text" required="" class="form-control" id="floatingInput5" placeholder="Street">
+                    <label for="floatingInput5">Street</label>
+                </div>
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="text" required="" class="form-control" id="floatingInput6" placeholder="City">
+                    <label for="floatingInput6">City</label>
+                </div>
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="text" required="" class="form-control" id="floatingInput7" placeholder="State">
+                    <label for="floatingInput7">State</label>
+                </div>
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="number" pattern="[0-9]{3}-[0-9]{3}" required="" class="form-control"
+                        id="floatingInput8" placeholder="Zip Code">
+                    <label for="floatingInput8">Zip Code</label>
+                </div>
+                <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input type="text" class="form-control" id="floatingInput9" placeholder="Room # / Suite (Optional)">
+                    <label for="floatingInput9">Room # / Suite (Optional)</label>
+                </div>
+            </div>
+        </div>
+        <div class="my-5">
+            <h3 class="mb-4">Patient Contact Information</h3>
+
+            <div class="input-group d-flex flex-row mb-3">
+                <input type="file" class="form-control py-3" id="inputGroupFile02" />
+                <label class=" input-group-text text-info fw-bold py-2 px-4" for="inputGroupFile02">
+                    <span class="mx-auto fs-5 fw-normal">
+                        <img width="20em" src="~/assets/cloud-computing.png" alt="" />
+                        <span class="ms-2" id="upload">
+                            Upload
+                        </span>
+                    </span>
+                </label>
+            </div>
+        </div>
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-white btnn mx-1">
+                Submit
+            </button>
+            <button type="cancel" class="btn btn-white btnn mx-1">
+                Cancel
+            </button>
+        </div>
+    </form>
+
+</main>

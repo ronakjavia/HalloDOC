@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Patient Login Page";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS LINK *@
+    <link rel="stylesheet" href="~/css/1/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/1/patientLogin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HalloDoc.styles.css" asp-append-version="true" />
+
+    @* BOOTSTRAP JS FILE *@
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+
+    @* LOCAL JS FILE *@
+    @section EyePswd {
+        <script src="~/js/pswdEye.js" asp-append-version="true"></script>
+    }
+
+}
+
+
+<h2 class="text-dark">Login To Your Account</h2>
+<div class="w-50 mt-5 mx-auto">
+    <div class="form-floating ">
+        <input type="text" class="form-control" id="floatingInput" placeholder="Username" />
+        <label for="floatingInput">Username</label>
+        <div id="username">
+            <i class="bi bi-person-circle"></i>
+        </div>
+    </div>
+    <div>
+        <div class="form-floating">
+            <input type="password" class="form-control" id="floatingPassword" placeholder="Password" />
+            <label for="floatingPassword"> Password </label>
+        </div>
+        <div id="pswd">
+            <i class="bi bi-eye-slash" id="togglePswd"></i>
+        </div>
+    </div>
+</div>
+<div id="btn" class="mt-4">
+    <div class="w-50 mx-auto" role="group">
+        <button type="button" id="btn1" class="btn btn-info text-white w-100 py-2">
+            Log In
+        </button>
+        <a asp-area="" asp-controller="Login" asp-action="ForgetPswd">
+            <button type="button" id="btn2" class="btn mt-2">
+                Forget Password ?
+            </button>
+        </a>
+    </div>
+</div>
