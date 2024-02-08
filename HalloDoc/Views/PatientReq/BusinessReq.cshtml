@@ -1,3 +1,5 @@
+@model Business;
+
 @{
     ViewData["Title"] = "Business Request Page";
     Layout = "~/Views/Shared/_ReqLayout.cshtml";
@@ -113,9 +115,9 @@
                     <label for="floatingInput7">State</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="number" pattern="[0-9]{3}-[0-9]{3}" required="" class="form-control"
+                    <input asp-for="Zipcode" type="number" pattern="[0-9]{3}-[0-9]{3}" required="" class="form-control"
                         id="floatingInput8" placeholder="Zip Code">
-                    <label for="floatingInput8">Zip Code</label>
+                    <label asp-for="Zipcode" for="floatingInput8">Zip Code</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input type="text" class="form-control" id="floatingInput9" placeholder="Room # / Suite (Optional)">

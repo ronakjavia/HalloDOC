@@ -1,4 +1,6 @@
+using System.Data.Common;
 using System.Diagnostics;
+using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,23 +8,46 @@ namespace HalloDoc.Controllers;
 
 public class LoginController : Controller
 {
-    private readonly ILogger<LoginController> _logger;
+    private readonly ApplicationDbContext db;
 
-    public LoginController(ILogger<LoginController> logger)
+    public LoginController( ApplicationDbContext _db)
     {
-        _logger = logger;
+        db = _db;
     }
 
-    
     public IActionResult PatientLoginPage()
     {
-        return View("PatientLoginPage", "_LoginLayout");
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult PatientLoginPage(Aspnetuser user)
+    {
+        var _uname = db.Aspnetusers.Where(x => x.Username == user.Username && x.Passwordhash == user.Passwordhash).FirstOrDefault();
+
+        if (_uname != null)
+        {
+            TempData["success"] = "Login Successfully";
+            return RedirectToAction("Dashboard");
+        }
+
+        else
+        {
+            TempData["error"] = "Login Failed";
+            return View();
+        }
+        
+    }
+
+
+    public IActionResult Dashboard()
+    {
+        return View();
     }
     public IActionResult ForgetPswd()
     {
-        return View("ForgetPswd", "_LoginLayout");
+        return View();
     }
-    
     
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

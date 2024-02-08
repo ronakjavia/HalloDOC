@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,33 +7,92 @@ namespace HalloDoc.Controllers;
 
 public class PatientReqController : Controller
 {
-    private readonly ILogger<PatientReqController> _logger;
+    private readonly ApplicationDbContext db;
 
-    public PatientReqController(ILogger<PatientReqController> logger)
+    public PatientReqController(ApplicationDbContext _db)
     {
-        _logger = logger;
+        db = _db;
     }
-
 
     public IActionResult SubmitReqScreen()
     {
-        return View("SubmitReqScreen", "_ReqLayout");
+        return View();
     }
+
     public IActionResult CreatePatientReq()
     {
-        return View("CreatePatientReq", "_ReqLayout");
+        return View();
     }
+    
     public IActionResult FriendReq()
     {
-        return View("FriendReq", "_ReqLayout");
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult FriendReq(User user)
+    {
+        if (ModelState.IsValid)
+        {
+            db.Users.Add(user);
+            db.SaveChanges();
+
+            TempData["success"] = "Data Added Successfully";
+            return RedirectToAction("SubmitReqScreen", "PatientReq");
+        }
+        else
+        {
+            TempData["error"] = "Data Adding Failed";
+            return View();
+        }
+
     }
     public IActionResult ConciergeReq()
     {
-        return View("ConciergeReq", "_ReqLayout");
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult ConciergeReq(Concierge user)
+    {
+        if(ModelState.IsValid)
+        {
+            db.Concierges.Add(user);
+            db.SaveChanges();
+
+            TempData["success"] = "Data Added Successfully";
+            return RedirectToAction("SubmitReqScreen", "PatientReq");
+        }
+        else
+        {
+            TempData["error"] = "Data Adding Failed";
+            return View();
+        }
     }
     public IActionResult BusinessReq()
     {
-        return View("BusinessReq", "_ReqLayout");
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult BusinessReq(Business user)
+    {
+        if (ModelState.IsValid)
+        {
+            db.Businesses.Add(user);
+            db.SaveChanges();
+
+            TempData["success"] = "Data Added Successfully";
+            return RedirectToAction("SubmitReqScreen", "PatientReq");
+        }
+        else
+        {
+            TempData["error"] = "Data Adding Failed";
+            return View();
+        }
     }
 
 

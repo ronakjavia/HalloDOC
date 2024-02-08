@@ -44,8 +44,8 @@ public partial class Business
     [StringLength(20)]
     public string? Faxnumber { get; set; }
 
-    [Column("isrefistered")]
-    public bool? Isrefistered { get; set; }
+    [Column("isregistered")]
+    public bool? Isregistered { get; set; }
 
     [Column("createdby")]
     [StringLength(128)]

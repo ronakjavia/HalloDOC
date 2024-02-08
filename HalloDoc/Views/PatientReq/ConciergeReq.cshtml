@@ -1,3 +1,5 @@
+@model Concierge;
+
 @{
     ViewData["Title"] = "Concierge Request Page";
     Layout = "~/Views/Shared/_ReqLayout.cshtml";
@@ -29,16 +31,16 @@
     </a>
 </div>
 <main class="m-4 p-4 mx-auto">
-    <form action="">
+    <form method="post">
         <div class="mb-5">
             <h3 class="mb-4">Concierge Information</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="text" required="" class="form-control" id="floatingInput1" placeholder="FirstName">
-                    <label for="floatingInput1">Your First Name</label>
+                    <input asp-for="Conciergename" type="text" required="" class="form-control" id="floatingInput1" placeholder="FirstName">
+                    <label asp-for="Conciergename" for="floatingInput1">Your First Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="text" required="" class="form-control" id="floatingInput2" placeholder="LastName">
+                    <input  type="text" required="" class="form-control" id="floatingInput2" placeholder="LastName">
                     <label for="floatingInput2">Your Last Name</label>
                 </div>
                 <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">

@@ -14,6 +14,7 @@
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/1/patientLogin.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/HalloDoc.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 
     @* BOOTSTRAP JS FILE *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
@@ -23,6 +24,7 @@
 </head>
 
 <body>
+    <partial name="_ToastMsg" />
     <section class="row w-100">
         <div class="col-md-6 col-sm-12 col-12 mx-auto my-auto" id="left">
             <img class="img-fluid" id="doc-img" src="~/assets/1.jpg" alt="Img" />
@@ -34,11 +36,11 @@
                 </button>
             </div>
             <main class="mb-sm-5 py-4">
-                <div id="logo" class="my-3">
-                    <a asp-area="" asp-controller="Login" asp-action="PatientLoginPage">
+                <a asp-area="" asp-controller="Login" asp-action="PatientLoginPage">
+                    <div id="logo" class="my-3">
                         <img src="~/assets/2.jpg" alt="Img" />
-                    </a>
-                </div>
+                    </div>
+                </a>
                 @RenderBody()
             </main>
             <div id="terms-policy" class="mb-sm-3">

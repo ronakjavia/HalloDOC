@@ -29,18 +29,20 @@
         </div>
     </header>
     <section>
-        <div id="btn-grp" class="mt-5 d-flex flex-column align-items-center">
-            <a asp-area="" asp-controller="PatientReq" asp-action="SubmitReqScreen">
-                <button type="button" id="btn1" class="btn btn-info btnn fw-bold ps-4 py-3 me-5 my-3">
-                    Submit A Request
-                </button>
-            </a>
-            <a asp-area="" asp-controller="Login" asp-action="PatientLoginPage">
-                <button type="button" id="btn2" class="btn btnn fw-bold ps-4 py-3 me-5 my-3">
-                    Registered Patients
-                </button>
-            </a>
-        </div>
+        <form method="post">
+            <div id="btn-grp" class="mt-5 d-flex flex-column align-items-center">
+                <a asp-area="" asp-controller="PatientReq" asp-action="SubmitReqScreen">
+                    <button type="button" id="btn1" class="btn btn-info btnn fw-bold ps-4 py-3 me-5 my-3">
+                        Submit A Request
+                    </button>
+                </a>
+                <a asp-area="" asp-controller="Login" asp-action="PatientLoginPage">
+                    <button type="button" id="btn2" class="btn btnn fw-bold ps-4 py-3 me-5 my-3">
+                        Registered Patients
+                    </button>
+                </a>
+            </div>
+        </form>
     </section>
     <footer class="d-flex justify-content-center me-md-5">
         <div id="terms-policy" class="mb-sm-3">
