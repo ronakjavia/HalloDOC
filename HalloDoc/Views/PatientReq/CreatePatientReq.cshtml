@@ -22,11 +22,12 @@
 
 }
 <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-
-    <button asp-controller="PatientReq" asp-action="SubmitReqScreen" class="btn fw-bold" id="back">
-            <img width="15px" src="~/assets/back sign.png" alt="" />
-            Back
-    </button>
+    <a asp-controller="PatientReq" asp-action="SubmitReqScreen">
+        <button class="btn fw-bold" id="back">
+                <img width="15px" src="~/assets/back sign.png" alt="" />
+                Back
+        </button>
+    </a>
 </div>
 <main id="main-section" class="m-4 p-4 mx-auto">
     <form method="post" asp-action="CreatePatientReq" asp-controller="PatientReq">
