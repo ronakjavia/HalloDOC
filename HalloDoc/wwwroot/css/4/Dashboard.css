@@ -7,13 +7,12 @@
 }
 
 body {
-    height: 88vh;
     font-family: 'Roboto';
 }
 
 header {
     box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.2);
-    height: 135px;
+    height: 143px;
 }
 
 .dark {
@@ -26,9 +25,24 @@ main {
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
     margin: auto;
     border-radius: 15px;
-    width: 95vw;
+    width: 100vw;
+}
+#main-section {
+    padding: 20px 50px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    margin: auto;
+    border-radius: 15px;
 }
 
+section{
+    border-bottom: 1px solid #545454;
+}
 h2* {
     color: #545454;
+}
+
+@media only screen and (max-width:767px) {
+    #tag{
+        display: none;
+    }
 }
