@@ -59,6 +59,7 @@ public class PatientReqController : Controller
     {
         if (ModelState.IsValid)
         {
+            // Family/Friend Data
             var data1 = new Request()
             {
                 Requesttypeid = 1,
@@ -67,6 +68,7 @@ public class PatientReqController : Controller
                 Isurgentemailsent = true,
             };
 
+            // Patient Data
             var data2 = new Requestclient()
             {
                 Firstname = viewuser.Firstname,
@@ -99,6 +101,7 @@ public class PatientReqController : Controller
     {
         if(ModelState.IsValid)
         {
+            // Concierge Data
             var data1 = new Concierge()
             {
                 Conciergename = viewuser.Conciergename,
@@ -109,10 +112,11 @@ public class PatientReqController : Controller
                 Createddate = DateTime.Now,
                 Regionid = viewuser.Regionid,
             };
-            
+
+            // Concierge Data
             var data2 = new Requestclient()
             {
-                Firstname = viewuser.Conciergename,
+                Firstname = viewuser.Firstname,
                 Requestid = 1,
             };
             
@@ -136,11 +140,50 @@ public class PatientReqController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult BusinessReq(Business user)
+    public IActionResult BusinessReq(BusinessReq viewuser)
     {
         if (ModelState.IsValid)
         {
-            db.Businesses.Add(user);
+            // Business Data
+            var data1 = new Business()
+            {
+                Name = viewuser.Name,
+                Phonenumber = viewuser.Phonenumber,
+                Createddate = DateTime.Now,
+            };
+
+            // Business Data
+            var data2 = new Request()
+            {
+                Requesttypeid = 2,
+                Userid = 1,
+                Lastname = viewuser.Lastname,
+                Email = viewuser.Email,
+                Status = 2,
+                Casenumber = viewuser.Casenumber,
+                Createddate = DateTime.Now,
+                Isurgentemailsent = true,
+            };
+
+            // Patient Data
+            var data3 = new Requestclient()
+            {
+                Notes = viewuser.Notes,
+                Firstname = viewuser.Firstname,
+                Lastname = viewuser.Lastname2,
+                Email = viewuser.Email2,
+                Phonenumber = viewuser.Phonenumber2,
+                Street = viewuser.Street,
+                City = viewuser.City,
+                State = viewuser.State,
+                Zipcode = viewuser.Zipcode,
+                Requestid = 1,
+            };
+
+            db.Businesses.Add(data1);
+            db.Requests.Add(data2);
+            db.Requestclients.Add(data3);
+
             db.SaveChanges();
 
             TempData["success"] = "Data Added Successfully";
