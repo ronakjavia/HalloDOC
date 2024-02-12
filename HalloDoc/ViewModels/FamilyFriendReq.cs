@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
+using DataAccessLayer.Models;
 
 namespace HalloDoc.ViewModels
 {
@@ -23,5 +24,6 @@ namespace HalloDoc.ViewModels
 
         [Column("requestid")]
         public int Requestid { get; set; }
+
     }
 }

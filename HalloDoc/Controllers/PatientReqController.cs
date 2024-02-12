@@ -27,19 +27,17 @@ public class PatientReqController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult CreatePatientReq(Requestclient user)
+    public IActionResult CreatePatientReq(PatientReq viewuser)
     {
-        if (!ModelState.IsValid)
+        if (ModelState.IsValid)
         {
             var data1 = new Requestclient()
             {
-                Firstname = user.Firstname,
-                Requestid = user.Requestid,
+                Firstname = viewuser.Firstname,
+                Requestid = 1,
             };
 
             db.Requestclients.Add(data1);
-            db.SaveChanges();
-        
             TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
@@ -59,12 +57,12 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult FriendReq(FamilyFriendReq viewuser)
     {
-        if (!ModelState.IsValid)
+        if (ModelState.IsValid)
         {
             var data1 = new Request()
             {
-                Requesttypeid = 11,
-                Status = 101,
+                Requesttypeid = 1,
+                Status = 1,
                 Createddate = DateTime.Now,
                 Isurgentemailsent = true,
             };
@@ -72,7 +70,7 @@ public class PatientReqController : Controller
             var data2 = new Requestclient()
             {
                 Firstname = viewuser.Firstname,
-                Requestid = viewuser.Requestid,
+                Requestid = 1,
             };
 
             db.Requests.Add(data1);
@@ -99,7 +97,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult ConciergeReq(CreateConciergeReq viewuser)
     {
-        if(!ModelState.IsValid)
+        if(ModelState.IsValid)
         {
             var data1 = new Concierge()
             {
@@ -115,7 +113,7 @@ public class PatientReqController : Controller
             var data2 = new Requestclient()
             {
                 Firstname = viewuser.Conciergename,
-                Requestid = viewuser.Requestid,
+                Requestid = 1,
             };
             
             db.Concierges.Add(data1);
@@ -140,7 +138,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult BusinessReq(Business user)
     {
-        if (!ModelState.IsValid)
+        if (ModelState.IsValid)
         {
             db.Businesses.Add(user);
             db.SaveChanges();
