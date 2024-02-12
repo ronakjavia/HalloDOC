@@ -18,7 +18,6 @@ namespace HalloDoc.ViewModels
         public DateTime Createddate { get; set; }
 
         // Request Table
-
         [Column("userid")]
         public int? Userid { get; set; }
 

@@ -1,4 +1,4 @@
-@model HalloDoc.ViewModels.CreateConciergeReq;
+@model HalloDoc.ViewModels.ConciergeReq;
 @{
     ViewData["Title"] = "Concierge Request Page";
     Layout = "~/Views/Shared/_ReqLayout.cshtml";
@@ -38,15 +38,15 @@
                     <label asp-for="Conciergename" for="floatingInput1">Your First Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="text" required="" class="form-control" id="floatingInput2" placeholder="LastName">
-                    <label for="floatingInput2">Your Last Name</label>
+                    <input asp-for="Lastname" type="text" required="" class="form-control" id="floatingInput2" placeholder="LastName">
+                    <label asp-for="Lastname" for="floatingInput2">Your Last Name</label>
                 </div>
                 <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="tel" required="" class="form-control py-3 " id="floatingInput111">
+                    <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 " id="floatingInput111">
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
-                    <label for="floatingEmail">Your Email</label>
+                    <input asp-for="Email" type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
+                    <label asp-for="Email" for="floatingEmail">Your Email</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input type="text" required="" class="form-control" id="floatingInput4"
@@ -86,11 +86,11 @@
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="Firstname" type="text" required="" class="form-control" id="floatingInput10" placeholder="FirstName">
-                    <label for="floatingInput10">First Name</label>
+                    <label asp-for="Firstname" for="floatingInput10">First Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="text" required="" class="form-control" id="floatingInput11" placeholder="LastName">
-                    <label for="floatingInput11">Last Name</label>
+                    <input asp-for="Lastname2" type="text" required="" class="form-control" id="floatingInput11" placeholder="LastName">
+                    <label asp-for="Lastname2" for="floatingInput11">Last Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input type="date" class="form-control" id="floatingInput12" placeholder="LastName">
@@ -102,11 +102,11 @@
             <h3 class="mb-4">Patient Contact Information</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
-                    <label for="floatingEmail">Email</label>
+                    <input asp-for="Email2" type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
+                    <label asp-for="Email2" for="floatingEmail">Email</label>
                 </div>
                 <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="tel" required="" class="form-control py-3 " id="floatingInput1111">
+                    <input asp-for="Phonenumber2" type="tel" required="" class="form-control py-3 " id="floatingInput1111">
                 </div>
             </div>
         </div>

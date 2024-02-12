@@ -33,8 +33,16 @@ public class PatientReqController : Controller
         {
             var data1 = new Requestclient()
             {
+                Notes = viewuser.Notes,
                 Firstname = viewuser.Firstname,
-                Requestid = 1,
+                Lastname = viewuser.Lastname,
+                Email = viewuser.Email,
+                Phonenumber = viewuser.Phonenumber,
+                Street = viewuser.Street,
+                City = viewuser.City,
+                State = viewuser.State,
+                Zipcode = viewuser.Zipcode,
+                Requestid = 11,
             };
 
             db.Requestclients.Add(data1);
@@ -62,8 +70,13 @@ public class PatientReqController : Controller
             // Family/Friend Data
             var data1 = new Request()
             {
-                Requesttypeid = 1,
-                Status = 1,
+                Requesttypeid = 2,
+                Userid = 1,
+                Firstname = viewuser.Firstname,
+                Lastname = viewuser.Lastname,
+                Email = viewuser.Email,
+                Phonenumber = viewuser.Phonenumber,
+                Status = 2,
                 Createddate = DateTime.Now,
                 Isurgentemailsent = true,
             };
@@ -71,9 +84,18 @@ public class PatientReqController : Controller
             // Patient Data
             var data2 = new Requestclient()
             {
-                Firstname = viewuser.Firstname,
-                Requestid = 1,
+                Notes = viewuser.Notes,
+                Firstname = viewuser.Firstname2,
+                Lastname = viewuser.Lastname2,
+                Email = viewuser.Email2,
+                Phonenumber = viewuser.Phonenumber2,
+                Street = viewuser.Street,
+                City = viewuser.City,
+                State = viewuser.State,
+                Zipcode = viewuser.Zipcode,
+                Requestid = 14,
             };
+
 
             db.Requests.Add(data1);
             db.Requestclients.Add(data2);
@@ -97,7 +119,7 @@ public class PatientReqController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult ConciergeReq(CreateConciergeReq viewuser)
+    public IActionResult ConciergeReq(ConciergeReq viewuser)
     {
         if(ModelState.IsValid)
         {
@@ -114,14 +136,32 @@ public class PatientReqController : Controller
             };
 
             // Concierge Data
-            var data2 = new Requestclient()
+            var data2 = new Request()
             {
-                Firstname = viewuser.Firstname,
-                Requestid = 1,
+                Requesttypeid = 11,
+                Userid = 1,
+                Lastname = viewuser.Lastname,
+                Email = viewuser.Email,
+                Phonenumber = viewuser.Phonenumber,
+                Status = 3,
+                Createddate = DateTime.Now,
+                Isurgentemailsent = true,
             };
-            
+
+            // Patient Data
+            var data3 = new Requestclient()
+            {
+                Notes = viewuser.Notes,
+                Firstname = viewuser.Firstname,
+                Lastname = viewuser.Lastname2,
+                Email = viewuser.Email2,
+                Phonenumber = viewuser.Phonenumber2,
+                Requestid = 11,
+            };
+
             db.Concierges.Add(data1);
-            db.Requestclients.Add(data2);
+            db.Requests.Add(data2);
+            db.Requestclients.Add(data3);
             db.SaveChanges();
 
             TempData["success"] = "Data Added Successfully";
@@ -130,7 +170,7 @@ public class PatientReqController : Controller
         else
         {
             TempData["error"] = "Data Adding Failed";
-            return RedirectToAction("BusinessReq", "PatientReq");
+            return View();
         }
     }
     public IActionResult BusinessReq()
@@ -159,7 +199,7 @@ public class PatientReqController : Controller
                 Userid = 1,
                 Lastname = viewuser.Lastname,
                 Email = viewuser.Email,
-                Status = 2,
+                Status = 4,
                 Casenumber = viewuser.Casenumber,
                 Createddate = DateTime.Now,
                 Isurgentemailsent = true,
@@ -177,7 +217,7 @@ public class PatientReqController : Controller
                 City = viewuser.City,
                 State = viewuser.State,
                 Zipcode = viewuser.Zipcode,
-                Requestid = 1,
+                Requestid = 14,
             };
 
             db.Businesses.Add(data1);
