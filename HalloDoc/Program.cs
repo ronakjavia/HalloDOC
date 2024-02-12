@@ -5,7 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-builder.Services.AddDbContext<ApplicationDbContext>(Options => Options.UseNpgsql(builder.Configuration.GetConnectionString("dbcs")));
+builder.Services.AddDbContext<HalloDocDbContext>(Options => Options.UseNpgsql(builder.Configuration.GetConnectionString("dbcs")));
 
 var app = builder.Build();
 

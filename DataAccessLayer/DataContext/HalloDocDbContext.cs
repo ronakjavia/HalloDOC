@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace DataAccessLayer.Models;
+namespace DataAccessLayer.DataContext;
 
 public partial class HalloDocDbContext : DbContext
 {
@@ -86,9 +87,7 @@ public partial class HalloDocDbContext : DbContext
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseNpgsql("Host=localhost;Database=HalloDOC_DB;Username=postgres;Password=2468;Integrated Security=true;Pooling=true;");
-
+    { }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Admin>(entity =>
@@ -251,11 +250,11 @@ public partial class HalloDocDbContext : DbContext
 
         modelBuilder.Entity<Requestclient>(entity =>
         {
-            entity.HasKey(e => e.Requestclientid).HasName("requestclient_pkey");
+            entity.Property(e => e.Requestclientid).ValueGeneratedOnAdd();
 
-            entity.HasOne(d => d.Region).WithMany(p => p.Requestclients).HasConstraintName("requestclient_regionid_fkey");
+            entity.HasOne(d => d.Region).WithMany().HasConstraintName("requestclient_regionid_fkey");
 
-            entity.HasOne(d => d.Request).WithMany(p => p.Requestclients)
+            entity.HasOne(d => d.Request).WithMany()
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("requestclient_requestid_fkey");
         });

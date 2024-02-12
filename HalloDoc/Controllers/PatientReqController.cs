@@ -1,15 +1,16 @@
 using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
+using HalloDoc.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HalloDoc.Controllers;
 
 public class PatientReqController : Controller
 {
-    private readonly ApplicationDbContext db;
+    private readonly HalloDocDbContext db;
 
-    public PatientReqController(ApplicationDbContext _db)
+    public PatientReqController(HalloDocDbContext _db)
     {
         db = _db;
     }
@@ -23,6 +24,31 @@ public class PatientReqController : Controller
     {
         return View();
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult CreatePatientReq(Requestclient user)
+    {
+        if (!ModelState.IsValid)
+        {
+            var data1 = new Requestclient()
+            {
+                Firstname = user.Firstname,
+                Requestid = user.Requestid,
+            };
+
+            db.Requestclients.Add(data1);
+            db.SaveChanges();
+        
+            TempData["success"] = "Data Added Successfully";
+            return RedirectToAction("SubmitReqScreen", "PatientReq");
+        }
+        else
+        {
+            TempData["error"] = "Data Adding Failed";
+            return View();
+        }
+    }
     
     public IActionResult FriendReq()
     {
@@ -31,11 +57,26 @@ public class PatientReqController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult FriendReq(User user)
+    public IActionResult FriendReq(FamilyFriendReq viewuser)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            db.Users.Add(user);
+            var data1 = new Request()
+            {
+                Requesttypeid = 11,
+                Status = 101,
+                Createddate = DateTime.Now,
+                Isurgentemailsent = true,
+            };
+
+            var data2 = new Requestclient()
+            {
+                Firstname = viewuser.Firstname,
+                Requestid = viewuser.Requestid,
+            };
+
+            db.Requests.Add(data1);
+            db.Requestclients.Add(data2);
             db.SaveChanges();
 
             TempData["success"] = "Data Added Successfully";
@@ -48,6 +89,7 @@ public class PatientReqController : Controller
         }
 
     }
+
     public IActionResult ConciergeReq()
     {
         return View();
@@ -55,11 +97,29 @@ public class PatientReqController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult ConciergeReq(Concierge user)
+    public IActionResult ConciergeReq(CreateConciergeReq viewuser)
     {
-        if(ModelState.IsValid)
+        if(!ModelState.IsValid)
         {
-            db.Concierges.Add(user);
+            var data1 = new Concierge()
+            {
+                Conciergename = viewuser.Conciergename,
+                Street = viewuser.Street,
+                City = viewuser.City,
+                State = viewuser.State,
+                Zipcode = viewuser.Zipcode,
+                Createddate = DateTime.Now,
+                Regionid = viewuser.Regionid,
+            };
+            
+            var data2 = new Requestclient()
+            {
+                Firstname = viewuser.Conciergename,
+                Requestid = viewuser.Requestid,
+            };
+            
+            db.Concierges.Add(data1);
+            db.Requestclients.Add(data2);
             db.SaveChanges();
 
             TempData["success"] = "Data Added Successfully";
@@ -68,7 +128,7 @@ public class PatientReqController : Controller
         else
         {
             TempData["error"] = "Data Adding Failed";
-            return View();
+            return RedirectToAction("BusinessReq", "PatientReq");
         }
     }
     public IActionResult BusinessReq()
@@ -80,7 +140,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult BusinessReq(Business user)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
             db.Businesses.Add(user);
             db.SaveChanges();

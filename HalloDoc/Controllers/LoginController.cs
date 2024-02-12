@@ -1,4 +1,3 @@
-using System.Data.Common;
 using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
@@ -8,9 +7,9 @@ namespace HalloDoc.Controllers;
 
 public class LoginController : Controller
 {
-    private readonly ApplicationDbContext db;
+    private readonly HalloDocDbContext db;
 
-    public LoginController( ApplicationDbContext _db)
+    public LoginController( HalloDocDbContext _db)
     {
         db = _db;
     }
@@ -28,7 +27,7 @@ public class LoginController : Controller
         if (_uname != null)
         {
             TempData["success"] = "Login Successfully";
-            return RedirectToAction("Dashboard");
+            return RedirectToAction("Dashboard", "Dashboard");
         }
 
         else
@@ -39,11 +38,6 @@ public class LoginController : Controller
         
     }
 
-
-    public IActionResult Dashboard()
-    {
-        return View();
-    }
     public IActionResult ForgetPswd()
     {
         return View();

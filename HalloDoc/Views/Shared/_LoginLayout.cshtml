@@ -24,7 +24,6 @@
 </head>
 
 <body>
-    <partial name="_ToastMsg" />
     <section class="row w-100">
         <div class="col-md-6 col-sm-12 col-12 mx-auto my-auto" id="left">
             <img class="img-fluid" id="doc-img" src="~/assets/1.jpg" alt="Img" />
@@ -35,6 +34,9 @@
                     <img src="~/assets/dark mode.svg" alt="Img" />
                 </button>
             </div>
+            
+            <partial name="_ToastMsg" />
+            
             <main class="mb-sm-5 py-4">
                 <a asp-area="" asp-controller="Login" asp-action="PatientLoginPage">
                     <div id="logo" class="my-3">

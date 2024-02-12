@@ -114,9 +114,6 @@ public partial class Request
     public virtual ICollection<Requestbusiness> Requestbusinesses { get; set; } = new List<Requestbusiness>();
 
     [InverseProperty("Request")]
-    public virtual ICollection<Requestclient> Requestclients { get; set; } = new List<Requestclient>();
-
-    [InverseProperty("Request")]
     public virtual ICollection<Requestclosed> Requestcloseds { get; set; } = new List<Requestclosed>();
 
     [InverseProperty("Request")]

@@ -1,3 +1,4 @@
+@model HalloDoc.ViewModels.FamilyFriendReq;
 @{
     ViewData["Title"] = "Friend Request Page";
     Layout = "~/Views/Shared/_ReqLayout.cshtml";
@@ -57,21 +58,19 @@
 </div>
 
 <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-    <a asp-area=""  asp-controller="PatientReq" asp-action="SubmitReqScreen">
-        <button class="btn fw-bold" id="back">
-            <img width="15px" src="~/assets/back sign.png" alt="" />
-            Back
-        </button>
-    </a>
+    <button asp-controller="PatientReq" asp-action="SubmitReqScreen" class="btn fw-bold" id="back">
+        <img width="15px" src="~/assets/back sign.png" alt="" />
+        Back
+    </button>
 </div>
 
 <main class="m-4 p-4 mx-auto">
-    <form action="">
+    <form method="post" asp-action="FriendReq" asp-controller="PatientReq">
         <div>
             <h3 class="mb-4">Family/Friend Information</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="text" required="" class="form-control" id="floatingInput1" placeholder="FirstName">
+                    <input  type="text" required="" class="form-control" id="floatingInput1" placeholder="FirstName">
                     <label for="floatingInput1">Your First Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
@@ -79,7 +78,7 @@
                     <label for="floatingInput2">Your Last Name</label>
                 </div>
                 <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="tel" id="number" required="" class="form-control py-3 " id="floatingInput3">
+                    <input type="tel" required="" class="form-control py-3 " id="floatingInput111">
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
@@ -100,8 +99,8 @@
             </div>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="text" required="" class="form-control" id="floatingInput1" placeholder="FirstName">
-                    <label for="floatingInput1">First Name</label>
+                    <input asp-for="Firstname" type="text" required="" class="form-control" id="floatingInput1" placeholder="FirstName">
+                    <label asp-for="Firstname" for="floatingInput1">First Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input type="text" required="" class="form-control" id="floatingInput2" placeholder="LastName">
@@ -121,7 +120,7 @@
                     <label for="floatingEmail">Email</label>
                 </div>
                 <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="tel" id="number1" required="" class="form-control py-3 " id="floatingInput4">
+                    <input type="tel"  required="" class="form-control py-3 " id="floatingInput1111">
                 </div>
             </div>
         </div>
@@ -170,9 +169,9 @@
             <button type="submit" class="btn btn-white btnn mx-1">
                 Submit
             </button>
-            <button type="cancel" class="btn btn-white btnn mx-1">
+            @* <button type="cancel" class="btn btn-white btnn mx-1">
                 Cancel
-            </button>
+            </button> *@
         </div>
     </form>
 

@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS LINK *@
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/4/Dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HalloDoc.styles.css" asp-append-version="true" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+        asp-append-version="true" />
+
+    @* BOOTSTRAP JS FILE *@
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+
+    @* LOCAL JS FILE *@
+    <script src="~/js/darkMode.js" asp-append-version="true"></script>
+
+</head>
+
+<body>
+    <partial name="_ToastMsg" />
+
+    <form method="post" asp-action="PatientLoginPage" asp-controller="Login">
+        <header class="shadow">
+            <section class="d-flex flex-row justify-content-between align-items-center">
+                <div>
+                    <a asp-area="" asp-controller="PatientReq" asp-action="SubmitReqScreen">
+                        <img width="50%" src="~/assets/2.jpg" alt="logo" />
+                    </a>
+                </div>
+                <div class="d-flex flex-row justify-content-cente" r>
+                    <p class="my-auto">Welcome <strong>Tests Testing</strong></p>
+                    &nbsp;
+                    &nbsp;
+                    &nbsp;
+                    <div class="dark">
+                        <button type="submit" class="btn border-0 text-info">
+                            Logout
+                        </button>
+                    </div>
+
+                    <div class="dark">
+                        <button id="btnSwitch" onclick="darkmode()" class="btn border-0">
+                            <img width="25px" src="~/assets/dark mode.svg" alt="DarkMode" />
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <nav class="mx-5">
+                <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <button class="nav-link text-info active fs-5 fw-bold" id="nav-home-tab" data-bs-toggle="tab"
+                        data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home"
+                        aria-selected="true">
+                        Dashboard
+                    </button>
+                    <button class="nav-link text-info fs-5 fw-bold" id="nav-profile-tab" data-bs-toggle="tab"
+                        data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile"
+                        aria-selected="false">
+                        Profile
+                    </button>
+                </div>
+            </nav>
+        </header>
+    </form>
+
+    @RenderBody()
+
+    @RenderSection("PopUp", false)
+</body>
+
+</html>
