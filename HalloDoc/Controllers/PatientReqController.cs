@@ -42,10 +42,18 @@ public class PatientReqController : Controller
                 City = viewuser.City,
                 State = viewuser.State,
                 Zipcode = viewuser.Zipcode,
-                Requestid = 11,
+                Requestid = 14,
             };
 
+            var data2 = new Requestwisefile(){
+                Requestid = 14,
+                Filename = viewuser.Filename,
+                Createddate = DateTime.Now,
+            };
+
+
             db.Requestclients.Add(data1);
+            db.Requestwisefiles.Add(data2);
             TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
@@ -70,16 +78,19 @@ public class PatientReqController : Controller
             // Family/Friend Data
             var data1 = new Request()
             {
-                Requesttypeid = 2,
-                Userid = 1,
+                Requesttypeid = 1,
+                Userid = 2,
                 Firstname = viewuser.Firstname,
                 Lastname = viewuser.Lastname,
                 Email = viewuser.Email,
                 Phonenumber = viewuser.Phonenumber,
-                Status = 2,
+                Status = 3,
                 Createddate = DateTime.Now,
                 Isurgentemailsent = true,
             };
+            
+            db.Requests.Add(data1);
+            db.SaveChanges();
 
             // Patient Data
             var data2 = new Requestclient()
@@ -93,12 +104,21 @@ public class PatientReqController : Controller
                 City = viewuser.City,
                 State = viewuser.State,
                 Zipcode = viewuser.Zipcode,
-                Requestid = 14,
+                Requestid = 1,
+            };
+            
+            db.Requestclients.Add(data2);
+            db.SaveChanges();
+
+            // Document Data
+            var data3 = new Requestwisefile()
+            {
+                Requestid = 1,
+                Filename = viewuser.Filename,
+                Createddate = DateTime.Now,
             };
 
-
-            db.Requests.Add(data1);
-            db.Requestclients.Add(data2);
+            db.Requestwisefiles.Add(data3);
             db.SaveChanges();
 
             TempData["success"] = "Data Added Successfully";
@@ -138,12 +158,12 @@ public class PatientReqController : Controller
             // Concierge Data
             var data2 = new Request()
             {
-                Requesttypeid = 11,
+                Requesttypeid = 2,
                 Userid = 1,
                 Lastname = viewuser.Lastname,
                 Email = viewuser.Email,
                 Phonenumber = viewuser.Phonenumber,
-                Status = 3,
+                Status = 4,
                 Createddate = DateTime.Now,
                 Isurgentemailsent = true,
             };
@@ -156,7 +176,7 @@ public class PatientReqController : Controller
                 Lastname = viewuser.Lastname2,
                 Email = viewuser.Email2,
                 Phonenumber = viewuser.Phonenumber2,
-                Requestid = 11,
+                Requestid = 14,
             };
 
             db.Concierges.Add(data1);

@@ -1,0 +1,36 @@
+﻿@{
+  ViewData["Title"] = "Upload File to Server";
+  Layout = "~/Views/Shared/_DashLayout.cshtml";
+
+  @* BOOTSTRAP ICON LINK *@
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+  @* BOOTSTRAP CSS FILE *@
+  <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+
+  @* CSS FILE *@
+  <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+
+  @* BOOTSTRAP JS FILE *@
+  <script src="~/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script language="JavaScript" type="text/javascript" src="~/js/x.js"></script>
+}
+
+<form method="post" action="Sample" enctype="multipart/form-data">
+  <div class="mb-2">
+    <input id="fileToUpload" name="fileToUpload" type="file" class="d-none" />
+    <div class="input-group">
+      <button class="input-group-text btn btn-success" type="button" onclick="selectFileClick()">
+        Select a File
+      </button>
+      <input id="fileDisplay" type="text" class="form-control" readonly="readonly" onclick="selectFileClick();" />
+      <div class="input-group-text" onclick="selectFileClick()">
+        <i class="fa-regular fa-folder-open"></i>
+      </div>
+    </div>
+  </div>
+  <div class="mb-2 form-group">
+    <button class="btn btn-primary">Upload</button>
+  </div>
+</form>

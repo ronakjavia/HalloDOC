@@ -30,114 +30,60 @@
 <body>
     <partial name="_ToastMsg" />
 
-    @* <form method="post">
-    <header class="shadow">
-    <section class="d-flex flex-row justify-content-between align-items-center">
-    <nav class="navbar navbar-expand-md ">
-    <div class="container-fluid">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-    data-bs-target="#navbarsExampleXxl" aria-controls="navbarsExampleXxl" aria-expanded="false"
-    aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-    </button>
-    </div>
-    </nav>
-
-    <div>
-    <a asp-area="" asp-controller="PatientReq" asp-action="SubmitReqScreen">
-    <img width="50%" src="~/assets/2.jpg" alt="logo" />
-    </a>
-    </div>
-    <div class="d-flex flex-row justify-content-cente" r>
-    <p class="my-auto">Welcome <strong>Tests Testing</strong></p>
-    &nbsp;
-    &nbsp;
-    &nbsp;
-    <div class="dark">
-    <a asp-action="PatientLoginPage" asp-controller="Login">
-    <button type="submit" class="btn border-0 text-info">
-    Logout
-    </button>
-    </a>
-    </div>
-
-    <div class="dark">
-    <button id="btnSwitch" onclick="darkmode()" class="btn border-0">
-    <img width="25px" src="~/assets/dark mode.svg" alt="DarkMode" />
-    </button>
-    </div>
-    </div>
-    </section>
-    <nav class="navbar navbar-expand-md">
-    <div class="container-fluid ">
-    <div class="collapse navbar-collapse" id="navbarsExampleXxl">
-    <div class="nav nav-tabs w-100" id="nav-tab" role="tablist">
-    <button class="nav-link text-info active fs-5 fw-bold" id="nav-home-tab"
-    data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab"
-    aria-controls="nav-home" aria-selected="true">
-    Dashboard
-    </button>
-    <button class="nav-link text-info fs-5 fw-bold" id="nav-profile-tab" data-bs-toggle="tab"
-    data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile"
-    aria-selected="false">
-    Profile
-    </button>
-    </div>
-    </div>
-    </div>
-    </nav>
-
-    </header>
-    </form> *@
-
-    <nav class="navbar navbar-expand-md ">
-        <div class="container-fluid">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample04"
-                aria-controls="navbarsExample04" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="d-flex flex-row justify-content-between align-items-center w-100">
-                <div>
-                    <a asp-area="" asp-controller="Login" asp-action="PatientLoginPage">
-                        <img width="50%" src="~/assets/2.jpg" alt="logo" />
-                    </a>
-                </div>
-                <div class=" d-flex flex-row">
-                    <div id="tag" class="my-auto">
-                        <a class="nav-link active" aria-current="page" href="#">Welcome <strong>Tests Testing</strong>
+    <header>
+        <nav class="navbar navbar-expand-md ">
+            <div class="container-fluid " id="headBtn">
+                <button class="navbar-toggler " type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="d-flex flex-row justify-content-between align-items-center" id="head">
+                    <div>
+                        <a asp-area="" asp-controller="Dashboard" asp-action="Dashboard">
+                            <img id="logo" src="~/assets/2.jpg" alt="logo" />
                         </a>
                     </div>
-                    &nbsp;
-                    &nbsp;
-                    <div class="dark">
-                        <a asp-action="PatientLoginPage" asp-controller="Login">
-                            <button type="submit" class="btn border-0 text-info">
-                                Logout
+                    <div class=" d-flex flex-row">
+                        <div id="tag" class="my-auto">
+                            <a class="nav-link active" aria-current="page" href="#">Welcome <strong>Tests Testing</strong>
+                            </a>
+                        </div>
+                        &nbsp;
+                        &nbsp;
+                        <div class="dark">
+                            <a asp-action="PatientLoginPage" asp-controller="Login">
+                                <button id="log" type="submit" class="btn border-0 text-info">
+                                    Logout
+                                </button>
+                                <button id="ii" type="submit" class="btn border-0 text-info">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                </button>
+                            </a>
+                        </div>
+                        <div class="dark">
+                            <button id="btnSwitch" onclick="darkmode()" class="btn border-0">
+                                <img width="25px" src="~/assets/dark mode.svg" alt="DarkMode" />
                             </button>
-                        </a>
-                    </div>
-                    <div class="dark">
-                        <button id="btnSwitch" onclick="darkmode()" class="btn border-0">
-                            <img width="25px" src="~/assets/dark mode.svg" alt="DarkMode" />
-                        </button>
+                        </div>
                     </div>
                 </div>
             </div>
+        </nav>
+        <div class="navbar navbar-expand-md">
+            <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarsExample04" role="tablist">
+                <button class="nav-link active fs-5 fw-bold" id="nav-home-tab" data-bs-toggle="tab"
+                    data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">
+                    Dashboard
+                </button>
+                <button class="nav-link fs-5 fw-bold" id="nav-profile-tab" data-bs-toggle="tab"
+                    data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile"
+                    aria-selected="false">
+                    Profile
+                </button>
+            </div>
         </div>
-    </nav>
-    <div class="navbar navbar-expand-md">
-        <div class="nav nav-tabs w-100 collapse navbar-collapse" id="navbarsExample04" role="tablist">
-            <button class="nav-link text-info active fs-5 fw-bold" id="nav-home-tab" data-bs-toggle="tab"
-                data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">
-                Dashboard
-            </button>
-            <button class="nav-link text-info fs-5 fw-bold" id="nav-profile-tab" data-bs-toggle="tab"
-                data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile"
-                aria-selected="false">
-                Profile
-            </button>
-        </div>
-    </div>
+    </header>
     @RenderBody()
 
     @RenderSection("PopUp", false)

@@ -1,6 +1,11 @@
-﻿@{
+﻿@model IEnumerable<DataAccessLayer.Models.Requestwisefile>;
+
+@{
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_DashLayout.cshtml";
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
@@ -9,38 +14,77 @@
     <link rel="stylesheet" href="~/css/4/Dashboard.css" asp-append-version="true" />
 }
 
-<main class="m-4 p-4 mx-auto">
-    <form method="post" class="mx-5" asp-action="" asp-controller="">
-        <h2 class="mb-5">Medical History</h2>
-
-        <div id="main-section" class="mt-4">
-            <div class="tab-content mt-2" id="nav-tabContent">
-                <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab"
-                    tabindex="0">
-
-                    <table class="table table-responsive">
-                        <tr>
-                            <th>Created Date</th>
-                            <th>Current Status</th>
-                            <th>Document</th>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>2</td>
-                            <td>3</td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>2</td>
-                            <td>3</td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab"
-                    tabindex="0">
-                    <h2 class="mb-5">Profile</h2>
+<main class=" mx-auto">
+    <div class="mx-5 tab-content"  id="nav-tabContent">
+        <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab"
+            tabindex="0">
+            <div class="d-flex justify-content-between mb-5 w-100 ">
+                <h2 id="medical">Medical History</h2>
+                <button asp-action="Dashboard" asp-controller="Dashboard" class="btn btn-white btnn fw-bold">
+                    Create New Request
+                </button>
+                <button id="i" asp-action="Dashboard" asp-controller="Dashboard" class="btn btn-white ">
+                    <i class="bi bi-plus-square-fill"></i>
+                </button>
+            </div>
+            <div id="main-section" class="mt-4">
+                <div class="mt-2">
+                    <div class="table-responsive" id="table">
+                        <table class="table table-md">
+                            <thead>
+                                <tr>
+                                    <th class="fs-5 fw-normal text-secondary px-4">Created Dated</th>
+                                    <th class="fs-5 fw-normal text-secondary">Status</th>
+                                    <th class="fs-5 fw-normal text-secondary ">Documents</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var x in Model)
+                                {
+                                    <tr>
+                                        <td class="px-5 align-middle">@x.Createddate.ToString("dd/MM/yyyy")</td>
+                                        <td class="align-middle">@x.Filename</td>
+                                        <td>
+                                            <a asp-controller="Dashboard" asp-action="Sample">
+                                                <button class="btn btn-white btnn fw-bold">
+                                                    Document(s)
+                                                </button>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="sm">
+                        @foreach (var x in Model)
+                        {
+                            <div id="@x.Requestwisefileid">
+                                <p class="d-inline-flex gap-1">
+                                    <button class="btn btn-primary" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseExample" aria-expanded="false"
+                                        aria-controls="collapseExample">
+                                        @x.Createddate.ToString("dd/MM/yyyy")
+                                    </button>
+                                </p>
+                                <div class="collapse" id="collapseExample">
+                                    <div class="card card-body">
+                                        @x.Filename
+                                        <a asp-controller="Dashboard" asp-action="Document">
+                                            <button class="btn btn-white btnn fw-bold">
+                                                Document(s)
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
                 </div>
             </div>
         </div>
-    </form>
+        <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">
+            <h2 class="mb-5">Profile</h2>
+        </div>
+    </div>
 </main>

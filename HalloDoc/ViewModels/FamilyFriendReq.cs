@@ -78,5 +78,15 @@ namespace HalloDoc.ViewModels
         [Column("requestid")]
         public int Requestid { get; set; }
 
+        [Column("requestid")]
+        public int Requestid2 { get; set; }
+        
+        [Column("filename")]
+        [StringLength(500)]
+        public string Filename { get; set; } = null!;
+
+        [Column("createddate", TypeName = "timestamp without time zone")]
+        public DateTime Createddate2 { get; set; }
+
     }
 }

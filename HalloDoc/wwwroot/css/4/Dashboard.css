@@ -11,9 +11,14 @@ body {
 }
 
 header {
-    box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.2);
-    height: 143px;
+    box-shadow: rgba(100, 100, 111, 0.3) 0px 10px 15px 5px;
+    height: 159px;
 }
+
+#head {
+    width: 100vw;
+}
+
 
 .dark {
     border: 1px solid #00bafa;
@@ -21,28 +26,126 @@ header {
     margin-right: 20px;
     width: auto;
 }
+
+#logo{
+    width: 50%;
+}
 main {
-    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-    margin: auto;
+    box-shadow: rgba(100, 100, 111, 0.1) 0px 5px 5px 10px;
+    margin: 3rem;
+    padding: 1rem;
     border-radius: 15px;
     width: 100vw;
 }
+
 #main-section {
     padding: 20px 50px;
-    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 0px 10px 3px;
     margin: auto;
+    margin-bottom: 30px;
     border-radius: 15px;
 }
 
-section{
+section {
     border-bottom: 1px solid #545454;
 }
-h2* {
+
+h2>* {
     color: #545454;
 }
 
+.btnn,
+.btnn:hover {
+    border: 0.15em solid #00bafa;
+    color: #00bafa;
+}
+
+#i, #ii {
+    display: none;
+}
+
+.nav-tabs>button {
+    color: #5a5a5a;
+}
+
+#sm {
+    display: none;
+}
+
 @media only screen and (max-width:767px) {
-    #tag{
+    main {
+        margin: 3rem;
+        padding: 1rem 0rem;
+    }
+
+    #main-section {
+        padding: 1rem 1.5rem;
+    }
+
+    #tag {
         display: none;
+    }
+
+    #sm {
+        display: block;
+    }
+
+    #head {
+        width: 92vw;
+    }
+
+    #table {
+        display: none;
+    }
+}
+
+@media only screen and (max-width:699px) {
+    #head {
+        width: 91vw;
+    }
+}
+
+@media only screen and (max-width:622px) {
+    #head {
+        width: 90vw;
+    }
+
+    #logo{
+        width: 35%;
+    }
+    #i {
+        display: block;
+        font-size: 1.8rem;
+        color: #00bafa;
+    }
+    #ii{
+        display: block;
+    }
+    #log{
+        display: none;
+    }
+    h2{
+        margin-top: 15px;
+    }
+    .btnn {
+        display: none;
+    }
+}
+
+@media only screen and (max-width:559px) {
+    #head {
+        width: 89vw;
+    }
+}
+
+@media only screen and (max-width:508px) {
+    #head {
+        width: 88vw;
+    }
+}
+
+@media only screen and (max-width:466px) {
+    #head {
+        width: 87vw;
     }
 }

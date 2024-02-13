@@ -97,11 +97,16 @@ i {
   #floatingInput,
   #floatingPassword {
     background-color: transparent;
+    color: #1a1a1a;
+    font-weight: bold;
   }
-
+  
+  i{
+    color: #1a1a1a;
+  }
   #floatingInput:focus,
   #floatingPassword:focus {
-    background-color: #ffffff;
+    background-color: #c9c9c9;
   }
 
   #btn,
