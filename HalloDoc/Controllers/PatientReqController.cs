@@ -8,11 +8,13 @@ namespace HalloDoc.Controllers;
 
 public class PatientReqController : Controller
 {
+    private readonly IWebHostEnvironment _webHost;
     private readonly HalloDocDbContext db;
 
-    public PatientReqController(HalloDocDbContext _db)
+    public PatientReqController(HalloDocDbContext _db, IWebHostEnvironment webHost)
     {
         db = _db;
+        _webHost = webHost;
     }
 
     public IActionResult SubmitReqScreen()
@@ -20,6 +22,36 @@ public class PatientReqController : Controller
         return View();
     }
 
+    [HttpPost]
+    public IActionResult Index(IFormFile[] files)
+    {
+        foreach (var file in files)
+        {
+            // Get the file name from the browser
+            var fileName = System.IO.Path.GetFileName(file.FileName);
+
+            // Get file path to be uploaded
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", fileName);
+
+            // Check If file with same name exists and delete it
+            if (System.IO.File.Exists(filePath))
+            {
+                System.IO.File.Delete(filePath);
+            }
+
+            // Create a new local file and copy contents of uploaded file
+            //using (var localFile = System.IO.File.OpenWrite(filePath))
+            //using (var uploadedFile = file.OpenReadStream())
+            //{
+            //    uploadedFile.CopyTo(localFile);
+            //}
+        }
+
+        ViewBag.Message = "Files are successfully uploaded";
+
+        
+        return View();
+    }
     public IActionResult CreatePatientReq()
     {
         return View();
@@ -42,18 +74,23 @@ public class PatientReqController : Controller
                 City = viewuser.City,
                 State = viewuser.State,
                 Zipcode = viewuser.Zipcode,
-                Requestid = 14,
+                Requestid = 1,
             };
 
-            var data2 = new Requestwisefile(){
-                Requestid = 14,
+            db.Requestclients.Add(data1);
+            db.SaveChanges();
+
+            var data2 = new Requestwisefile()
+            {
+                Requestid = 1,
                 Filename = viewuser.Filename,
                 Createddate = DateTime.Now,
             };
 
 
-            db.Requestclients.Add(data1);
             db.Requestwisefiles.Add(data2);
+            db.SaveChanges();
+
             TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
@@ -73,18 +110,18 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult FriendReq(FamilyFriendReq viewuser)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
             // Family/Friend Data
             var data1 = new Request()
             {
-                Requesttypeid = 1,
+                Requesttypeid = 2,
                 Userid = 2,
                 Firstname = viewuser.Firstname,
                 Lastname = viewuser.Lastname,
                 Email = viewuser.Email,
                 Phonenumber = viewuser.Phonenumber,
-                Status = 3,
+                Status = 2,
                 Createddate = DateTime.Now,
                 Isurgentemailsent = true,
             };
@@ -176,7 +213,7 @@ public class PatientReqController : Controller
                 Lastname = viewuser.Lastname2,
                 Email = viewuser.Email2,
                 Phonenumber = viewuser.Phonenumber2,
-                Requestid = 14,
+                Requestid = 1,
             };
 
             db.Concierges.Add(data1);
@@ -237,7 +274,7 @@ public class PatientReqController : Controller
                 City = viewuser.City,
                 State = viewuser.State,
                 Zipcode = viewuser.Zipcode,
-                Requestid = 14,
+                Requestid = 1,
             };
 
             db.Businesses.Add(data1);

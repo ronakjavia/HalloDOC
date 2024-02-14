@@ -10,21 +10,66 @@
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
+    @section PopUp {
+        <script src="~/js/PopUp.js" asp-append-version="true"></script>
+    }
+
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/4/Dashboard.css" asp-append-version="true" />
 }
-
-<main class=" mx-auto">
+<div class="modal" id="staticBackdrop" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="staticBackdropLabel">Create New Request</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-3">
+                        <p>
+                            Here, I want to create new request for ...
+                        </p>
+                        <div class="text-center mt-4">
+                            <button type="button" class="btn btn-white btnn">
+                                Me
+                            </button>
+                            &nbsp;
+                            <button type="button" class="btn btn-white btnn ">
+                                Some One Else
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-end mb-4 mt-5">
+                    <a asp-action="Dashboard" asp-controller="Dashboard">
+                        <button type="button" class="btn btn-white btnn">
+                            Continue
+                        </button>
+                    </a>
+                    &nbsp;
+                    <a asp-action="Dashboard" asp-controller="Dashboard">
+                        <button type="button" class="btn btn-white btnn ">
+                            Cancel
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<main class="mx-auto">
     <div class="mx-5 tab-content"  id="nav-tabContent">
-        <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab"
+         <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab"
             tabindex="0">
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h2 id="medical">Medical History</h2>
-                <button asp-action="Dashboard" asp-controller="Dashboard" class="btn btn-white btnn fw-bold">
+                <button id="create" class="btn btn-white btnn fw-bold" data-bs-toggle="modal"
+                    data-bs-target="#staticBackdrop">
                     Create New Request
                 </button>
-                <button id="i" asp-action="Dashboard" asp-controller="Dashboard" class="btn btn-white ">
-                    <i class="bi bi-plus-square-fill"></i>
+                <button id="i" data-bs-toggle="modal" data-bs-target="#staticBackdrop" class="btn btn-white">
+                    <i class="bi bi-plus-square"></i>
                 </button>
             </div>
             <div id="main-section" class="mt-4">
@@ -45,7 +90,7 @@
                                         <td class="px-5 align-middle">@x.Createddate.ToString("dd/MM/yyyy")</td>
                                         <td class="align-middle">@x.Filename</td>
                                         <td>
-                                            <a asp-controller="Dashboard" asp-action="Sample">
+                                            <a asp-controller="Dashboard" asp-action="Document">
                                                 <button class="btn btn-white btnn fw-bold">
                                                     Document(s)
                                                 </button>
@@ -59,7 +104,7 @@
                     <div id="sm">
                         @foreach (var x in Model)
                         {
-                            <div id="@x.Requestwisefileid">
+                            <div id="@x.Requestid">
                                 <p class="d-inline-flex gap-1">
                                     <button class="btn btn-primary" type="button" data-bs-toggle="collapse"
                                         data-bs-target="#collapseExample" aria-expanded="false"
@@ -70,9 +115,9 @@
                                 <div class="collapse" id="collapseExample">
                                     <div class="card card-body">
                                         @x.Filename
-                                        <a asp-controller="Dashboard" asp-action="Document">
+                                        <a asp-controller="Dashboard" asp-action="DownloadFile">
                                             <button class="btn btn-white btnn fw-bold">
-                                                Document(s)
+                                                Download
                                             </button>
                                         </a>
                                     </div>
@@ -82,9 +127,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">
-            <h2 class="mb-5">Profile</h2>
         </div>
     </div>
 </main>

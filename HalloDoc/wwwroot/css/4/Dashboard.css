@@ -12,7 +12,7 @@ body {
 
 header {
     box-shadow: rgba(100, 100, 111, 0.3) 0px 10px 15px 5px;
-    height: 159px;
+    height: 135px;
 }
 
 #head {
@@ -21,15 +21,16 @@ header {
 
 
 .dark {
-    border: 1px solid #00bafa;
+    border: 0.15em solid #00bafa;
     border-radius: 4px;
     margin-right: 20px;
     width: auto;
 }
 
-#logo{
+#logo {
     width: 50%;
 }
+
 main {
     box-shadow: rgba(100, 100, 111, 0.1) 0px 5px 5px 10px;
     margin: 3rem;
@@ -54,13 +55,8 @@ h2>* {
     color: #545454;
 }
 
-.btnn,
-.btnn:hover {
-    border: 0.15em solid #00bafa;
-    color: #00bafa;
-}
-
-#i, #ii {
+#i,
+#ii {
     display: none;
 }
 
@@ -72,14 +68,42 @@ h2>* {
     display: none;
 }
 
+.btnn {
+    border: 0.15em solid #00bafa;
+    color: #00bafa;
+}
+
+.btnn:hover {
+    color: #ffffff;
+    background-color: #00bafa;
+}
+
+
+footer {
+    height: 36px;
+    background-color: #111111;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+  }
+  
+  .foot {
+    font-size: 13px;
+  }
+  
+  #terms {
+    border-right: 1px solid #aaaaaa;
+    height: 20px;
+  }
+
 @media only screen and (max-width:767px) {
     main {
         margin: 3rem;
-        padding: 1rem 0rem;
+        padding: 0rem;
     }
 
     #main-section {
-        padding: 1rem 1.5rem;
+        padding: 0.5rem 1.5rem;
     }
 
     #tag {
@@ -110,26 +134,29 @@ h2>* {
         width: 90vw;
     }
 
-    #logo{
+    #logo {
         width: 35%;
     }
+
     #i {
         display: block;
         font-size: 1.8rem;
         color: #00bafa;
     }
-    #ii{
+
+    #ii {
         display: block;
     }
-    #log{
+
+    #log, #create {
         display: none;
     }
-    h2{
+
+    h2 {
         margin-top: 15px;
     }
-    .btnn {
-        display: none;
-    }
+
+    
 }
 
 @media only screen and (max-width:559px) {

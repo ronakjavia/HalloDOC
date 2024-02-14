@@ -18,35 +18,43 @@
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/3/concierge.css" asp-append-version="true" />
-
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+        asp-append-version="true" />
 }
 
 <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
     <a asp-controller="PatientReq" asp-action="SubmitReqScreen">
         <button class="btn fw-bold" id="back">
-                <img width="15px" src="~/assets/back sign.png" alt="" />
-                Back
+            <img width="15px" src="~/assets/back sign.png" alt="" />
+            Back
         </button>
     </a>
 </div>
+
+<partial name="_ToastMsg" />
+
 <main class="m-4 p-4 mx-auto">
     <form method="post" asp-action="ConciergeReq" asp-controller="PatientReq">
         <div class="mb-5">
             <h3 class="mb-4">Concierge Information</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Conciergename" type="text" required="" class="form-control" id="floatingInput1" placeholder="FirstName">
+                    <input asp-for="Conciergename" type="text" required="" class="form-control" id="floatingInput1"
+                        placeholder="FirstName">
                     <label asp-for="Conciergename" for="floatingInput1">Your First Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Lastname" type="text" required="" class="form-control" id="floatingInput2" placeholder="LastName">
+                    <input asp-for="Lastname" type="text" required="" class="form-control" id="floatingInput2"
+                        placeholder="LastName">
                     <label asp-for="Lastname" for="floatingInput2">Your Last Name</label>
                 </div>
                 <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 " id="floatingInput111">
+                    <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 "
+                        id="floatingInput111">
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Email" type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
+                    <input asp-for="Email" type="email" required="" class="form-control" id="floatingEmail"
+                        placeholder="email">
                     <label asp-for="Email" for="floatingEmail">Your Email</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
@@ -60,20 +68,23 @@
             <h3 class="mb-4">Concierge Location</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Street" type="text" required="" class="form-control" id="floatingInput5" placeholder="Street">
+                    <input asp-for="Street" type="text" required="" class="form-control" id="floatingInput5"
+                        placeholder="Street">
                     <label asp-for="Street" for="floatingInput5">Street</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="City" type="text" required="" class="form-control" id="floatingInput6" placeholder="City">
-                    <label asp-for ="City" for="floatingInput6">City</label>
+                    <input asp-for="City" type="text" required="" class="form-control" id="floatingInput6"
+                        placeholder="City">
+                    <label asp-for="City" for="floatingInput6">City</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="State" type=" text" required="" class="form-control" id="floatingInput7" placeholder="State">
-                    <label asp-for="State"  for=" floatingInput7">State</label>
+                    <input asp-for="State" type=" text" required="" class="form-control" id="floatingInput7"
+                        placeholder="State">
+                    <label asp-for="State" for=" floatingInput7">State</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Zipcode" type="number" required="" class="form-control"
-                        id="floatingInput8" placeholder="Zip Code">
+                    <input asp-for="Zipcode" type="number" required="" class="form-control" id="floatingInput8"
+                        placeholder="Zip Code">
                     <label asp-for="Zipcode" for="floatingInput8">Zip Code</label>
                 </div>
             </div>
@@ -86,11 +97,13 @@
             </div>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Firstname" type="text" required="" class="form-control" id="floatingInput10" placeholder="FirstName">
+                    <input asp-for="Firstname" type="text" required="" class="form-control" id="floatingInput10"
+                        placeholder="FirstName">
                     <label asp-for="Firstname" for="floatingInput10">First Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Lastname2" type="text" required="" class="form-control" id="floatingInput11" placeholder="LastName">
+                    <input asp-for="Lastname2" type="text" required="" class="form-control" id="floatingInput11"
+                        placeholder="LastName">
                     <label asp-for="Lastname2" for="floatingInput11">Last Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
@@ -103,11 +116,13 @@
             <h3 class="mb-4">Patient Contact Information</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Email2" type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
+                    <input asp-for="Email2" type="email" required="" class="form-control" id="floatingEmail"
+                        placeholder="email">
                     <label asp-for="Email2" for="floatingEmail">Email</label>
                 </div>
                 <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Phonenumber2" type="tel" required="" class="form-control py-3 " id="floatingInput1111">
+                    <input asp-for="Phonenumber2" type="tel" required="" class="form-control py-3 "
+                        id="floatingInput1111">
                 </div>
             </div>
         </div>

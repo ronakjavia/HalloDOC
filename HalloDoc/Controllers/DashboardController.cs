@@ -1,10 +1,8 @@
 ﻿using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
+using HalloDoc.ViewModels;
 using DataAccessLayer.Models;
-using Microsoft.AspNetCore.Authorization;
 using DataAccessLayer.DataContext;
-using Microsoft.AspNetCore.StaticFiles;
 
 namespace HalloDoc.Controllers;
 
@@ -17,19 +15,17 @@ public class DashboardController : Controller
     {
         _logger = logger;
         this.db = db;
-        FileNameOnServer = string.Empty;
-        FileContentLength = 0;
-        FileContentType = string.Empty;
     }
 
-    public string FileNameOnServer { get; set; }
-    public long FileContentLength { get; set; }
-    public string FileContentType { get; set; }
-
+    
     public IActionResult Dashboard()
     {
         var obj = db.Requestwisefiles.ToList();
         return View(obj);
+    }
+    public IActionResult Profile()
+    {
+        return View();
     }
 
 
@@ -45,30 +41,38 @@ public class DashboardController : Controller
         return View();
     }
 
-    public IActionResult Sample()
-    {
-      return View();
-    }
-
     [HttpPost]
-    public  IActionResult Sample(IFormFile fileToUpload)
+    [ValidateAntiForgeryToken]
+    public IActionResult UploadFile(UploadFile model)
     {
-      if (fileToUpload != null && fileToUpload.Length > 0) {
-        
-        FileNameOnServer = Path.GetTempPath();
-        FileNameOnServer += fileToUpload.FileName;
-        FileContentLength = fileToUpload.Length;
-        FileContentType = fileToUpload.ContentType;
+        if (ModelState.IsValid)
+        {
+            if (model.File != null && model.File.Length > 0)
+            {
+                var fileName = Path.GetFileName(model.File.FileName);
+                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
 
-        using var stream = System.IO.File.Create(FileNameOnServer);
-        fileToUpload.CopyTo(stream);
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    model.File.CopyTo(fileStream);
+                }
 
-        return View("Dashboard");
-      }
-      else {
-        return View("Document");
-      }
+                ViewBag.Message = "File uploaded successfully!";
+            }
+            else
+            {
+                ViewBag.Message = "Please select a file to upload.";
+            }
+        }
+        return RedirectToAction("Dashboard");
     }
+
+    public IActionResult DownloadFile(String filename) 
+    { 
+        var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "uploads", filename);
+        return PhysicalFile(path,"application/jpg",filename);
+    }
+
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

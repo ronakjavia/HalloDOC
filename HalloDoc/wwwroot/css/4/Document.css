@@ -2,3 +2,50 @@
     color: #00bafa;
     border: 0.1em solid #00bafa;
 }
+
+#main-section2 {
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 0px 10px 3px;
+    margin: auto;
+    height: fit-content;
+    margin-bottom: 30px;
+    border-radius: 15px;
+}
+
+.btnn {
+    border: 0.15em solid #00bafa;
+    color: #00bafa;
+}
+
+.btnn:hover {
+    color: #ffffff;
+    background-color: #00bafa;
+}
+
+
+footer {
+    height: 39px;
+    background-color: #111111;
+    position: relative;
+    bottom: 0;
+    right: 0;
+}
+
+.foot {
+    font-size: 14px;
+}
+
+#terms {
+    border-right: 1px solid #aaaaaa;
+    height: 20px;
+}
+
+@media only screen and (max-width:767px) {
+    #nav-tabContent {
+        margin: 3rem;
+        padding: 0rem;
+    }
+
+    #main-section2 {
+        padding: 0.5rem 1.5rem;
+    }
+}
