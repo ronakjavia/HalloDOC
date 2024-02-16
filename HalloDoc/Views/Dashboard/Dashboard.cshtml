@@ -1,5 +1,5 @@
 ﻿@model IEnumerable<DataAccessLayer.Models.Request>;
-
+﻿
 @{
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_DashLayout.cshtml";
@@ -20,6 +20,7 @@
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/4/Dashboard.css" asp-append-version="true" />
 }
+
 <div class="modal" id="staticBackdrop" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -31,7 +32,7 @@
                 <div class="row d-flex justify-content-center">
                     <div class="col-12 mt-3">
                         <p>
-                            Here, I want to create new request for ...
+                             Here, I want to create new request for ...
                         </p>
                         <div class="text-center mt-4">
 
@@ -74,7 +75,7 @@
                 <h2 id="medical">Medical History</h2>
                 <button id="create" class="btn btn-white btnn fw-bold" data-bs-toggle="modal"
                     data-bs-target="#staticBackdrop">
-                    Create New Request
+                    Create New Request 
                 </button>
                 <button id="i" data-bs-toggle="modal" data-bs-target="#staticBackdrop" class="btn btn-white">
                     <i class="bi bi-plus-square"></i>

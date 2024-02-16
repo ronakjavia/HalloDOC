@@ -21,37 +21,7 @@ public class PatientReqController : Controller
     {
         return View();
     }
-
-    [HttpPost]
-    public IActionResult Index(IFormFile[] files)
-    {
-        foreach (var file in files)
-        {
-            // Get the file name from the browser
-            var fileName = System.IO.Path.GetFileName(file.FileName);
-
-            // Get file path to be uploaded
-            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", fileName);
-
-            // Check If file with same name exists and delete it
-            if (System.IO.File.Exists(filePath))
-            {
-                System.IO.File.Delete(filePath);
-            }
-
-            // Create a new local file and copy contents of uploaded file
-            //using (var localFile = System.IO.File.OpenWrite(filePath))
-            //using (var uploadedFile = file.OpenReadStream())
-            //{
-            //    uploadedFile.CopyTo(localFile);
-            //}
-        }
-
-        ViewBag.Message = "Files are successfully uploaded";
-
-        
-        return View();
-    }
+    
     public IActionResult CreatePatientReq()
     {
         return View();
@@ -83,13 +53,29 @@ public class PatientReqController : Controller
             var data2 = new Requestwisefile()
             {
                 Requestid = 1,
-                Filename = viewuser.Filename,
+                //Filename = viewuser.Filename,
                 Createddate = DateTime.Now,
             };
 
-
             db.Requestwisefiles.Add(data2);
             db.SaveChanges();
+
+            //if (viewuser.Filename != null && viewuser.Filename.Length > 0)
+            //{
+            //    var fileName = Path.GetFileName(viewuser.Filename.FileName);
+            //    var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
+
+            //    using (var fileStream = new FileStream(filePath, FileMode.Create))
+            //    {
+            //        viewuser.Filename.CopyTo(fileStream);
+            //    }
+
+            //    ViewBag.Message = "File uploaded successfully!";
+            //}
+            //else
+            //{
+            //    ViewBag.Message = "Please select a file to upload.";
+            //}
 
             TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
@@ -115,7 +101,7 @@ public class PatientReqController : Controller
             // Family/Friend Data
             var data1 = new Request()
             {
-                Requesttypeid = 2,
+                Requesttypeid = 1,
                 Userid = 1,
                 Firstname = viewuser.Firstname,
                 Lastname = viewuser.Lastname,
@@ -141,7 +127,7 @@ public class PatientReqController : Controller
                 City = viewuser.City,
                 State = viewuser.State,
                 Zipcode = viewuser.Zipcode,
-                Requestid = 37,
+                Requestid = 1,
             };
             
             db.Requestclients.Add(data2);
@@ -150,8 +136,7 @@ public class PatientReqController : Controller
             // Document Data
             var data3 = new Requestwisefile()
             {
-                Requestid = 37,
-                Filename = viewuser.Filename,
+                Requestid = 1,
                 Createddate = DateTime.Now,
             };
 

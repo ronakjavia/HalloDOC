@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Http;
 
 namespace DataAccessLayer.Models;
 
@@ -18,7 +16,7 @@ public partial class Requestwisefile
 
     [Column("filename")]
     [StringLength(500)]
-    public string Filename { get; set; } = null!;
+    public string Filename { get; set; }
 
     [Column("createddate", TypeName = "timestamp without time zone")]
     public DateTime Createddate { get; set; }

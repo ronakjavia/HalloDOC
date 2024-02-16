@@ -37,11 +37,11 @@ public partial class Concierge
     [StringLength(50)]
     public string Zipcode { get; set; } = null!;
 
-    [Column("regionid")]
-    public int? Regionid { get; set; }
-
     [Column("createddate", TypeName = "timestamp without time zone")]
     public DateTime Createddate { get; set; }
+
+    [Column("regionid")]
+    public int? Regionid { get; set; }
 
     [Column("ip")]
     [StringLength(20)]

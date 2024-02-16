@@ -3,6 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using HalloDoc.ViewModels;
 using DataAccessLayer.Models;
 using DataAccessLayer.DataContext;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Http;
+using HelloDoc.Models.CV;
 
 namespace HalloDoc.Controllers;
 
@@ -20,9 +23,13 @@ public class DashboardController : Controller
     
     public IActionResult Dashboard()
     {
-        var obj = db.Requests.ToList();
-        return View(obj);
+        var result = db.Requests
+                        .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
+                        .OrderByDescending(x => x.Createddate)
+                        .ToList();
+        return View(result);
     }
+
     public IActionResult Document()
     {
         return View();

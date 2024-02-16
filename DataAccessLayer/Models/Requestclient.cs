@@ -112,8 +112,10 @@ public partial class Requestclient
     public decimal? Longitude { get; set; }
 
     [ForeignKey("Regionid")]
+    [InverseProperty("Requestclients")]
     public virtual Region? Region { get; set; }
 
     [ForeignKey("Requestid")]
+    [InverseProperty("Requestclients")]
     public virtual Request Request { get; set; } = null!;
 }

@@ -7,4 +7,12 @@ namespace HalloDoc.ViewModels
     {
         public IFormFile File { get; set; }
     }
+
+    public interface IFormFile
+    {
+        int Length { get; }
+        string? FileName { get; }
+
+        void CopyTo(FileStream fileStream);
+    }
 }

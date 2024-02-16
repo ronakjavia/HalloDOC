@@ -250,11 +250,11 @@ public partial class HalloDocDbContext : DbContext
 
         modelBuilder.Entity<Requestclient>(entity =>
         {
-            entity.Property(e => e.Requestclientid).ValueGeneratedOnAdd();
+            entity.HasKey(e => e.Requestclientid).HasName("requestclient_pkey");
 
-            entity.HasOne(d => d.Region).WithMany().HasConstraintName("requestclient_regionid_fkey");
+            entity.HasOne(d => d.Region).WithMany(p => p.Requestclients).HasConstraintName("requestclient_regionid_fkey");
 
-            entity.HasOne(d => d.Request).WithMany()
+            entity.HasOne(d => d.Request).WithMany(p => p.Requestclients)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("requestclient_requestid_fkey");
         });
@@ -276,8 +276,6 @@ public partial class HalloDocDbContext : DbContext
         {
             entity.HasKey(e => e.Id).HasName("requestconcierge_pkey");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
-
             entity.HasOne(d => d.Concierge).WithMany(p => p.Requestconcierges)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("requestconcierge_conciergeid_fkey");
@@ -290,8 +288,6 @@ public partial class HalloDocDbContext : DbContext
         modelBuilder.Entity<Requestnote>(entity =>
         {
             entity.HasKey(e => e.Requestnotesid).HasName("requestnotes_pkey");
-
-            entity.Property(e => e.Requestnotesid).ValueGeneratedNever();
 
             entity.HasOne(d => d.Request).WithMany(p => p.Requestnotes)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -349,7 +345,6 @@ public partial class HalloDocDbContext : DbContext
         {
             entity.HasKey(e => e.Shiftid).HasName("shift_pkey");
 
-            entity.Property(e => e.Shiftid).ValueGeneratedNever();
             entity.Property(e => e.Weekdays).IsFixedLength();
 
             entity.HasOne(d => d.CreatedbyNavigation).WithMany(p => p.Shifts)
@@ -365,8 +360,6 @@ public partial class HalloDocDbContext : DbContext
         {
             entity.HasKey(e => e.Shiftdetailid).HasName("shiftdetail_pkey");
 
-            entity.Property(e => e.Shiftdetailid).ValueGeneratedNever();
-
             entity.HasOne(d => d.ModifiedbyNavigation).WithMany(p => p.Shiftdetails).HasConstraintName("shiftdetail_modifiedby_fkey");
 
             entity.HasOne(d => d.Region).WithMany(p => p.Shiftdetails).HasConstraintName("shiftdetail_regionid_fkey");
@@ -379,8 +372,6 @@ public partial class HalloDocDbContext : DbContext
         modelBuilder.Entity<Shiftdetailregion>(entity =>
         {
             entity.HasKey(e => e.Shiftdetailregionid).HasName("shiftdetailregion_pkey");
-
-            entity.Property(e => e.Shiftdetailregionid).ValueGeneratedNever();
 
             entity.HasOne(d => d.Region).WithMany(p => p.Shiftdetailregions)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -399,8 +390,6 @@ public partial class HalloDocDbContext : DbContext
         modelBuilder.Entity<User>(entity =>
         {
             entity.HasKey(e => e.Userid).HasName("User_pkey");
-
-            entity.Property(e => e.Userid).ValueGeneratedNever();
 
             entity.HasOne(d => d.Aspnetuser).WithMany(p => p.Users).HasConstraintName("User_aspnetuserid_fkey");
 
