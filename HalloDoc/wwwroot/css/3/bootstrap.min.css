@@ -2985,7 +2985,7 @@ textarea.form-control-lg {
     left: 0;
     z-index: 2;
     height: 100%;
-    padding: 1rem 1rem;
+    padding: 1rem 1.3rem;
     overflow: hidden;
     text-align: start;
     text-overflow: ellipsis;

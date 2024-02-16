@@ -3,6 +3,9 @@
     border: 0.1em solid #00bafa;
 }
 
+main{
+    width: 99vw;
+}
 #main-section2 {
     box-shadow: rgba(100, 100, 111, 0.2) 0px 0px 10px 3px;
     margin: auto;
@@ -22,13 +25,15 @@
 }
 
 
+
 footer {
-    height: 39px;
+    height: 36px;
     background-color: #111111;
     position: relative;
+    width: 99vw;
     bottom: 0;
     right: 0;
-}
+  }
 
 .foot {
     font-size: 14px;

@@ -20,14 +20,28 @@ public class DashboardController : Controller
     
     public IActionResult Dashboard()
     {
-        var obj = db.Requestwisefiles.ToList();
+        var obj = db.Requests.ToList();
         return View(obj);
     }
-    public IActionResult Profile()
+    public IActionResult Document()
     {
         return View();
     }
 
+    public IActionResult Me()
+    {
+        return View();
+    }
+
+    public IActionResult SomeOneElse()
+    {
+        return View();
+    }
+    
+    public IActionResult Profile()
+    {
+        return View();
+    }
 
     [HttpPost]
     public IActionResult Logout()
@@ -35,12 +49,7 @@ public class DashboardController : Controller
         TempData["success"] = "Logout Successfully";
         return RedirectToAction("Index", "Home");
     }
-    
-    public IActionResult Document()
-    {
-        return View();
-    }
-
+   
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult UploadFile(UploadFile model)
@@ -67,11 +76,11 @@ public class DashboardController : Controller
         return RedirectToAction("Dashboard");
     }
 
-    public IActionResult DownloadFile(String filename) 
-    { 
-        var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "uploads", filename);
-        return PhysicalFile(path,"application/jpg",filename);
-    }
+    // public IActionResult DownloadFile(String filename) 
+    // { 
+    //     var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "uploads", filename);
+    //     return PhysicalFile(path,"application/jpg",filename);
+    // }
 
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

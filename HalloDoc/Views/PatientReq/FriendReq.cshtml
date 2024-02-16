@@ -24,6 +24,8 @@
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/3/familyInfo.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+        asp-append-version="true" />
 }
 <!-- POPUP MENU  -->
 
@@ -65,6 +67,8 @@
         </button>
     </a>
 </div>
+
+<partial name="_ToastMsg" />
 
 <main class="m-4 p-4 mx-auto">
     <form method="post" enctype="multipart/form-data" asp-action="FriendReq" asp-controller="PatientReq">
@@ -166,8 +170,8 @@
         <div class="my-5">
             <h3 class="mb-4">Patient Contact Information</h3>
 
-            <div class="input-group d-flex flex-row mb-3" asp-action="Index" asp-controller="PatientReq">
-                <input asp-for="Filename" type="file" name="files" multiple class="form-control"
+            <div class="input-group d-flex flex-row mb-3">
+                <input asp-for="Filename" type="file" class="form-control"
                     id="inputGroupFile02" />
                 <button type="submit" class="btn  mx-auto fw-normal">
                     <img width="18em" src="~/assets/cloud-computing.png" alt="" />

@@ -1,0 +1,42 @@
+﻿@{
+  ViewData["Title"] = "Using an Icon";
+}
+
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-2">
+    <label for="fileToUpload">Select File to Upload</label>
+    <input id="fileToUpload" name="fileToUpload"
+           type="file" class="d-none" />
+    <div class="input-group">
+      <button class="input-group-text btn btn-success"
+              type="button"
+              onclick="selectFileClick();">
+        Select a File
+      </button>
+      <input id="fileDisplay" type="text"
+             class="form-control" readonly="readonly"
+             onclick="selectFileClick();" />
+      <div class="input-group-text" onclick="selectFileClick();">
+        <i class="fa-regular fa-folder-open"></i>
+      </div>
+    </div>
+  </div>
+  <div class="mb-2 form-group">
+    <button class="btn btn-primary">Upload</button>
+  </div>
+</form>
+
+
+@section Scripts {
+  <script>
+    $(document).on('change', ':file', function (e) {
+      console.log('in change');
+      $("#fileDisplay").val(e.target.value);
+    });
+
+    function selectFileClick() {
+      console.log('in trigger');
+      $("#fileToUpload").trigger("click");
+    }
+  </script>
+}

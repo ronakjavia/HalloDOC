@@ -100,7 +100,7 @@ public class PatientReqController : Controller
             return View();
         }
     }
-    
+
     public IActionResult FriendReq()
     {
         return View();
@@ -116,7 +116,7 @@ public class PatientReqController : Controller
             var data1 = new Request()
             {
                 Requesttypeid = 2,
-                Userid = 2,
+                Userid = 1,
                 Firstname = viewuser.Firstname,
                 Lastname = viewuser.Lastname,
                 Email = viewuser.Email,
@@ -141,7 +141,7 @@ public class PatientReqController : Controller
                 City = viewuser.City,
                 State = viewuser.State,
                 Zipcode = viewuser.Zipcode,
-                Requestid = 1,
+                Requestid = 37,
             };
             
             db.Requestclients.Add(data2);
@@ -150,7 +150,7 @@ public class PatientReqController : Controller
             // Document Data
             var data3 = new Requestwisefile()
             {
-                Requestid = 1,
+                Requestid = 37,
                 Filename = viewuser.Filename,
                 Createddate = DateTime.Now,
             };

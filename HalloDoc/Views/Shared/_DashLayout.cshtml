@@ -28,8 +28,6 @@
 </head>
 
 <body>
-    <partial name="_ToastMsg" />
-
     <header>
         <nav class="navbar navbar-expand-md ">
             <div class="container-fluid " id="headBtn">
@@ -46,7 +44,7 @@
                     </div>
                     <div class=" d-flex flex-row">
                         <div id="tag" class="my-auto">
-                            <a class="nav-link active" aria-current="page" href="#">Welcome <strong>hiii</strong>
+                            <a class="nav-link active" aria-current="page" href="#">Welcome <strong>hii</strong>
                             </a>
                         </div>
                         &nbsp;
@@ -71,19 +69,21 @@
             </div>
         </nav>
         <div class="navbar navbar-expand-md">
-            <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarsExample04" role="tablist">
-                <button class="nav-link active fs-5 fw-bold" id="nav-home-tab" data-bs-toggle="tab"
-                    data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">
-                    Dashboard
-                </button>
-                <button class="nav-link fs-5 fw-bold" id="nav-profile-tab" data-bs-toggle="tab"
-                    data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile"
-                    aria-selected="false">
-                    Profile
-                </button>
+            <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarsExample04" >
+                <a class="text-decoration-none" asp-action="Dashboard" asp-controller="Dashboard">
+                    <button class="btn fs-5 fw-bold" id="tab1" type="button">
+                        Dashboard
+                    </button>
+                </a>
+                <a class="text-decoration-none" asp-action="Profile" asp-controller="Dashboard">
+                    <button class="btn fs-5 fw-bold" id="tab2" type="button">
+                        Profile
+                    </button>
+                </a>
             </div>
         </div>
     </header>
+
     @RenderBody()
 
     <footer>
@@ -102,6 +102,7 @@
     </footer>
 
     @RenderSection("PopUp", false)
+    @RenderSection("InternationalNum", false)
 </body>
 
 </html>

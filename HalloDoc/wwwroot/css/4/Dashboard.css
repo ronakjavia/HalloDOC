@@ -11,8 +11,8 @@ body {
 }
 
 header {
-    box-shadow: rgba(100, 100, 111, 0.3) 0px 10px 15px 5px;
-    height: 135px;
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 15px 5px;
+    height: 132px;
 }
 
 #head {
@@ -78,6 +78,23 @@ h2>* {
     background-color: #00bafa;
 }
 
+.me:focus, #create:focus, #cancel:focus{
+    color: #ffffff;
+    background-color: #00bafa;
+}
+
+
+#tab1{
+    color: #00bafa;
+    border: none;
+    border-bottom: 2px solid #00bafa;
+}
+#tab2{
+    color: #000000;
+    border: none;
+    border-bottom: none;
+}
+
 
 footer {
     height: 36px;
@@ -85,16 +102,16 @@ footer {
     position: absolute;
     bottom: 0;
     width: 100%;
-  }
-  
-  .foot {
+}
+
+.foot {
     font-size: 13px;
-  }
-  
-  #terms {
+}
+
+#terms {
     border-right: 1px solid #aaaaaa;
     height: 20px;
-  }
+}
 
 @media only screen and (max-width:767px) {
     main {
@@ -148,15 +165,14 @@ footer {
         display: block;
     }
 
-    #log, #create {
+    #log,
+    #create {
         display: none;
     }
 
     h2 {
         margin-top: 15px;
     }
-
-    
 }
 
 @media only screen and (max-width:559px) {
