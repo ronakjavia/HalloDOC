@@ -3,6 +3,7 @@ using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using HalloDoc.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
 
@@ -50,32 +51,17 @@ public class PatientReqController : Controller
             db.Requestclients.Add(data1);
             db.SaveChanges();
 
+            //viewuser.File = db.UploadDoc(viewuser.UploadFile, data1.Requestid);
+           
             var data2 = new Requestwisefile()
             {
                 Requestid = 1,
-                //Filename = viewuser.Filename,
+                Filename = viewuser.Filename,
                 Createddate = DateTime.Now,
             };
 
             db.Requestwisefiles.Add(data2);
             db.SaveChanges();
-
-            //if (viewuser.Filename != null && viewuser.Filename.Length > 0)
-            //{
-            //    var fileName = Path.GetFileName(viewuser.Filename.FileName);
-            //    var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
-
-            //    using (var fileStream = new FileStream(filePath, FileMode.Create))
-            //    {
-            //        viewuser.Filename.CopyTo(fileStream);
-            //    }
-
-            //    ViewBag.Message = "File uploaded successfully!";
-            //}
-            //else
-            //{
-            //    ViewBag.Message = "Please select a file to upload.";
-            //}
 
             TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
@@ -96,7 +82,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult FriendReq(FamilyFriendReq viewuser)
     {
-        if (!ModelState.IsValid)
+        if (ModelState.IsValid)
         {
             // Family/Friend Data
             var data1 = new Request()
@@ -128,15 +114,18 @@ public class PatientReqController : Controller
                 State = viewuser.State,
                 Zipcode = viewuser.Zipcode,
                 Requestid = 1,
-            };
+        };
             
             db.Requestclients.Add(data2);
             db.SaveChanges();
 
             // Document Data
+            //viewuser.File = db.UploadDoc(viewuser.UploadFile, data1.Requestid);
+
             var data3 = new Requestwisefile()
             {
                 Requestid = 1,
+                Filename = viewuser.File,
                 Createddate = DateTime.Now,
             };
 

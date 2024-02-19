@@ -8,7 +8,7 @@ namespace HalloDoc.ViewModels
         // RequestClient Data
         [Column("notes")]
         [StringLength(500)]
-        public string? Notes { get; set; }
+        public string Notes { get; set; }
 
         [Column("firstname")]
         [StringLength(100)]
@@ -45,16 +45,26 @@ namespace HalloDoc.ViewModels
         [Column("requestid")]
         public int Requestid { get; set; }
 
+        // Request Table
+        [Column("userid")]
+        public int? Userid { get; set; }
+
+        [Column("status")]
+        public short Status { get; set; }
+
         // RequestWiseFile Data
         [Column("requestid")]
         public int Requestid2 { get; set; }
-        
+
         [Column("filename")]
         [StringLength(500)]
-        public string Filename { get; set; } = null!;
+        public string? Filename { get; set; }
 
         [Column("createddate", TypeName = "timestamp without time zone")]
         public DateTime Createddate { get; set; }
+
+
+        public IFormFile? UploadFile { get; set; }
 
     }
 }

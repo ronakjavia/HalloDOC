@@ -3,9 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using HalloDoc.ViewModels;
 using DataAccessLayer.Models;
 using DataAccessLayer.DataContext;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Http;
 using HelloDoc.Models.CV;
+using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
 
@@ -14,7 +13,7 @@ public class DashboardController : Controller
     private readonly ILogger<DashboardController> _logger;
     private readonly HalloDocDbContext db;
 
-    public DashboardController(ILogger<DashboardController> logger, HalloDocDbContext db)
+    public DashboardController (ILogger<DashboardController> logger, HalloDocDbContext db)
     {
         _logger = logger;
         this.db = db;
@@ -26,52 +25,121 @@ public class DashboardController : Controller
         var result = db.Requests
                         .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
                         .OrderByDescending(x => x.Createddate)
+                        .Select(r => new Dashboard
+                           {
+                                Requestid = r.Requestid,
+                                Createddate = r.Createddate,
+                                Status = r.Status,
+                                FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid),
+                        })
                         .ToList();
         return View(result);
     }
 
-    public IActionResult Document()
+    public IActionResult Document(int? id)
     {
-        return View();
+        var result = db.Requestwisefiles
+                        .Where(r => r.Requestid == id)
+                        .OrderByDescending(x => x.Createddate)
+                        .Select(r => new Dashboard
+                        {
+                            Requestid = r.Requestid,
+                            Createddate = DateTime.Now,
+                            Filename = r.Filename,
+                            Status = 2,
+                        })
+                        .ToList();
+        return View(result);
     }
 
     public IActionResult Me()
     {
-        return View();
+        var Me = db.Users
+                    .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
+                    .Select(r => new PatientReq
+                    {
+                        Firstname = r.Firstname,
+                        Lastname = r.Lastname,
+                        Email = r.Email,
+                        Phonenumber = r.Mobile,
+                        Street = r.Street,
+                        State = r.State,
+                        City = r.City,
+                        Zipcode = r.Zipcode,
+                    })
+                    .FirstOrDefault();
+        return View(Me);
     }
 
     public IActionResult SomeOneElse()
     {
-        return View();
+        var SomeOneElse = db.Users
+                            .Where(r => r.Userid == Convert.ToInt32 (CV.UserID()))
+                            .Select(r => new PatientReq
+                            {
+                                Firstname = r.Firstname,
+                                Lastname = r.Lastname,
+                                Phonenumber = r.Mobile,
+                                Email = r.Email,
+
+                            })
+                            .FirstOrDefault();
+        return View(SomeOneElse);
     }
     
     public IActionResult Profile()
     {
-        return View();
+        var Profile = db.Users
+                            .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
+                            .Select(r => new PatientReq
+                            {
+                                Userid = r.Userid,
+                                Firstname = r.Firstname,
+                                Lastname = r.Lastname,
+                                Phonenumber = r.Mobile,
+                                Email = r.Email,
+                                Street = r.Street,
+                                State = r.State,
+                                City = r.City,
+                                Zipcode = r.Zipcode,
+                            })
+                            .FirstOrDefault();  
+        return View(Profile);
     }
 
     [HttpPost]
     public IActionResult Logout()
     {
+        HttpContext.Session.Clear();
         TempData["success"] = "Logout Successfully";
         return RedirectToAction("Index", "Home");
     }
    
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult UploadFile(UploadFile model)
+    public IActionResult Upload(Upload model, int Requestid)
     {
         if (ModelState.IsValid)
         {
-            if (model.File != null && model.File.Length > 0)
+            if (model.Filename != null && model.Filename.Length > 0)
             {
-                var fileName = Path.GetFileName(model.File.FileName);
+                var fileName = Path.GetFileName(model.Filename.FileName);
                 var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {
-                    model.File.CopyTo(fileStream);
+                    model.Filename.CopyTo(fileStream);
                 }
+
+                var data2 = new Requestwisefile()
+                {
+                    Requestid = Requestid,
+                    Filename = model.Filename.FileName,
+                    Createddate = DateTime.Now,
+                };
+
+                db.Requestwisefiles.Add(data2);
+                db.SaveChanges();
 
                 ViewBag.Message = "File uploaded successfully!";
             }
@@ -79,15 +147,20 @@ public class DashboardController : Controller
             {
                 ViewBag.Message = "Please select a file to upload.";
             }
+            return RedirectToAction("Dashboard");
         }
-        return RedirectToAction("Dashboard");
+        else
+        {
+            return RedirectToAction("Dashboard");
+
+        }
     }
 
-    // public IActionResult DownloadFile(String filename) 
-    // { 
-    //     var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "uploads", filename);
-    //     return PhysicalFile(path,"application/jpg",filename);
-    // }
+    public IActionResult DownloadFile(String filename)
+    {
+        var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
+        return PhysicalFile(path, "application/jpg", filename);
+    }
 
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

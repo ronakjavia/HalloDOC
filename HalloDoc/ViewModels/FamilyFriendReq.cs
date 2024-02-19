@@ -83,10 +83,12 @@ namespace HalloDoc.ViewModels
         
         [Column("filename")]
         [StringLength(500)]
-        public string Filename { get; set; } = null!;
+        public string? File { get; set; }
 
         [Column("createddate", TypeName = "timestamp without time zone")]
         public DateTime Createddate2 { get; set; }
+
+        public IFormFile? UploadFile { get; set; }
 
     }
 }

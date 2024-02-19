@@ -90,6 +90,7 @@
         </div>
     </header>
 
+    <partial name="_ToastMsg" />
     @RenderBody()
 
     <footer>
@@ -109,6 +110,7 @@
 
     @RenderSection("PopUp", false)
     @RenderSection("InternationalNum", false)
+    @RenderSectionAsync("Scripts", false)
 </body>
 
 </html>

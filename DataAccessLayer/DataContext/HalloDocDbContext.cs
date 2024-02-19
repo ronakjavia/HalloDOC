@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.DataContext;
@@ -400,4 +401,30 @@ public partial class HalloDocDbContext : DbContext
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+
+    public string UploadDoc(IFormFile UploadFile, int Requestid)
+    {
+        string upload_path = null;
+        if (UploadFile != null)
+        {
+            string FilePath = "wwwroot\\Upload\\" + Requestid;
+            string path = Path.Combine(Directory.GetCurrentDirectory(), FilePath);
+
+            if (!Directory.Exists(path))
+                Directory.CreateDirectory(path);
+
+            string newfilename = $"{Path.GetFileNameWithoutExtension(UploadFile.FileName)}-{DateTime.Now.ToString("yyyyMMddhhmmss")}.{Path.GetExtension(UploadFile.FileName).Trim('.')}";
+
+            string fileNameWithPath = Path.Combine(path, newfilename);
+            upload_path = FilePath.Replace("wwwroot\\Files\\", "/Files/") + "/" + newfilename;
+
+
+            using (var stream = new FileStream(fileNameWithPath, FileMode.Create))
+            {
+                UploadFile.CopyTo(stream);
+            }
+        }
+
+        return upload_path;
+    }
 }

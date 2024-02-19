@@ -1,4 +1,4 @@
-﻿@model IEnumerable<DataAccessLayer.Models.Request>;
+﻿@model List<HalloDoc.ViewModels.Dashboard>;
 ﻿
 @{
     ViewData["Title"] = "Dashboard Page";
@@ -65,9 +65,6 @@
     </div>
 </div>
 
-
-<partial name="_ToastMsg" />
-
 <main class="mx-auto">
     <div class="mx-5">
         <div>
@@ -96,10 +93,10 @@
                                 @foreach (var x in Model)
                                 {
                                     <tr class="text-center">
-                                        <td class="px-5 align-middle">@x.Createddate.ToString("dd/MM/yyyy")</td>
+                                        <td class="px-5 align-middle">@x.Createddate</td>
                                         <td class="align-middle">@x.Status</td>
                                         <td>
-                                            <a asp-controller="Dashboard" asp-action="Document">
+                                            <a href="@Url.Action("Document", "Dashboard" , new { id = x.Requestid})">
                                                 <button class="btn btn-white btnn fw-bold">
                                                      Document(s)
                                                 </button>
@@ -113,15 +110,15 @@
                     <div id="sm">
                         @foreach (var x in Model)
                         {
-                            <div id="@x.Requestid" class="text-center">
-                                <p class="d-inline-flex gap-1">
+                            <div class="text-start">
+                                <p class="d-inline-flex gap-1 mt-4">
                                     <button class="btn btn-primary" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#collapseExample" aria-expanded="false"
-                                        aria-controls="collapseExample">
-                                        @x.Createddate.ToString("dd/MM/yyyy")
+                                        data-bs-target="#@x.Requestid" aria-expanded="false"
+                                        aria-controls="@x.Requestid">
+                                        @x.Createddate
                                     </button>
                                 </p>
-                                <div class="collapse" id="collapseExample">
+                                <div class="collapse" id="@x.Requestid">
                                     <div class="card card-body">
                                         @x.Status
                                         <a asp-controller="Dashboard" asp-action="DownloadFile">

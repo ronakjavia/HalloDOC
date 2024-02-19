@@ -28,7 +28,7 @@ public class LoginController : Controller
         if (_uname != null)
         {
             TempData["success"] = "Login Successfully";
-            var aspId = _uname.Id;
+
             HttpContext.Session.SetString("UserName", _uname.Username.ToString());
             var U = await db.Users.FirstOrDefaultAsync(m => m.Aspnetuserid == _uname.Id.ToString());
             HttpContext.Session.SetString("UserID", U.Userid.ToString());
