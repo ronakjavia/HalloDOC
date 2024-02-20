@@ -4,13 +4,16 @@
     Layout = "~/Views/Shared/_DashLayout.cshtml";
 
     @* BOOTSTRAP ICON LINK *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+            <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+            <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+
+    @* JS FILE *@
+        <script src="~/js/Checkbox.js"></script>
 }
 
 <main class=" mx-auto">
@@ -34,9 +37,11 @@
                     attached for you
                     to review.</p>
             </div>
+
+               
             <form method="post" id="myForm" asp-action="Upload" asp-controller="Dashboard" enctype="multipart/form-data">
                 <div class="input-group d-flex flex-row mb-5">
-                    <input type="hidden" name="Requestid" value="@Model[0].Requestid" />
+                    @*  <input type="hidden" name="Requestid" value="@Model[0].Requestid" /> *@
                     <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
                     <span class="mx-auto fw-normal input-group-text text-info fw-bold px-4" for="inputGroupFile02">
                         <a asp-action="Document" asp-controller="Dashboard">
@@ -48,12 +53,15 @@
                     </span>
                 </div>
             </form>
+            
+            
+           
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h3 id="medical">Document(s)</h3>
-                <div id="back-btn" class="py-2 px-2 ">
-                    <button class="btn fw-bold" id="back">
-                        Download All
-                    </button>
+                <div id="back-btn" class="py-2 px-2">
+                        <button class="btn fw-bold " id="back">
+                            Download All
+                        </button>
                 </div>
             </div>
             <div class="table-responsive" id="table">
@@ -61,8 +69,9 @@
                     <thead>
                         <tr id="tr1" class="text-start">
                             <th class="fs-5 fw-normal text-secondary">
-                                    <input class="form-check-input" type="checkbox" id="topflexCheckDefault">
-                                
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" >
+                                </div>
                             </th>
                             <th class="fs-5 fw-normal text-secondary"></th>
                             <th class="fs-5 fw-normal text-secondary text-center">Uploader</th>
@@ -75,7 +84,9 @@
                         {
                             <tr class="text-start">
                                 <td class="align-middle">
-                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" >
+                                    </div>
                                 <td>
                                 <span class="align-middle text-start">@x.Filename-@x.Requestid</span>
                                 <td class="align-middle text-center">@x.Status</td>
@@ -95,21 +106,3 @@
         </div>
     </div>
 </main>
-
-@section Scripts
-{
-    <script type="text/javascript">
-
-        $(function () {
-            $('#topflexCheckDefault').change(function () {
-                $('.table tbody input[type="checkbox"]').prop('checked', $(this).is(':checked'));
-            });
-
-            $('.table tbody input[type="checkbox"]').change(function () {
-                if (!$(this).is(':checked')) {
-                    $('#topflexCheckDefault').prop('checked', false);
-                }
-            });
-        });
-    </script>
-}}

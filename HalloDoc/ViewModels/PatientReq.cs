@@ -6,6 +6,9 @@ namespace HalloDoc.ViewModels
     public class PatientReq
     {
         // RequestClient Data
+        [Column("requestid")]
+        public int Requestid { get; set; }
+
         [Column("notes")]
         [StringLength(500)]
         public string Notes { get; set; }
@@ -42,8 +45,6 @@ namespace HalloDoc.ViewModels
         [StringLength(10)]
         public string? Zipcode { get; set; }
 
-        [Column("requestid")]
-        public int Requestid { get; set; }
 
         // Request Table
         [Column("userid")]

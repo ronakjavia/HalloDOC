@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  outline: 0;
+}
+
+body {
+  font-family: "Roboto";
+}
+
+header{
+    height: 140px;
+}
+#btnn:active {
+  color: #00bafa;
+  border: none;
+  border-bottom: 2px solid #00bafa;
+}
+#btnn {
+  color: #000000;
+  border: none;
+  border-bottom: none;
+}
+
+#navbar {
+  width: 100vw;
+}
+
+.container {
+  width: 100vw;
+}
+#card1{
+    background-color: #203f9a;
+    color: white;
+}
+#card2{
+    background-color: #00bafa;
+    color: white;
+}
+#card3{
+    background-color: #228c20;
+    color: white;
+}
+#card4{
+    background-color: #da0f82;
+    color: white;
+}
+#card5{
+    background-color: #0370d7;
+    color: white;
+}
+#card6{
+    background-color: #9966cd;
+    color: white;
+}
+
+form{
+    border: 1px solid #000;
+}
+
+li > button{
+    border: 1px solid #a8a8a8;
+    border-radius: 4px;
+    color: #696969;
+}
+td > button{
+    border: 1px solid #8b8b8b;
+    color: #202020;
+    border-radius: 3px;
+}
+#phone{
+    width: fit-content;
+}
+
+footer {
+  height: 36px;
+  background-color: #111111;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+.foot {
+  font-size: 13px;
+}
+
+#terms {
+  border-right: 1px solid #aaaaaa;
+  height: 20px;
+}
+
+@media only screen and (max-width: 500px) {
+  .logo {
+    display: none;
+  }
+}

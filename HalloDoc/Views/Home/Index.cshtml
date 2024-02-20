@@ -13,13 +13,12 @@
     <link rel="stylesheet" href="~/css/2/patientSite.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/HalloDoc.styles.css" asp-append-version="true" />
 }
-
 <img id="bckImg" src="~/assets/1.jpg" alt="BackgroundImg">
 <main>
     <header class="d-flex">
         <div class="w-100" id="logo">
             <a asp-area="" asp-controller="Home" asp-action="Index">
-                <img src="~/assets/2.jpg" alt="Logo">
+                <img src="~/assets/logo.jpg" alt="Logo">
             </a>
         </div>
         <div id="dark">
@@ -39,6 +38,11 @@
                 <a asp-area="" asp-controller="Login" asp-action="PatientLoginPage">
                     <button type="button" id="btn2" class="btn btnn fw-bold ps-4 py-3 me-5 my-3">
                         Registered Patients
+                    </button>
+                </a>
+                <a asp-area="" asp-controller="Admin" asp-action="AdminDashboard">
+                    <button type="button" class="btn btn-warning btnn fw-bold ps-4 py-3 me-5 my-3">
+                        Admin Dashboard
                     </button>
                 </a>
             </div>

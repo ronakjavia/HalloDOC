@@ -51,8 +51,8 @@ public class PatientReqController : Controller
             db.Requestclients.Add(data1);
             db.SaveChanges();
 
-            //viewuser.File = db.UploadDoc(viewuser.UploadFile, data1.Requestid);
-           
+            viewuser.Filename = db.Upload(viewuser.UploadFile, data1.Requestid);
+
             var data2 = new Requestwisefile()
             {
                 Requestid = 1,

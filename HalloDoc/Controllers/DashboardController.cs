@@ -5,6 +5,8 @@ using DataAccessLayer.Models;
 using DataAccessLayer.DataContext;
 using HelloDoc.Models.CV;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.IO.Compression;
 
 namespace HalloDoc.Controllers;
 
@@ -20,7 +22,7 @@ public class DashboardController : Controller
     }
 
     
-    public IActionResult Dashboard()
+    public  IActionResult Dashboard()
     {
         var result = db.Requests
                         .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
@@ -36,7 +38,7 @@ public class DashboardController : Controller
         return View(result);
     }
 
-    public IActionResult Document(int? id)
+    public IActionResult Document(int? id, int? count)
     {
         var result = db.Requestwisefiles
                         .Where(r => r.Requestid == id)
@@ -46,7 +48,6 @@ public class DashboardController : Controller
                             Requestid = r.Requestid,
                             Createddate = DateTime.Now,
                             Filename = r.Filename,
-                            Status = 2,
                         })
                         .ToList();
         return View(result);
@@ -162,7 +163,7 @@ public class DashboardController : Controller
         return PhysicalFile(path, "application/jpg", filename);
     }
 
-
+    
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
