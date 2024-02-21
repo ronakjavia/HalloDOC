@@ -17,18 +17,7 @@ public class AdminController : Controller
 
     public IActionResult AdminDashboard()
     {
-        var result = db.Requestclients
-                        .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
-                        .OrderByDescending(x => x.Createddate)
-                        .Select(r => new Dashboard
-                        {
-                            Requestid = r.Requestid,
-                            Createddate = r.Createddate,
-                            Status = r.Status,
-                            FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid),
-                        })
-                        .ToList();
-        return View(result);
+        return View();
     }
     public IActionResult MyProfile()
     {

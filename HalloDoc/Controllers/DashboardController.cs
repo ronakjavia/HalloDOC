@@ -3,7 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 using HalloDoc.ViewModels;
 using DataAccessLayer.Models;
 using DataAccessLayer.DataContext;
-using HelloDoc.Models.CV;   
+using HelloDoc.Models.CV;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.IO.Compression;
+using System.Collections;
 
 namespace HalloDoc.Controllers;
 
@@ -12,24 +16,24 @@ public class DashboardController : Controller
     private readonly ILogger<DashboardController> _logger;
     private readonly HalloDocDbContext db;
 
-    public DashboardController (ILogger<DashboardController> logger, HalloDocDbContext db)
+    public DashboardController(ILogger<DashboardController> logger, HalloDocDbContext db)
     {
         _logger = logger;
         this.db = db;
     }
 
-    
-    public  IActionResult Dashboard()
+
+    public IActionResult Dashboard()
     {
         var result = db.Requests
                         .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
                         .OrderByDescending(x => x.Createddate)
                         .Select(r => new Dashboard
-                           {
-                                Requestid = r.Requestid,
-                                Createddate = r.Createddate,
-                                Status = r.Status,
-                                FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid),
+                        {
+                            Requestid = r.Requestid,
+                            Createddate = r.Createddate,
+                            Status = r.Status,
+                            FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid),
                         })
                         .ToList();
         return View(result);
@@ -65,10 +69,59 @@ public class DashboardController : Controller
         return View(Me);
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Me(PatientReq viewuser)
+    {
+        if (ModelState.IsValid)
+        {
+            var Request = new Request();
+            var Requestclient = new Requestclient();
+
+            Request.Requesttypeid = 2;
+            Request.Userid = Convert.ToInt32(CV.UserID());
+            Request.Firstname = viewuser.Firstname;
+            Request.Lastname = viewuser.Lastname;
+            Request.Email = viewuser.Email;
+            Request.Phonenumber = viewuser.Phonenumber;
+            Request.Createddate = DateTime.Now;
+            Request.Status = 2;
+            
+            db.Requests.Add(Request);
+            await db.SaveChangesAsync();
+
+            Requestclient.Requestid = Request.Requestid;
+            Requestclient.Address = viewuser.Street;
+            Requestclient.Email = viewuser.Email;
+            Requestclient.Firstname = viewuser.Firstname;
+
+            db.Requestclients.Add(Requestclient);
+            await db.SaveChangesAsync();
+
+            viewuser.Filename = db.Upload(viewuser.UploadFile, Request.Requestid);
+
+            var requestwisefile = new Requestwisefile
+            {
+                Requestid = Request.Requestid,
+                Filename = viewuser.Filename,
+                Createddate = DateTime.Now,
+            };
+            db.Requestwisefiles.Add(requestwisefile);
+            await db.SaveChangesAsync();
+
+        }
+        else
+        {
+            return View("Dashboard", Dashboard);
+        }
+
+        return View("Me", "Dashboard");
+    }
+
     public IActionResult SomeOneElse()
     {
         var SomeOneElse = db.Users
-                            .Where(r => r.Userid == Convert.ToInt32 (CV.UserID()))
+                            .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
                             .Select(r => new PatientReq
                             {
                                 Firstname = r.Firstname,
@@ -79,7 +132,56 @@ public class DashboardController : Controller
                             .FirstOrDefault();
         return View(SomeOneElse);
     }
-    
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SomeOneElse(PatientReq viewuser)
+    {
+        if (ModelState.IsValid)
+        {
+            var Request = new Request();
+            var Requestclient = new Requestclient();
+
+            Request.Requesttypeid = 2;
+            Request.Userid = Convert.ToInt32(CV.UserID());
+            Request.Firstname = viewuser.Firstname;
+            Request.Lastname = viewuser.Lastname;
+            Request.Email = viewuser.Email;
+            Request.Phonenumber = viewuser.Phonenumber;
+            Request.Createddate = DateTime.Now;
+            Request.Status = 2;
+
+            db.Requests.Add(Request);
+            await db.SaveChangesAsync();
+
+            Requestclient.Requestid = Request.Requestid;
+            Requestclient.Address = viewuser.Street;
+            Requestclient.Email = viewuser.Email;
+            Requestclient.Firstname = viewuser.Firstname;
+
+            db.Requestclients.Add(Requestclient);
+            await db.SaveChangesAsync();
+
+            viewuser.Filename = db.Upload(viewuser.UploadFile, Request.Requestid);
+
+            var requestwisefile = new Requestwisefile
+            {
+                Requestid = Request.Requestid,
+                Filename = viewuser.Filename,
+                Createddate = DateTime.Now,
+            };
+            db.Requestwisefiles.Add(requestwisefile);
+            await db.SaveChangesAsync();
+
+        }
+        else
+        {
+            return View("Dashboard", Dashboard);
+        }
+
+        return View("SomeOneElse", "Dashboard");
+    }
+
     public IActionResult Profile()
     {
         var Profile = db.Users
@@ -89,16 +191,38 @@ public class DashboardController : Controller
                                 Userid = r.Userid,
                                 Firstname = r.Firstname,
                                 Lastname = r.Lastname,
-                                Mobile = r.Mobile,
+                                Phonenumber = r.Mobile,
                                 Email = r.Email,
                                 Street = r.Street,
                                 State = r.State,
                                 City = r.City,
                                 Zipcode = r.Zipcode,
-                                Birthdate = new DateTime((int)r.Intyear, Convert.ToInt32(r.Strmonth.Trim()), (int)r.Intdate),
                             })
-                            .FirstOrDefault();  
+                            .FirstOrDefault();
         return View(Profile);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Profile(Profile viewuser)
+    {
+        User x = await db.Users.FindAsync(viewuser.Userid);
+
+        x.Firstname = viewuser.Firstname;
+        x.Lastname = viewuser.Lastname;
+        x.Email = viewuser.Email;
+        x.Mobile = viewuser.Phonenumber;
+        x.Street = viewuser.Street;
+        x.City = viewuser.City;
+        x.State = viewuser.State;
+        x.Zipcode = viewuser.Zipcode;
+        x.Createddate = DateTime.Now;
+        x.Status = 2;
+        
+        db.Update(x);
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("Dashboard");
     }
 
     [HttpPost]
@@ -108,7 +232,7 @@ public class DashboardController : Controller
         TempData["success"] = "Logout Successfully";
         return RedirectToAction("Index", "Home");
     }
-   
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Upload(Upload model, int Requestid)
@@ -155,7 +279,6 @@ public class DashboardController : Controller
         var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
         return PhysicalFile(path, "application/jpg", filename);
     }
-
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

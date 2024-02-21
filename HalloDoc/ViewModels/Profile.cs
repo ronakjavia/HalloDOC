@@ -1,50 +1,71 @@
 ﻿using System.Collections;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace HalloDoc.ViewModels
 {
     public class Profile
     {
-        public int? Userid { get; set; }
+        // RequestClient Data
+        [Column("requestid")]
+        public int Requestid { get; set; }
 
-        public string? Aspnetuserid { get; set; }
+        [Column("notes")]
+        [StringLength(500)]
+        public string Notes { get; set; }
 
+        [Column("firstname")]
+        [StringLength(100)]
         public string Firstname { get; set; } = null!;
 
+        [Column("lastname")]
+        [StringLength(100)]
         public string? Lastname { get; set; }
 
-        public string Email { get; set; } = null!;
+        [Column("email")]
+        [StringLength(50)]
+        public string? Email { get; set; }
 
-        public string? Mobile { get; set; }
+        [Column("phonenumber")]
+        [StringLength(23)]
+        public string? Phonenumber { get; set; }
 
-        public BitArray? Ismobile { get; set; }
-
+        [Column("street")]
+        [StringLength(100)]
         public string? Street { get; set; }
 
+        [Column("city")]
+        [StringLength(100)]
         public string? City { get; set; }
 
+        [Column("state")]
+        [StringLength(100)]
         public string? State { get; set; }
 
-        public int? Regionid { get; set; }
-
+        [Column("zipcode")]
+        [StringLength(10)]
         public string? Zipcode { get; set; }
 
-        public string? Strmonth { get; set; }
-        public DateTime Birthdate { get; set; }
 
-        public int? Intyear { get; set; }
+        // Request Table
+        [Column("userid")]
+        public int? Userid { get; set; }
 
-        public int? Intdate { get; set; }
+        [Column("status")]
+        public short Status { get; set; }
 
-        public string Createdby { get; set; } = null!;
+        // RequestWiseFile Data
+        [Column("requestid")]
+        public int Requestid2 { get; set; }
 
+        [Column("filename")]
+        [StringLength(500)]
+        public string? Filename { get; set; }
+
+        [Column("createddate", TypeName = "timestamp without time zone")]
         public DateTime Createddate { get; set; }
 
-        public string? Modifiedby { get; set; }
 
-        public DateTime? Modifieddate { get; set; }
-
-        public short? Status { get; set; }
-
-        public string? Ip { get; set; }
+        public IFormFile? UploadFile { get; set; }
     }
 }

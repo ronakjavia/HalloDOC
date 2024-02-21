@@ -38,7 +38,7 @@
         </div>
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
-        <form method="post" asp-action="CreatePatientReq">
+        <form method="post" asp-action="Profile">
             <div>
                 <h3 class="mb-4">General Information</h3>
                 <div class="row g-3">
@@ -53,7 +53,7 @@
                         <label for="floatingInput2">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input  asp-for="Birthdate" type="date" required="" class="form-control" id="floatingInput2"
+                        <input  type="date" required="" class="form-control" id="floatingInput2"
                             placeholder="LastName" />
                         <label for="floatingInput2">Date of Birth</label>
                     </div>
@@ -76,7 +76,7 @@
                         <label  for="floatingEmail">Email</label>
                     </div>
                     <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Mobile" type="tel" required="" class="form-control py-3 "
+                        <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 "
                             id="floatingInput111">
                     </div>
                 </div>

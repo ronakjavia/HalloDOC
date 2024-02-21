@@ -64,7 +64,6 @@ namespace HalloDoc.ViewModels
         [Column("createddate", TypeName = "timestamp without time zone")]
         public DateTime Createddate { get; set; }
 
-
         public IFormFile? UploadFile { get; set; }
 
     }
