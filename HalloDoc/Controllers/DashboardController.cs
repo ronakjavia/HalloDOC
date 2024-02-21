@@ -3,10 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using HalloDoc.ViewModels;
 using DataAccessLayer.Models;
 using DataAccessLayer.DataContext;
-using HelloDoc.Models.CV;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.IO.Compression;
+using HelloDoc.Models.CV;   
 
 namespace HalloDoc.Controllers;
 
@@ -63,10 +60,6 @@ public class DashboardController : Controller
                         Lastname = r.Lastname,
                         Email = r.Email,
                         Phonenumber = r.Mobile,
-                        Street = r.Street,
-                        State = r.State,
-                        City = r.City,
-                        Zipcode = r.Zipcode,
                     })
                     .FirstOrDefault();
         return View(Me);
@@ -82,7 +75,6 @@ public class DashboardController : Controller
                                 Lastname = r.Lastname,
                                 Phonenumber = r.Mobile,
                                 Email = r.Email,
-
                             })
                             .FirstOrDefault();
         return View(SomeOneElse);
@@ -92,17 +84,18 @@ public class DashboardController : Controller
     {
         var Profile = db.Users
                             .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
-                            .Select(r => new PatientReq
+                            .Select(r => new Profile
                             {
                                 Userid = r.Userid,
                                 Firstname = r.Firstname,
                                 Lastname = r.Lastname,
-                                Phonenumber = r.Mobile,
+                                Mobile = r.Mobile,
                                 Email = r.Email,
                                 Street = r.Street,
                                 State = r.State,
                                 City = r.City,
                                 Zipcode = r.Zipcode,
+                                Birthdate = new DateTime((int)r.Intyear, Convert.ToInt32(r.Strmonth.Trim()), (int)r.Intdate),
                             })
                             .FirstOrDefault();  
         return View(Profile);
@@ -163,7 +156,7 @@ public class DashboardController : Controller
         return PhysicalFile(path, "application/jpg", filename);
     }
 
-    
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

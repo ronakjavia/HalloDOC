@@ -4,233 +4,383 @@
 
     @* BOOTSTRAP ICON LINK *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <script src="https://code.jquery.com/jquery-3.6.1.min.js"
+        integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous">
+        </script>
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 }
-<header>
-    <nav class="navbar navbar-expand-md py-0 d-flex flex-column"
-         style="box-shadow: 2px 2px 20px rgb(179, 177, 177);">
-        <div class="container-fluid flex-nowrap p-0 border-bottom">
-            <div class="d-flex justify-content-center align-items-center">
-                <button class="navbar-toggler ms-2 border-info" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon" style="width: 25px;"></span>
-                </button>
-                <img src="~/assets/logo.jpg" class="ps-3 logo" style="height: 70px;" alt="">
-            </div>
 
-            <div class="d-flex justify-content-center align-items-center">
-                <div class="d-flex d-inline align-items-center justify-content-center d-none d-sm-flex">
-                    <p class="px-3 m-0">Welcome <strong>Admin</strong></p>
-                    <a asp-action="Logout" asp-controller="Home"
-                       class="rounded fw-bold border-1 btn btn-outline-info">
-                        Logout
-                    </a>
+<div class="px-4">
+    <div class="row mt-3 nav" id="nav-tab" role="tablist">
+        <div class="col-xxl col-xl col-lg col-md-4 col-sm-6 col-6 d-flex flex-column status-tab active align-items-center active"
+            id="nav-new-tab" data-bs-toggle="tab" data-bs-target="#nav-new" type="button" role="tab"
+            aria-controls="nav-new" aria-selected="true" id="status-new-tab">
+            <div class="py-2 ps-2 w-100 status-new">
+                <div class="d-flex">
+                    <svg height="24px" width="24px" version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve"
+                        fill="currentcolor">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <style type="text/css">
+                                .st0 {
+                                    fill: currentcolor;
+                                }
+                            </style>
+                            <g>
+                                <path class="st0"
+                                    d="M13.175,203.061c0,0-0.004-0.013-0.007-0.026l-0.672-1.763L13.175,203.061z"></path>
+                                <path class="st0"
+                                    d="M17.239,163.415l11.178-7.3c0.006,0,0.012-0.007,0.019-0.014L17.239,163.415z">
+                                </path>
+                                <path class="st0"
+                                    d="M480.364,260.466c-0.549-1.436-0.823-2.951-0.823-4.466c0-1.521,0.274-3.042,0.826-4.492l16.869-44.275 l1.586-4.172c1.74-4.564,2.582-9.324,2.582-14.006c0.006-12.986-6.458-25.516-17.835-32.953l-5.599-3.656l-37.84-24.708 c-2.569-1.684-4.447-4.276-5.25-7.247l-13.548-50.047c-4.675-17.23-20.28-29.075-37.978-29.075c-0.669,0-1.335,0.013-2.004,0.052 L329.766,44v-0.006l-0.774,0.02c-2.896,0-5.687-0.98-7.933-2.788l-37.766-30.42l-2.598-2.089 C273.507,2.912,264.725-0.006,256.002,0c-8.72-0.013-17.504,2.912-24.697,8.717l0.01-0.007L195.11,37.87l-4.159,3.35 c-2.256,1.815-5.057,2.795-7.94,2.795L182.338,44l-51.555-2.572l-0.033-0.007c-0.8-0.046-1.502-0.052-2.102-0.052 c-17.701,0-33.303,11.844-37.978,29.075l-13.549,50.047c-0.806,2.983-2.693,5.582-5.278,7.273l-3.732,2.436l-39.694,25.915 c-11.371,7.444-17.828,19.966-17.822,32.946c0,4.675,0.839,9.415,2.573,13.973l18.465,48.473l0.003,0.006 c0.548,1.437,0.826,2.965,0.826,4.486c0,1.522-0.274,3.043-0.826,4.48l-18.461,48.46l0.003-0.006 c-1.74,4.564-2.583,9.318-2.583,13.999c-0.006,12.987,6.451,25.523,17.838,32.966l32.218,21.038l11.201,7.313 c2.583,1.684,4.463,4.27,5.269,7.26l13.549,50.041c4.671,17.23,20.28,29.075,37.978,29.081c0.6-0.006,1.254-0.013,1.952-0.052 l-1.482,0.078l53.439-2.67h-0.026l0.5-0.007c2.866,0,5.658,0.98,7.91,2.795l40.371,32.522h0.003 c7.185,5.792,15.964,8.71,24.687,8.704c8.72,0.007,17.502-2.912,24.691-8.71l43.841-35.318l-3.467,2.795 c2.253-1.815,5.038-2.788,7.907-2.788l0.6,0.013l52.189,2.605l-0.262-0.012c0.568,0.026,1.186,0.039,1.855,0.045 c17.691-0.006,33.306-11.844,37.978-29.081l13.548-50.041c0.806-2.99,2.684-5.569,5.262-7.254l43.45-28.37 c11.364-7.444,17.818-19.966,17.812-32.947c0-4.682-0.842-9.442-2.586-14.012L480.364,260.466z M455.38,241.988 c-1.72,4.512-2.582,9.265-2.582,14.012c0,4.754,0.862,9.507,2.582,14.019l18.449,48.44l0.003,0.007 c0.565,1.482,0.829,2.984,0.829,4.473c-0.007,4.166-2.063,8.188-5.716,10.571l-43.41,28.344h0.003 c-8.086,5.275-13.95,13.346-16.474,22.67l-13.548,50.04c-1.485,5.524-6.513,9.324-12.16,9.317l-0.751-0.02l-0.189-0.006 l-51.474-2.566h0.036c-0.634-0.039-1.303-0.052-2.004-0.059c-8.968,0-17.685,3.069-24.694,8.717l-3.47,2.801l-36.897,29.721 c-2.324,1.874-5.086,2.788-7.91,2.788c-2.82,0-5.586-0.914-7.913-2.788l-40.368-32.522c-7.006-5.641-15.719-8.71-24.69-8.71 c-0.601,0-1.303,0.007-2.106,0.052v0.007l-51.64,2.579l0.016-0.006l-0.652,0.013c-5.642,0.006-10.676-3.794-12.161-9.317 l-13.548-50.04c-2.524-9.324-8.387-17.394-16.474-22.67l-32.212-21.031l-11.194-7.313c-3.65-2.377-5.713-6.405-5.72-10.578 c0.003-1.496,0.265-2.997,0.826-4.466l18.461-48.454l-0.003,0.007c1.72-4.518,2.582-9.265,2.582-14.019 c0-4.753-0.858-9.506-2.582-14.018L38.848,195.33l-0.679-1.776c-0.565-1.489-0.826-2.997-0.83-4.492 c0.007-4.172,2.067-8.188,5.716-10.564l43.414-28.343l0.007-0.007c8.082-5.288,13.94-13.352,16.464-22.67l13.548-50.047 c1.482-5.517,6.523-9.324,12.161-9.317l0.503,0.006l51.91,2.592l0.056,0.007c0.63,0.026,1.264,0.04,1.894,0.046 c8.968,0,17.688-3.063,24.701-8.704l40.386-32.529c2.321-1.874,5.08-2.782,7.904-2.788c2.821,0,5.583,0.914,7.907,2.788 l-2.602-2.096l42.979,34.618c7.022,5.654,15.752,8.704,24.707,8.704c0.666,0,1.263-0.02,1.792-0.033h-0.14l52.075-2.599h0.035 l0.601-0.013c5.641-0.007,10.678,3.8,12.16,9.317l13.548,50.047c2.524,9.317,8.38,17.381,16.464,22.67l49.018,32.006l-5.602-3.656 c3.653,2.377,5.71,6.392,5.716,10.558c0,1.496-0.264,2.998-0.832,4.492l-20.832,54.683L455.38,241.988z">
+                                </path>
+                                <path class="st0"
+                                    d="M196.151,226.298l-13.784,2.709c-0.725,0.15-1.123,0.725-0.979,1.463l10.254,52.175l-0.597,0.124 l-39.528-46.423c-0.653-0.757-1.45-0.986-2.305-0.816l-14.636,2.88c-0.725,0.144-1.123,0.718-0.966,1.455l15.817,80.448 c0.14,0.738,0.725,1.136,1.45,0.992l13.783-2.71c0.725-0.15,1.123-0.731,0.983-1.469l-10.242-52.051l0.61-0.118l39.613,46.28 c0.653,0.757,1.338,0.999,2.318,0.816l14.509-2.86c0.724-0.144,1.122-0.725,0.966-1.463l-15.814-80.454 C197.46,226.54,196.876,226.155,196.151,226.298z">
+                                </path>
+                                <path class="st0"
+                                    d="M280.868,279.649l-35.731,7.026c-0.483,0.105-0.78-0.091-0.865-0.581l-3.385-17.192 c-0.102-0.483,0.098-0.77,0.581-0.874l29.757-5.85c0.725-0.144,1.123-0.719,0.983-1.449l-2.546-12.922 c-0.144-0.724-0.728-1.123-1.453-0.986l-29.754,5.857c-0.484,0.091-0.784-0.111-0.881-0.594l-3.232-16.454 c-0.098-0.49,0.101-0.784,0.584-0.875l35.731-7.026c0.725-0.144,1.123-0.725,0.966-1.456l-2.56-13.038 c-0.144-0.738-0.725-1.13-1.453-0.986l-53.152,10.454c-0.741,0.144-1.126,0.725-0.982,1.462l15.817,80.454 c0.156,0.732,0.724,1.123,1.465,0.98l53.152-10.454c0.728-0.144,1.126-0.725,0.97-1.456l-2.563-13.046 C282.178,279.91,281.593,279.506,280.868,279.649z">
+                                </path>
+                                <path class="st0"
+                                    d="M377.221,190.694l-15.605,3.068c-0.852,0.164-1.266,0.634-1.224,1.515l-1.221,54.291l-0.258,0.046 l-24.847-49.16c-0.398-0.699-0.983-1.084-1.708-0.94l-10.61,2.083c-0.839,0.17-1.237,0.744-1.338,1.541l-3.911,54.82l-0.242,0.052 l-22.19-49.701c-0.255-0.718-0.839-1.096-1.691-0.927l-15.732,3.082c-0.852,0.17-0.996,0.706-0.725,1.417l37.266,76.23 c0.398,0.685,0.98,1.084,1.708,0.94l12.19-2.403c0.852-0.163,1.25-0.751,1.348-1.528l4.368-54.415l0.242-0.045l24.521,48.728 c0.385,0.685,0.97,1.084,1.822,0.914l12.19-2.403c0.852-0.157,1.365-0.77,1.352-1.535l5.504-84.645 C378.4,190.955,378.073,190.524,377.221,190.694z">
+                                </path>
+                            </g>
+                        </g>
+                    </svg>
+                    <span class="ms-2 text-uppercase">new</span>
                 </div>
-
-                <p class="px-3 m-0 d-sm-none">Welcome <strong>Admin</strong></p>
-                <button class="p-1 px-2 d-sm-none btn btn-outline-info">
-                    <i class="bi bi-box-arrow-right text-info"></i>
-                </button>
-
-                <button onclick="darkmode()" class="m-3 p-1 px-2 btn btn-outline-info">
-                    <img src="~/assets/dark mode.svg" alt="Img" />
-                </button>
-
+                <span class="fw-bold">1452</span>
             </div>
+
+            <svg fill="#203f9a" height="10px" width="20px" viewBox="0 0 200 100">
+                <polygon points="0,0 100,100 200,0 " />
+            </svg>
+
         </div>
 
-        @* <div class="navbar navbar-expand-md" id="navbar">
-        <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarSupportedContent">
-        <a class="text-decoration-none" asp-action="AdminDashboard" asp-controller="Admin">
-        <button class="btn fs-6 fw-bold border-0 " type="button">
-        Dashboard
-        </button>
-        </a>
-        <a class="text-decoration-none" asp-action="ProviderLocation" asp-controller="Admin">
-        <button class="btn fs-6 fw-bold border-0 " type="button">
-        Provider Location
-        </button>
-        </a>
-        <a class="text-decoration-none" asp-action="MyProfile" asp-controller="Admin">
-        <button class="btn fs-6 fw-bold border-0" type="button">
-        Profile
-        </button>
-        </a>
-        <a class="text-decoration-none" asp-action="Provider" asp-controller="Admin">
-        <button class="btn fs-6 fw-bold border-0"  type="button">
-        Provider
-        </button>
-        </a>
-        <a class="text-decoration-none" asp-action="Partners" asp-controller="Admin">
-        <button class="btn fs-6 fw-bold border-0"  type="button">
-        Partners
-        </button>
-        </a>
-        <a class="text-decoration-none" asp-action="Access" asp-controller="Admin">
-        <button class="btn fs-6 fw-bold border-0"  type="button">
-        Access
-        </button>
-        </a>
-        <a class="text-decoration-none" asp-action="Records" asp-controller="Admin">
-        <button class="btn fs-6 fw-bold border-0"  type="button">
-        Records
-        </button>
-        </a>
-        </div>
-        </div> *@
-
-        <nav>
-            <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                <button class="nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Home</button>
-                <button class="nav-link" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false">Profile</button>
-                <button class="nav-link" id="nav-contact-tab" data-bs-toggle="tab" data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact" aria-selected="false">Contact</button>
-            </div>
-        </nav>
-
-    </nav>
-</header>
-
-<main class="bg-secondary">
-    <div class="mx-5 py-1">
-        <div class="row my-4 g-3 mx-auto">
-            <div id="card1" class="col-xxl col-xl col-lg col-md-3 col-sm-6 col-6 rounded-3 py-3 px-3 mx-2">
-                <div><span class="me-2"><img src="~/assets/dark mode.svg" alt="img"></span>NEW</div>
-                <div class="fs-4">231</div>
-            </div>
-            <div id="card2" class="col-xxl col-xl col-lg col-md-3 col-sm-6 col-6 rounded-3 py-3 px-3 mx-2">
-                <div><span class="me-2"><img src="~/assets/dark mode.svg" alt="img"></span>PENDING</div>
-                <div class="fs-4">543</div>
-            </div>
-            <div id="card3" class="col-xxl col-xl col-lg col-md-3 col-sm-6 col-6 rounded-3 py-3 px-3 mx-2">
-                <div><span class="me-2"><img src="~/assets/dark mode.svg" alt="img"></span>ACTIVE</div>
-                <div class="fs-4">564</div>
-            </div>
-            <div id="card4" class="col-xxl col-xl col-lg col-md-3 col-sm-6 col-6 rounded-3 py-3 px-3 mx-2">
-                <div><span class="me-2"><img src="~/assets/dark mode.svg" alt="img"></span>CONCLUDE</div>
-                <div class="fs-4">7686</div>
-            </div>
-            <div id="card5" class="col-xxl col-xl col-lg col-md-3 col-sm-6 col-6 rounded-3 py-3 px-3 mx-2">
-                <div><span class="me-2"><img src="~/assets/dark mode.svg" alt="img"></span>TO CLOSE</div>
-                <div class="fs-4">78</div>
-            </div>
-            <div id="card6" class="col-xxl col-xl col-lg col-md-3 col-sm-6 col-6 rounded-3 py-3 px-3 mx-2">
-                <div><span class="me-2" s><img src="~/assets/dark mode.svg" alt="img"></span>UNPAID</div>
-                <div class="fs-4">16</div>
-            </div>
-        </div>
-
-        <div class="mx-4 d-flex justify-content-between">
-            <h4>Patients <span class="">(New)</span></h4>
-            <div>
-                <button class=" btn btn-info text-white mx-1">Send Link</button>
-                <button class=" btn btn-info text-white mx-1">Create Requests</button>
-                <button class=" btn btn-info text-white mx-1">Exports</button>
-                <button class=" btn btn-info text-white mx-1">Exports All</button>
-                <button class=" btn btn-info text-white mx-1">Request DTY Support</button>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-3 mx-4 mt-5">
-            <nav class="navbar navbar-expand">
-                <div class="container-fluid">
-                    <div class="collapse navbar-collapse py-3 px-1">
-                        <form role="search" class="d-flex bg-white ps-3 rounded-2" style="width: 13%;">
-                            <i class="bi bi-search my-auto"></i>
-                            <input class="form-control bg-transparent border-0" type="search"
-                                placeholder="Search Patients">
-                        </form>
-                        &nbsp;
-                        &nbsp;
-                        <form role="search" class="d-flex bg-white ps-3 rounded-2" style="width: 13%;">
-                            <i class="bi bi-search my-auto"></i>
-                            <input class="form-control bg-transparent border-0" type="search" placeholder="All Regions">
-                        </form>
-                        <ul class="navbar-nav ms-auto my-auto">
-                            <li class="my-auto">
-                                <button class="p-1"><span class="px-2">All</span></button>
-                            </li>
-                            <li class="nav-item my-auto mx-3">
-                                <i class="bi bi-circle-fill me-1 text-info"></i>Patient
-                            </li>
-                            <li class="nav-item my-auto mx-3">
-                                <i class="bi bi-circle-fill me-1 text-warning"></i>Family/Friend
-                            </li>
-                            <li class="nav-item my-auto mx-3">
-                                <i class="bi bi-circle-fill me-1 text-info"></i>Business
-                            </li>
-                            <li class="nav-item my-auto mx-3">
-                                <i class="bi bi-circle-fill me-1 text-warning"></i>Concierge
-                            </li>
-                        </ul>
-                    </div>
+        <div class="col-xxl col-xl col-lg col-md-4 col-sm-6 col-6 d-flex flex-column status-tab align-items-center"
+            id="nav-pending-tab" data-bs-toggle="tab" data-bs-target="#nav-pending" type="button" role="tab"
+            aria-controls="nav-pending" aria-selected="false">
+            <div class="py-2 ps-2 w-100 status-pending">
+                <div class="d-flex">
+                    <svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 64 64"
+                    enable-background="new 0 0 64 64" xml:space="preserve" fill="currentcolor">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <g>
+                            <path fill="currentcolor"
+                                d="M62.242,47.758l0.014-0.014c-5.847-4.753-12.84-8.137-20.491-9.722C44.374,35.479,46,31.932,46,28 c1.657,0,3-1.343,3-3v-2c0-0.886-0.391-1.673-1-2.222V12c0-6.627-5.373-12-12-12h-8c-6.627,0-12,5.373-12,12v8.778 c-0.609,0.549-1,1.336-1,2.222v2c0,1.657,1.343,3,3,3c0,3.932,1.626,7.479,4.236,10.022c-7.652,1.586-14.646,4.969-20.492,9.722 l0.014,0.014C0.672,48.844,0,50.344,0,52v8c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4v-8C64,50.344,63.328,48.844,62.242,47.758z M20,28v-1c0-0.553-0.447-1-1-1h-1c-0.553,0-1-0.447-1-1v-2c0-0.553,0.447-1,1-1h1c0.553,0,1-0.447,1-1v-1v-1c0-2.209,1.791-4,4-4 c2.088,0,3.926-1.068,5-2.687C30.074,13.932,31.912,15,34,15h6c2.209,0,4,1.791,4,4v1v1c0,0.553,0.447,1,1,1h1c0.553,0,1,0.447,1,1 v2c0,0.553-0.447,1-1,1h-1c-0.553,0-1,0.447-1,1v1c0,6.627-5.373,12-12,12S20,34.627,20,28z M24.285,39.678 C26.498,41.143,29.147,42,32,42s5.502-0.857,7.715-2.322c1.66,0.281,3.297,0.63,4.892,1.084C41.355,43.983,36.911,46,31.973,46 c-4.932,0-9.371-2.011-12.621-5.226C20.96,40.315,22.61,39.961,24.285,39.678z">
+                            </path>
+                            <path fill="currentcolor"
+                                d="M24.537,21.862c0.475,0.255,1.073,0.068,1.345-0.396C25.91,21.419,26.18,21,26.998,21 c0.808,0,1.096,0.436,1.111,0.458C28.287,21.803,28.637,22,28.999,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C29.592,19.969,28.651,19,26.998,19c-1.691,0-2.618,0.983-2.9,1.564 C23.864,21.047,24.063,21.609,24.537,21.862z">
+                            </path>
+                            <path fill="currentcolor"
+                                d="M34.539,21.862c0.475,0.255,1.073,0.068,1.345-0.396C35.912,21.419,36.182,21,37,21 c0.808,0,1.096,0.436,1.111,0.458C38.289,21.803,38.639,22,39.001,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C39.594,19.969,38.653,19,37,19c-1.691,0-2.618,0.983-2.9,1.564 C33.866,21.047,34.065,21.609,34.539,21.862z">
+                            </path>
+                        </g>
+                    </g>
+                </svg>
+                    <span class="ms-2 text-uppercase">pending</span>
                 </div>
-            </nav>
-            <div class="table-responsive">
-                <table class="table table-lg mx-3">
-                    <thead>
-                        <tr>
-                            <td>Name</td>
-                            <td>Date of Birth</td>
-                            <td>Requestor</td>
-                            <td>Physician Name</td>
-                            <td>Date of Service</td>
-                            <td>Phone</td>
-                            <td>Address</td>
-                            <td>Notes</td>
-                            <td>Chat With</td>
-                            <td>Actions</td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Abc</td>
-                            <td>01/01/2001</td>
-                            <td>abc</td>
-                            <td>Nov 20, 2020 333h 22m</td>
-                            <td class="d-flex flex-column" id="phone">
-                                <button class="py-1 px-2"><i class="bi bi-telephone"></i><span class="ps-2">+91
-                                        9876543210</span></button>
-                                (Patient)
-                            </td>
-                            <td>Room Address : 101</td>
-                            <td>-</td>
-                            <td>
-                                <button class="px-1 py-1"><span class="px-1">Provider</span></button>
-                                <button class="px-1 py-1"><span class="px-1">Patient</span></button>
-                            </td>
-                            <td>
-                                <button class="px-1 py-1"><span class="px-1">Actions</span></button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                <span class="fw-bold">266</span>
             </div>
+
+            <svg fill="#00adef" height="10px" width="20px" viewBox="0 0 200 100">
+                <polygon points="0,0 100,100 200,0 " />
+            </svg>
+
         </div>
+
+        <div class="col-xxl col-xl col-lg col-md-4 col-sm-6 col-6 d-flex flex-column status-tab align-items-center"
+            id="nav-active-tab" data-bs-toggle="tab" data-bs-target="#nav-active" type="button" role="tab"
+            aria-controls="nav-active" aria-selected="true">
+            <div class="py-2 ps-2 w-100 status-active">
+                <div class="d-flex">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"
+                        fill="currentcolor">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                    </svg>
+                    <span class="ms-2 text-uppercase">active</span>
+                </div>
+                <span class="fw-bold">266</span>
+            </div>
+
+            <svg fill="#228c20" height="10px" width="20px" viewBox="0 0 200 100">
+                <polygon points="0,0 100,100 200,0 " />
+            </svg>
+
+        </div>
+
+        <div class="col-xxl col-xl col-lg col-md-4 col-sm-6 col-6 d-flex flex-column status-tab align-items-center"
+            id="nav-conclue-tab" data-bs-toggle="tab" data-bs-target="#nav-conclude" type="button" role="tab"
+            aria-controls="nav-conclude" aria-selected="true">
+            <div class="py-2 ps-2 w-100 status-conclude">
+                <div class="d-flex">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"
+                        fill="currentcolor">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                    </svg>
+                    <span class="ms-2 text-uppercase">conclude</span>
+                </div>
+                <span class="fw-bold">266</span>
+            </div>
+
+            <svg fill="#da0f82" height="10px" width="20px" viewBox="0 0 200 100">
+                <polygon points="0,0 100,100 200,0 " />
+            </svg>
+
+        </div>
+
+        <div class="col-xxl col-xl col-lg col-md-4 col-sm-6 col-6 d-flex flex-column status-tab align-items-center"
+            id="nav-toclose-tab" data-bs-toggle="tab" data-bs-target="#nav-toclose" type="button" role="tab"
+            aria-controls="nav-toclose" aria-selected="false">
+            <div class="py-2 ps-2 w-100 status-to-close">
+                <div class="d-flex">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"
+                        fill="currentcolor">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                    </svg>
+                    <span class="ms-2 text-uppercase">to close</span>
+                </div>
+                <span class="fw-bold">266</span>
+            </div>
+
+            <svg fill="#0370d7" height="10px" width="20px" viewBox="0 0 200 100">
+                <polygon points="0,0 100,100 200,0 " />
+            </svg>
+
+        </div>
+
+        <div class="col-xxl col-xl col-lg col-md-4 col-sm-6 col-6 d-flex flex-column status-tab align-items-center"
+            id="nav-unpaid-tab" data-bs-toggle="tab" data-bs-target="#nav-unpaid" type="button" role="tab"
+            aria-controls="nav-unpaid" aria-selected="false">
+            <div class="py-2 ps-2 w-100 status-unpaid">
+                <div class="d-flex">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"
+                        fill="currentcolor">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                    </svg>
+                    <span class="ms-2 text-uppercase">unpaid</span>
+                </div>
+                <span class="fw-bold">266</span>
+            </div>
+
+            <svg fill="#9966cd" height="10px" width="20px" viewBox="0 0 200 100">
+                <polygon points="0,0 100,100 200,0 " />
+            </svg>
+
+        </div>
+
     </div>
-</main>
 
-<div class="tab-content" id="nav-tabContent">
-    <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" tabindex="0">@Html.Partial("/Views/Shared/_Partials/_Dashboard.cshtml")</div>
-    <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">@Html.Partial("/Views/Shared/_Partials/_Providers.cshtml")</div>
-    <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab" tabindex="0">@Html.Partial("/Views/Shared/_Partials/_MyProfile.cshtml")</div>
+    <div class="d-flex justify-content-between mt-3" id="btns">
+
+        <div class="d-flex align-items-center">
+            <h5>Patients</h5>
+            <span class="ms-1 fw-bold" style="color: #404a66; font-size: 12px;">(New)</span>
+        </div>
+
+        <div class="d-flex align-items-center" id="buttons">
+            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+                <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <path
+                            d="M20.33 3.66996C20.1408 3.48213 19.9035 3.35008 19.6442 3.28833C19.3849 3.22659 19.1135 3.23753 18.86 3.31996L4.23 8.19996C3.95867 8.28593 3.71891 8.45039 3.54099 8.67255C3.36307 8.89471 3.25498 9.16462 3.23037 9.44818C3.20576 9.73174 3.26573 10.0162 3.40271 10.2657C3.5397 10.5152 3.74754 10.7185 4 10.85L10.07 13.85L13.07 19.94C13.1906 20.1783 13.3751 20.3785 13.6029 20.518C13.8307 20.6575 14.0929 20.7309 14.36 20.73H14.46C14.7461 20.7089 15.0192 20.6023 15.2439 20.4239C15.4686 20.2456 15.6345 20.0038 15.72 19.73L20.67 5.13996C20.7584 4.88789 20.7734 4.6159 20.7132 4.35565C20.653 4.09541 20.5201 3.85762 20.33 3.66996ZM4.85 9.57996L17.62 5.31996L10.53 12.41L4.85 9.57996ZM14.43 19.15L11.59 13.47L18.68 6.37996L14.43 19.15Z"
+                            fill="currentcolor"></path>
+                    </g>
+                </svg>
+                <span class="ms-1 text-white">Send Link</span>
+            </button>
+
+            <button type="submit" class="mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+                <svg fill="currentcolor" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 0 532.195 532.196"
+                    xml:space="preserve">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <g>
+                            <g>
+                                <polygon
+                                    points="386.605,508.282 66.022,508.282 66.022,56.797 131.992,56.797 131.992,103.132 336.09,103.132 336.09,56.797 386.605,56.797 386.605,248.536 410.521,225.076 410.521,32.883 336.09,32.883 336.09,0 274.038,0 274.038,23.915 195.329,23.915 195.329,0 131.992,0 131.992,32.883 42.107,32.883 42.107,532.196 410.521,532.196 410.521,373.667 386.605,403.141 ">
+                                </polygon>
+                                <rect x="111.125" y="165.908" width="245.82" height="17.936"></rect>
+                                <rect x="111.125" y="209.254" width="245.82" height="17.936"></rect>
+                                <rect x="111.125" y="254.322" width="245.82" height="17.936"></rect>
+                                <path
+                                    d="M490.088,255.051l-38.511-36.83l-17.516,18.298l-8.618-8.244l-155.13,162.184l-1.244,5.23l-17.136,71.523l70.693-20.295 l5.173-1.483l155.13-162.172l-10.357-9.908L490.088,255.051z M450.946,270.284L310.19,417.421l-11.116-10.638L439.83,259.641 L450.946,270.284z M425.841,246.276l9.388,8.98L294.473,402.393l-9.388-8.991L425.841,246.276z M281.301,445.54l-9.026-8.629 l7.438-31.037l32.275,30.85L281.301,445.54z M324.18,430.792l-9.389-8.991l140.756-147.125l9.389,8.985L324.18,430.792z">
+                                </path>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+                <span class="ms-1 text-white">Create Request</span>
+            </button>
+
+            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+                <svg width="25px" height="25px" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="white"
+                    class="bi bi-reply">
+                    <path transform="scale(-1, 1) translate(-20,0)"
+                        d="M6.598 5.013a.144.144 0 0 1 .202.134V6.3a.5.5 0 0 0 .5.5c.667 0 2.013.005 3.3.822.984.624 1.99 1.76 2.595 3.876-1.02-.983-2.185-1.516-3.205-1.799a8.74 8.74 0 0 0-1.921-.306 7.404 7.404 0 0 0-.798.008h-.013l-.005.001h-.001L7.3 9.9l-.05-.498a.5.5 0 0 0-.45.498v1.153c0 .108-.11.176-.202.134L2.614 8.254a.503.503 0 0 0-.042-.028.147.147 0 0 1 0-.252.499.499 0 0 0 .042-.028l3.984-2.933zM7.8 10.386c.068 0 .143.003.223.006.434.02 1.034.086 1.7.271 1.326.368 2.896 1.202 3.94 3.08a.5.5 0 0 0 .933-.305c-.464-3.71-1.886-5.662-3.46-6.66-1.245-.79-2.527-.942-3.336-.971v-.66a1.144 1.144 0 0 0-1.767-.96l-3.994 2.94a1.147 1.147 0 0 0 0 1.946l3.994 2.94a1.144 1.144 0 0 0 1.767-.96v-.667z" />
+                </svg>
+                <span class="ms-1 text-white">Export</span>
+            </button>
+
+            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+                <svg width="25px" height="25px" viewBox="0 0 20 20" fill="white">
+                    <path transform="scale(-1, 1) translate(-20,0)"
+                        d="M6.598 5.013a.144.144 0 0 1 .202.134V6.3a.5.5 0 0 0 .5.5c.667 0 2.013.005 3.3.822.984.624 1.99 1.76 2.595 3.876-1.02-.983-2.185-1.516-3.205-1.799a8.74 8.74 0 0 0-1.921-.306 7.404 7.404 0 0 0-.798.008h-.013l-.005.001h-.001L7.3 9.9l-.05-.498a.5.5 0 0 0-.45.498v1.153c0 .108-.11.176-.202.134L2.614 8.254a.503.503 0 0 0-.042-.028.147.147 0 0 1 0-.252.499.499 0 0 0 .042-.028l3.984-2.933zM7.8 10.386c.068 0 .143.003.223.006.434.02 1.034.086 1.7.271 1.326.368 2.896 1.202 3.94 3.08a.5.5 0 0 0 .933-.305c-.464-3.71-1.886-5.662-3.46-6.66-1.245-.79-2.527-.942-3.336-.971v-.66a1.144 1.144 0 0 0-1.767-.96l-3.994 2.94a1.147 1.147 0 0 0 0 1.946l3.994 2.94a1.144 1.144 0 0 0 1.767-.96v-.667z" />
+                    <text x="10" y="18" style="font-size: 5px;fill: white">ALL</text>
+                </svg>
+                <span class="ms-1 text-white">Export All</span>
+            </button>
+
+            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+                <svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 0 64 64"
+                    enable-background="new 0 0 64 64" xml:space="preserve" fill="currentcolor">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <g>
+                            <path fill="currentcolor"
+                                d="M62.242,47.758l0.014-0.014c-5.847-4.753-12.84-8.137-20.491-9.722C44.374,35.479,46,31.932,46,28 c1.657,0,3-1.343,3-3v-2c0-0.886-0.391-1.673-1-2.222V12c0-6.627-5.373-12-12-12h-8c-6.627,0-12,5.373-12,12v8.778 c-0.609,0.549-1,1.336-1,2.222v2c0,1.657,1.343,3,3,3c0,3.932,1.626,7.479,4.236,10.022c-7.652,1.586-14.646,4.969-20.492,9.722 l0.014,0.014C0.672,48.844,0,50.344,0,52v8c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4v-8C64,50.344,63.328,48.844,62.242,47.758z M20,28v-1c0-0.553-0.447-1-1-1h-1c-0.553,0-1-0.447-1-1v-2c0-0.553,0.447-1,1-1h1c0.553,0,1-0.447,1-1v-1v-1c0-2.209,1.791-4,4-4 c2.088,0,3.926-1.068,5-2.687C30.074,13.932,31.912,15,34,15h6c2.209,0,4,1.791,4,4v1v1c0,0.553,0.447,1,1,1h1c0.553,0,1,0.447,1,1 v2c0,0.553-0.447,1-1,1h-1c-0.553,0-1,0.447-1,1v1c0,6.627-5.373,12-12,12S20,34.627,20,28z M24.285,39.678 C26.498,41.143,29.147,42,32,42s5.502-0.857,7.715-2.322c1.66,0.281,3.297,0.63,4.892,1.084C41.355,43.983,36.911,46,31.973,46 c-4.932,0-9.371-2.011-12.621-5.226C20.96,40.315,22.61,39.961,24.285,39.678z">
+                            </path>
+                            <path fill="currentcolor"
+                                d="M24.537,21.862c0.475,0.255,1.073,0.068,1.345-0.396C25.91,21.419,26.18,21,26.998,21 c0.808,0,1.096,0.436,1.111,0.458C28.287,21.803,28.637,22,28.999,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C29.592,19.969,28.651,19,26.998,19c-1.691,0-2.618,0.983-2.9,1.564 C23.864,21.047,24.063,21.609,24.537,21.862z">
+                            </path>
+                            <path fill="currentcolor"
+                                d="M34.539,21.862c0.475,0.255,1.073,0.068,1.345-0.396C35.912,21.419,36.182,21,37,21 c0.808,0,1.096,0.436,1.111,0.458C38.289,21.803,38.639,22,39.001,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C39.594,19.969,38.653,19,37,19c-1.691,0-2.618,0.983-2.9,1.564 C33.866,21.047,34.065,21.609,34.539,21.862z">
+                            </path>
+                        </g>
+                    </g>
+                </svg>
+                <span class="ms-1 text-white">Request DTY Support</span>
+            </button>
+        </div>
+
+    </div>
+
+    <div class="d-flex mt-3 justify-content-between" id="requests">
+
+        <div class="d-flex">
+            <div class="d-flex normal-input rounded align-items-center ps-2" id="search">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 50 50">
+                    <path
+                        d="M 21 3 C 11.654545 3 4 10.654545 4 20 C 4 29.345455 11.654545 37 21 37 C 24.701287 37 28.127393 35.786719 30.927734 33.755859 L 44.085938 46.914062 L 46.914062 44.085938 L 33.875 31.046875 C 36.43682 28.068316 38 24.210207 38 20 C 38 10.654545 30.345455 3 21 3 z M 21 5 C 29.254545 5 36 11.745455 36 20 C 36 28.254545 29.254545 35 21 35 C 12.745455 35 6 28.254545 6 20 C 6 11.745455 12.745455 5 21 5 z">
+                    </path>
+                </svg>
+                <input type="text" class="form-control" placeholder="Search Patients">
+            </div>
+
+            <div class="d-flex normal-input rounded align-items-center ms-2 ps-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 50 50">
+                    <path
+                        d="M 21 3 C 11.654545 3 4 10.654545 4 20 C 4 29.345455 11.654545 37 21 37 C 24.701287 37 28.127393 35.786719 30.927734 33.755859 L 44.085938 46.914062 L 46.914062 44.085938 L 33.875 31.046875 C 36.43682 28.068316 38 24.210207 38 20 C 38 10.654545 30.345455 3 21 3 z M 21 5 C 29.254545 5 36 11.745455 36 20 C 36 28.254545 29.254545 35 21 35 C 12.745455 35 6 28.254545 6 20 C 6 11.745455 12.745455 5 21 5 z">
+                    </path>
+                </svg>
+                <select class="form-select border-0" aria-label="Default select example">
+                    <option selected>All Regions</option>
+                    <option value="1">One</option>
+                    <option value="2">Two</option>
+                    <option value="3">Three</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+
+            <button class="active-filter filter-options d-flex align-items-center  px-2 py-1 rounded">
+                <span>All</span>
+            </button>
+
+            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2">
+                <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle fill="#5fbc61" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
+                </svg>
+                <span class="ms-2">Patient</span>
+            </button>
+
+            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2">
+                <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle fill="#ed9124" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
+                </svg>
+                <span class="ms-2">Family/Friend</span>
+            </button>
+            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2">
+                <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle fill="#e26277" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
+                </svg>
+                <span class="ms-2">Business</span>
+            </button>
+            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2">
+                <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle fill="#007fc6" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
+                </svg>
+                <span class="ms-2">Concierge</span>
+            </button>
+            @* <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2">
+            <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle fill="#9966cd" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
+            </svg>
+            <span class="ms-2">VIP</span>
+            </button> *@
+
+        </div>
+
+    </div>
+    <div class="tab-content mt-4" id="nav-tabContent">
+        <div class="tab-pane fade show active" id="nav-new" role="tabpanel" aria-labelledby="nav-new-tab" tabindex="0">
+            @Html.Partial("/Views/Shared/_Partials/_New.cshtml")
+        </div>
+        <div class="tab-pane fade" id="nav-pending" role="tabpanel" aria-labelledby="nav-pending-tab" tabindex="0">
+            @Html.Partial("/Views/Shared/_Partials/_Pending.cshtml")
+        </div>
+        <div class="tab-pane fade" id="nav-pending" role="tabpanel" aria-labelledby="nav-pending-tab" tabindex="0">
+            @Html.Partial("/Views/Shared/_Partials/_Active.cshtml")
+        </div>
+        <div class="tab-pane fade" id="nav-pending" role="tabpanel" aria-labelledby="nav-pending-tab" tabindex="0">
+            @Html.Partial("/Views/Shared/_Partials/_Conclude.cshtml")
+        </div>
+        <div class="tab-pane fade" id="nav-toclose" role="tabpanel" aria-labelledby="nav-toclose-tab" tabindex="0">
+            @Html.Partial("/Views/Shared/_Partials/_Toclose.cshtml")
+        </div>
+        <div class="tab-pane fade" id="nav-unpaid" role="tabpanel" aria-labelledby="nav-unpaid-tab" tabindex="0">
+            @Html.Partial("/Views/Shared/_Partials/_Unpaid.cshtml")
+        </div>
+
+    </div>
+
 </div>
 
-<footer>
-    <div class="float-end">
-        <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none" id="terms">
-            <button type="button" class="btn  foot fw-bold text-secondary">
-                Terms of Conditions
-            </button>
-        </a>
-        <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none">
-            <button type="button" class="btn foot fw-bold text-secondary">
-                Privacy Policy
-            </button>
-        </a>
-    </div>
-</footer>
+<script>
+
+    $(".status-tab").click(function () {
+        $(this).addClass("active");
+        $(this).children("svg").attr('display', 'block');
+        $('.status-tab').not(this).children("svg").attr('display', 'none');
+        $('.status-tab').not(this).removeClass("active");
+
+    });
+
+
+
+</script>

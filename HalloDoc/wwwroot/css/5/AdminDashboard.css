@@ -11,8 +11,9 @@ body {
 }
 
 header{
-    height: 140px;
+    height: 135px;
 }
+
 #btnn:active {
   color: #00bafa;
   border: none;
@@ -23,42 +24,133 @@ header{
   border: none;
   border-bottom: none;
 }
-
 #navbar {
-  width: 100vw;
+    width: 100vw;
 }
 
-.container {
-  width: 100vw;
+/*Dashboard CSS*/
+
+.status-tab div {
+    border-radius: 8px;
 }
-#card1{
+
+.status-new {
+    background-color: #e9eaef;
+    color: #203f9a;
+    border: 1px solid #203f9a;
+}
+
+.status-pending {
+    background-color: #e5f2f8;
+    color: #00adef;
+    border: 1px solid #00adef;
+}
+
+.status-active {
+    background-color: #e9f0e8;
+    color: #228c20;
+    border: 1px solid #228c20;
+}
+
+.status-conclude {
+    background-color: #f7e6ee;
+    color: #da0f82;
+    border: 1px solid #da0f82;
+}
+
+.status-to-close {
+    background-color: #e5eef5;
+    color: #0370d7;
+    border: 1px solid #0370d7;
+}
+
+.status-unpaid {
+    background-color: #efeef4;
+    color: #9966cd;
+    border: 1px solid #9966cd;
+}
+
+.active .status-new {
     background-color: #203f9a;
     color: white;
-}
-#card2{
-    background-color: #00bafa;
-    color: white;
-}
-#card3{
-    background-color: #228c20;
-    color: white;
-}
-#card4{
-    background-color: #da0f82;
-    color: white;
-}
-#card5{
-    background-color: #0370d7;
-    color: white;
-}
-#card6{
-    background-color: #9966cd;
-    color: white;
+    border: 1px solid #203f9a;
 }
 
-form{
-    border: 1px solid #000;
+.active .status-pending {
+    background-color: #00adef;
+    color: white;
+    border: 1px solid #00adef;
 }
+
+.active .status-active {
+    background-color: #228c20;
+    color: white;
+    border: 1px solid #228c20;
+}
+
+.active .status-conclude {
+    background-color: #da0f82;
+    color: white;
+    border: 1px solid #da0f82;
+}
+
+.active .status-to-close {
+    background-color: #0370d7;
+    color: white;
+    border: 1px solid #0370d7;
+}
+
+.active .status-unpaid {
+    background-color: #9966cd;
+    color: white;
+    border: 1px solid #9966cd;
+}
+
+.admin-dashboard input {
+    box-shadow: none;
+    border-width: 0px;
+}
+
+.admin-dashboard input:focus {
+    box-shadow: none;
+}
+
+.admin-dashboard select:focus {
+    box-shadow: none;
+}
+
+.normal-input {
+    border: 1px solid grey;
+}
+
+.normal-input:focus-within {
+    border: 1px solid var(--primary);
+}
+
+.filter-options {
+    height: 30px;
+    border-width: 0px;
+}
+
+.filter-options:hover {
+    background-color: #e3e3e3;
+}
+
+.active-filter {
+    border: 1px solid grey;
+}
+
+#requests, #btns{
+    align-items: center;
+}
+
+#requests, #btns{
+    margin: 0px 25px;
+}
+
+/*END*/
+
+/* New CSS */
 
 li > button{
     border: 1px solid #a8a8a8;
@@ -73,6 +165,9 @@ td > button{
 #phone{
     width: fit-content;
 }
+
+
+/* Footer */
 
 footer {
   height: 36px;
@@ -91,6 +186,22 @@ footer {
   height: 20px;
 }
 
+@media only screen and (max-width: 900px) {
+    #requests, #btns{
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+    }
+
+    #requests > div {
+        margin: 10px 0px;
+    }
+}
+@media only screen and (max-width: 660px) {
+    #buttons button span{
+        display: none;
+    }
+}
 @media only screen and (max-width: 500px) {
   .logo {
     display: none;

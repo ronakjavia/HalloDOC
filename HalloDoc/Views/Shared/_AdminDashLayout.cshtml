@@ -25,8 +25,99 @@
 </head>
 
 <body>
-    
+    <header>
+        <nav class="navbar navbar-expand-md py-0 d-flex flex-column"
+             style="box-shadow: 2px 2px 20px rgb(179, 177, 177);">
+            <div class="container-fluid flex-nowrap p-0 border-bottom">
+                <div class="d-flex justify-content-center align-items-center">
+                    <button class="navbar-toggler ms-2 border-info" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon" style="width: 25px;"></span>
+                    </button>
+                    <img src="~/assets/logo.jpg" class="ps-3 logo" style="height: 70px;" alt="">
+                </div>
+
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="d-flex d-inline align-items-center justify-content-center d-none d-sm-flex">
+                        <p class="px-3 m-0">Welcome <strong>Admin</strong></p>
+                        <a asp-action="Logout" asp-controller="Home"
+                           class="rounded fw-bold border-1 btn btn-outline-info">
+                            Logout
+                        </a>
+                    </div>
+
+                    <p class="px-3 m-0 d-sm-none">Welcome <strong>Admin</strong></p>
+                    <button class="p-1 px-2 d-sm-none btn btn-outline-info">
+                        <i class="bi bi-box-arrow-right text-info"></i>
+                    </button>
+
+                    <button onclick="darkmode()" class="m-3 p-1 px-2 btn btn-outline-info">
+                        <img src="~/assets/dark mode.svg" alt="Img" />
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="navbar navbar-expand-md" id="navbar">
+                <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarSupportedContent">
+                    <a class="text-decoration-none" asp-action="AdminDashboard" asp-controller="Admin">
+                        <button class="btn fs-6 fw-bold border-0 " type="button">
+                            Dashboard
+                        </button>
+                    </a>
+                    <a class="text-decoration-none" asp-action="ProviderLocation" asp-controller="Admin">
+                        <button class="btn fs-6 fw-bold border-0 " type="button">
+                            Provider Location
+                        </button>
+                    </a>
+                    <a class="text-decoration-none" asp-action="MyProfile" asp-controller="Admin">
+                        <button class="btn fs-6 fw-bold border-0" type="button">
+                            Profile
+                        </button>
+                    </a>
+                    <a class="text-decoration-none" asp-action="Provider" asp-controller="Admin">
+                        <button class="btn fs-6 fw-bold border-0" type="button">
+                            Provider
+                        </button>
+                    </a>
+                    <a class="text-decoration-none" asp-action="Partners" asp-controller="Admin">
+                        <button class="btn fs-6 fw-bold border-0" type="button">
+                            Partners
+                        </button>
+                    </a>
+                    <a class="text-decoration-none" asp-action="Access" asp-controller="Admin">
+                        <button class="btn fs-6 fw-bold border-0" type="button">
+                            Access
+                        </button>
+                    </a>
+                    <a class="text-decoration-none" asp-action="Records" asp-controller="Admin">
+                        <button class="btn fs-6 fw-bold border-0" type="button">
+                            Records
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
     @RenderBody()
+
+    <footer>
+        <div class="float-end">
+            <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none" id="terms">
+                <button type="button" class="btn  foot fw-bold text-secondary">
+                    Terms of Conditions
+                </button>
+            </a>
+            <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none">
+                <button type="button" class="btn foot fw-bold text-secondary">
+                    Privacy Policy
+                </button>
+            </a>
+        </div>
+    </footer>
+
 </body>
 
 </html>
