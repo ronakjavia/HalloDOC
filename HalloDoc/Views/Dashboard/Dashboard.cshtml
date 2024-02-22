@@ -96,7 +96,7 @@
                                         <td class="px-5 align-middle">@x.Createddate</td>
                                         <td class="align-middle">@x.Status</td>
                                         <td>
-                                            <a href="@Url.Action("Document", "Dashboard" , new { id = x.Requestid, count = x.FileCount})">
+                                            <a href="@Url.Action("Document", "Dashboard" , new { id = x.Requestid })">
                                                 <button class="btn btn-white btnn fw-bold">
                                                     [@x.FileCount] Document(s)
                                                 </button>

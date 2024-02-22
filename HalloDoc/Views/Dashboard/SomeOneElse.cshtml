@@ -38,7 +38,7 @@
         </div>
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
-        <form method="post" asp-action="CreatePatientReq">
+        <form method="post" asp-action="SomeOneElse" enctype="multipart/form-data">
             <div>
                 <h3 class="mb-4">Patient Information</h3>
                 <div class="form-floating mb-3">
@@ -125,7 +125,7 @@
                 <h3 class="mb-4">Upload Photo or Document (Optional)</h3>
                 <div class="input-group d-flex flex-row mb-3">
                     <input asp-for="Filename" type="file" class="form-control" id="inputGroupFile02" />
-                    <button type="submit" class="btn  mx-auto fw-normal">
+                    <button asp-for="Filename" type="submit" class="btn  mx-auto fw-normal">
                         <img width="18em" src="~/assets/cloud-computing.png" alt="" />
                         Upload
                     </button>
@@ -135,7 +135,7 @@
                 <button type="submit" class="btn btn-white btnn mx-1">
                     Submit
                 </button>
-                <button type="submit" class="btn btn-white btnn mx-1">
+                <button type="reset" class="btn btn-white btnn mx-1">
                     Cancel
                 </button>
             </div>

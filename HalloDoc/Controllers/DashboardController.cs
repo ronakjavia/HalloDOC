@@ -4,6 +4,10 @@ using DataAccessLayer.Models;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.Models.CV;
+using Microsoft.EntityFrameworkCore;
+using System.IO.Compression;
+using System;
+using Microsoft.Extensions.Hosting;
 
 namespace HalloDoc.Controllers;
 
@@ -270,6 +274,50 @@ public class DashboardController : Controller
     {
         var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
         return PhysicalFile(path, "application/jpg", filename);
+    }
+
+    public async Task<IActionResult> DownloadAllFiles(int requestId)
+    {
+        try
+        {
+            // Fetch all document details for the given request:
+            var documentDetails = db.Requestwisefiles.Where(m => m.Requestid == requestId).ToList();
+
+            if (documentDetails == null || documentDetails.Count == 0)
+            {
+                return NotFound("No documents found for download");
+            }
+
+            // Create a unique zip file name
+            var zipFileName = $"Documents_{DateTime.Now:yyyyMMddHHmmss}.zip";
+            var zipFilePath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "DownloadableZipss", zipFileName);
+
+            // Create the directory if it doesn't exist
+            var zipDirectory = Path.GetDirectoryName(zipFilePath);
+            if (!Directory.Exists(zipDirectory))
+            {
+                Directory.CreateDirectory(zipDirectory);
+            }
+
+            // Create a new zip archive
+            using (var zipArchive = ZipFile.Open(zipFilePath, ZipArchiveMode.Create))
+            {
+                // Add each document to the zip archive
+                foreach (var document in documentDetails)
+                {
+                    var documentPath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", document.Filename);
+                    zipArchive.CreateEntryFromFile(documentPath, document.Filename);
+                }
+            }
+
+            // Return the zip file for download
+            var zipFileBytes = await System.IO.File.ReadAllBytesAsync(zipFilePath);
+            return File(zipFileBytes, "application/zip", zipFileName);
+        }
+        catch
+        {
+            return BadRequest("Error downloading files");
+        }
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
