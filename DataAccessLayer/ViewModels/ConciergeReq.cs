@@ -1,8 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-using DataAccessLayer.Models;
 
-namespace HalloDoc.ViewModels
+namespace DataAccessLayer.ViewModels
 {
     public class ConciergeReq
     {

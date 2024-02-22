@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Http;
 
-namespace HalloDoc.ViewModels
+namespace DataAccessLayer.ViewModels
 {
     public class FamilyFriendReq
     {
@@ -83,7 +83,7 @@ namespace HalloDoc.ViewModels
         
         [Column("filename")]
         [StringLength(500)]
-        public string? File { get; set; }
+        public string? Filename { get; set; }
 
         [Column("createddate", TypeName = "timestamp without time zone")]
         public DateTime Createddate2 { get; set; }

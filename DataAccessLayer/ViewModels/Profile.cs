@@ -1,9 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-namespace HalloDoc.ViewModels
+namespace DataAccessLayer.ViewModels
 {
-    public class PatientReq
+    public class Profile
     {
         // RequestClient Data
         [Column("requestid")]
@@ -64,7 +65,7 @@ namespace HalloDoc.ViewModels
         [Column("createddate", TypeName = "timestamp without time zone")]
         public DateTime Createddate { get; set; }
 
-        public IFormFile? UploadFile { get; set; }
 
+        public IFormFile? UploadFile { get; set; }
     }
 }

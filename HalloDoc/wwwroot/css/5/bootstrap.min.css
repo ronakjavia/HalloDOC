@@ -2033,10 +2033,9 @@ progress {
 .form-control:focus {
   color: var(--bs-body-color);
   background-color: var(--bs-body-bg);
-  /* border-color: #86b7fe; */
-  border: none;
+  border-color: #00bafa;
   outline: 0;
-  /* box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25); */
+  /* box-shadow: 0 0 0 0.1rem #00bafa; */
 }
 .form-control::-webkit-date-and-time-value {
   min-width: 85px;
@@ -2223,8 +2222,7 @@ textarea.form-control-lg {
   }
 }
 .form-select:focus {
-  /* border-color: #86b7fe; */
-  border: none;
+  border-color: #00bafa;
   outline: 0;
   /* box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25); */
 }
@@ -3024,11 +3022,11 @@ fieldset:disabled .btn {
 }
 .btn-info {
   --bs-btn-color: #000;
-  --bs-btn-bg: #0dcaf0;
-  --bs-btn-border-color: #0dcaf0;
+  --bs-btn-bg: #00bafa;
+  --bs-btn-border-color: #00bafa;
   --bs-btn-hover-color: #000;
-  --bs-btn-hover-bg: #31d2f2;
-  --bs-btn-hover-border-color: #25cff2;
+  --bs-btn-hover-bg: #00bafa;
+  --bs-btn-hover-border-color: #00bafa;
   --bs-btn-focus-shadow-rgb: 11, 172, 204;
   --bs-btn-active-color: #000;
   --bs-btn-active-bg: #3dd5f3;
@@ -5204,7 +5202,7 @@ fieldset:disabled .btn {
   --bs-list-group-active-border-color: var(--bs-dark-text-emphasis);
 }
 .btn-close {
-  --bs-btn-close-color: #000;
+  --bs-btn-close-color: #ffffff;
   --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
   --bs-btn-close-opacity: 0.5;
   --bs-btn-close-hover-opacity: 0.75;

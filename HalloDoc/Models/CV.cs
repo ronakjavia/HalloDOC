@@ -1,4 +1,6 @@
-﻿namespace HelloDoc.Models.CV
+﻿using Microsoft.AspNetCore.Http;
+
+namespace DataAccessLayer.Models.CV
 {
     public class CV
     {

@@ -36,7 +36,7 @@ main {
     margin: 3rem;
     padding: 1rem;
     border-radius: 15px;
-    width: 100vw;
+    width: 96vw;
 }
 
 #main-section {
@@ -99,9 +99,9 @@ h2>* {
 footer {
     height: 36px;
     background-color: #111111;
-    position: absolute;
+    position: relative;
     bottom: 0;
-    width: 100%;
+    width: 99vw;
 }
 
 .foot {

@@ -1,8 +1,6 @@
 ﻿using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
-using HalloDoc.ViewModels;
-using HelloDoc.Models.CV;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HalloDoc.Controllers;
@@ -17,6 +15,7 @@ public class AdminController : Controller
 
     public IActionResult AdminDashboard()
     {
+        // var new = db.Requests.Count();
         return View();
     }
     public IActionResult MyProfile()
@@ -40,6 +39,15 @@ public class AdminController : Controller
         return View();
     }
     public IActionResult Records()
+    {
+        return View();
+    }
+
+    public IActionResult ViewCase()
+    {
+        return View();
+    }
+    public IActionResult ViewNotes()
     {
         return View();
     }

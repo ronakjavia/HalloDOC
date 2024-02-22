@@ -1,4 +1,4 @@
-﻿namespace HalloDoc.ViewModels
+﻿namespace DataAccessLayer.ViewModels
 {
     public class Dashboard
     {

@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 
-namespace HalloDoc.ViewModels
+namespace DataAccessLayer.ViewModels
 {
     public class BusinessReq
     {

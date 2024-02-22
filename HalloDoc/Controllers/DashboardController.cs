@@ -1,13 +1,9 @@
 ﻿using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using HalloDoc.ViewModels;
 using DataAccessLayer.Models;
 using DataAccessLayer.DataContext;
-using HelloDoc.Models.CV;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.IO.Compression;
-using System.Collections;
+using DataAccessLayer.ViewModels;
+using DataAccessLayer.Models.CV;
 
 namespace HalloDoc.Controllers;
 
@@ -39,9 +35,9 @@ public class DashboardController : Controller
         return View(result);
     }
 
-    public IActionResult Document(int? id, int? count)
+    public IActionResult Document(int id, int? count)
     {
-        var result = db.Requestwisefiles
+       List<Dashboard> result = db.Requestwisefiles
                         .Where(r => r.Requestid == id)
                         .OrderByDescending(x => x.Createddate)
                         .Select(r => new Dashboard
@@ -51,6 +47,8 @@ public class DashboardController : Controller
                             Filename = r.Filename,
                         })
                         .ToList();
+
+       ViewBag.id=id;
         return View(result);
     }
 
@@ -98,7 +96,7 @@ public class DashboardController : Controller
             db.Requestclients.Add(Requestclient);
             await db.SaveChangesAsync();
 
-            viewuser.Filename = db.Upload(viewuser.UploadFile, Request.Requestid);
+            viewuser.Filename = UploadFiles.Upload(viewuser.UploadFile, Request.Requestid);
 
             var requestwisefile = new Requestwisefile
             {
@@ -162,7 +160,7 @@ public class DashboardController : Controller
             db.Requestclients.Add(Requestclient);
             await db.SaveChangesAsync();
 
-            viewuser.Filename = db.Upload(viewuser.UploadFile, Request.Requestid);
+            viewuser.Filename = UploadFiles.Upload(viewuser.UploadFile, Request.Requestid);
 
             var requestwisefile = new Requestwisefile
             {
@@ -235,24 +233,23 @@ public class DashboardController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Upload(Upload model, int Requestid)
+    public IActionResult Upload(IFormFile File, int Requestid)
     {
-        if (ModelState.IsValid)
-        {
-            if (model.Filename != null && model.Filename.Length > 0)
+        
+            if (File != null && File.Length > 0)
             {
-                var fileName = Path.GetFileName(model.Filename.FileName);
+                var fileName = Path.GetFileName(File.FileName);
                 var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {
-                    model.Filename.CopyTo(fileStream);
+                    File.CopyTo(fileStream);
                 }
 
                 var data2 = new Requestwisefile()
                 {
                     Requestid = Requestid,
-                    Filename = model.Filename.FileName,
+                    Filename = File.FileName,
                     Createddate = DateTime.Now,
                 };
 
@@ -266,12 +263,7 @@ public class DashboardController : Controller
                 ViewBag.Message = "Please select a file to upload.";
             }
             return RedirectToAction("Dashboard");
-        }
-        else
-        {
-            return RedirectToAction("Dashboard");
-
-        }
+       
     }
 
     public IActionResult DownloadFile(String filename)

@@ -1,4 +1,3 @@
-
 @{
     ViewData["Title"] = "Document Page";
     Layout = "~/Views/Shared/_DashLayout.cshtml";
@@ -15,7 +14,6 @@
     @* JS FILE *@
         <script src="~/js/Checkbox.js"></script>
 }
-
 
 <main class=" mx-auto">
     <div class="mx-5">
@@ -42,11 +40,11 @@
                
             <form method="post" id="myForm" asp-action="Upload" asp-controller="Dashboard" enctype="multipart/form-data">
                 <div class="input-group d-flex flex-row mb-5">
-                     @* <input type="hidden" name="Requestid" value="@Model[0].Requestid" /> *@
-                    <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
+                    <input type="hidden" name="Requestid" value="@ViewBag.id" />
+                    <input name="File" type="file" class="form-control" id="inputGroupFile02" />
                     <span class="mx-auto fw-normal input-group-text text-info fw-bold px-4" for="inputGroupFile02">
                         <a asp-action="Document" asp-controller="Dashboard">
-                            <button asp-for="Filename" type="submit" class="btn border-0">
+                            <button asp-for="File" type="submit" class="btn border-0">
                                 <img width="20em" src="~/assets/cloud-computing.png" alt="" />
                                 Upload
                             </button>

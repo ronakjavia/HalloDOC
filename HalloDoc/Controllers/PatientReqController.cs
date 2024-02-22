@@ -1,9 +1,8 @@
 using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
-using HalloDoc.ViewModels;
+using DataAccessLayer.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
 
@@ -51,7 +50,7 @@ public class PatientReqController : Controller
             db.Requestclients.Add(data1);
             db.SaveChanges();
 
-            viewuser.Filename = db.Upload(viewuser.UploadFile, data1.Requestid);
+            viewuser.Filename = UploadFiles.Upload(viewuser.UploadFile, data1.Requestid);
 
             var data2 = new Requestwisefile()
             {
@@ -119,13 +118,13 @@ public class PatientReqController : Controller
             db.Requestclients.Add(data2);
             db.SaveChanges();
 
-            // Document Data
-            //viewuser.File = db.UploadDoc(viewuser.UploadFile, data1.Requestid);
+            
+            viewuser.Filename = UploadFiles.Upload(viewuser.UploadFile, data1.Requestid);
 
             var data3 = new Requestwisefile()
             {
                 Requestid = 1,
-                Filename = viewuser.File,
+                Filename = viewuser.Filename,
                 Createddate = DateTime.Now,
             };
 

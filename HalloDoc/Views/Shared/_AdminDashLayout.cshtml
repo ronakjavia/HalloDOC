@@ -60,39 +60,39 @@
             </div>
 
             <div class="navbar navbar-expand-md" id="navbar">
-                <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarSupportedContent">
+                <div class="w-100 collapse navbar-collapse mx-5" id="navbarSupportedContent">
                     <a class="text-decoration-none" asp-action="AdminDashboard" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold border-0 " type="button">
+                        <button class="btn fs-6 fw-bold navBtn" id="dashboard" type="button">
                             Dashboard
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="ProviderLocation" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold border-0 " type="button">
+                        <button class="btn fs-6 fw-bold navBtn" id="providerLoc" type="button">
                             Provider Location
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="MyProfile" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold border-0" type="button">
+                        <button class="btn fs-6 fw-bold navBtn" id="profile" type="button">
                             Profile
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="Provider" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold border-0" type="button">
+                        <button class="btn fs-6 fw-bold navBtn" id="provider" type="button">
                             Provider
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="Partners" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold border-0" type="button">
+                        <button class="btn fs-6 fw-bold navBtn" type="button">
                             Partners
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="Access" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold border-0" type="button">
+                        <button class="btn fs-6 fw-bold navBtn" type="button">
                             Access
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="Records" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold border-0" type="button">
+                        <button class="btn fs-6 fw-bold navBtn" type="button">
                             Records
                         </button>
                     </a>
@@ -117,7 +117,7 @@
             </a>
         </div>
     </footer>
-
+    @RenderSection("InternationalNum", false)
 </body>
 
 </html>

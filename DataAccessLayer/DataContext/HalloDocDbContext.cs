@@ -402,19 +402,4 @@ public partial class HalloDocDbContext : DbContext
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 
-    public string Upload(IFormFile UploadFile, int Requestid)
-    {
-        string filePath = null;
-        if (UploadFile != null && UploadFile.Length > 0)
-        {
-            var fileName = Path.GetFileName(UploadFile.FileName);
-            filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
-
-            using (var fileStream = new FileStream(filePath, FileMode.Create))
-            {
-                UploadFile.CopyTo(fileStream);
-            }
-        }
-        return filePath;
-    }
 }
