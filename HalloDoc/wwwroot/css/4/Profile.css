@@ -10,8 +10,9 @@
     color: #000000;
     border-bottom: none;
 }
-#tab2{
+#tab2, #tab1:hover{
     color: #00bafa;
+    border-radius: 0%;
     border-bottom: 2px solid #00bafa;
 }
 header {

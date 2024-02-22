@@ -84,15 +84,17 @@ h2>* {
 }
 
 
-#tab1{
+#tab1, #tab2:hover{
     color: #00bafa;
     border: none;
     border-bottom: 2px solid #00bafa;
+    border-radius: 0%;
 }
 #tab2{
     color: #000000;
     border: none;
     border-bottom: none;
+    border-radius: 0%;
 }
 
 

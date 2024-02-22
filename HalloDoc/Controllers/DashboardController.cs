@@ -35,7 +35,7 @@ public class DashboardController : Controller
         return View(result);
     }
 
-    public IActionResult Document(int id, int? count)
+    public IActionResult Document(int id)
     {
        List<Dashboard> result = db.Requestwisefiles
                         .Where(r => r.Requestid == id)
@@ -48,7 +48,7 @@ public class DashboardController : Controller
                         })
                         .ToList();
 
-       ViewBag.id=id;
+        ViewBag.id=id;
         return View(result);
     }
 
