@@ -58,7 +58,7 @@
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
-                    <a href="@Url.Action("DownloadAllFiles", "Dashboard" , new { requestid = Model[0].Requestid})">
+                    <a href="@Url.Action("DownloadAllFiles" , "Dashboard" , new { requestid = Model[0].Requestid})">
                         <button class="btn fw-bold" id="downloadAll">
                             Download All
                         </button>
@@ -91,7 +91,7 @@
                                 <td class="align-middle text-center">@x.Status</td>
                                 <td class="align-middle text-center">@x.Createddate</td>
                                 <td class="">
-                                    <a href="@Url.Action("DownloadFile", "Dashboard", new { filename = x.Filename})">
+                                    <a href="@Url.Action("DownloadAllFiles"  , "Dashboar" , new { filename = x.Filename})">
                                         <button class="btn fw-bold" id="back">
                                             <i class="bi bi-cloud-download"></i>
                                         </button>

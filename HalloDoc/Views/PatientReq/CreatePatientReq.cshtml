@@ -1,4 +1,4 @@
-@model DataAccessLayer.ViewModels.PatientReq
+@model DataAccessLayer.ViewModels.Patient.PatientReq;
 
 @{
     ViewData["Title"] = "Patient Request Page";
@@ -56,7 +56,7 @@
                     <label asp-for="Lastname" for="floatingInput2">Last Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="date" required="" class="form-control" id="floatingInput2" placeholder="LastName" />
+                    <input asp-for="BirthDate" type="date" required="" class="form-control" id="floatingInput2" placeholder="LastName" />
                     <label for="floatingInput2">Date of Birth</label>
                 </div>
             </div>
@@ -99,7 +99,7 @@
                     <label asp-for="Zipcode" for="floatingInput8">Zip Code</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="text" class="form-control" id="floatingInput9"
+                    <input asp-for="RoomSite" type="text" class="form-control" id="floatingInput9"
                         placeholder="Room # / Suite (Optional)" />
                     <label for="floatingInput9">Room # / Suite (Optional)</label>
                 </div>

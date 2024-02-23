@@ -1,4 +1,4 @@
-﻿namespace DataAccessLayer.ViewModels
+﻿namespace DataAccessLayer.ViewModels.Patient
 {
     public class Dashboard
     {

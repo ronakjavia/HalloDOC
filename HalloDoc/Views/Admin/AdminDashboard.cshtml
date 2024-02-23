@@ -1,5 +1,4 @@
-﻿@model DataAccessLayer.Models.Request;
-
+﻿@model DataAccessLayer.ViewModels.Admin.CombineReq;
 @{
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -57,7 +56,7 @@
                     </svg>
                     <span class="ms-2 text-uppercase">new</span>
                 </div>
-                <span class="fw-bold">1452</span>
+                <span class="fw-bold">@ViewBag.New</span>
             </div>
 
             <svg fill="#203f9a" height="10px" width="20px" viewBox="0 0 200 100">
@@ -92,7 +91,7 @@
                     </svg>
                     <span class="ms-2 text-uppercase">pending</span>
                 </div>
-                <span class="fw-bold">266</span>
+                <span class="fw-bold">@ViewBag.Pending</span>
             </div>
 
             <svg fill="#00adef" height="10px" width="20px" viewBox="0 0 200 100">
@@ -114,7 +113,7 @@
                     </svg>
                     <span class="ms-2 text-uppercase">active</span>
                 </div>
-                <span class="fw-bold">266</span>
+                <span class="fw-bold">@ViewBag.Active</span>
             </div>
 
             <svg fill="#228c20" height="10px" width="20px" viewBox="0 0 200 100">
@@ -128,15 +127,39 @@
             aria-controls="nav-conclude" aria-selected="true">
             <div class="py-2 ps-2 w-100 status-conclude">
                 <div class="d-flex">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"
-                        fill="currentcolor">
-                        <path d="M0 0h24v24H0z" fill="none" />
-                        <path
-                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                    <svg fill="currentcolor" height="24px" width="24px" version="1.1" id="Layer_1"
+                        xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                        viewBox="-66.73 -66.73 526.00 526.00" xml:space="preserve" stroke="currentcolor"
+                        stroke-width="15.701640000000001">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <g>
+                                <g>
+                                    <path
+                                        d="M196.174,69.955c-69.689,0-126.319,56.695-126.319,126.319c0,69.689,56.695,126.319,126.319,126.319 s126.384-56.63,126.384-126.319S265.863,69.955,196.174,69.955z M196.174,300.808c-57.665,0-104.533-46.933-104.533-104.533 S138.574,91.741,196.174,91.741c57.6,0,104.533,46.869,104.533,104.533S253.838,300.808,196.174,300.808z">
+                                    </path>
+                                </g>
+                            </g>
+                            <g>
+                                <g>
+                                    <path
+                                        d="M238.129,185.349h-31.095V124c0-6.012-4.849-10.925-10.925-10.925c-6.077,0-10.925,4.849-10.925,10.925v72.275 c0,6.012,4.849,10.925,10.925,10.925h41.956c6.012,0,10.925-4.848,10.925-10.925S244.141,185.349,238.129,185.349z">
+                                    </path>
+                                </g>
+                            </g>
+                            <g>
+                                <g>
+                                    <path
+                                        d="M361.669,332.032h-23.725c33.81-35.232,54.562-83.071,54.562-135.758c0-108.024-86.432-195.297-194.457-196.267 C88.861-0.962,0.036,87.281,0.036,196.275c0,108.412,87.855,196.267,196.267,196.267c12.541,0,24.889-1.164,36.784-3.426 c6.529-1.228,10.537-7.822,8.598-14.158c-1.681-5.366-7.111-8.663-12.606-7.564c-9.826,1.875-19.976,2.909-30.384,3.038 c-97.293,1.293-176.291-76.477-176.485-173.77c-0.194-96.323,77.834-174.481,174.093-174.545 c96.776-0.065,174.675,78.093,174.222,174.933c-0.194,46.222-18.424,88.242-47.968,119.273v-23.402 c0-6.012-4.848-10.925-10.925-10.925s-10.925,4.849-10.925,10.925v49.972c0,6.012,4.848,10.925,10.925,10.925h49.972 c6.012,0,10.925-4.848,10.925-10.925C372.594,336.881,367.681,332.032,361.669,332.032z">
+                                    </path>
+                                </g>
+                            </g>
+                        </g>
                     </svg>
                     <span class="ms-2 text-uppercase">conclude</span>
                 </div>
-                <span class="fw-bold">266</span>
+                <span class="fw-bold">@ViewBag.Conclude</span>
             </div>
 
             <svg fill="#da0f82" height="10px" width="20px" viewBox="0 0 200 100">
@@ -158,7 +181,7 @@
                     </svg>
                     <span class="ms-2 text-uppercase">to close</span>
                 </div>
-                <span class="fw-bold">266</span>
+                <span class="fw-bold">@ViewBag.ToClose</span>
             </div>
 
             <svg fill="#0370d7" height="10px" width="20px" viewBox="0 0 200 100">
@@ -180,7 +203,7 @@
                     </svg>
                     <span class="ms-2 text-uppercase">unpaid</span>
                 </div>
-                <span class="fw-bold">266</span>
+                <span class="fw-bold">@ViewBag.UnPaid</span>
             </div>
 
             <svg fill="#9966cd" height="10px" width="20px" viewBox="0 0 200 100">
@@ -198,7 +221,7 @@
         </div>
 
         <div class="d-flex align-items-center" id="buttons">
-            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
                 <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                     <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -211,9 +234,9 @@
                 <span class="ms-1 text-white">Send Link</span>
             </button>
 
-            <button type="submit" class="mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+            <button type="submit" class="mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
                 <svg fill="currentcolor" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
-                    xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 0 532.195 532.196"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 -80 500 750"
                     xml:space="preserve">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                     <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -236,7 +259,7 @@
                 <span class="ms-1 text-white">Create Request</span>
             </button>
 
-            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
                 <svg width="25px" height="25px" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="white"
                     class="bi bi-reply">
                     <path transform="scale(-1, 1) translate(-20,0)"
@@ -245,7 +268,7 @@
                 <span class="ms-1 text-white">Export</span>
             </button>
 
-            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
                 <svg width="25px" height="25px" viewBox="0 0 20 20" fill="white">
                     <path transform="scale(-1, 1) translate(-20,0)"
                         d="M6.598 5.013a.144.144 0 0 1 .202.134V6.3a.5.5 0 0 0 .5.5c.667 0 2.013.005 3.3.822.984.624 1.99 1.76 2.595 3.876-1.02-.983-2.185-1.516-3.205-1.799a8.74 8.74 0 0 0-1.921-.306 7.404 7.404 0 0 0-.798.008h-.013l-.005.001h-.001L7.3 9.9l-.05-.498a.5.5 0 0 0-.45.498v1.153c0 .108-.11.176-.202.134L2.614 8.254a.503.503 0 0 0-.042-.028.147.147 0 0 1 0-.252.499.499 0 0 0 .042-.028l3.984-2.933zM7.8 10.386c.068 0 .143.003.223.006.434.02 1.034.086 1.7.271 1.326.368 2.896 1.202 3.94 3.08a.5.5 0 0 0 .933-.305c-.464-3.71-1.886-5.662-3.46-6.66-1.245-.79-2.527-.942-3.336-.971v-.66a1.144 1.144 0 0 0-1.767-.96l-3.994 2.94a1.147 1.147 0 0 0 0 1.946l3.994 2.94a1.144 1.144 0 0 0 1.767-.96v-.667z" />
@@ -254,9 +277,9 @@
                 <span class="ms-1 text-white">Export All</span>
             </button>
 
-            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary" style="background-color:#10bce9">
+            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
                 <svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
-                    xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 0 64 64"
+                    xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="-15 0 90 65"
                     enable-background="new 0 0 64 64" xml:space="preserve" fill="currentcolor">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                     <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>

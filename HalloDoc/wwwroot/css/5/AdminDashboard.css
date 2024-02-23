@@ -34,6 +34,17 @@ header {
   width: 100vw;
 }
 
+.btnn{
+  color: #00bafa;
+  font-weight: bold;
+  background-color: #ffffff;
+  border: 2px solid #00bafa;
+}
+
+.btnn:hover{
+  color: #ffffff;
+  background-color: #00bafa;
+}
 /*Dashboard CSS*/
 
 .status-tab div {
@@ -180,7 +191,7 @@ td > button {
 footer {
   height: 36px;
   background-color: #111111;
-  position: absolute;
+  position: fixed;
   bottom: 0;
   width: 100%;
 }

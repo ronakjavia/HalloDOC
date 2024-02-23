@@ -8,8 +8,9 @@ using Microsoft.EntityFrameworkCore;
 using System.IO.Compression;
 using System;
 using Microsoft.Extensions.Hosting;
+using DataAccessLayer.ViewModels.Patient;
 
-namespace HalloDoc.Controllers;
+namespace HalloDoc.Controllers.Patient;
 
 public class DashboardController : Controller
 {
@@ -41,18 +42,18 @@ public class DashboardController : Controller
 
     public IActionResult Document(int id)
     {
-       List<Dashboard> result = db.Requestwisefiles
-                        .Where(r => r.Requestid == id)
-                        .OrderByDescending(x => x.Createddate)
-                        .Select(r => new Dashboard
-                        {
-                            Requestid = r.Requestid,
-                            Createddate = DateTime.Now,
-                            Filename = r.Filename,
-                        })
-                        .ToList();
+        List<Dashboard> result = db.Requestwisefiles
+                         .Where(r => r.Requestid == id)
+                         .OrderByDescending(x => x.Createddate)
+                         .Select(r => new Dashboard
+                         {
+                             Requestid = r.Requestid,
+                             Createddate = DateTime.Now,
+                             Filename = r.Filename,
+                         })
+                         .ToList();
 
-        ViewBag.id=id;
+        ViewBag.id = id;
         return View(result);
     }
 
@@ -88,7 +89,7 @@ public class DashboardController : Controller
             Request.Phonenumber = viewuser.Phonenumber;
             Request.Createddate = DateTime.Now;
             Request.Status = 2;
-            
+
             db.Requests.Add(Request);
             await db.SaveChangesAsync();
 
@@ -220,7 +221,7 @@ public class DashboardController : Controller
         x.Zipcode = viewuser.Zipcode;
         x.Createddate = DateTime.Now;
         x.Status = 2;
-        
+
         db.Update(x);
         await db.SaveChangesAsync();
 
@@ -239,38 +240,38 @@ public class DashboardController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Upload(IFormFile File, int Requestid)
     {
-        
-            if (File != null && File.Length > 0)
+
+        if (File != null && File.Length > 0)
+        {
+            var fileName = Path.GetFileName(File.FileName);
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
+
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
             {
-                var fileName = Path.GetFileName(File.FileName);
-                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
-
-                using (var fileStream = new FileStream(filePath, FileMode.Create))
-                {
-                    File.CopyTo(fileStream);
-                }
-
-                var data2 = new Requestwisefile()
-                {
-                    Requestid = Requestid,
-                    Filename = File.FileName,
-                    Createddate = DateTime.Now,
-                };
-
-                db.Requestwisefiles.Add(data2);
-                db.SaveChanges();
-
-                ViewBag.Message = "File uploaded successfully!";
+                File.CopyTo(fileStream);
             }
-            else
+
+            var data2 = new Requestwisefile()
             {
-                ViewBag.Message = "Please select a file to upload.";
-            }
-            return RedirectToAction("Dashboard");
-       
+                Requestid = Requestid,
+                Filename = File.FileName,
+                Createddate = DateTime.Now,
+            };
+
+            db.Requestwisefiles.Add(data2);
+            db.SaveChanges();
+
+            ViewBag.Message = "File uploaded successfully!";
+        }
+        else
+        {
+            ViewBag.Message = "Please select a file to upload.";
+        }
+        return RedirectToAction("Dashboard");
+
     }
 
-    public IActionResult DownloadFile(String filename)
+    public IActionResult DownloadFile(string filename)
     {
         var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
         return PhysicalFile(path, "application/jpg", filename);
