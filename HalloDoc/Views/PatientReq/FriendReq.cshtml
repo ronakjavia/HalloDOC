@@ -88,7 +88,6 @@
                 <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="FF_PhoneNumber" type="tel" required="" class="form-control py-3 "
                         id="floatingInput111">
-                    <label  for="floatingInput111">Your Phone Number</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="FF_Email" type="email" required="" class="form-control" id="floatingEmail"
@@ -172,7 +171,7 @@
             <h3 class="mb-4">Patient Contact Information</h3>
 
             <div class="input-group d-flex flex-row mb-3">
-                <input asp-for="Filename" type="file" class="form-control"
+                <input asp-for="Filename" type="file" name="Filename" class="form-control"
                     id="inputGroupFile02" />
                 <button type="submit" class="btn  mx-auto fw-normal">
                     <img width="18em" src="~/assets/cloud-computing.png" alt="" />

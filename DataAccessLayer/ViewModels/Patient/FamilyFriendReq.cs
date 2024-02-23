@@ -49,10 +49,10 @@ namespace DataAccessLayer.ViewModels.Patient
         public short Status { get; set; }
 
         // RequestWiseFile Data
-        public string? Filename { get; set; }
+        public string? UploadFile { get; set; }
 
         [Required]
-        public IFormFile? UploadFile { get; set; }
+        public IFormFile? Filename { get; set; }
 
         public decimal? latitude { get; set; }
 

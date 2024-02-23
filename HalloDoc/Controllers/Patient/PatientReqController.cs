@@ -134,7 +134,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> FriendReq(FamilyFriendReq viewuser)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
             // Family/Friend Data
             var Req = new Request()
@@ -171,12 +171,12 @@ public class PatientReqController : Controller
             await db.SaveChangesAsync();
 
 
-            viewuser.Filename = UploadFiles.Upload(viewuser.UploadFile, Req.Requestid);
+            viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Req.Requestid);
 
             var data3 = new Requestwisefile()
             {
                 Requestid = Req.Requestid,
-                Filename = viewuser.Filename,
+                Filename = viewuser.UploadFile,
                 Createddate = DateTime.Now,
             };
 
