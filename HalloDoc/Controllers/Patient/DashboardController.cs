@@ -101,12 +101,12 @@ public class DashboardController : Controller
             db.Requestclients.Add(Requestclient);
             await db.SaveChangesAsync();
 
-            viewuser.Filename = UploadFiles.Upload(viewuser.UploadFile, Request.Requestid);
+            viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
 
             var requestwisefile = new Requestwisefile
             {
                 Requestid = Request.Requestid,
-                Filename = viewuser.Filename,
+                Filename = viewuser.UploadFile,
                 Createddate = DateTime.Now,
             };
             db.Requestwisefiles.Add(requestwisefile);
@@ -165,12 +165,12 @@ public class DashboardController : Controller
             db.Requestclients.Add(Requestclient);
             await db.SaveChangesAsync();
 
-            viewuser.Filename = UploadFiles.Upload(viewuser.UploadFile, Request.Requestid);
+            viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
 
             var requestwisefile = new Requestwisefile
             {
                 Requestid = Request.Requestid,
-                Filename = viewuser.Filename,
+                Filename = viewuser.UploadFile,
                 Createddate = DateTime.Now,
             };
             db.Requestwisefiles.Add(requestwisefile);

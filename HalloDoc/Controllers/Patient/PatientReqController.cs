@@ -34,7 +34,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreatePatientReq(PatientReq viewuser)
     {
-        if (!ModelState.IsValid)
+        if (ModelState.IsValid)
         {
             var Req = new Request();
 
@@ -103,12 +103,12 @@ public class PatientReqController : Controller
             await db.SaveChangesAsync();
 
 
-            viewuser.Filename = UploadFiles.Upload(viewuser.UploadFile, ReqClient.Requestid);
+            viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, ReqClient.Requestid);
 
             var data2 = new Requestwisefile()
             {
                 Requestid = Req.Requestid,
-                Filename = viewuser.Filename,
+                Filename = viewuser.UploadFile,
                 Createddate = DateTime.Now,
             };
 
@@ -213,8 +213,7 @@ public class PatientReqController : Controller
                 City = viewuser.CON_City,
                 State = viewuser.CON_State,
                 Zipcode = viewuser.CON_ZipCode,
-                Createddate = DateTime.Now,
-                Regionid = 1,
+                Createddate = DateTime.Now
             };
 
             db.Concierges.Add(Con);

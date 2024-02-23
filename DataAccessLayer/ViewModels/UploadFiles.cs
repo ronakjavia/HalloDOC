@@ -10,7 +10,7 @@ namespace DataAccessLayer.ViewModels
             if (UploadFile != null && UploadFile.Length > 0)
             {
                 var fileName = Path.GetFileName(UploadFile.FileName);
-                filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
+                filePath = Path.Combine( "wwwroot", "Files", fileName);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {
