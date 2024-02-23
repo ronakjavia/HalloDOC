@@ -238,23 +238,23 @@ public class DashboardController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Upload(IFormFile File, int Requestid)
+    public IActionResult Upload(IFormFile Filename, int Requestid)
     {
 
-        if (File != null && File.Length > 0)
+        if (Filename != null && Filename.Length > 0)
         {
-            var fileName = Path.GetFileName(File.FileName);
+            var fileName = Path.GetFileName(Filename.FileName);
             var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
 
             using (var fileStream = new FileStream(filePath, FileMode.Create))
             {
-                File.CopyTo(fileStream);
+                Filename.CopyTo(fileStream);
             }
 
             var data2 = new Requestwisefile()
             {
                 Requestid = Requestid,
-                Filename = File.FileName,
+                Filename = Filename.FileName,
                 Createddate = DateTime.Now,
             };
 
