@@ -12,6 +12,7 @@
                 }
                 else {
                     $('#hiddendiv').hide();
+
                 }
             }
         });
