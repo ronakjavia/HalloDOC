@@ -186,6 +186,11 @@ td > button {
   width: fit-content;
 }
 
+#exclamation{
+  color: #F7AC01;
+  font-size: 70px;
+}
+
 /* Footer */
 
 footer {

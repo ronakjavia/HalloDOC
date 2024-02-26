@@ -86,7 +86,7 @@ section {
 footer {
   height: 33px;
   background-color: #111111;
-  position: absolute;
+  position: fixed;
   bottom: 0;
   width: 100%;
 }

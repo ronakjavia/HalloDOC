@@ -39,7 +39,7 @@ h3, h5 {
 footer {
   height: 33px;
   background-color: #111111;
-  position: absolute;
+  position: fixed;
   width: 100vw;
   bottom: 0;
   right: 0;

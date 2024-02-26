@@ -41,9 +41,9 @@ namespace DataAccessLayer.ViewModels.Patient
         // RequestWiseFile Data
         public string? UploadFile { get; set; }
 
-        public IFormFile? Filename { get; set; }
+        public IFormFile? Filename{ get; set; }
 
-        public string? Realtion { get; set; }
+        public string? Relation { get; set; }
 
         public decimal? latitude { get; set; }
         

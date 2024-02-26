@@ -19,3 +19,19 @@
         }
     });
 });
+function dow() {
+
+    $('tbody tr').each(function () {
+        if ($(this).find('.form-check-input').prop('checked')) {
+            var downloadLink = $(this).find('.document-button').attr('href');
+
+            var hiddenLink = document.createElement('a');
+            hiddenLink.href = downloadLink;
+            hiddenLink.target = '_blank';
+            hiddenLink.download = '';
+            document.body.appendChild(hiddenLink);
+            hiddenLink.click();
+            document.body.removeChild(hiddenLink);
+        }
+    });
+}

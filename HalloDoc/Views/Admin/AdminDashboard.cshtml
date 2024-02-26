@@ -361,12 +361,6 @@
                 </svg>
                 <span class="ms-2">Concierge</span>
             </button>
-            @* <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2">
-            <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <circle fill="#9966cd" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
-            </svg>
-            <span class="ms-2">VIP</span>
-            </button> *@
 
         </div>
 
@@ -375,18 +369,23 @@
         <div class="tab-pane fade show active" id="nav-new" role="tabpanel" aria-labelledby="nav-new-tab" tabindex="0">
             @Html.Partial("/Views/Shared/_Partials/_New.cshtml")
         </div>
+
         <div class="tab-pane fade" id="nav-pending" role="tabpanel" aria-labelledby="nav-pending-tab" tabindex="0">
             @Html.Partial("/Views/Shared/_Partials/_Pending.cshtml")
         </div>
+
         <div class="tab-pane fade" id="nav-pending" role="tabpanel" aria-labelledby="nav-pending-tab" tabindex="0">
             @Html.Partial("/Views/Shared/_Partials/_Active.cshtml")
         </div>
+
         <div class="tab-pane fade" id="nav-pending" role="tabpanel" aria-labelledby="nav-pending-tab" tabindex="0">
             @Html.Partial("/Views/Shared/_Partials/_Conclude.cshtml")
         </div>
+
         <div class="tab-pane fade" id="nav-toclose" role="tabpanel" aria-labelledby="nav-toclose-tab" tabindex="0">
             @Html.Partial("/Views/Shared/_Partials/_Toclose.cshtml")
         </div>
+
         <div class="tab-pane fade" id="nav-unpaid" role="tabpanel" aria-labelledby="nav-unpaid-tab" tabindex="0">
             @Html.Partial("/Views/Shared/_Partials/_Unpaid.cshtml")
         </div>
@@ -401,6 +400,5 @@
         $(this).children("svg").attr('display', 'block');
         $('.status-tab').not(this).children("svg").attr('display', 'none');
         $('.status-tab').not(this).removeClass("active");
-
     });
 </script>

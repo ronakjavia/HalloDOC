@@ -1,3 +1,4 @@
+@model Aspnetuser;
 @{
     ViewData["Title"] = "Forget Pswd Page";
     Layout = "~/Views/Shared/_LoginLayout.cshtml";
@@ -24,7 +25,7 @@
     <h2 class="text-dark">Reset Your Account</h2>
     <div class="w-50 mt-5 mx-auto">
         <div class="form-floating mb-3">
-            <input type="email" class="form-control" id="floatingInput" placeholder="email" />
+            <input asp-for="Email" type="email" class="form-control" required="" id="floatingInput" placeholder="email" />
             <label for="floatingInput">Email</label>
             <div id="username">
                 <i class="bi bi-person-circle"></i>
@@ -33,7 +34,7 @@
     </div>
     <div id="btn" class="mt-5">
         <div class="w-50 mx-auto" role="group">
-            <button type="button" id="btn1" class="btn btn-info text-white w-100 py-2">
+            <button type="submit" id="btn1" class="btn btn-info text-white w-100 py-2">
                 Reset Password
             </button>
             <a asp-area="" asp-controller="Login" asp-action="PatientLoginPage">

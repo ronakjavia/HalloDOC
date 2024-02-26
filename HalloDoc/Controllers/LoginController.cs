@@ -1,11 +1,15 @@
 using System.Diagnostics;
+using System.Text.Encodings.Web;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
+using DataAccessLayer.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
-
+[Check2]
 public class LoginController : Controller
 {
     private readonly HalloDocDbContext db;
@@ -21,9 +25,9 @@ public class LoginController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> PatientLoginPageAsync(Aspnetuser user)
+    public async Task<IActionResult> PatientLoginPage(Aspnetuser user)
     {
-        var _uname = db.Aspnetusers.Where(x => x.Username == user.Username && x.Passwordhash == user.Passwordhash).FirstOrDefault();
+        var _uname = await db.Aspnetusers.Where(x => x.Username == user.Username && x.Passwordhash == user.Passwordhash).FirstOrDefaultAsync();
 
         if (_uname != null)
         {
@@ -47,7 +51,23 @@ public class LoginController : Controller
     {
         return View();
     }
-    
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ForgetPswd(Aspnetuser viewuser)
+    {
+        var user = await db.Aspnetusers.Where(x => x.Email == viewuser.Email).FirstOrDefaultAsync();
+            
+        if(user != null)
+        {
+            return RedirectToAction("PatientLoginPage");
+        }
+        else
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
+    }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

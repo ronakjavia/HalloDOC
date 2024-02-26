@@ -45,7 +45,7 @@ textarea::placeholder {
 footer {
   height: 33px;
   background-color: #111111;
-  position: relative;
+  position: fixed;
   width: 100vw;
   bottom: 0;
   right: 0;

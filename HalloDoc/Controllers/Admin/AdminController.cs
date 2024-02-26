@@ -4,6 +4,7 @@ using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
 public class AdminController : Controller
@@ -17,12 +18,12 @@ public class AdminController : Controller
 
     public async Task<IActionResult> AdminDashboard()
     {
-        ViewBag.New = db.Requests.Where(x => x.Status == 1).Count();
-        ViewBag.Pending = db.Requests.Where(x => x.Status == 2).Count();
-        ViewBag.Active = db.Requests.Where(x => x.Status == 3).Count();
-        ViewBag.Conclude = db.Requests.Where(x => x.Status == 4).Count();
-        ViewBag.ToClose = db.Requests.Where(x => x.Status == 5).Count();
-        ViewBag.UnPaid = db.Requests.Where(x => x.Status == 6).Count();
+        ViewBag.New = await db.Requests.Where(x => x.Status == 1).CountAsync();
+        ViewBag.Pending = await db.Requests.Where(x => x.Status == 2).CountAsync();
+        ViewBag.Active = await db.Requests.Where(x => x.Status == 3).CountAsync();
+        ViewBag.Conclude = await db.Requests.Where(x => x.Status == 4).CountAsync();
+        ViewBag.ToClose = await db.Requests.Where(x => x.Status == 5).CountAsync();
+        ViewBag.UnPaid = await db.Requests.Where(x => x.Status == 6).CountAsync();
 
 
         var Newquery = from ReqClient in db.Requestclients
@@ -40,9 +41,88 @@ public class AdminController : Controller
                            RequestTypeId=Req.Requesttypeid,
                        };
 
+        var Pendingquery = from ReqClient in db.Requestclients
+                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                           where Req.Status == 2
+                           select new PendingReq()
+                           {
+                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                               Requestor = Req.Firstname + Req.Lastname,
+                               RequesterDate = Req.Createddate,
+                               Phonenumber = ReqClient.Phonenumber,
+                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Notes = ReqClient.Notes,
+                               MobileRequestor = Req.Phonenumber,
+                               RequestTypeId=Req.Requesttypeid,
+                           };
+
+        var Activequery = from ReqClient in db.Requestclients
+                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                           where Req.Status == 3
+                           select new ActiveReq()
+                           {
+                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                               Requestor = Req.Firstname + Req.Lastname,
+                               RequesterDate = Req.Createddate,
+                               Phonenumber = ReqClient.Phonenumber,
+                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Notes = ReqClient.Notes,
+                               MobileRequestor = Req.Phonenumber,
+                               RequestTypeId=Req.Requesttypeid,
+                           };
+        
+        var Concludequery = from ReqClient in db.Requestclients
+                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                           where Req.Status == 4
+                           select new ConcludeReq()
+                           {
+                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                               Requestor = Req.Firstname + Req.Lastname,
+                               RequesterDate = Req.Createddate,
+                               Phonenumber = ReqClient.Phonenumber,
+                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Notes = ReqClient.Notes,
+                               MobileRequestor = Req.Phonenumber,
+                               RequestTypeId=Req.Requesttypeid,
+                           };
+
+        var ToClosequery = from ReqClient in db.Requestclients
+                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                           where Req.Status == 5
+                           select new ToCloseReq()
+                           {
+                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                               Requestor = Req.Firstname + Req.Lastname,
+                               RequesterDate = Req.Createddate,
+                               Phonenumber = ReqClient.Phonenumber,
+                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Notes = ReqClient.Notes,
+                               MobileRequestor = Req.Phonenumber,
+                               RequestTypeId=Req.Requesttypeid,
+                           };
+        var UnPaidquery = from ReqClient in db.Requestclients
+                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                           where Req.Status == 6
+                           select new UnPaidReq()
+                           {
+                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                               Requestor = Req.Firstname + Req.Lastname,
+                               RequesterDate = Req.Createddate,
+                               Phonenumber = ReqClient.Phonenumber,
+                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Notes = ReqClient.Notes,
+                               MobileRequestor = Req.Phonenumber,
+                               RequestTypeId=Req.Requesttypeid,
+                           };
+
         var combineReqs = new CombineReq()
         {
             New = Newquery,
+            Pending = Pendingquery,
+            Active = Activequery,
+            Conclude = Concludequery,
+            ToClose = ToClosequery,
+            UnPaid = UnPaidquery,
         };
 
         return View(combineReqs);
@@ -76,6 +156,11 @@ public class AdminController : Controller
         return View();
     }
     public IActionResult ViewNotes()
+    {
+        return View();
+    }
+
+    public async Task<IActionResult> ViewUploads()
     {
         return View();
     }

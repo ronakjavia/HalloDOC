@@ -65,7 +65,10 @@ namespace DataAccessLayer.ViewModels.Patient
         [Column("createddate", TypeName = "timestamp without time zone")]
         public DateTime Createddate { get; set; }
 
-
         public IFormFile? UploadFile { get; set; }
+
+        public decimal? latitude { get; set; }
+
+        public decimal? longitude { get; set; }
     }
 }

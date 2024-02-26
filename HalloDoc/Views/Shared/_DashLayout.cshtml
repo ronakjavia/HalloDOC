@@ -58,7 +58,7 @@
                         &nbsp;
                         &nbsp;
                         <div class="me-3">
-                            <a asp-action="PatientLoginPage" asp-controller="Login">
+                            <a asp-action="Logout" asp-controller="Dashboard">
                                 <button id="log" type="submit" class="btn btnn fw-bold">
                                     Logout
                                 </button>
@@ -109,10 +109,30 @@
             </a>
         </div>
     </footer>
+    <script>
+        function dow() {
 
-    @RenderSection("PopUp", false)
-    @RenderSection("InternationalNum", false)
+            $('tbody tr').each(function () {
+                if ($(this).find('.form-check-input').prop('checked')) {
+                    var downloadLink = $(this).find('.document-button').attr('href');
+
+                    var hiddenLink = document.createElement('a');
+                    hiddenLink.href = downloadLink;
+                    hiddenLink.target = '_blank';
+                    hiddenLink.download = '';
+                    document.body.appendChild(hiddenLink);
+                    hiddenLink.click();
+                    document.body.removeChild(hiddenLink);
+                }
+            });
+        }
+    </script>
+    @RenderSectionAsync("PopUp", false)
+    @RenderSectionAsync("InternationalNum", false)
     @RenderSectionAsync("Checkbox", false)
+    @RenderSectionAsync("Script", false)
+    @RenderSectionAsync("Scripts", false)
+    @RenderSectionAsync("Map", false)
 </body>
 
 </html>

@@ -3,18 +3,18 @@
     Layout = "~/Views/Shared/_DashLayout.cshtml";
 
     @* BOOTSTRAP ICON LINK *@
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-            <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+                    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
-            <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+                    <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
 
     @* JS FILE *@
-        <script src="~/js/Checkbox.js"></script>
+                <script src="~/js/Checkbox.js"></script>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 }
 
 <main class=" mx-auto">
@@ -58,11 +58,9 @@
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
-                    <a href="@Url.Action("DownloadAllFiles" , "Dashboard" , new { requestid = @ViewBag.id})">
-                        <button class="btn fw-bold" id="downloadAll">
-                            Download All
-                        </button>
-                    </a>
+                    <button class="btn fw-bold" onclick="dow()">
+                        Download All
+                    </button>
                 </div>
 
             </div>
@@ -85,13 +83,13 @@
                         {
                             <tr class="text-start">
                                 <td class="align-middle">
-                                   <input class="checkbox" type="checkbox">
+                                    <input class="checkbox form-check-input" type="checkbox">
                                 <td>
                                 <span class="align-middle text-start">@x.Filename-@x.Requestid</span>
                                 <td class="align-middle text-center">@x.Status</td>
                                 <td class="align-middle text-center">@x.Createddate</td>
                                 <td class="">
-                                    <a href="@Url.Action("DownloadAllFiles"  , "Dashboar" , new { filename = x.Filename})">
+                                    <a class="document-button" href="@x.Filename">
                                         <button class="btn fw-bold" id="back">
                                             <i class="bi bi-cloud-download"></i>
                                         </button>
@@ -105,3 +103,22 @@
         </div>
     </div>
 </main>
+@section Scripts
+    {
+<script  type="text/javascript" >
+      function dow() {
+            $('tbody tr').each(function () {
+                if ($(this).find('.form-check-input').prop('checked')) {
+                    var downloadLink = $(this).find('.document-button').attr('href');
+
+                    var hiddenLink = document.createElement('a');
+                    hiddenLink.href = downloadLink;
+                    hiddenLink.target = '_blank';
+                    hiddenLink.download = '';
+                    document.body.appendChild(hiddenLink);
+                    hiddenLink.click();
+                    document.body.removeChild(hiddenLink);
+                }
+            }
+</script>
+}

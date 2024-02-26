@@ -9,11 +9,13 @@ using System.IO.Compression;
 using System;
 using Microsoft.Extensions.Hosting;
 using DataAccessLayer.ViewModels.Patient;
+using Microsoft.Build.Experimental.ProjectCache;
 
 namespace HalloDoc.Controllers.Patient;
-
+[CheckAccess]
 public class DashboardController : Controller
 {
+
     private readonly ILogger<DashboardController> _logger;
     private readonly HalloDocDbContext db;
 
@@ -24,9 +26,9 @@ public class DashboardController : Controller
     }
 
 
-    public IActionResult Dashboard()
+    public async Task<IActionResult> Dashboard()
     {
-        var result = db.Requests
+        List<Dashboard> result = await db.Requests
                         .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
                         .OrderByDescending(x => x.Createddate)
                         .Select(r => new Dashboard
@@ -36,13 +38,13 @@ public class DashboardController : Controller
                             Status = r.Status,
                             FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid),
                         })
-                        .ToList();
+                        .ToListAsync();
         return View(result);
     }
 
-    public IActionResult Document(int id)
+    public async Task<IActionResult> Document(int id)
     {
-        List<Dashboard> result = db.Requestwisefiles
+        List<Dashboard> result = await db.Requestwisefiles
                          .Where(r => r.Requestid == id)
                          .OrderByDescending(x => x.Createddate)
                          .Select(r => new Dashboard
@@ -51,15 +53,15 @@ public class DashboardController : Controller
                              Createddate = DateTime.Now,
                              Filename = r.Filename,
                          })
-                         .ToList();
+                         .ToListAsync();
 
         ViewBag.id = id;
         return View(result);
     }
 
-    public IActionResult Me()
+    public async Task<IActionResult> Me()
     {
-        var Me = db.Users
+        var Me = await db.Users
                     .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
                     .Select(r => new PatientReq
                     {
@@ -68,7 +70,7 @@ public class DashboardController : Controller
                         Email = r.Email,
                         Phonenumber = r.Mobile,
                     })
-                    .FirstOrDefault();
+                    .FirstOrDefaultAsync();
         return View(Me);
     }
 
@@ -76,54 +78,46 @@ public class DashboardController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Me(PatientReq viewuser)
     {
-        if (ModelState.IsValid)
+        var Request = new Request();
+        var Requestclient = new Requestclient();
+
+        Request.Userid = Convert.ToInt32(CV.UserID());
+        Request.Requesttypeid = 1;
+        Request.Firstname = viewuser.Firstname;
+        Request.Lastname = viewuser.Lastname;
+        Request.Email = viewuser.Email;
+        Request.Phonenumber = viewuser.Phonenumber;
+        Request.Createddate = DateTime.Now;
+        Request.Status = 2;
+
+        db.Requests.Add(Request);
+        await db.SaveChangesAsync();
+
+        Requestclient.Requestid = Request.Requestid;
+        Requestclient.Address = viewuser.Street;
+        Requestclient.Email = viewuser.Email;
+        Requestclient.Firstname = viewuser.Firstname;
+
+        db.Requestclients.Add(Requestclient);
+        await db.SaveChangesAsync();
+
+        viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
+
+        var requestwisefile = new Requestwisefile
         {
-            var Request = new Request();
-            var Requestclient = new Requestclient();
+            Requestid = Request.Requestid,
+            Filename = viewuser.UploadFile,
+            Createddate = DateTime.Now,
+        };
+        db.Requestwisefiles.Add(requestwisefile);
+        await db.SaveChangesAsync();
 
-            Request.Requesttypeid = 2;
-            Request.Userid = Convert.ToInt32(CV.UserID());
-            Request.Firstname = viewuser.Firstname;
-            Request.Lastname = viewuser.Lastname;
-            Request.Email = viewuser.Email;
-            Request.Phonenumber = viewuser.Phonenumber;
-            Request.Createddate = DateTime.Now;
-            Request.Status = 2;
-
-            db.Requests.Add(Request);
-            await db.SaveChangesAsync();
-
-            Requestclient.Requestid = Request.Requestid;
-            Requestclient.Address = viewuser.Street;
-            Requestclient.Email = viewuser.Email;
-            Requestclient.Firstname = viewuser.Firstname;
-
-            db.Requestclients.Add(Requestclient);
-            await db.SaveChangesAsync();
-
-            viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
-
-            var requestwisefile = new Requestwisefile
-            {
-                Requestid = Request.Requestid,
-                Filename = viewuser.UploadFile,
-                Createddate = DateTime.Now,
-            };
-            db.Requestwisefiles.Add(requestwisefile);
-            await db.SaveChangesAsync();
-
-        }
-        else
-        {
-            return View("Dashboard", Dashboard);
-        }
-
-        return View("Me", "Dashboard");
+        return View("Dashboard", Dashboard);
     }
 
-    public IActionResult SomeOneElse()
+    public async Task<IActionResult> SomeOneElse()
     {
-        var SomeOneElse = db.Users
+        var SomeOneElse = await db.Users
                             .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
                             .Select(r => new PatientReq
                             {
@@ -132,7 +126,7 @@ public class DashboardController : Controller
                                 Phonenumber = r.Mobile,
                                 Email = r.Email,
                             })
-                            .FirstOrDefault();
+                            .FirstOrDefaultAsync();
         return View(SomeOneElse);
     }
 
@@ -140,54 +134,46 @@ public class DashboardController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SomeOneElse(PatientReq viewuser)
     {
-        if (ModelState.IsValid)
+        var Request = new Request();
+        var Requestclient = new Requestclient();
+
+        Request.Requesttypeid = 2;
+        Request.Userid = Convert.ToInt32(CV.UserID());
+        Request.Firstname = viewuser.Firstname;
+        Request.Lastname = viewuser.Lastname;
+        Request.Email = viewuser.Email;
+        Request.Phonenumber = viewuser.Phonenumber;
+        Request.Createddate = DateTime.Now;
+        Request.Status = 2;
+
+        db.Requests.Add(Request);
+        await db.SaveChangesAsync();
+
+        Requestclient.Requestid = Request.Requestid;
+        Requestclient.Address = viewuser.Street;
+        Requestclient.Email = viewuser.Email;
+        Requestclient.Firstname = viewuser.Firstname;
+
+        db.Requestclients.Add(Requestclient);
+        await db.SaveChangesAsync();
+
+        viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
+
+        var requestwisefile = new Requestwisefile
         {
-            var Request = new Request();
-            var Requestclient = new Requestclient();
-
-            Request.Requesttypeid = 2;
-            Request.Userid = Convert.ToInt32(CV.UserID());
-            Request.Firstname = viewuser.Firstname;
-            Request.Lastname = viewuser.Lastname;
-            Request.Email = viewuser.Email;
-            Request.Phonenumber = viewuser.Phonenumber;
-            Request.Createddate = DateTime.Now;
-            Request.Status = 2;
-
-            db.Requests.Add(Request);
-            await db.SaveChangesAsync();
-
-            Requestclient.Requestid = Request.Requestid;
-            Requestclient.Address = viewuser.Street;
-            Requestclient.Email = viewuser.Email;
-            Requestclient.Firstname = viewuser.Firstname;
-
-            db.Requestclients.Add(Requestclient);
-            await db.SaveChangesAsync();
-
-            viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
-
-            var requestwisefile = new Requestwisefile
-            {
-                Requestid = Request.Requestid,
-                Filename = viewuser.UploadFile,
-                Createddate = DateTime.Now,
-            };
-            db.Requestwisefiles.Add(requestwisefile);
-            await db.SaveChangesAsync();
-
-        }
-        else
-        {
-            return View("Dashboard", Dashboard);
-        }
-
-        return View("SomeOneElse", "Dashboard");
+            Requestid = Request.Requestid,
+            Filename = viewuser.UploadFile,
+            Createddate = DateTime.Now,
+        };
+        db.Requestwisefiles.Add(requestwisefile);
+        await db.SaveChangesAsync();
+            
+        return View("Dashboard", Dashboard);
     }
 
-    public IActionResult Profile()
+    public async Task<IActionResult> Profile()
     {
-        var Profile = db.Users
+        var Profile = await db.Users
                             .Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
                             .Select(r => new Profile
                             {
@@ -201,7 +187,7 @@ public class DashboardController : Controller
                                 City = r.City,
                                 Zipcode = r.Zipcode,
                             })
-                            .FirstOrDefault();
+                            .FirstOrDefaultAsync();
         return View(Profile);
     }
 
@@ -228,10 +214,10 @@ public class DashboardController : Controller
         return RedirectToAction("Dashboard");
     }
 
-    [HttpPost]
     public IActionResult Logout()
     {
-        HttpContext.Session.Clear();
+        HttpContext.Session.Clear();    
+        
         TempData["success"] = "Logout Successfully";
         return RedirectToAction("Index", "Home");
     }
@@ -275,50 +261,6 @@ public class DashboardController : Controller
     {
         var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
         return PhysicalFile(path, "application/jpg", filename);
-    }
-
-    public async Task<IActionResult> DownloadAllFiles(int requestId)
-    {
-        try
-        {
-            // Fetch all document details for the given request:
-            var documentDetails = db.Requestwisefiles.Where(m => m.Requestid == requestId).ToList();
-
-            if (documentDetails == null || documentDetails.Count == 0)
-            {
-                return NotFound("No documents found for download");
-            }
-
-            // Create a unique zip file name
-            var zipFileName = $"Documents_{DateTime.Now:yyyyMMddHHmmss}.zip";
-            var zipFilePath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "DownloadableZipss", zipFileName);
-
-            // Create the directory if it doesn't exist
-            var zipDirectory = Path.GetDirectoryName(zipFilePath);
-            if (!Directory.Exists(zipDirectory))
-            {
-                Directory.CreateDirectory(zipDirectory);
-            }
-
-            // Create a new zip archive
-            using (var zipArchive = ZipFile.Open(zipFilePath, ZipArchiveMode.Create))
-            {
-                // Add each document to the zip archive
-                foreach (var document in documentDetails)
-                {
-                    var documentPath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", document.Filename);
-                    zipArchive.CreateEntryFromFile(documentPath, document.Filename);
-                }
-            }
-
-            // Return the zip file for download
-            var zipFileBytes = await System.IO.File.ReadAllBytesAsync(zipFilePath);
-            return File(zipFileBytes, "application/zip", zipFileName);
-        }
-        catch
-        {
-            return BadRequest("Error downloading files");
-        }
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

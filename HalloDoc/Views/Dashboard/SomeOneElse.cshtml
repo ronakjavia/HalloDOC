@@ -5,25 +5,28 @@
     Layout = "~/Views/Shared/_DashLayout.cshtml";
 
     @* International No. *@
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.6/css/intlTelInput.css" rel="stylesheet" />
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.7/js/intlTelInput.js"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.6/css/intlTelInput.css" rel="stylesheet" />
+        <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.7/js/intlTelInput.js"></script>
 
     @* LOCAL JS FILE *@
     @section InternationalNum {
-        <script src="~/js/numValidation.js" asp-append-version="true"></script>
+            <script src="~/js/numValidation.js" asp-append-version="true"></script>
+    }
+    @section Map {
+        <script src="~/js/Map.js" asp-append-version="true"></script>
     }
 
     @* BOOTSTRAP ICON LINK *@
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
-    <link rel="stylesheet" href="~/css/4/SomeOneElse.css" asp-append-version="true" />
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-        asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/4/SomeOneElse.css" asp-append-version="true" />
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+            asp-append-version="true" />
 }
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-5 mt-5">
@@ -42,7 +45,7 @@
             <div>
                 <h3 class="mb-4">Patient Information</h3>
                 <div class="form-floating mb-3">
-                    <textarea asp-for="Notes" class="form-control" placeholder="textarea"
+                    <textarea asp-for="Notes" class="form-control dis" placeholder="textarea"
                         id="floatingTextarea"></textarea>
                     <label asp-for="Notes" class="text-wrap" for="floatingTextarea">
                         Enter Brief Details of Symptons
@@ -50,17 +53,17 @@
                 </div>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Firstname" type="text" required="" class="form-control" id="floatingInput1"
+                        <input asp-for="Firstname" type="text" required="" class="form-control dis" id="floatingInput1"
                             placeholder="FirstName" />
                         <label asp-for="Firstname" for="floatingInput1">First Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Lastname" type="text" required="" class="form-control" id="floatingInput2"
+                        <input asp-for="Lastname" type="text" required="" class="form-control dis" id="floatingInput2"
                             placeholder="LastName" />
                         <label asp-for="Lastname" for="floatingInput2">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="date" required="" class="form-control" id="floatingInput2"
+                        <input type="date" required="" class="form-control dis" id="floatingInput2"
                             placeholder="LastName" />
                         <label for="floatingInput2">Date of Birth</label>
                     </div>
@@ -70,12 +73,12 @@
                 <h3 class="mb-4">Patient Contact Information</h3>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" required="" class="form-control" id="floatingEmail"
+                        <input asp-for="Email" type="email" required="" class="form-control dis" id="floatingEmail"
                             placeholder="email" />
                         <label asp-for="Email" for="floatingEmail">Email</label>
                     </div>
                     <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 "
+                        <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 dis "
                             id="floatingInput111">
                     </div>
                 </div>
@@ -84,39 +87,44 @@
                 <h3 class="mb-4">Patient Location</h3>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Street" type="text" required="" class="form-control" id="floatingInput5"
+                        <input asp-for="Street" type="text" required="" class="form-control dis" id="floatingInput5"
                             placeholder="Street" />
                         <label asp-for="Street" for="floatingInput5">Street</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="City" type="text" required="" class="form-control" id="floatingInput6"
+                        <input asp-for="City" type="text" required="" class="form-control dis" id="floatingInput6"
                             placeholder="City" />
                         <label asp-for="City" for="floatingInput6">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="State" type="text" required="" class="form-control" id="floatingInput7"
+                        <input asp-for="State" type="text" required="" class="form-control dis" id="floatingInput7"
                             placeholder="State" />
                         <label asp-for="State" for="floatingInput7">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Zipcode" type="number" pattern="[0-9]{3}-[0-9]{3}" required=""
-                            class="form-control" id="floatingInput8" placeholder="Zip Code" />
+                            class="form-control dis" id="floatingInput8" placeholder="Zip Code" />
                         <label asp-for="Zipcode" for="floatingInput8">Zip Code</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="text" class="form-control" id="floatingInput9"
+                        <input type="text" class="form-control dis" id="floatingInput9"
                             placeholder="Room # / Suite (Optional)" />
                         <label for="floatingInput9">Room # / Suite (Optional)</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="button" class="btn btn-info fs-5 py-2 px-4" value="Map">
+                        <button type="button" class="btn btn-outline-info dis" onclick="getLocation()">
+                            <i class="bi bi-geo-alt"></i> Map
+                        </button>
+                        <p id="map"></p>
+                        <input asp-for="latitude" id="latitude" type="hidden" />
+                        <input asp-for="longitude" id="longitude" type="hidden" />
                     </div>
                 </div>
             </div>
             <div class="my-5">
                 <h3 class="mb-4">Relation</h3>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input type="text" required="" class="form-control" id="floatingInput5"
+                    <input asp-for="Relation" type="text" required="" class="form-control dis" id="floatingInput5"
                         placeholder="Relation with Patient">
                     <label for="floatingInput5">Relation With Patient</label>
                 </div>
@@ -124,7 +132,7 @@
             <div class="my-5">
                 <h3 class="mb-4">Upload Photo or Document (Optional)</h3>
                 <div class="input-group d-flex flex-row mb-3">
-                    <input asp-for="Filename" type="file" class="form-control" id="inputGroupFile02" />
+                    <input asp-for="Filename" type="file" name="Filename" class="form-control dis" id="inputGroupFile02" />
                     <button asp-for="Filename" type="submit" class="btn  mx-auto fw-normal">
                         <img width="18em" src="~/assets/cloud-computing.png" alt="" />
                         Upload
@@ -132,10 +140,10 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-white btnn mx-1">
+                <button type="submit" class="btn btn-white btnn mx-1 ">
                     Submit
                 </button>
-                <button type="reset" class="btn btn-white btnn mx-1">
+                <button type="reset" class="btn btn-white btnn mx-1 ">
                     Cancel
                 </button>
             </div>

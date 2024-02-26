@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
@@ -25,6 +26,14 @@ public class PatientReqController : Controller
         return View();
     }
 
+    public async Task<IActionResult> CheckEmailAsync(string? email)
+    {
+        var emailfind= db.Aspnetusers.Where(x => x.Email == email).SingleOrDefault();
+        bool token = emailfind != null;
+        
+        return Json(token);
+    }
+
     public IActionResult CreatePatientReq()
     {
         return View();
@@ -34,6 +43,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreatePatientReq(PatientReq viewuser)
     {
+            
         if (ModelState.IsValid)
         {
             var Req = new Request();
@@ -81,7 +91,7 @@ public class PatientReqController : Controller
             Req.Phonenumber = viewuser.Phonenumber;
             Req.Isurgentemailsent = true;
             Req.Createddate = DateTime.Now;
-            Req.Status = 1;
+            Req.Status = 3;
             
             db.Requests.Add(Req);
             await db.SaveChangesAsync();
@@ -140,7 +150,7 @@ public class PatientReqController : Controller
             var Req = new Request()
             {
                 Requesttypeid = 2,
-                Status = 1,
+                Status = 3,
                 Firstname = viewuser.Firstname,
                 Lastname = viewuser.Lastname,
                 Email = viewuser.Email,
@@ -223,8 +233,7 @@ public class PatientReqController : Controller
             var Req = new Request()
             {
                 Requesttypeid = 3,
-                Userid = 1,
-                Status = 2,
+                Status = 5,
                 Firstname = viewuser.FirstName,
                 Lastname = viewuser.LastName,
                 Email = viewuser.Email,
@@ -274,7 +283,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> BusinessReq(BusinessReq viewuser)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         { 
             // Business Data
             var Busi = new Business()

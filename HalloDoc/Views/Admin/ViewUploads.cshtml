@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "View Uploads Page";
+    Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+
+    @* JS FILE *@
+    <script src="~/js/Checkbox.js"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+}
+<main class=" mx-auto">
+    <div class="mx-5">
+        <div class="d-flex justify-content-between mb-5 w-100 ">
+            <h2 id="medical">Document</h2>
+            <div id="back-btn" class="py-2 px-2 ">
+                <a asp-controller="Dashboard" asp-action="Dashboard">
+                    <button class="btn fw-bold" id="back">
+                        <img width="15px" src="~/assets/back sign.png" alt="" />
+                        Back
+                    </button>
+                </a>
+            </div>
+        </div>
+        <div id="main-section2" class="mt-4 px-5 py-3">
+            <div class="my-3">
+                <h5>PATIENT NAME</h5>
+                <h3 class="my-3">Testing Test</h3>
+                <p class="mb-4">
+                    Check here for any files that you or the doctors of your subsequents requestors have
+                    attached for you
+                    to review.
+                </p>
+            </div>
+
+
+            <form method="post" id="myForm" asp-action="Upload" asp-controller="Dashboard" enctype="multipart/form-data">
+                <div class="input-group d-flex flex-row mb-5">
+                    <input type="hidden" name="Requestid" value="@ViewBag.id" />
+                    <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
+                    <span class="mx-auto fw-normal input-group-text text-info fw-bold px-4" for="inputGroupFile02">
+                        <a asp-action="Document" asp-controller="Dashboard">
+                            <button asp-for="Filename" type="submit" class="btn border-0">
+                                <img width="20em" src="~/assets/cloud-computing.png" alt="" />
+                                Upload
+                            </button>
+                        </a>
+                    </span>
+                </div>
+            </form>
+
+            <div class="d-flex justify-content-between mb-5 w-100 ">
+                <h3 id="medical">Document(s)</h3>
+                <div id="back-btn" class="py-2 px-2">
+                    <a href="@Url.Action("DownloadAllFiles" , "Dashboard" , new { requestid = @ViewBag.id})">
+                        <button class="btn fw-bold" id="downloadAll">
+                            Download All
+                        </button>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="table-responsive" id="table">
+                <table class="table table-md">
+                    <thead>
+                        <tr id="tr1" class="text-start">
+                            <th class="fs-5 fw-normal text-secondary">
+                                <input type="checkbox" id="select_all">
+                            </th>
+                            <th class="fs-5 fw-normal text-secondary"></th>
+                            <th class="fs-5 fw-normal text-secondary text-center">Uploader</th>
+                            <th class="fs-5 fw-normal text-secondary text-center">Upload Date</th>
+                            <th class="fs-5 fw-normal text-secondary ">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr class="text-start">
+                                <td class="align-middle">
+                                    <input class="checkbox" type="checkbox">
+                                <td>
+                                    <span class="align-middle text-start">x.Filename-x.Requestid</span>
+                                <td class="align-middle text-center">x.Status</td>
+                                <td class="align-middle text-center">x.Createddate</td>
+                                <td class="">
+                                    <a href="@Url.Action( "DownloadAllFiles" , "Dashboard" )">
+                                        <button class="btn btnn fw-bold">
+                                            <i class="bi bi-cloud-download"></i>
+                                        </button>
+                                    </a>
+                                    &nbsp;
+                                    &nbsp;
+                                    <button class="btn btnn fw-bold">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>

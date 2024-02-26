@@ -29,7 +29,7 @@ main{
 footer {
     height: 36px;
     background-color: #111111;
-    position: relative;
+    position: fixed;
     width: 99vw;
     bottom: 0;
     right: 0;

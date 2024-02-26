@@ -47,7 +47,7 @@ section {
 
 footer {
     height: 5vh;
-
+    position: fixed;
 }
 
 #terms {

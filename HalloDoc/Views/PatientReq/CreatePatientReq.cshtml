@@ -13,9 +13,6 @@
     @section InternationalNum {
         <script src="~/js/numValidation.js" asp-append-version="true"></script>
     }
-    @section ConfirmPswd{
-        <script src="~/js/ConfirmPswd.js" asp-append-version="true"></script>
-    }
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/3/bootstrap.min.css" />
@@ -68,9 +65,9 @@
             <h3 class="mb-4">Patient Contact Information</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Email" type="email" required="" class="form-control" id="floatingEmail"
+                    <input asp-for="Email" type="email" required="" class="form-control" id="checkEmail"
                         placeholder="email" />
-                    <label for="floatingEmail">Email</label>
+                    <label for="Email">Email</label>
                 </div>
                 <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 "
@@ -79,18 +76,19 @@
             </div>
         </div>
 
-        <div id="hiddendiv" class="my-5" style="display:none">
-            <div class="row">
+        <div id="hiddendiv" class="my-4" style="display: none">
+            <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="PassWord" class="form-control" required="" id="floatingTextarea2"/>
-                    <label for="floatingTextarea2">Password</label>
+                    <input asp-for="PassWord" class="form-control" required="" id="password" />
+                    <label for="password">Password</label>
                 </div>
 
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="PassWord" class="form-control" id="floatingTextarea2"/>
-                    <label for="floatingTextarea2">Confirm Password</label>
+                    <input asp-for="PassWord" class="form-control" onkeyup="ppd()" required="" id="confirm" />
+                    <label for="confirm">Confirm Password</label>
                     <span asp-validation-for="PassWord"></span>
                 </div>
+                <p id="error"></p>
             </div>
         </div>
 
@@ -115,7 +113,7 @@
                     <label for="floatingInput7">State</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Zipcode" type="number" pattern="[0-9]{3}-[0-9]{3}" required="" class="form-control"
+                    <input asp-for="Zipcode" type="number" required="" class="form-control"
                         id="floatingInput8" placeholder="Zip Code" />
                     <label for="floatingInput8">Zip Code</label>
                 </div>
@@ -129,17 +127,17 @@
         <div class="my-5">
             <h3 class="mb-4">Patient Contact Information</h3>
             
-                <div class="input-group d-flex flex-row mb-3">
-                <input asp-for="Filename" type="file" name="Filename" class="form-control"
-                        id="inputGroupFile02" />
-                    <button type="submit" class="btn  mx-auto fw-normal">
-                        <img width="18em" src="~/assets/cloud-computing.png" alt="" />
-                        Upload
-                    </button>
-                </div>
+            <div class="input-group d-flex flex-row mb-3">
+            <input asp-for="Filename" type="file" name="Filename" class="form-control"
+                    id="inputGroupFile02" />
+                <button type="submit" class="btn mx-auto fw-normal">
+                    <img width="18em" src="~/assets/cloud-computing.png" alt="" />
+                    Upload
+                </button>
+            </div>
         </div>
         <div class="d-flex justify-content-end">
-            <button  asp-for="Filename" type="submit" asp-for="File" class="btn btn-white btnn mx-1">
+            <button type="submit" class="btn btn-white btnn mx-1">
                 Submit
             </button>
             <button type="submit" class="btn btn-white btnn mx-1">
@@ -148,3 +146,44 @@
         </div>
     </form>
 </main>
+
+@section Script{
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            $('#checkEmail').on('focusout', function () {
+           
+                var email = $(this).val();
+                $.ajax({
+                    url: '/PatientReq/CheckEmail',
+                    type: 'POST',
+                    data: { email: email },
+                    success: function (data) {
+                        if (!data.token) {
+                            $('#hiddendiv').show();
+                        }
+                        else {
+                            $('#hiddendiv').hide();
+                        }
+                    }
+                });
+            });
+        });
+
+        function ppd() {
+            var password = $("#password").val();
+            var confirm_password = $("#confirm").val();
+            console.log($("#password").val());
+            if (password != confirm_password) {
+                $("#confirm").css('border-color', "red");
+                $("#error").show();
+            }
+            else {
+                $("#confirm").css('border-color', "green");
+                $("#error").hide();
+            }
+        }
+    </script>
+}
