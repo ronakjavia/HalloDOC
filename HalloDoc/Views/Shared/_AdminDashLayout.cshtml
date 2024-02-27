@@ -70,37 +70,37 @@
             <div class="navbar navbar-expand-md" id="navbar">
                 <div class="w-100 collapse navbar-collapse mx-5" id="navbarSupportedContent">
                     <a class="text-decoration-none" asp-action="AdminDashboard" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold navBtn" id="dashboard" type="button">
+                        <button class="btn fs-5 fw-bold navBtn" style="font-family: Roboto" id="dashboard" type="button">
                             Dashboard
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="ProviderLocation" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold navBtn" id="providerLoc" type="button">
+                        <button class="btn fs-5 fw-bold navBtn" style="font-family: Roboto" id="providerLoc" type="button">
                             Provider Location
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="MyProfile" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold navBtn" id="profile" type="button">
+                        <button class="btn fs-5 fw-bold navBtn" style="font-family: Roboto" id="profile" type="button">
                             Profile
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="Provider" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold navBtn" id="provider" type="button">
+                        <button class="btn fs-5 fw-bold navBtn" style="font-family: Roboto" id="provider" type="button">
                             Provider
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="Partners" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold navBtn" type="button">
+                        <button class="btn fs-5 fw-bold navBtn" style="font-family: Roboto" id="partners" type="button">
                             Partners
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="Access" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold navBtn" type="button">
+                        <button class="btn fs-5 fw-bold navBtn" style="font-family: Roboto" id="access" type="button">
                             Access
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="Records" asp-controller="Admin">
-                        <button class="btn fs-6 fw-bold navBtn" type="button">
+                        <button class="btn fs-5 fw-bold navBtn" style="font-family: Roboto" id="records" type="button">
                             Records
                         </button>
                     </a>
@@ -114,7 +114,7 @@
     <footer>
         <div class="float-end">
             <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none" id="terms">
-                <button type="button" class="btn  foot fw-bold text-secondary">
+                <button type="button" class="btn foot fw-bold text-secondary">
                     Terms of Conditions
                 </button>
             </a>
@@ -125,7 +125,9 @@
             </a>
         </div>
     </footer>
-    @RenderSection("InternationalNum", false)
+    
+    @RenderSectionAsync("InternationalNum", false)
+    @RenderSectionAsync("Scripts", false)
 </body>
 
 </html>

@@ -3,18 +3,17 @@
     Layout = "~/Views/Shared/_DashLayout.cshtml";
 
     @* BOOTSTRAP ICON LINK *@
-                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-                    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
-                    <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
 
     @* JS FILE *@
-                <script src="~/js/Checkbox.js"></script>
-
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="~/js/Checkbox.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 }
 
 <main class=" mx-auto">
@@ -23,7 +22,7 @@
             <h2 id="medical">Document</h2>
             <div id="back-btn" class="py-2 px-2 ">
                 <a asp-controller="Dashboard" asp-action="Dashboard">
-                    <button class="btn fw-bold" id="back">
+                    <button class="btn btnn fw-bold">
                         <img width="15px" src="~/assets/back sign.png" alt="" />
                         Back
                     </button>
@@ -58,7 +57,7 @@
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
-                    <button class="btn fw-bold" onclick="dow()">
+                    <button class="btn btnn fw-bold" onclick="dow()">
                         Download All
                     </button>
                 </div>
@@ -90,7 +89,7 @@
                                 <td class="align-middle text-center">@x.Createddate</td>
                                 <td class="">
                                     <a class="document-button" href="@x.Filename">
-                                        <button class="btn fw-bold" id="back">
+                                        <button class="btn btnn">
                                             <i class="bi bi-cloud-download"></i>
                                         </button>
                                     </a>
@@ -103,22 +102,3 @@
         </div>
     </div>
 </main>
-@section Scripts
-    {
-<script  type="text/javascript" >
-      function dow() {
-            $('tbody tr').each(function () {
-                if ($(this).find('.form-check-input').prop('checked')) {
-                    var downloadLink = $(this).find('.document-button').attr('href');
-
-                    var hiddenLink = document.createElement('a');
-                    hiddenLink.href = downloadLink;
-                    hiddenLink.target = '_blank';
-                    hiddenLink.download = '';
-                    document.body.appendChild(hiddenLink);
-                    hiddenLink.click();
-                    document.body.removeChild(hiddenLink);
-                }
-            }
-</script>
-}

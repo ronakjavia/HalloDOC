@@ -11,6 +11,8 @@ namespace DataAccessLayer.ViewModels.Admin
     public class NewReq
     {
         // RequestClient Data
+        public int? Requestid { get; set; }
+
         public string Notes { get; set; }
 
         public string Firstname { get; set; }

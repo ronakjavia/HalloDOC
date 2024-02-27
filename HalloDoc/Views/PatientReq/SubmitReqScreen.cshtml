@@ -1,5 +1,4 @@
 @{
-
     ViewData["Title"] = "Patient Request Site";
     Layout = "~/Views/Shared/_ReqLayout.cshtml";
 
@@ -8,7 +7,12 @@
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/1/submitReq.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
 }
+
+<partial name="_ToastMsg" />
+
 <section class="d-flex flex-column justify-content-center align-items-center">
     <div class="w-75 mx-auto">
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">

@@ -150,7 +150,7 @@ public class PatientReqController : Controller
             var Req = new Request()
             {
                 Requesttypeid = 2,
-                Status = 3,
+                Status = 2,
                 Firstname = viewuser.Firstname,
                 Lastname = viewuser.Lastname,
                 Email = viewuser.Email,
@@ -233,7 +233,7 @@ public class PatientReqController : Controller
             var Req = new Request()
             {
                 Requesttypeid = 3,
-                Status = 5,
+                Status = 3,
                 Firstname = viewuser.FirstName,
                 Lastname = viewuser.LastName,
                 Email = viewuser.Email,
@@ -301,7 +301,7 @@ public class PatientReqController : Controller
             var Req = new Request()
             {
                 Requesttypeid = 4,
-                Status = 4,
+                Status = 2,
                 Firstname = viewuser.FirstName,
                 Lastname = viewuser.LastName,
                 Email = viewuser.Email,

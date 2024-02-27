@@ -12,6 +12,7 @@ using DataAccessLayer.ViewModels.Patient;
 using Microsoft.Build.Experimental.ProjectCache;
 
 namespace HalloDoc.Controllers.Patient;
+
 [CheckAccess]
 public class DashboardController : Controller
 {
@@ -69,6 +70,10 @@ public class DashboardController : Controller
                         Lastname = r.Lastname,
                         Email = r.Email,
                         Phonenumber = r.Mobile,
+                        Street = r.Street,
+                        City = r.City,
+                        State = r.State,
+                        Zipcode = r.Zipcode,
                     })
                     .FirstOrDefaultAsync();
         return View(Me);
@@ -90,15 +95,15 @@ public class DashboardController : Controller
         Request.Createddate = DateTime.Now;
         Request.Status = 2;
 
-        db.Requests.Add(Request);
+        db.Update(Request);
         await db.SaveChangesAsync();
 
         Requestclient.Requestid = Request.Requestid;
-        Requestclient.Address = viewuser.Street;
+        Requestclient.Address = viewuser.Street + viewuser.City + viewuser.Zipcode + viewuser.State;
         Requestclient.Email = viewuser.Email;
         Requestclient.Firstname = viewuser.Firstname;
 
-        db.Requestclients.Add(Requestclient);
+        db.Update(Requestclient);
         await db.SaveChangesAsync();
 
         viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
@@ -109,7 +114,7 @@ public class DashboardController : Controller
             Filename = viewuser.UploadFile,
             Createddate = DateTime.Now,
         };
-        db.Requestwisefiles.Add(requestwisefile);
+        db.Update(requestwisefile);
         await db.SaveChangesAsync();
 
         return View("Dashboard", Dashboard);
@@ -146,7 +151,7 @@ public class DashboardController : Controller
         Request.Createddate = DateTime.Now;
         Request.Status = 2;
 
-        db.Requests.Add(Request);
+        db.Update(Request);
         await db.SaveChangesAsync();
 
         Requestclient.Requestid = Request.Requestid;
@@ -154,7 +159,7 @@ public class DashboardController : Controller
         Requestclient.Email = viewuser.Email;
         Requestclient.Firstname = viewuser.Firstname;
 
-        db.Requestclients.Add(Requestclient);
+        db.Update(Requestclient);
         await db.SaveChangesAsync();
 
         viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
@@ -165,7 +170,7 @@ public class DashboardController : Controller
             Filename = viewuser.UploadFile,
             Createddate = DateTime.Now,
         };
-        db.Requestwisefiles.Add(requestwisefile);
+        db.Update(requestwisefile);
         await db.SaveChangesAsync();
             
         return View("Dashboard", Dashboard);
@@ -219,7 +224,7 @@ public class DashboardController : Controller
         HttpContext.Session.Clear();    
         
         TempData["success"] = "Logout Successfully";
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("PatientLoginPage", "Login");
     }
 
     [HttpPost]

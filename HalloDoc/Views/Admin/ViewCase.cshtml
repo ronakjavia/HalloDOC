@@ -1,4 +1,4 @@
-﻿@model DataAccessLayer.ViewModels.Patient.PatientReq;
+﻿@model DataAccessLayer.ViewModels.Admin.ViewCase;
 @{
     ViewData["Title"] = "ViewCase Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -38,47 +38,52 @@
         </div>
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
-        <form method="post" asp-action="ViewNotes" asp-controller="Admin">
+        <form method="post" asp-action="ViewCase" asp-controller="Admin">
             <div>
                 <h4 class="mb-3 mt-2">Patient Information</h4>
                 <h6>Confirmation Number</h6>
-                <h4 class="text-info">MD0123456789</h4>
+                <h4 class="text-info mb-3">MD0123456789</h4>
                 <div class="form-floating mb-3">
-                    <textarea asp-for="Notes" class="form-control" placeholder="textarea"
-                        id="floatingTextarea"></textarea>
+                    <textarea asp-for="Notes" class="form-control" disabled placeholder="textarea" id="floatingTextarea"></textarea>
                     <label class="text-wrap" for="floatingTextarea">
                         Enter Brief Details of Symptons
                     </label>
                 </div>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Firstname" type="text" required="" class="form-control" id="floatingInput1"
+                        <input asp-for="Firstname" type="text" required="" class="form-control" disabled id="floatingInput1"
                             placeholder="FirstName" />
                         <label for="floatingInput1">First Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Lastname" type="text" required="" class="form-control" id="floatingInput2"
+                        <input asp-for="Lastname" type="text" required="" class="form-control" disabled id="floatingInput2"
                             placeholder="LastName" />
                         <label for="floatingInput2">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="date" required="" class="form-control" id="floatingInput2"
+                        <input asp-for="BirthDate" type="date" required="" class="form-control" disabled id="floatingInput2"
                             placeholder="DateOfBirth" />
                         <label for="floatingInput2">Date of Birth</label>
                     </div>
-                    <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 "
-                            id="floatingInput111">
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3  dis" id="floatingInput111">
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" required="" class="form-control" id="floatingEmail"
+                        <input asp-for="Email" type="email" required="" class="form-control dis" id="floatingEmail"
                             placeholder="email" />
                         <label for="floatingEmail">Email</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-4">
-                        <button type="submit" class="btn btn-info px-3">Edit</button>
+                        <button type="button" id="edit" class="btn btn-white btnn mx-1">
+                            Edit
+                        </button>
+                        <button type="submit" class="btn btn-white btnn mx-1 submitBtn">
+                            Update
+                        </button>
                         &nbsp;
-                        <button type="submit" class="btn btn-info px-3"><i class="bi bi-telephone-fill"></i></button>
+                        <button type="submit" class="btn btn-info px-3">
+                            <i class="bi bi-telephone-fill dis"></i>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -86,32 +91,56 @@
                 <h4 class="mt-4 mb-3">Location Information</h4>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="text" required="" class="form-control" id="floatingInput5" placeholder="Region" />
+                        <input asp-for="Region" type="text" required="" class="form-control" disabled id="floatingInput5"
+                            placeholder="Region" />
                         <label for="floatingInput5">Region</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="City" type="text" required="" class="form-control" id="floatingInput6"
+                        <input asp-for="Address" type="text" required="" class="form-control" disabled id="floatingInput6"
                             placeholder="City" />
                         <label for="floatingInput6">Business Name / Addreess</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="text" class="form-control" id="floatingInput9"
+                        <input asp-for="RoomSite" type="text" class="form-control" disabled id="floatingInput9"
                             placeholder="Room # / Suite (Optional)" />
                         <label for="floatingInput9">Room # / Suite (Optional)</label>
                     </div>
-                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-auto">
-                        <button class="btn btn-info px-3">Map</button>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-4">
+                        <button type="button" class="btn btnn px-3 " disabled onclick="getLocation()">
+                            <i class="bi bi-geo-alt"></i> Map
+                        </button>
+                        <p id="map"></p>
+                        <input asp-for="latitude" id="latitude" type="hidden" />
+                        <input asp-for="longitude" id="longitude" type="hidden" />
                     </div>
                 </div>
             </div>
+        </form>
             <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-info mx-1">
-                    View Notes
-                </button>
+                <a asp-controller="Admin" asp-action="ViewNotes">
+                    <button type="button" class="btn btn-info mx-1">
+                        View Notes
+                    </button>
+                </a>
                 <button type="submit" class="btn btn-danger mx-1">
                     Cancel
                 </button>
             </div>
-        </form>
     </main>
 </div>
+
+@section Scripts
+{
+    <script>
+        $(".dis").prop("disabled", true);
+        $(".submitBtn").prop("hidden", true);
+
+        const editBtn = document.getElementById("edit");
+
+        editBtn.addEventListener('click', function (e) {
+            $(".dis").prop('disabled', false);
+            editBtn.style.display = "none";
+            $(".submitBtn").prop("hidden", false);
+        })
+    </script>
+};

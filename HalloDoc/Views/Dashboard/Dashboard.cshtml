@@ -21,6 +21,8 @@
     <link rel="stylesheet" href="~/css/4/Dashboard.css" asp-append-version="true" />
 }
 
+<partial name="_ToastMsg" />
+
 <div class="modal" id="staticBackdrop" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -96,7 +98,7 @@
                                         <td class="px-5 align-middle">@x.Createddate</td>
                                         <td class="align-middle">@x.Status</td>
                                         <td>
-                                            <a href="@Url.Action("Document", "Dashboard" , new { id = x.Requestid })">
+                                            <a href="@Url.Action("Document" , "Dashboard" , new { id = x.Requestid })">
                                                 <button class="btn btn-white btnn fw-bold">
                                                     [@x.FileCount] Document(s)
                                                 </button>

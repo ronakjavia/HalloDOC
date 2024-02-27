@@ -31,11 +31,12 @@ public class AdminController : Controller
                        where Req.Status == 1
                        select new NewReq()
                        {
+                           Requestid = Req.Requestid,
                            Firstname = ReqClient.Firstname + ReqClient.Lastname,
                            Requestor = Req.Firstname + Req.Lastname,
                            RequesterDate = Req.Createddate,
                            Phonenumber = ReqClient.Phonenumber,
-                           Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                           Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                            Notes = ReqClient.Notes,
                            MobileRequestor = Req.Phonenumber,
                            RequestTypeId=Req.Requesttypeid,
@@ -50,7 +51,7 @@ public class AdminController : Controller
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                                Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId=Req.Requesttypeid,
@@ -65,7 +66,7 @@ public class AdminController : Controller
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                                Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId=Req.Requesttypeid,
@@ -80,7 +81,7 @@ public class AdminController : Controller
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                                Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId=Req.Requesttypeid,
@@ -95,11 +96,12 @@ public class AdminController : Controller
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                                Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId=Req.Requesttypeid,
                            };
+
         var UnPaidquery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                            where Req.Status == 6
@@ -109,7 +111,7 @@ public class AdminController : Controller
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + ReqClient.City + ReqClient.Street + ReqClient.Zipcode,
+                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                                Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId=Req.Requesttypeid,
@@ -127,40 +129,77 @@ public class AdminController : Controller
 
         return View(combineReqs);
     }
-    public IActionResult MyProfile()
+    public async Task<IActionResult> MyProfile()
     {
         return View();
     }
-    public IActionResult Provider()
+    public async Task<IActionResult> Provider()
     {
         return View();
     }
-    public IActionResult ProviderLocation()
+    public async Task<IActionResult> ProviderLocation()
     {
         return View();
     }
-    public IActionResult Partners()
+    public async Task<IActionResult> Partners()
     {
         return View();
     }
-    public IActionResult Access()
+    public async Task<IActionResult> Access()
     {
         return View();
     }
-    public IActionResult Records()
+    public async Task<IActionResult> Records()
     {
         return View();
     }
-    public IActionResult ViewCase()
+
+    [HttpGet]
+    public async Task<IActionResult> ViewCase(int id)
     {
+        var viewCase = await db.Requestclients
+                    .Where(r => r.Requestid == id)
+                    .Select(r => new ViewCase
+                    {
+                        Notes = r.Notes,
+                        Firstname = r.Firstname,
+                        Lastname = r.Lastname,
+                        Email = r.Email,
+                        Phonenumber = r.Phonenumber,
+                        Address = r.Street + r.City + " - " + r.Zipcode + ", ",
+                        Region = r.State,
+                    })
+                    .FirstOrDefaultAsync();
+
+        return View(viewCase);
+    }
+    
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ViewCase(int id, ViewCase viewuser)
+    {
+        var ReqClient = new Requestclient()
+        {
+            Phonenumber = viewuser.Phonenumber,
+            Email = viewuser.Email,
+        };
+
+        db.Update(ReqClient);
+        await db.SaveChangesAsync();
+
         return View();
     }
-    public IActionResult ViewNotes()
+    public async Task<IActionResult> ViewNotes()
     {
         return View();
     }
 
     public async Task<IActionResult> ViewUploads()
+    {
+        return View();
+    }
+
+    public async Task<IActionResult> Orders()
     {
         return View();
     }

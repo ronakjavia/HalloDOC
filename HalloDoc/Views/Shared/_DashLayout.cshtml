@@ -52,7 +52,7 @@
                     </div>
                     <div class=" d-flex flex-row">
                         <div id="tag" class="my-auto">
-                            <a class="nav-link active" aria-current="page" href="#">Welcome <strong>@userName</strong>
+                            <a class="nav-link active" aria-current="page" href="#">Welcome <strong class="text-uppercase">@userName</strong>
                             </a>
                         </div>
                         &nbsp;
@@ -92,7 +92,6 @@
         </div>
     </header>
 
-    <partial name="_ToastMsg" />
     @RenderBody()
 
     <footer>
@@ -109,30 +108,13 @@
             </a>
         </div>
     </footer>
-    <script>
-        function dow() {
 
-            $('tbody tr').each(function () {
-                if ($(this).find('.form-check-input').prop('checked')) {
-                    var downloadLink = $(this).find('.document-button').attr('href');
-
-                    var hiddenLink = document.createElement('a');
-                    hiddenLink.href = downloadLink;
-                    hiddenLink.target = '_blank';
-                    hiddenLink.download = '';
-                    document.body.appendChild(hiddenLink);
-                    hiddenLink.click();
-                    document.body.removeChild(hiddenLink);
-                }
-            });
-        }
-    </script>
-    @RenderSectionAsync("PopUp", false)
     @RenderSectionAsync("InternationalNum", false)
+    @RenderSectionAsync("PopUp", false)
     @RenderSectionAsync("Checkbox", false)
     @RenderSectionAsync("Script", false)
-    @RenderSectionAsync("Scripts", false)
     @RenderSectionAsync("Map", false)
+
 </body>
 
 </html>

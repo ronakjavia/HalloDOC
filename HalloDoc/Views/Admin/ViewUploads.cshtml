@@ -21,7 +21,7 @@
         <div class="d-flex justify-content-between mb-5 w-100 ">
             <h2 id="medical">Document</h2>
             <div id="back-btn" class="py-2 px-2 ">
-                <a asp-controller="Dashboard" asp-action="Dashboard">
+                <a asp-controller="Admin" asp-action="AdminDashboard">
                     <button class="btn fw-bold" id="back">
                         <img width="15px" src="~/assets/back sign.png" alt="" />
                         Back
@@ -41,7 +41,8 @@
             </div>
 
 
-            <form method="post" id="myForm" asp-action="Upload" asp-controller="Dashboard" enctype="multipart/form-data">
+            <form method="post" id="myForm" asp-action="Upload" asp-controller="Dashboard"
+                enctype="multipart/form-data">
                 <div class="input-group d-flex flex-row mb-5">
                     <input type="hidden" name="Requestid" value="@ViewBag.id" />
                     <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
@@ -64,6 +65,12 @@
                             Download All
                         </button>
                     </a>
+                    <button class="btn fw-bold">
+                        Delete All
+                    </button>
+                    <button class="btn fw-bold">
+                        Send Mail
+                    </button>
                 </div>
 
             </div>
@@ -75,33 +82,32 @@
                             <th class="fs-5 fw-normal text-secondary">
                                 <input type="checkbox" id="select_all">
                             </th>
-                            <th class="fs-5 fw-normal text-secondary"></th>
-                            <th class="fs-5 fw-normal text-secondary text-center">Uploader</th>
+                            <th class="fs-5 fw-normal text-secondary">Documents</th>
                             <th class="fs-5 fw-normal text-secondary text-center">Upload Date</th>
                             <th class="fs-5 fw-normal text-secondary ">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                            <tr class="text-start">
-                                <td class="align-middle">
-                                    <input class="checkbox" type="checkbox">
-                                <td>
-                                    <span class="align-middle text-start">x.Filename-x.Requestid</span>
-                                <td class="align-middle text-center">x.Status</td>
-                                <td class="align-middle text-center">x.Createddate</td>
-                                <td class="">
-                                    <a href="@Url.Action( "DownloadAllFiles" , "Dashboard" )">
-                                        <button class="btn btnn fw-bold">
-                                            <i class="bi bi-cloud-download"></i>
-                                        </button>
-                                    </a>
-                                    &nbsp;
-                                    &nbsp;
+                        <tr class="text-start">
+                            <td class="align-middle">
+                                <input class="checkbox" type="checkbox">
+                            <td>
+                                <span class="align-middle text-start">x.Filename-x.Requestid</span>
+                            <td class="align-middle text-center">x.Status</td>
+                            <td class="align-middle text-center">x.Createddate</td>
+                            <td class="">
+                                <a href="@Url.Action( "DownloadAllFiles" , "Dashboard" )">
                                     <button class="btn btnn fw-bold">
-                                        <i class="bi bi-trash"></i>
+                                        <i class="bi bi-cloud-download"></i>
                                     </button>
-                                </td>
-                            </tr>
+                                </a>
+                                &nbsp;
+                                &nbsp;
+                                <button class="btn btnn fw-bold">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

@@ -12,7 +12,7 @@ body {
 
 header {
     box-shadow: rgba(0, 0, 0, 0.3) 0px 10px 15px 5px;
-    height: 132px;
+    height: 131px;
 }
 
 #head {
@@ -91,7 +91,7 @@ h2>* {
     border-radius: 0%;
 }
 #tab2{
-    color: #000000;
+    color: #565656;
     border: none;
     border-bottom: none;
     border-radius: 0%;

@@ -11,7 +11,6 @@ namespace HalloDoc.Controllers
             var rd = filterContext.RouteData;
             string currentAction = rd.Values["action"].ToString();
             string currentController = rd.Values["controller"].ToString();
-            //string currentArea = rd.DataTokens["area"].ToString();
 
             if (filterContext.HttpContext.Session.GetString("UserID") == null)
             {

@@ -51,7 +51,7 @@ textarea::placeholder {
 }
 .num > * {
   width: 100%;
-  z-index: 50;
+  z-index: 5;
 }
 .btnn {
   border: 0.15em solid #00bafa;
@@ -68,7 +68,8 @@ footer {
   background-color: #111111;
   position: fixed;
   bottom: 0;
-  right: 0;
+  width: 99vw;
+  z-index: 10;
 }
 
 .foot {

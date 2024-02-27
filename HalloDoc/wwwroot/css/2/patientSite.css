@@ -46,8 +46,11 @@ section {
 }
 
 footer {
-    height: 5vh;
+    height: 33px;
+    background-color: #111111;
     position: fixed;
+    bottom: 0;
+    width: 100%;
 }
 
 #terms {
@@ -55,7 +58,7 @@ footer {
 }
 
 .foot {
-    font-size: 1vw;
+    font-size: 13px;
 }
 
 #terms-policy {
