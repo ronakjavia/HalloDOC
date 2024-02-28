@@ -258,7 +258,6 @@ public class AdminController : Controller
 
             return RedirectToAction("AdminDashboard", "Admin");
         }
-
     }
 
     [HttpGet]
