@@ -78,11 +78,10 @@ h2>* {
     background-color: #00bafa;
 }
 
-.me:focus, #create:focus, #cancel:focus{
+.me:focus, #continue:focus, #cancel:focus{
     color: #ffffff;
     background-color: #00bafa;
 }
-
 
 #tab1, #tab2:hover{
     color: #00bafa;
@@ -96,7 +95,6 @@ h2>* {
     border-bottom: none;
     border-radius: 0%;
 }
-
 
 footer {
     height: 36px;

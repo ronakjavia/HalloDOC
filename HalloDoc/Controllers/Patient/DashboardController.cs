@@ -26,7 +26,7 @@ public class DashboardController : Controller
         this.db = db;
     }
 
-
+    [HttpGet]
     public async Task<IActionResult> Dashboard()
     {
         List<Dashboard> result = await db.Requests
@@ -43,6 +43,7 @@ public class DashboardController : Controller
         return View(result);
     }
 
+    [HttpGet]
     public async Task<IActionResult> Document(int id)
     {
         List<Dashboard> result = await db.Requestwisefiles
@@ -60,6 +61,7 @@ public class DashboardController : Controller
         return View(result);
     }
 
+    [HttpGet]
     public async Task<IActionResult> Me()
     {
         var Me = await db.Users
@@ -95,7 +97,7 @@ public class DashboardController : Controller
         Request.Createddate = DateTime.Now;
         Request.Status = 2;
 
-        db.Update(Request);
+        db.Requests.Add(Request);
         await db.SaveChangesAsync();
 
         Requestclient.Requestid = Request.Requestid;
@@ -103,7 +105,7 @@ public class DashboardController : Controller
         Requestclient.Email = viewuser.Email;
         Requestclient.Firstname = viewuser.Firstname;
 
-        db.Update(Requestclient);
+        db.Requestclients.Add(Requestclient);
         await db.SaveChangesAsync();
 
         viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
@@ -114,12 +116,13 @@ public class DashboardController : Controller
             Filename = viewuser.UploadFile,
             Createddate = DateTime.Now,
         };
-        db.Update(requestwisefile);
+        db.Requestwisefiles.Add(requestwisefile);
         await db.SaveChangesAsync();
 
         return View("Dashboard", Dashboard);
     }
 
+    [HttpGet]
     public async Task<IActionResult> SomeOneElse()
     {
         var SomeOneElse = await db.Users
@@ -151,7 +154,7 @@ public class DashboardController : Controller
         Request.Createddate = DateTime.Now;
         Request.Status = 2;
 
-        db.Update(Request);
+        db.Requests.Add(Request);
         await db.SaveChangesAsync();
 
         Requestclient.Requestid = Request.Requestid;
@@ -159,7 +162,7 @@ public class DashboardController : Controller
         Requestclient.Email = viewuser.Email;
         Requestclient.Firstname = viewuser.Firstname;
 
-        db.Update(Requestclient);
+        db.Requestclients.Add(Requestclient);
         await db.SaveChangesAsync();
 
         viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
@@ -170,12 +173,13 @@ public class DashboardController : Controller
             Filename = viewuser.UploadFile,
             Createddate = DateTime.Now,
         };
-        db.Update(requestwisefile);
+        db.Requestwisefiles.Add(requestwisefile);
         await db.SaveChangesAsync();
             
         return View("Dashboard", Dashboard);
     }
 
+    [HttpGet]
     public async Task<IActionResult> Profile()
     {
         var Profile = await db.Users

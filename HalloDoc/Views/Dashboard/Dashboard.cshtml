@@ -9,7 +9,8 @@
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+        asp-append-version="true" />
 
 
     @section PopUp {
@@ -34,20 +35,21 @@
                 <div class="row d-flex justify-content-center">
                     <div class="col-12 mt-3">
                         <p>
-                             Here, I want to create new request for ...
+                            Here, I want to create new request for ...
                         </p>
-                        <div class="text-center mt-4">
+                        <div class="text-center mt-4 d-flex justify-content-evenly w-50 mx-auto">
 
-                            <input type="radio" class="btn-check btn-white" name="options-outlined" id="me"
-                                autocomplete="off">
-                            <label class="btn btn-info me mx-2" for="me">Me</label>
+                            <input type="radio" class="btn-check" name="options-outlined" id="me" autocomplete="off">
+                            <label class="btn mx-2 btn-info" for="me">Me</label>
+
 
                             &nbsp;
 
-                            <input type="radio" class="btn-check btn-white" name="options-outlined" id="some"
+                            <input type="radio" class="btn-check btn btn-info" name="options-outlined" id="some"
                                 autocomplete="off">
-                            <label class="btn btn-info me mx-2" for="some">Some One
-                                Else</label>
+                            <label class="btn btn-info mx-2" for="some">
+                                Some One Else
+                            </label>
                         </div>
                     </div>
                 </div>
@@ -74,7 +76,7 @@
                 <h2 id="medical">Medical History</h2>
                 <button id="create" class="btn btn-white btnn fw-bold" data-bs-toggle="modal"
                     data-bs-target="#staticBackdrop">
-                    Create New Request 
+                    Create New Request
                 </button>
                 <button id="i" data-bs-toggle="modal" data-bs-target="#staticBackdrop" class="btn btn-white">
                     <i class="bi bi-plus-square"></i>
@@ -115,8 +117,7 @@
                             <div class="text-start">
                                 <p class="d-inline-flex gap-1 mt-4">
                                     <button class="btn btn-primary" type="button" data-bs-toggle="collapse"
-                                        data-bs-target="#@x.Requestid" aria-expanded="false"
-                                        aria-controls="@x.Requestid">
+                                        data-bs-target="#@x.Requestid" aria-expanded="false" aria-controls="@x.Requestid">
                                         @x.Createddate
                                     </button>
                                 </p>

@@ -18,7 +18,7 @@ public class AdminController : Controller
 
     public async Task<IActionResult> AdminDashboard()
     {
-        ViewBag.New = await db.Requests.Where(x => x.Status == 1).CountAsync();
+        ViewBag.New = await db.Requests.Where(x => x.Status == 1).CountAsync(); 
         ViewBag.Pending = await db.Requests.Where(x => x.Status == 2).CountAsync();
         ViewBag.Active = await db.Requests.Where(x => x.Status == 3).CountAsync();
         ViewBag.Conclude = await db.Requests.Where(x => x.Status == 4).CountAsync();
@@ -47,6 +47,7 @@ public class AdminController : Controller
                            where Req.Status == 2
                            select new PendingReq()
                            {
+                               Requestid = Req.Requestid,
                                Firstname = ReqClient.Firstname + ReqClient.Lastname,
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
@@ -62,6 +63,7 @@ public class AdminController : Controller
                            where Req.Status == 3
                            select new ActiveReq()
                            {
+                               Requestid = Req.Requestid,
                                Firstname = ReqClient.Firstname + ReqClient.Lastname,
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
@@ -77,6 +79,7 @@ public class AdminController : Controller
                            where Req.Status == 4
                            select new ConcludeReq()
                            {
+                               Requestid = Req.Requestid,
                                Firstname = ReqClient.Firstname + ReqClient.Lastname,
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
@@ -92,6 +95,7 @@ public class AdminController : Controller
                            where Req.Status == 5
                            select new ToCloseReq()
                            {
+                               Requestid = Req.Requestid,
                                Firstname = ReqClient.Firstname + ReqClient.Lastname,
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
@@ -107,6 +111,7 @@ public class AdminController : Controller
                            where Req.Status == 6
                            select new UnPaidReq()
                            {
+                               Requestid = Req.Requestid,
                                Firstname = ReqClient.Firstname + ReqClient.Lastname,
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
@@ -155,9 +160,9 @@ public class AdminController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> ViewCase(int id)
+    public IActionResult ViewCase(int id)
     {
-        var viewCase = await db.Requestclients
+        var viewCase = db.Requestclients
                     .Where(r => r.Requestid == id)
                     .Select(r => new ViewCase
                     {
@@ -169,23 +174,26 @@ public class AdminController : Controller
                         Address = r.Street + r.City + " - " + r.Zipcode + ", ",
                         Region = r.State,
                     })
-                    .FirstOrDefaultAsync();
+                    .FirstOrDefault();
 
         return View(viewCase);
     }
     
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> ViewCase(int id, ViewCase viewuser)
+    public IActionResult ViewCase(int id, ViewCase viewuser)
     {
-        var ReqClient = new Requestclient()
-        {
-            Phonenumber = viewuser.Phonenumber,
-            Email = viewuser.Email,
-        };
+        var reqclient = db.Requestclients.Where(x => x.Requestid == id).SingleOrDefault();
 
-        db.Update(ReqClient);
-        await db.SaveChangesAsync();
+        if (reqclient != null)
+        {
+
+            reqclient.Phonenumber = viewuser.Phonenumber;
+            reqclient.Email = viewuser.Email;
+
+            db.Requestclients.Update(reqclient);
+            db.SaveChanges();
+        }
 
         return View();
     }

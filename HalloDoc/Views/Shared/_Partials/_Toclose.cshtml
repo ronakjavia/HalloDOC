@@ -124,7 +124,7 @@
                             </button>
                             <ul class="dropdown-menu">
                                 <li>
-                                    <a class="text-decoration-none" asp-action="ViewCase" asp-controller="Admin">
+                                    <a class="text-decoration-none" href="@Url.Action("ViewCase" , "Admin" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-search pe-2"></i>
                                             View Case

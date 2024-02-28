@@ -9,6 +9,8 @@ namespace DataAccessLayer.ViewModels.Admin
     public class ToCloseReq
     {
         // RequestClient Data
+        public int? Requestid { get; set; }
+
         public string Notes { get; set; }
 
         public string Firstname { get; set; }

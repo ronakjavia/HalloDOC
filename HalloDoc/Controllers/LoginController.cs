@@ -29,13 +29,14 @@ public class LoginController : Controller
     {
         var _uname = await db.Aspnetusers.Where(x => x.Username == user.Username && x.Passwordhash == user.Passwordhash).FirstOrDefaultAsync();
 
+
         if (_uname != null)
         {
-            TempData["success"] = "Login Successfully";
-
             HttpContext.Session.SetString("UserName", _uname.Username.ToString());
             var U = await db.Users.FirstOrDefaultAsync(m => m.Aspnetuserid == _uname.Id.ToString());
             HttpContext.Session.SetString("UserID", U.Userid.ToString());
+            
+            TempData["success"] = "Login Successfully";
             return RedirectToAction("Dashboard", "Dashboard");
         }
 

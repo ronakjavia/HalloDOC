@@ -3469,9 +3469,12 @@ textarea.form-control.is-invalid {
 }
 
 .btn-check+.btn:hover {
-    color: var(--bs-btn-color);
-    background-color: var(--bs-btn-bg);
-    border-color: var(--bs-btn-border-color)
+    /* color: var(--bs-btn-color); */
+    color: #ffffff;
+    /* background-color: var(--bs-btn-bg); */
+    background-color: #00bafa;
+    /* border-color: var(--bs-btn-border-color) */
+    border: 2px solid #00bafa;
 }
 
 .btn:focus-visible {
@@ -3493,7 +3496,8 @@ textarea.form-control.is-invalid {
 .btn.show,
 .btn:first-child:active,
 :not(.btn-check)+.btn:active {
-    color: var(--bs-btn-active-color);
+    /* color: var(--bs-btn-active-color); */
+    color: #ffffff;
     background-color: var(--bs-btn-active-bg);
     border-color: var(--bs-btn-active-border-color)
 }
