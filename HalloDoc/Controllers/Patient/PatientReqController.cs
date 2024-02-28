@@ -28,7 +28,7 @@ public class PatientReqController : Controller
 
     public async Task<IActionResult> CheckEmailAsync(string? email)
     {
-        var emailfind= db.Aspnetusers.Where(x => x.Email == email).SingleOrDefault();
+        var emailfind = await db.Aspnetusers.Where(x => x.Email == email).SingleOrDefaultAsync();
         bool token = emailfind != null;
         
         return Json(token);
@@ -123,7 +123,7 @@ public class PatientReqController : Controller
             };
 
             db.Requestwisefiles.Add(data2);
-            db.SaveChanges();
+            await db.SaveChangesAsync();
 
             TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
@@ -191,7 +191,7 @@ public class PatientReqController : Controller
             };
 
             db.Requestwisefiles.Add(data3);
-            db.SaveChanges();
+            await db.SaveChangesAsync();
 
             TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
@@ -256,7 +256,7 @@ public class PatientReqController : Controller
             };
 
             db.Requestclients.Add(ReqClient);
-            db.SaveChanges();
+            await db.SaveChangesAsync();
 
             var ReqConcierge = new Requestconcierge()
             {
