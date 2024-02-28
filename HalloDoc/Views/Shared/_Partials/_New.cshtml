@@ -44,7 +44,7 @@
 
                 <tr>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Firstname</td>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">01/01/2001</td>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Requestid</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Requestor</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.RequesterDate</td>
                     <td class="text-white ps-3 align-middle" id="phone" style="background-color: @background; ">
@@ -144,7 +144,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="text-decoration-none" asp-action="ViewNotes" asp-controller="Admin">
+                                    <a class="text-decoration-none" href="@Url.Action("ViewNotes" , "Admin" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-journal-text pe-2"></i>
                                             View Notes

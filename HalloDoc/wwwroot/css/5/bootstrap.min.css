@@ -8,6 +8,7 @@
   --bs-blue: #0d6efd;
   --bs-indigo: #6610f2;
   --bs-purple: #6f42c1;
+
   --bs-pink: #d63384;
   --bs-red: #dc3545;
   --bs-orange: #fd7e14;
@@ -2031,11 +2032,12 @@ progress {
   cursor: pointer;
 }
 .form-control:focus {
-  color: var(--bs-body-color);
-  background-color: var(--bs-body-bg);
-  border-color: #00bafa;
-  outline: 0;
-  /* box-shadow: 0 0 0 0.1rem #00bafa; */
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    /* border-color: #86b7fe; */
+    
+    outline: 0;
+    /* box-shadow: 0 0 0 0.1rem #00bafa; */
 }
 .form-control::-webkit-date-and-time-value {
   min-width: 85px;

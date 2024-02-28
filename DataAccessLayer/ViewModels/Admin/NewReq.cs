@@ -13,6 +13,8 @@ namespace DataAccessLayer.ViewModels.Admin
         // RequestClient Data
         public int? Requestid { get; set; }
 
+        public int? Requestclientid { get; set; }
+
         public string Notes { get; set; }
 
         public string Firstname { get; set; }
@@ -24,7 +26,10 @@ namespace DataAccessLayer.ViewModels.Admin
 
         // Request Table
         public string? Requestor { get; set; }
+
         public DateTime? RequesterDate { get; set; }
+        
+        public int Status { get; set; }
 
         public string? MobileRequestor { get; set; }
 

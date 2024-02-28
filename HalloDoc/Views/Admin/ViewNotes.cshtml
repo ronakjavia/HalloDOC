@@ -1,4 +1,4 @@
-@model DataAccessLayer.ViewModels.Patient.PatientReq;
+@model DataAccessLayer.ViewModels.Admin.ViewNotes;
 @{
     ViewData["Title"] = "ViewNotes Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -28,12 +28,14 @@
         </div>
     </div>
     <main class="my-4 mx-auto w-75">
-        <form method="post" asp-action="ViewCase" asp-controller="Admin">
+        <form method="post" asp-action="ViewNotes" asp-controller="Admin">
+
             <div class="row g-4 px-2 ">
                 <div class="col-lg-6 col-md-12 col-sm-12 col-12 barr d-flex align-items-center">
-                    <div><svg width="50px" height="50px" viewBox="0 0 30 30" version="1.1"
+                    <div>
+                        <svg width="50px" height="50px" viewBox="0 0 30 30" version="1.1"
                             xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                            fill="#000000">
+                            fill="currentcolor">
                             <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                             <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
                             <g id="SVGRepo_iconCarrier">
@@ -46,12 +48,13 @@
                                                 id="MingCute" fill-rule="nonzero"> </path>
                                             <path
                                                 d="M8.20724,11.7572 C8.59776,12.1478 8.59776,12.7809 8.20724,13.1715 L6.37881,14.9999 L16.0001,14.9999 C16.5524,14.9999 17.0001,15.4476 17.0001,15.9999 C17.0001,16.5522 16.5524,16.9999 16.0001,16.9999 L6.37881,16.9999 L8.20724,18.8283 C8.59776,19.2188 8.59776,19.852 8.20724,20.2425 C7.81672,20.6331 7.18355,20.6331 6.79303,20.2425 L3.25749,16.707 C2.86697,16.3165 2.86697,15.6833 3.25749,15.2928 L6.79303,11.7572 C7.18355,11.3667 7.81672,11.3667 8.20724,11.7572 Z M15.7929,3.75725 C16.1534538,3.39676077 16.7206349,3.36903083 17.1128989,3.67406018 L17.2071,3.75725 L20.7427,7.29278 C21.1031615,7.65326923 21.1308893,8.22049645 20.8258834,8.61279152 L20.7427,8.707 L17.2071,12.2425 C16.8166,12.6331 16.1835,12.6331 15.7929,12.2425 C15.4324385,11.8820385 15.4047107,11.3147793 15.7097166,10.9225027 L15.7929,10.8283 L17.6214,8.99989 L8,8.99989 C7.44772,8.99989 7,8.55217 7,7.99989 C7,7.48704929 7.38604429,7.06438214 7.88337975,7.00661766 L8,6.99989 L17.6214,6.99989 L15.7929,5.17146 C15.4024,4.78094 15.4024,4.14777 15.7929,3.75725 Z"
-                                                id="形状" fill="#000000"> </path>
+                                                id="形状" fill="currentcolor"> </path>
                                         </g>
                                     </g>
                                 </g>
                             </g>
-                        </svg></div>
+                        </svg>
+                    </div>
                     <div>
                         <h5 class="fw-bold">Transfer Notes</h5>
                         <p>Admin transferred to Dr. Agola on 11/11/2022 at 6:6:06 AM : Test Design</p>
@@ -61,13 +64,13 @@
                     <div>
                         <svg version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg"
                             xmlns:xlink="http://www.w3.org/1999/xlink" width="50px" height="50px" viewBox="0 0 800 600"
-                            xml:space="preserve" fill="#000000">
+                            xml:space="preserve" fill="currentcolor">
                             <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                             <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
                             <g id="SVGRepo_iconCarrier">
                                 <style type="text/css">
                                     .st0 {
-                                        fill: #000000;
+                                        fill: currentcolor;
                                     }
                                 </style>
                                 <g>
@@ -90,19 +93,31 @@
                     <div>
                         <h5 class="fw-bold">Physician Notes</h5>
                         <p>Test add, Conclude</p>
+
+                        @if (Model != null && Model.Physiciannotes != null)
+                        {
+                            <p asp-for="Physiciannotes">
+                                @Model.Physiciannotes
+                                
+                            </p>
+                        }
+                        else
+                        {
+                            <p>No Physician Notes</p>
+                        }
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-12 col-sm-12 col-12 barr d-flex align-items-center">
                     <div>
                         <svg height="50px" width="50px" version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg"
                             xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-50 0 900 700" xml:space="preserve"
-                            fill="#000000">
+                            fill="currentcolor">
                             <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                             <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
                             <g id="SVGRepo_iconCarrier">
                                 <style type="text/css">
                                     .st0 {
-                                        fill: #000000;
+                                        fill: currentcolor;
                                     }
                                 </style>
                                 <g>
@@ -118,20 +133,37 @@
                     </div>
                     <div>
                         <h5 class="fw-bold">Admin Notes</h5>
-                        -
+                        @if (Model != null)
+                        {
+                            @if (Model.Adminnotes != null)
+                            {
+                                <p asp-for="Adminnotes">
+                                    @Model.Adminnotes
+                                </p>
+                            }
+                            else
+                            {
+                                <p>No Admin Notes</p>
+                            }
+                        }
+                        else
+                        {
+                            <p>No Admin Notes</p>
+                        }
                     </div>
                 </div>
             </div>
-
             <div class="float-end barr w-100 mt-4">
                 <div class="form-floating my-3">
-                    <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                    <textarea asp-for="@Model.Adminnotes" class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
                         style="height: 100px"></textarea>
                     <label for="floatingTextarea2">Admin Notes</label>
                 </div>
+                <a asp-action="AdminDashboard" asp-controller="Admin">
                 <button type="submit" class="btn btn-info mx-1 mb-3 float-end fw-bold">
                     Save Changes
                 </button>
+                </a>
             </div>
         </form>
     </main>

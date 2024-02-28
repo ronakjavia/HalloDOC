@@ -31,11 +31,13 @@ public class AdminController : Controller
                        where Req.Status == 1
                        select new NewReq()
                        {
+                           Requestclientid = ReqClient.Requestclientid,
                            Requestid = Req.Requestid,
                            Firstname = ReqClient.Firstname + ReqClient.Lastname,
                            Requestor = Req.Firstname + Req.Lastname,
                            RequesterDate = Req.Createddate,
                            Phonenumber = ReqClient.Phonenumber,
+                           Status = Req.Status,
                            Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                            Notes = ReqClient.Notes,
                            MobileRequestor = Req.Phonenumber,
@@ -134,6 +136,7 @@ public class AdminController : Controller
 
         return View(combineReqs);
     }
+
     public async Task<IActionResult> MyProfile()
     {
         return View();
@@ -160,48 +163,105 @@ public class AdminController : Controller
     }
 
     [HttpGet]
-    public IActionResult ViewCase(int id)
+    public async Task<IActionResult> ViewCase(int id)
     {
-        var viewCase = db.Requestclients
+        var viewCase = await db.Requestclients
                     .Where(r => r.Requestid == id)
                     .Select(r => new ViewCase
                     {
+                        Requestid = r.Requestid,
+                        Requestclientid = r.Requestclientid,    
                         Notes = r.Notes,
                         Firstname = r.Firstname,
                         Lastname = r.Lastname,
                         Email = r.Email,
                         Phonenumber = r.Phonenumber,
-                        Address = r.Street + r.City + " - " + r.Zipcode + ", ",
+                        Address = r.Street + r.City + " - " + r.Zipcode,
                         Region = r.State,
                     })
-                    .FirstOrDefault();
+                    .FirstOrDefaultAsync();
 
         return View(viewCase);
     }
     
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult ViewCase(int id, ViewCase viewuser)
+    public async Task<IActionResult> ViewCase(int id, ViewCase viewuser)
     {
-        var reqclient = db.Requestclients.Where(x => x.Requestid == id).SingleOrDefault();
+        var ReqClient = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
-        if (reqclient != null)
+        if (ReqClient != null)
         {
+            ReqClient.Phonenumber = viewuser.Phonenumber;
+            ReqClient.Email = viewuser.Email;
 
-            reqclient.Phonenumber = viewuser.Phonenumber;
-            reqclient.Email = viewuser.Email;
-
-            db.Requestclients.Update(reqclient);
-            db.SaveChanges();
+            db.Requestclients.Update(ReqClient);
+            await db.SaveChangesAsync();
         }
 
         return View();
     }
-    public async Task<IActionResult> ViewNotes()
+
+    [HttpGet]
+    public async Task<IActionResult> ViewNotes(int id)
     {
-        return View();
+        var viewNotes = await db.Requestnotes
+                    .Where(r => r.Requestid == id)
+                    .Select(r => new ViewNotes
+                    {
+                        Requestid = r.Requestid,
+                        Adminnotes = r.Adminnotes,
+                        Createdby = r.Createdby,
+                        Createddate = r.Createddate,
+                        Intdate = r.Intdate,
+                        Intyear = r.Intyear,
+                        Ip = r.Ip,
+                        Modifiedby = r.Modifiedby,
+                        Modifieddate = r.Modifieddate,
+                        Physiciannotes = r.Physiciannotes,
+                        Requestnotesid = r.Requestnotesid,
+                    })
+                    .FirstOrDefaultAsync();
+
+        return View(viewNotes);
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ViewNotes(int id, ViewNotes data)
+    {
+        var ReqClient = await db.Requestnotes.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        if(ReqClient == null)
+        {
+            int count = await db.Requestnotes.CountAsync();
+            var x = new Requestnote()
+            {
+                Requestnotesid = count + 1,
+                Requestid = id,
+                Createdby = "Admin",
+                Createddate = DateTime.Now,
+                Adminnotes = data.Adminnotes,
+            };
+
+            db.Requestnotes.Add(x);
+            await db.SaveChangesAsync();
+            
+            return RedirectToAction("ViewNotes" , new { id = id });
+        }
+        else
+        {
+            ReqClient.Adminnotes = data.Adminnotes;
+
+            db.Requestnotes.Update(ReqClient);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("AdminDashboard", "Admin");
+        }
+
+    }
+
+    [HttpGet]
     public async Task<IActionResult> ViewUploads()
     {
         return View();
@@ -215,7 +275,7 @@ public class AdminController : Controller
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return View(new ErrorViewModel{ RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }
 

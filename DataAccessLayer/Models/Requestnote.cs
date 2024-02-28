@@ -59,4 +59,6 @@ public partial class Requestnote
     [ForeignKey("Requestid")]
     [InverseProperty("Requestnotes")]
     public virtual Request Request { get; set; } = null!;
+
+    
 }

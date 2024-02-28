@@ -42,31 +42,34 @@
             <div>
                 <h4 class="mb-3 mt-2">Patient Information</h4>
                 <h6>Confirmation Number</h6>
-                <h4 class="text-info mb-3">MD0123456789</h4>
-                <div class="form-floating mb-3">
-                    <textarea asp-for="Notes" class="form-control" disabled placeholder="textarea" id="floatingTextarea"></textarea>
+                <h4 class="text-info mb-3">@Model.Requestid</h4>
+                <div class="form-floating mb-4">
+                    <textarea asp-for="Notes" class="form-control" disabled placeholder="textarea"
+                        id="floatingTextarea"></textarea>
                     <label class="text-wrap" for="floatingTextarea">
                         Enter Brief Details of Symptons
                     </label>
                 </div>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Firstname" type="text" required="" class="form-control" disabled id="floatingInput1"
-                            placeholder="FirstName" />
+                        <input asp-for="Firstname" type="text" required="" class="form-control" disabled
+                            id="floatingInput1" placeholder="FirstName" />
                         <label for="floatingInput1">First Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Lastname" type="text" required="" class="form-control" disabled id="floatingInput2"
-                            placeholder="LastName" />
+                        <input asp-for="Lastname" type="text" required="" class="form-control" disabled
+                            id="floatingInput2" placeholder="LastName" />
                         <label for="floatingInput2">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="BirthDate" type="date" required="" class="form-control" disabled id="floatingInput2"
-                            placeholder="DateOfBirth" />
+                        <input asp-for="BirthDate" type="date" required="" class="form-control" disabled
+                            id="floatingInput2" placeholder="DateOfBirth" />
                         <label for="floatingInput2">Date of Birth</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3  dis" id="floatingInput111">
+                        <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3  dis"
+                            id="floatingInput111">
+                        <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Email" type="email" required="" class="form-control dis" id="floatingEmail"
@@ -91,13 +94,13 @@
                 <h4 class="mt-4 mb-3">Location Information</h4>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Region" type="text" required="" class="form-control" disabled id="floatingInput5"
-                            placeholder="Region" />
+                        <input asp-for="Region" type="text" required="" class="form-control" disabled
+                            id="floatingInput5" placeholder="Region" />
                         <label for="floatingInput5">Region</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Address" type="text" required="" class="form-control" disabled id="floatingInput6"
-                            placeholder="City" />
+                        <input asp-for="Address" type="text" required="" class="form-control" disabled
+                            id="floatingInput6" placeholder="City" />
                         <label for="floatingInput6">Business Name / Addreess</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
@@ -116,16 +119,28 @@
                 </div>
             </div>
         </form>
-            <div class="d-flex justify-content-end">
-                <a asp-controller="Admin" asp-action="ViewNotes">
+        <div class="d-flex justify-content-end">
+            @if (Model.Status == 1)
+            {
+                <a asp-controller="Admin" asp-action="AdminDashboard">
                     <button type="button" class="btn btn-info mx-1">
-                        View Notes
+                        Assign
                     </button>
                 </a>
-                <button type="submit" class="btn btn-danger mx-1">
-                    Cancel
+            }
+            else
+            {
+                
+            <a asp-controller="Admin" asp-action="ViewNotes">
+                <button type="button" class="btn btn-info mx-1">
+                    View Notes
                 </button>
-            </div>
+            </a>
+            }
+            <button type="submit" class="btn btn-danger mx-1">
+                Cancel
+            </button>
+        </div>
     </main>
 </div>
 
