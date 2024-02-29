@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HalloDoc.Controllers
 {
-    public class Check2 : ActionFilterAttribute, IAuthorizationFilter
+    public class CheckAccess2 : ActionFilterAttribute, IAuthorizationFilter
     {
         #region CheckAccessOrNot
         public void OnAuthorization(AuthorizationFilterContext filterContext)
@@ -11,11 +11,10 @@ namespace HalloDoc.Controllers
             var rd = filterContext.RouteData;
             string currentAction = rd.Values["action"].ToString();
             string currentController = rd.Values["controller"].ToString();
-            //string currentArea = rd.DataTokens["area"].ToString();
 
             if (filterContext.HttpContext.Session.GetString("UserID") != null)
             {
-                filterContext.Result = new RedirectResult("~/Dashboard/Dashboard");
+                filterContext.Result = new RedirectResult("~/Admin/AdminDashboard");
             }
 
         }

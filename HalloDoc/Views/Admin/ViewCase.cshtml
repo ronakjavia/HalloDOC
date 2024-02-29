@@ -118,29 +118,37 @@
                     </div>
                 </div>
             </div>
-        </form>
         <div class="d-flex justify-content-end">
-            @if (Model.Status == 1)
+            @if (Model.Status == null)
             {
-                <a asp-controller="Admin" asp-action="AdminDashboard">
+                
+                <a asp-controller="Admin" asp-action="ViewNotes">
                     <button type="button" class="btn btn-info mx-1">
-                        Assign
+                        View Notes
                     </button>
                 </a>
+                <button type="submit" class="btn btn-danger mx-1">
+                    Cancel
+                </button>
             }
             else
             {
-                
-            <a asp-controller="Admin" asp-action="ViewNotes">
-                <button type="button" class="btn btn-info mx-1">
-                    View Notes
+                    <a asp-controller="Admin" asp-action="AdminDashboard">
+                        <button type="button" class="btn btn-info mx-1">
+                            Assign
+                        </button>
+                    </a>
+                <a asp-controller="Admin" asp-action="ViewNotes">
+                    <button type="button" class="btn btn-info mx-1">
+                        View Notes
+                    </button>
+                </a>
+                <button type="submit" class="btn btn-danger mx-1">
+                    Cancel
                 </button>
-            </a>
             }
-            <button type="submit" class="btn btn-danger mx-1">
-                Cancel
-            </button>
         </div>
+        </form>
     </main>
 </div>
 

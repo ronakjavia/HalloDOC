@@ -140,7 +140,7 @@
                                     </button>
                                 </li>
                                 <li>
-                                    <a class="text-decoration-none" asp-action="ViewNotes" asp-controller="Admin">
+                                    <a class="text-decoration-none" href="@Url.Action("ViewNotes" , "Admin" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-journal-text pe-2"></i>
                                             View Notes

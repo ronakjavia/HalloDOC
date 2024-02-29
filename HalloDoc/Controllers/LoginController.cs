@@ -9,12 +9,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
-[Check2]
+
+[CheckAccess2]
 public class LoginController : Controller
 {
     private readonly HalloDocDbContext db;
 
-    public LoginController( HalloDocDbContext _db)
+    public LoginController(HalloDocDbContext _db)
     {
         db = _db;
     }
@@ -29,15 +30,23 @@ public class LoginController : Controller
     {
         var _uname = await db.Aspnetusers.Where(x => x.Username == user.Username && x.Passwordhash == user.Passwordhash).FirstOrDefaultAsync();
 
-
         if (_uname != null)
         {
-            HttpContext.Session.SetString("UserName", _uname.Username.ToString());
+            var username = _uname.Username.ToString();
+            HttpContext.Session.SetString("UserName", username);
             var U = await db.Users.FirstOrDefaultAsync(m => m.Aspnetuserid == _uname.Id.ToString());
             HttpContext.Session.SetString("UserID", U.Userid.ToString());
-            
-            TempData["success"] = "Login Successfully";
-            return RedirectToAction("Dashboard", "Dashboard");
+
+            if (username == "admin")
+            {
+                TempData["success"] = "Login Successfully";
+                return RedirectToAction("AdminDashboard", "Admin");
+            }
+            else
+            {
+                TempData["success"] = "Login Successfully";
+                return RedirectToAction("Dashboard", "Dashboard");
+            }
         }
 
         else
@@ -45,7 +54,7 @@ public class LoginController : Controller
             TempData["error"] = "Login Failed";
             return View();
         }
-        
+
     }
 
     public IActionResult ForgetPswd()
@@ -58,8 +67,8 @@ public class LoginController : Controller
     public async Task<IActionResult> ForgetPswd(Aspnetuser viewuser)
     {
         var user = await db.Aspnetusers.Where(x => x.Email == viewuser.Email).FirstOrDefaultAsync();
-            
-        if(user != null)
+
+        if (user != null)
         {
             return RedirectToAction("PatientLoginPage");
         }

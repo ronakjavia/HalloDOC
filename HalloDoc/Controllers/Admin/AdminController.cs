@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
+
+[CheckAccess]
 public class AdminController : Controller
 {
     private readonly HalloDocDbContext db;
@@ -18,7 +20,7 @@ public class AdminController : Controller
 
     public async Task<IActionResult> AdminDashboard()
     {
-        ViewBag.New = await db.Requests.Where(x => x.Status == 1).CountAsync(); 
+        ViewBag.New = await db.Requests.Where(x => x.Status == 1).CountAsync();
         ViewBag.Pending = await db.Requests.Where(x => x.Status == 2).CountAsync();
         ViewBag.Active = await db.Requests.Where(x => x.Status == 3).CountAsync();
         ViewBag.Conclude = await db.Requests.Where(x => x.Status == 4).CountAsync();
@@ -41,7 +43,7 @@ public class AdminController : Controller
                            Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                            Notes = ReqClient.Notes,
                            MobileRequestor = Req.Phonenumber,
-                           RequestTypeId=Req.Requesttypeid,
+                           RequestTypeId = Req.Requesttypeid,
                        };
 
         var Pendingquery = from ReqClient in db.Requestclients
@@ -53,44 +55,45 @@ public class AdminController : Controller
                                Firstname = ReqClient.Firstname + ReqClient.Lastname,
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
+
                                Phonenumber = ReqClient.Phonenumber,
                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                                Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
-                               RequestTypeId=Req.Requesttypeid,
+                               RequestTypeId = Req.Requesttypeid,
                            };
 
         var Activequery = from ReqClient in db.Requestclients
-                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                           where Req.Status == 3
-                           select new ActiveReq()
-                           {
-                               Requestid = Req.Requestid,
-                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
-                               Requestor = Req.Firstname + Req.Lastname,
-                               RequesterDate = Req.Createddate,
-                               Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                               Notes = ReqClient.Notes,
-                               MobileRequestor = Req.Phonenumber,
-                               RequestTypeId=Req.Requesttypeid,
-                           };
-        
+                          join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                          where Req.Status == 3
+                          select new ActiveReq()
+                          {
+                              Requestid = Req.Requestid,
+                              Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                              Requestor = Req.Firstname + Req.Lastname,
+                              RequesterDate = Req.Createddate,
+                              Phonenumber = ReqClient.Phonenumber,
+                              Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
+                              Notes = ReqClient.Notes,
+                              MobileRequestor = Req.Phonenumber,
+                              RequestTypeId = Req.Requesttypeid,
+                          };
+
         var Concludequery = from ReqClient in db.Requestclients
-                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                           where Req.Status == 4
-                           select new ConcludeReq()
-                           {
-                               Requestid = Req.Requestid,
-                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
-                               Requestor = Req.Firstname + Req.Lastname,
-                               RequesterDate = Req.Createddate,
-                               Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                               Notes = ReqClient.Notes,
-                               MobileRequestor = Req.Phonenumber,
-                               RequestTypeId=Req.Requesttypeid,
-                           };
+                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                            where Req.Status == 4
+                            select new ConcludeReq()
+                            {
+                                Requestid = Req.Requestid,
+                                Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                                Requestor = Req.Firstname + Req.Lastname,
+                                RequesterDate = Req.Createddate,
+                                Phonenumber = ReqClient.Phonenumber,
+                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
+                                Notes = ReqClient.Notes,
+                                MobileRequestor = Req.Phonenumber,
+                                RequestTypeId = Req.Requesttypeid,
+                            };
 
         var ToClosequery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
@@ -105,24 +108,24 @@ public class AdminController : Controller
                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                                Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
-                               RequestTypeId=Req.Requesttypeid,
+                               RequestTypeId = Req.Requesttypeid,
                            };
 
         var UnPaidquery = from ReqClient in db.Requestclients
-                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                           where Req.Status == 6
-                           select new UnPaidReq()
-                           {
-                               Requestid = Req.Requestid,
-                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
-                               Requestor = Req.Firstname + Req.Lastname,
-                               RequesterDate = Req.Createddate,
-                               Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                               Notes = ReqClient.Notes,
-                               MobileRequestor = Req.Phonenumber,
-                               RequestTypeId=Req.Requesttypeid,
-                           };
+                          join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                          where Req.Status == 6
+                          select new UnPaidReq()
+                          {
+                              Requestid = Req.Requestid,
+                              Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                              Requestor = Req.Firstname + Req.Lastname,
+                              RequesterDate = Req.Createddate,
+                              Phonenumber = ReqClient.Phonenumber,
+                              Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
+                              Notes = ReqClient.Notes,
+                              MobileRequestor = Req.Phonenumber,
+                              RequestTypeId = Req.Requesttypeid,
+                          };
 
         var combineReqs = new CombineReq()
         {
@@ -170,7 +173,7 @@ public class AdminController : Controller
                     .Select(r => new ViewCase
                     {
                         Requestid = r.Requestid,
-                        Requestclientid = r.Requestclientid,    
+                        Requestclientid = r.Requestclientid,
                         Notes = r.Notes,
                         Firstname = r.Firstname,
                         Lastname = r.Lastname,
@@ -183,7 +186,7 @@ public class AdminController : Controller
 
         return View(viewCase);
     }
-    
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ViewCase(int id, ViewCase viewuser)
@@ -232,7 +235,7 @@ public class AdminController : Controller
     {
         var ReqClient = await db.Requestnotes.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
-        if(ReqClient == null)
+        if (ReqClient == null)
         {
             int count = await db.Requestnotes.CountAsync();
             var x = new Requestnote()
@@ -246,8 +249,8 @@ public class AdminController : Controller
 
             db.Requestnotes.Add(x);
             await db.SaveChangesAsync();
-            
-            return RedirectToAction("ViewNotes" , new { id = id });
+
+            return RedirectToAction("ViewNotes", new { id = id });
         }
         else
         {
@@ -256,8 +259,36 @@ public class AdminController : Controller
             db.Requestnotes.Update(ReqClient);
             await db.SaveChangesAsync();
 
-            return RedirectToAction("AdminDashboard", "Admin");
+            return RedirectToAction("ViewNotes", "Admin");
         }
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CancelCase(int id, string text, string select)
+    {
+        var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        var ReqClientId = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        if (ReqID != null)
+        {
+            ReqID.Status = 5;
+        
+            db.Requests.Update(ReqID);
+            await db.SaveChangesAsync();
+
+            ReqClientId.Notes = text;
+            
+            db.Requestclients.Update(ReqClientId);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("AdminDashboard");
+        }
+        else
+        {
+            return RedirectToAction("AdminDashboard");
+        }
+
     }
 
     [HttpGet]
@@ -271,10 +302,16 @@ public class AdminController : Controller
         return View();
     }
 
+    public IActionResult Logout()
+    {
+        HttpContext.Session.Clear();
+        return RedirectToAction("PatientLoginPage", "Login");
+    }
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+
     public IActionResult Error()
     {
-        return View(new ErrorViewModel{ RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }
 
