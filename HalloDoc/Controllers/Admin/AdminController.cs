@@ -282,6 +282,8 @@ public class AdminController : Controller
             db.Requestclients.Update(ReqClientId);
             await db.SaveChangesAsync();
 
+
+
             return RedirectToAction("AdminDashboard");
         }
         else

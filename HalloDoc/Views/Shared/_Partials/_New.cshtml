@@ -53,7 +53,7 @@
                     </td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">
                         @x.Requestid
-                        <input hidden id="ReqId" value="@x.Requestid"/>
+                        <input hidden id="ReqId" value="@x.Requestid" />
                     </td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Requestor</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.RequesterDate</td>
@@ -340,32 +340,32 @@
     </table>
 </div>
 
-                    <script>
-                        $(document).ready(function () {
-                            $('.ConfirmId').click(function () {
+<script>
+    $(document).ready(function () {
+        $('.ConfirmId').click(function () {
 
-                                var id = $('#ReqId').val();
-                                var textarea = $('.TextId').val();
-                                var select = $('.SelectId').val();
+            var id = $('#ReqId').val();
+            var textarea = $('.TextId').val();
+            var select = $('.SelectId').val();
 
-                                console.log(id);
-                                console.log(textarea);
-                                console.log(select);
+            console.log(id);
+            console.log(textarea);
+            console.log(select);
 
-                                    $.ajax({
-                                        type: 'POST',
-                                        url: '/Admin/CancelCase',
-                                        data: {
-                                            id: id,
-                                            text: textarea,
-                                            select : select,
-                                        },
-                                        success: function (data) {
-                                            alert("Cancelled");
-                                        }
-                                    });
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/CancelCase',
+                data: {
+                    id: id,
+                    text: textarea,
+                    select: select,
+                },
+                success: function (data) {
+                    alert("Cancelled");
+                }
+            });
 
-                                $('.btn-close').click();
-                            });
-                        });
-                    </script>
+            $('.btn-close').click();
+        });
+    });
+</script>

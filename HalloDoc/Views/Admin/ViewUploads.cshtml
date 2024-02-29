@@ -61,14 +61,14 @@
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
                     <a href="@Url.Action("DownloadAllFiles" , "Dashboard" , new { requestid = @ViewBag.id})">
-                        <button class="btn fw-bold" id="downloadAll">
+                        <button class="btn fw-bold btnss" id="downloadAll">
                             Download All
                         </button>
                     </a>
-                    <button class="btn fw-bold">
+                    <button class="btn fw-bold btnss">
                         Delete All
                     </button>
-                    <button class="btn fw-bold">
+                    <button class="btn fw-bold btnss">
                         Send Mail
                     </button>
                 </div>
@@ -93,7 +93,6 @@
                                 <input class="checkbox" type="checkbox">
                             <td>
                                 <span class="align-middle text-start">x.Filename-x.Requestid</span>
-                            <td class="align-middle text-center">x.Status</td>
                             <td class="align-middle text-center">x.Createddate</td>
                             <td class="">
                                 <a href="@Url.Action( "DownloadAllFiles" , "Dashboard" )">

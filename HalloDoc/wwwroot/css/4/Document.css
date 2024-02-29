@@ -1,6 +1,11 @@
-#back, #downloadAll {
+#back, .btnss {
     color: #00bafa;
     border: 0.1em solid #00bafa;
+}
+#back:hover, .btnss:hover {
+    color: #ffffff;
+    border: 0.1em solid #00bafa;
+    background-color: #00bafa;
 }
 
 main{
