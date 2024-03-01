@@ -14,6 +14,8 @@ namespace DataAccessLayer.ViewModels.Admin
 
         public int Requestid { get; set; }
 
+        public int RequestTypeId { get; set; }
+
         public string? Strmonth { get; set; }
 
         public int? Intyear { get; set; }

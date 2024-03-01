@@ -23,6 +23,7 @@ namespace DataAccessLayer.ViewModels.Admin
 
         public string? Address { get; set; }
 
+
         // Request Table
         public string? Requestor { get; set; }
 

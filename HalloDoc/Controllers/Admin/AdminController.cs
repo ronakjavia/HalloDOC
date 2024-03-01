@@ -1,8 +1,10 @@
-﻿using System.Diagnostics;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin;
+using DataAccessLayer.ViewModels.Patient;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -55,7 +57,6 @@ public class AdminController : Controller
                                Firstname = ReqClient.Firstname + ReqClient.Lastname,
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
-
                                Phonenumber = ReqClient.Phonenumber,
                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                                Notes = ReqClient.Notes,
@@ -168,6 +169,7 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> ViewCase(int id)
     {
+
         var viewCase = await db.Requestclients
                     .Where(r => r.Requestid == id)
                     .Select(r => new ViewCase
@@ -273,16 +275,14 @@ public class AdminController : Controller
         if (ReqID != null)
         {
             ReqID.Status = 5;
-        
+
             db.Requests.Update(ReqID);
             await db.SaveChangesAsync();
 
             ReqClientId.Notes = text;
-            
+
             db.Requestclients.Update(ReqClientId);
             await db.SaveChangesAsync();
-
-
 
             return RedirectToAction("AdminDashboard");
         }
@@ -294,9 +294,22 @@ public class AdminController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> ViewUploads()
+    public async Task<IActionResult> ViewUploads(int id)
     {
-        return View();
+        List<ViewUpload> viewUpload = await db.Requestwisefiles
+                         .Where(r => r.Requestid == id)
+                         .OrderByDescending(x => x.Createddate)
+                         .Select(r => new ViewUpload
+                         {
+                             Requestid = r.Requestid,
+                             Createddate = DateTime.Now,
+                             Filename = r.Filename,
+                         })
+                         .ToListAsync();
+
+        ViewBag.id = id;
+
+        return View(viewUpload);
     }
 
     public async Task<IActionResult> Orders()
@@ -309,6 +322,37 @@ public class AdminController : Controller
         HttpContext.Session.Clear();
         return RedirectToAction("PatientLoginPage", "Login");
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Upload(IFormFile Filename, int Requestid)
+    {
+
+        if (Filename != null && Filename.Length > 0)
+        {
+            var fileName = Path.GetFileName(Filename.FileName);
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
+
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            {
+                Filename.CopyTo(fileStream);
+            }
+
+            var data2 = new Requestwisefile()
+            {
+                Requestid = Requestid,
+                Filename = Filename.FileName,
+                Createddate = DateTime.Now,
+            };
+
+            db.Requestwisefiles.Add(data2);
+            await db.SaveChangesAsync();
+
+        }
+        return RedirectToAction("AdminDashboard");
+
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 
     public IActionResult Error()

@@ -33,5 +33,7 @@ namespace DataAccessLayer.ViewModels.Admin
 
         // Request Table
         public string? Requestor { get; set; }
+
+        public int RequestTypeId { get; set; }
     }
 }

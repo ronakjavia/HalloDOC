@@ -27,7 +27,8 @@
 
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
-        <h3>View Reservation<span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white bg-success">Patient</span></h3>
+        <h3>New Request<span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white"
+                style="background-color: #5fbc61;">Ps</span></h3>
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
             <a asp-controller="Admin" asp-action="AdminDashboard">
                 <button class="btn fw-bold" id="back">
@@ -118,39 +119,76 @@
                     </div>
                 </div>
             </div>
-        <div class="d-flex justify-content-end">
-            @if (Model.Status == null)
-            {
-                
+            <div class="d-flex justify-content-end">
+                <a asp-controller="Admin" asp-action="AdminDashboard">
+                    <button type="button" class="btn btn-info mx-1">
+                        Assign
+                    </button>
+                </a>
                 <a asp-controller="Admin" asp-action="ViewNotes">
                     <button type="button" class="btn btn-info mx-1">
                         View Notes
                     </button>
                 </a>
-                <button type="submit" class="btn btn-danger mx-1">
+                <button type="button" class="btn btn-danger mx-1" data-bs-toggle="modal" data-bs-target="#cancel">
                     Cancel
                 </button>
-            }
-            else
-            {
-                    <a asp-controller="Admin" asp-action="AdminDashboard">
-                        <button type="button" class="btn btn-info mx-1">
-                            Assign
-                        </button>
-                    </a>
-                <a asp-controller="Admin" asp-action="ViewNotes">
-                    <button type="button" class="btn btn-info mx-1">
-                        View Notes
-                    </button>
-                </a>
-                <button type="submit" class="btn btn-danger mx-1">
-                    Cancel
-                </button>
-            }
-        </div>
+            </div>
         </form>
     </main>
 </div>
+
+@* MODAL START - Cancel Case *@
+<div class="modal" id="cancel" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="staticBackdropLabel">
+                    Confirm Cancellation
+                </h1>
+                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-2">
+                        <div class="mb-4">
+                            <h5>
+                                Patient Name : <span class="text-info fs-4"> Firstname </span>
+                            </h5>
+                        </div>
+                        <div class="form-floating">
+                            <select class="form-select SelectId" id="select">
+                                <option>Select any one option</option>
+                                <option>One</option>
+                                <option>Two</option>
+                                <option>Three</option>
+                            </select>
+                            <label for="floatingSelect">Reasons for Cancellation</label>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <textarea class="form-control TextId" id="text"
+                                style="height: 100px; border: 1px solid #cfcfcf"></textarea>
+                            <label for="text">Provide Additional Notes</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="model-footer">
+                <div class="text-end mb-4 me-5 mt-5">
+                    <button type="submit" id="confirm" class="btn btnn ConfirmId">
+                        Confirm
+                    </button>
+                    &nbsp;
+                    &nbsp;
+                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* MODAL END *@
 
 @section Scripts
 {
@@ -165,5 +203,33 @@
             editBtn.style.display = "none";
             $(".submitBtn").prop("hidden", false);
         })
+
+        $(document).ready(function () {
+            $('.ConfirmId').click(function () {
+
+                var id = $('#ReqId').val();
+                var textarea = $('.TextId').val();
+                var select = $('.SelectId').val();
+
+                console.log(id);
+                console.log(textarea);
+                console.log(select);
+
+                $.ajax({
+                    type: 'POST',
+                    url: '/Admin/CancelCase',
+                    data: {
+                        id: id,
+                        text: textarea,
+                        select: select,
+                    },
+                    success: function (data) {
+                        alert("Cancelled");
+                    }
+                });
+
+                $('.btn-close').click();
+            });
+        });
     </script>
 };

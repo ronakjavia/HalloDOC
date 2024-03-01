@@ -1,4 +1,5 @@
-﻿@{
+﻿@model List<DataAccessLayer.ViewModels.Admin.ViewUpload>;
+@{
     ViewData["Title"] = "View Uploads Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
@@ -41,14 +42,14 @@
             </div>
 
 
-            <form method="post" id="myForm" asp-action="Upload" asp-controller="Dashboard"
-                enctype="multipart/form-data">
+            <form method="post" id="myForm" asp-action="Upload" asp-controller="AdminDashboard"
+                  enctype="multipart/form-data">
                 <div class="input-group d-flex flex-row mb-5">
                     <input type="hidden" name="Requestid" value="@ViewBag.id" />
                     <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
                     <span class="mx-auto fw-normal input-group-text text-info fw-bold px-4" for="inputGroupFile02">
-                        <a asp-action="Document" asp-controller="Dashboard">
-                            <button asp-for="Filename" type="submit" class="btn border-0">
+                        <a asp-action="ViewUpload" asp-controller="AdminDashboard">
+                            <button asp-for="Filename" type="submit" id="uploadBtn" class="btn border-0">
                                 <img width="20em" src="~/assets/cloud-computing.png" alt="" />
                                 Upload
                             </button>
@@ -60,14 +61,14 @@
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
-                    <a href="@Url.Action("DownloadAllFiles" , "Dashboard" , new { requestid = @ViewBag.id})">
-                        <button class="btn fw-bold btnss" id="downloadAll">
-                            Download All
-                        </button>
-                    </a>
+                    <button class="btn btnn fw-bold" onclick="dow()">
+                        Download All
+                    </button>
+                    &nbsp;
                     <button class="btn fw-bold btnss">
                         Delete All
                     </button>
+                    &nbsp;
                     <button class="btn fw-bold btnss">
                         Send Mail
                     </button>
@@ -88,25 +89,28 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="text-start">
-                            <td class="align-middle">
-                                <input class="checkbox" type="checkbox">
-                            <td>
-                                <span class="align-middle text-start">x.Filename-x.Requestid</span>
-                            <td class="align-middle text-center">x.Createddate</td>
-                            <td class="">
-                                <a href="@Url.Action( "DownloadAllFiles" , "Dashboard" )">
+                        @foreach (var x in Model)
+                        {
+                            <tr class="text-start">
+                                <td class="align-middle">
+                                    <input class="checkbox" type="checkbox">
+                                <td>
+                                    <span class="align-middle text-start">@x.Filename</span>
+                                <td class="align-middle text-center">@x.Createddate</td>
+                                <td class="align-middle">
+                                    <a class="document-button" asp-action="DownloadFile" asp-controller="Dashboard">
+                                        <button class="btn btnn">
+                                            <i class="bi bi-cloud-download"></i>
+                                        </button>
+                                    </a>
+                                    &nbsp;
+                                    &nbsp;
                                     <button class="btn btnn fw-bold">
-                                        <i class="bi bi-cloud-download"></i>
+                                        <i class="bi bi-trash"></i>
                                     </button>
-                                </a>
-                                &nbsp;
-                                &nbsp;
-                                <button class="btn btnn fw-bold">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            </td>
-                        </tr>
+                                </td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>

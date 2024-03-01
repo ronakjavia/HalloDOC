@@ -29,6 +29,12 @@ main{
     background-color: #00bafa;
 }
 
+/*UploadBtn of Admin Site*/
+#uploadBtn:hover{
+    color: #00bafa;
+
+}
+
 footer {
     height: 36px;
     background-color: #111111;

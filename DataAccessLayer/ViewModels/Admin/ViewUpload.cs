@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataAccessLayer.ViewModels.Admin
+{
+    public class ViewUpload
+    {
+        public int Requestid { get; set; }
+        public DateTime? Createddate { get; set; }
+        public string? Filename { get; set; }
+    }
+}
