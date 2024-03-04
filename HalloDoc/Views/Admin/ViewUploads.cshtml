@@ -1,5 +1,4 @@
-﻿@model List<DataAccessLayer.ViewModels.Admin.ViewUpload>;
-@{
+﻿@{
     ViewData["Title"] = "View Uploads Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
@@ -13,8 +12,6 @@
     <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
 
     @* JS FILE *@
-    <script src="~/js/Checkbox.js"></script>
-
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 }
 <main class=" mx-auto">
@@ -23,45 +20,53 @@
             <h2 id="medical">Document</h2>
             <div id="back-btn" class="py-2 px-2 ">
                 <a asp-controller="Admin" asp-action="AdminDashboard">
-                    <button class="btn fw-bold" id="back">
-                        <img width="15px" src="~/assets/back sign.png" alt="" />
-                        Back
+                    <button class="btn fw-bold mx-auto" id="back">
+                        <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z"></path> </g></svg>
+                        <span class="me-2">Back</span>
                     </button>
                 </a>
             </div>
         </div>
         <div id="main-section2" class="mt-4 px-5 py-3">
             <div class="my-3">
-                <h5>PATIENT NAME</h5>
-                <h3 class="my-3">Testing Test</h3>
+                <h6>PATIENT NAME</h6>
+                <h3 class="my-3">@ViewBag.Name</h3>
                 <p class="mb-4">
-                    Check here for any files that you or the doctors of your subsequents requestors have
-                    attached for you
-                    to review.
+                    Check here to review and add files that you or the Client/Member has attached to the Request.
                 </p>
             </div>
 
 
-            <form method="post" id="myForm" asp-action="Upload" asp-controller="AdminDashboard"
+            <form method="post" id="myForm" asp-action="AdminUpload" asp-controller="Admin"
                   enctype="multipart/form-data">
                 <div class="input-group d-flex flex-row mb-5">
-                    <input type="hidden" name="Requestid" value="@ViewBag.id" />
+                    <input type="hidden" name="Requestid" value="@ViewBag.ID" />
                     <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
-                    <span class="mx-auto fw-normal input-group-text text-info fw-bold px-4" for="inputGroupFile02">
-                        <a asp-action="ViewUpload" asp-controller="AdminDashboard">
-                            <button asp-for="Filename" type="submit" id="uploadBtn" class="btn border-0">
-                                <img width="20em" src="~/assets/cloud-computing.png" alt="" />
-                                Upload
-                            </button>
-                        </a>
+                    <span class="mx-auto input-group-text uploadBtn" for="inputGroupFile02">
+                        <button asp-for="Filename" type="submit" class="border-0 fw-bold px-2 insideUpload">
+                            <svg height="23px" width="23px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
+                                 xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 350 333" xml:space="preserve"
+                                 fill="currentcolor" stroke="currentcolor" stroke-width="9.37806">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"
+                               stroke="#CCCCCC" stroke-width="0.625204"></g>
+                            <g id="SVGRepo_iconCarrier">
+                            <path style="fill:currentcolor;"
+                                  d="M251.52,137.244c-3.966,0-7.889,0.38-11.738,1.134c-1.756-47.268-40.758-85.181-88.448-85.181 c-43.856,0-80.964,32.449-87.474,75.106C28.501,129.167,0,158.201,0,193.764c0,36.106,29.374,65.48,65.48,65.48h54.782 c4.143,0,7.5-3.357,7.5-7.5c0-4.143-3.357-7.5-7.5-7.5H65.48c-27.835,0-50.48-22.645-50.48-50.48c0-27.835,22.646-50.48,50.48-50.48 c1.367,0,2.813,0.067,4.419,0.206l7.6,0.658l0.529-7.61c2.661-38.322,34.861-68.341,73.306-68.341 c40.533,0,73.51,32.977,73.51,73.51c0,1.863-0.089,3.855-0.272,6.088l-0.983,11.968l11.186-4.367 c5.356-2.091,10.99-3.151,16.747-3.151c25.409,0,46.081,20.672,46.081,46.081c0,25.408-20.672,46.08-46.081,46.08 c-0.668,0-20.608-0.04-40.467-0.08c-19.714-0.04-39.347-0.08-39.999-0.08c-4.668,0-7.108-2.248-7.254-6.681v-80.959l8.139,9.667 c2.667,3.17,7.399,3.576,10.567,0.907c3.169-2.667,3.575-7.398,0.907-10.567l-18.037-21.427c-2.272-2.699-5.537-4.247-8.958-4.247 c-3.421,0-6.686,1.548-8.957,4.247l-18.037,21.427c-2.668,3.169-2.262,7.9,0.907,10.567c1.407,1.185,3.121,1.763,4.826,1.763 c2.137,0,4.258-0.908,5.741-2.67l7.901-9.386v80.751c0,8.686,5.927,21.607,22.254,21.607c0.652,0,20.27,0.04,39.968,0.079 c19.874,0.041,39.829,0.081,40.498,0.081c33.681,0,61.081-27.4,61.081-61.08C312.602,164.644,285.201,137.244,251.52,137.244z">
+                                    </path>
+                                </g>
+                            </svg>
+                            Upload
+                        </button>
                     </span>
                 </div>
+
             </form>
 
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
-                    <button class="btn btnn fw-bold" onclick="dow()">
+                    <button class="btn fw-bold btnss" id="downloadAll" onclick="downloadAll()">
                         Download All
                     </button>
                     &nbsp;
@@ -93,21 +98,23 @@
                         {
                             <tr class="text-start">
                                 <td class="align-middle">
-                                    <input class="checkbox" type="checkbox">
+                                    <input class="checkbox form-check-input" type="checkbox">
+                                </td>
                                 <td>
-                                    <span class="align-middle text-start">@x.Filename</span>
+                                    <span class="align-middle text-start">@x.Filename-@x.Requestid</span>
+                                </td>
                                 <td class="align-middle text-center">@x.Createddate</td>
-                                <td class="align-middle">
-                                    <a class="document-button" asp-action="DownloadFile" asp-controller="Dashboard">
-                                        <button class="btn btnn">
-                                            <i class="bi bi-cloud-download"></i>
+                                <td class="">
+                                    <button class="btn btnn fw-bold" onclick="deleteAll()">
+                                        <i class="bi bi-cloud-download"></i>
+                                    </button>
+                                    &nbsp;
+                                    &nbsp;
+                                    <a class="document-button" href="@Url.Action("DeleteFile", "Admin", new{id = x.Requestid, fileName = x.Filename})">
+                                        <button class="btn btnn fw-bold">
+                                            <i class="bi bi-trash"></i>
                                         </button>
                                     </a>
-                                    &nbsp;
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
                                 </td>
                             </tr>
                         }
@@ -117,3 +124,60 @@
         </div>
     </div>
 </main>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#select_all').on('click', function () {
+            if (this.checked) {
+                $('.checkbox').each(function () {
+                    this.checked = true;
+                });
+            } else {
+                $('.checkbox').each(function () {
+                    this.checked = false;
+                });
+            }
+        });
+
+        $('.checkbox').on('click', function () {
+            if ($('.checkbox:checked').length == $('.checkbox').length) {
+                $('#select_all').prop('checked', true);
+            } else {
+                $('#select_all').prop('checked', false);
+            }
+        });
+    });
+
+    function downloadAll() {
+        $('tbody tr').each(function () {
+            if ($(this).find('.form-check-input').prop('checked')) {
+                var downloadLink = $(this).find('.document-button').attr('href');
+
+                var hiddenLink = document.createElement('a');
+                hiddenLink.href = downloadLink;
+                hiddenLink.target = '_blank';
+                hiddenLink.download = '';
+                document.body.appendChild(hiddenLink);
+                hiddenLink.click();
+                document.body.removeChild(hiddenLink);
+            }
+        });
+    }
+
+    function deleteAll() {
+        $('tbody tr').each(function () {
+            if ($(this).find('.form-check-input').prop('checked')) {
+              
+                $.ajax({
+                    method: "POST",
+                    url: "/DeleteAllFiles/Admin",
+                    data: {
+
+                    }
+                })
+            }
+        });
+    }
+
+
+</script>

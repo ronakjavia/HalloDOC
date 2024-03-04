@@ -52,12 +52,13 @@ public class DashboardController : Controller
                          .Select(r => new Dashboard
                          {
                              Requestid = r.Requestid,
-                             Createddate = DateTime.Now,
+                             Createddate = r.Createddate,
                              Filename = r.Filename,
                          })
                          .ToListAsync();
 
         ViewBag.id = id;
+
         return View(result);
     }
 
@@ -175,7 +176,7 @@ public class DashboardController : Controller
         };
         db.Requestwisefiles.Add(requestwisefile);
         await db.SaveChangesAsync();
-            
+
         return View("Dashboard", Dashboard);
     }
 
@@ -225,8 +226,8 @@ public class DashboardController : Controller
 
     public IActionResult Logout()
     {
-        HttpContext.Session.Clear();    
-        
+        HttpContext.Session.Clear();
+
         TempData["success"] = "Logout Successfully";
         return RedirectToAction("PatientLoginPage", "Login");
     }
@@ -256,12 +257,8 @@ public class DashboardController : Controller
             db.Requestwisefiles.Add(data2);
             db.SaveChanges();
 
-            ViewBag.Message = "File uploaded successfully!";
         }
-        else
-        {
-            ViewBag.Message = "Please select a file to upload.";
-        }
+
         return RedirectToAction("Dashboard");
 
     }

@@ -1,4 +1,10 @@
-﻿<!DOCTYPE html>
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userName = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+}
+
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -42,13 +48,13 @@
 
                 <div class="d-flex justify-content-center align-items-center">
                     <div class="d-flex d-inline align-items-center justify-content-center d-none d-sm-flex">
-                        <p class="px-3 m-0">Welcome <strong>Admin</strong></p>
-                        <a asp-action="Logout" asp-controller="Admin" class="btn btnn">
+                        <p class="px-3 m-0">Welcome <strong>@userName</strong></p>
+                        <a asp-action="Logout" asp-controller="Admin" class="btn btnn fw-bold">
                             Logout
                         </a>
                     </div>
 
-                    <p class="px-3 m-0 d-sm-none">Welcome <strong>Admin</strong></p>
+                    <p class="px-3 m-0 d-sm-none">Welcome <strong>@userName</strong></p>
                     <button class="p-1 px-2 d-sm-none btn btn-outline-info">
                         <i class="bi bi-box-arrow-right text-info"></i>
                     </button>

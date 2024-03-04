@@ -37,7 +37,7 @@ public class LoginController : Controller
             var U = await db.Users.FirstOrDefaultAsync(m => m.Aspnetuserid == _uname.Id.ToString());
             HttpContext.Session.SetString("UserID", U.Userid.ToString());
 
-            if (username == "admin")
+            if (username == "admin-rj")
             {
                 TempData["success"] = "Login Successfully";
                 return RedirectToAction("AdminDashboard", "Admin");

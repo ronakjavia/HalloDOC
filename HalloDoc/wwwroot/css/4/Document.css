@@ -1,10 +1,10 @@
 #back, .btnss {
     color: #00bafa;
-    border: 0.1em solid #00bafa;
+    border: 0.15em solid #00bafa;
 }
 #back:hover, .btnss:hover {
     color: #ffffff;
-    border: 0.1em solid #00bafa;
+    border: 0.15em solid #00bafa;
     background-color: #00bafa;
 }
 
@@ -30,16 +30,24 @@ main{
 }
 
 /*UploadBtn of Admin Site*/
-#uploadBtn:hover{
+.uploadBtn, .insideUpload{
     color: #00bafa;
+    background-color: #ffffff;
+    border: 2px solid #00bafa;
+}
+.uploadBtn:hover{
+    background-color: #00bafa;
+}
 
+.insideUpload{
+    border-radius: 15px;
 }
 
 footer {
     height: 36px;
     background-color: #111111;
     position: fixed;
-    width: 99vw;
+    width: 100vw;
     bottom: 0;
     right: 0;
   }

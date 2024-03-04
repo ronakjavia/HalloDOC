@@ -58,7 +58,7 @@
 
                 <tr>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Firstname</td>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">01/01/2001</td>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">01/01/2001 - @x.Requestid</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Requestor</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">Physician Name</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.RequesterDate</td>
@@ -146,7 +146,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="text-decoration-none" href="@Url.Action("ViewUploads", "Admin", new{ id = x.Requestid })">
+                                    <a class="text-decoration-none" href="@Url.Action("ViewUploads" , "Admin" , new{ id = x.Requestid, name = x.Firstname })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-file-earmark-arrow-up pe-2"></i>
                                             View Uploads

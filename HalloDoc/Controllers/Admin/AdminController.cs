@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Data;
 using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
@@ -7,6 +8,8 @@ using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Patient;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 
 namespace HalloDoc.Controllers;
 
@@ -169,7 +172,6 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> ViewCase(int id)
     {
-
         var viewCase = await db.Requestclients
                     .Where(r => r.Requestid == id)
                     .Select(r => new ViewCase
@@ -265,6 +267,45 @@ public class AdminController : Controller
         }
     }
 
+    public async Task<IActionResult> AssignCase(int id, string text, string select1, int select2)
+    {
+        var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        var ReqClientId = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        var statusLog = new Requeststatuslog();
+
+        if (ReqID != null)
+        {
+            ReqID.Status = 2;
+            ReqID.Physicianid = select2;
+            
+            db.Requests.Update(ReqID);
+            await db.SaveChangesAsync();
+
+            statusLog.Requestid = id;
+            statusLog.Status = 2;
+            statusLog.Createddate = DateTime.Now;
+            statusLog.Notes = "Admin assign to provider at " + statusLog.Createddate;
+
+            db.Requeststatuslogs.Add(statusLog);
+            await db.SaveChangesAsync();
+
+            ReqClientId.State = select1;
+
+            db.Requestclients.Update(ReqClientId);
+            await db.SaveChangesAsync();
+
+
+            return RedirectToAction("AdminDashboard");
+        }
+        else
+        {
+            return RedirectToAction("Dashboard");
+        }
+
+    }
+
     [HttpPost]
     public async Task<IActionResult> CancelCase(int id, string text, string select)
     {
@@ -272,16 +313,22 @@ public class AdminController : Controller
 
         var ReqClientId = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
+        var statusLog = new Requeststatuslog();
+
         if (ReqID != null)
         {
             ReqID.Status = 5;
+            ReqID.Casetag = select;
 
             db.Requests.Update(ReqID);
             await db.SaveChangesAsync();
 
-            ReqClientId.Notes = text;
+            statusLog.Requestid = id;
+            statusLog.Status = 5;
+            statusLog.Createddate = DateTime.Now;
+            statusLog.Notes = "Admin transferred to provider at " + statusLog.Createddate;
 
-            db.Requestclients.Update(ReqClientId);
+            db.Requeststatuslogs.Add(statusLog);
             await db.SaveChangesAsync();
 
             return RedirectToAction("AdminDashboard");
@@ -294,24 +341,70 @@ public class AdminController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> ViewUploads(int id)
+    public async Task<IActionResult> ViewUploads(int id, string name)
     {
         List<ViewUpload> viewUpload = await db.Requestwisefiles
-                         .Where(r => r.Requestid == id)
+                         .Where(r => r.Requestid == id && r.Isdeleted != true)
                          .OrderByDescending(x => x.Createddate)
                          .Select(r => new ViewUpload
                          {
                              Requestid = r.Requestid,
-                             Createddate = DateTime.Now,
+                             Createddate = r.Createddate,
                              Filename = r.Filename,
                          })
                          .ToListAsync();
 
-        ViewBag.id = id;
+        ViewBag.ID = id;
+        ViewBag.Name = name;
 
         return View(viewUpload);
     }
 
+    public async Task<IActionResult> DeleteFile(int id, string fileName)
+    {
+        var filePath = "wwwroot/Files/" + fileName;
+
+        try
+        {
+            var result = await db.Requestwisefiles.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+
+            if (result != null)
+            {
+                result.Isdeleted = true;
+                await db.SaveChangesAsync();
+            }
+
+            return RedirectToAction("ViewUploads", new { id = id });
+
+        }
+        catch (Exception e)
+        {
+            return StatusCode(500, $"An Error : {e.Message}");
+        }
+    }
+
+    public async Task<IActionResult> DeleteAllFiles(int id, string[] fileName)
+    {
+        for (int i = 0; i < fileName.Length; i++)
+        {
+            var filePath = "wwwroot/Files/" + fileName[i];
+
+            if (System.IO.File.Exists(filePath))
+            {
+                System.IO.File.Delete(filePath);
+
+                var result = await db.Requestwisefiles.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+
+                if (result != null)
+                {
+                    db.Requestwisefiles.Remove(result);
+                    await db.SaveChangesAsync();
+                }
+            }
+        }
+
+        return RedirectToAction("ViewUploads", new { id = id });
+    }
     public async Task<IActionResult> Orders()
     {
         return View();
@@ -325,7 +418,7 @@ public class AdminController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Upload(IFormFile Filename, int Requestid)
+    public async Task<IActionResult> AdminUpload(IFormFile Filename, int Requestid)
     {
 
         if (Filename != null && Filename.Length > 0)

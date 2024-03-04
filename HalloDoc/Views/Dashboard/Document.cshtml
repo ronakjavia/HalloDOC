@@ -1,3 +1,4 @@
+
 @{
     ViewData["Title"] = "Document Page";
     Layout = "~/Views/Shared/_DashLayout.cshtml";
@@ -32,7 +33,7 @@
         <div id="main-section2" class="mt-4 px-5 py-3">
             <div class="my-3">
                 <h5>PATIENT NAME</h5>
-                <h3 class="my-3">Testing Test</h3>
+                <h3 class="my-3">jij</h3>
                 <p class="mb-4">Check here for any files that you or the doctors of your subsequents requestors have
                     attached for you
                     to review.</p>
@@ -43,13 +44,11 @@
                 <div class="input-group d-flex flex-row mb-5">
                     <input type="hidden" name="Requestid" value="@ViewBag.id" />
                     <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
-                    <span class="mx-auto fw-normal input-group-text text-info fw-bold px-4" for="inputGroupFile02">
-                        <a asp-action="Document" asp-controller="Dashboard">
-                            <button asp-for="Filename" type="submit" class="btn border-0">
-                                <img width="20em" src="~/assets/cloud-computing.png" alt="" />
-                                Upload
-                            </button>
-                        </a>
+                    <span class="mx-auto fw-normal input-group-text text-info fw-bold" for="inputGroupFile02">
+                        <button asp-for="Filename" type="submit" class="btn border-0 mx-2">
+                            <img width="20em" src="~/assets/cloud-computing.png" alt="" />
+                            Upload
+                        </button>
                     </span>
                 </div>
             </form>
@@ -88,7 +87,7 @@
                                 <td class="align-middle text-center">@x.Status</td>
                                 <td class="align-middle text-center">@x.Createddate</td>
                                 <td class="">
-                                    <a class="document-button" asp-action="DownloadFile" asp-controller="Dashboard">
+                                    <a class="document-button" href="@Url.Action("DownloadFile", "Dashboard", new{filename = x.Filename})">
                                         <button class="btn btnn">
                                             <i class="bi bi-cloud-download"></i>
                                         </button>

@@ -35,5 +35,8 @@ namespace DataAccessLayer.ViewModels.Admin
 
         // Requesttype Table
         public int? RequestTypeId { get; set; }
+
+        // CaseTag Table
+        public string? Name { get; set; }
     }
 }
