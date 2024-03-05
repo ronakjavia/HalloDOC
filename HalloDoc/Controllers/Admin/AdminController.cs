@@ -319,7 +319,7 @@ public class AdminController : Controller
         }
         else
         {
-            return View();
+            return RedirectToAction("AdminDashboard");
         }
     }
 
@@ -443,6 +443,7 @@ public class AdminController : Controller
 
         return RedirectToAction("ViewUploads", new { id = id });
     }
+    
     public async Task<IActionResult> Orders()
     {
         return View();

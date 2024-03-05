@@ -10,7 +10,7 @@
 
     @* LOCAL JS FILE *@
     @section InternationalNum {
-        <script src="~/js/numValidation.js" asp-append-version="true"></script>
+        <script src="~/js/numValidation.js" asp-append-version="true"></script> 
     }
 
     @* BOOTSTRAP ICON LINK *@
@@ -18,6 +18,8 @@
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
@@ -28,16 +30,21 @@
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
         <h3>New Request
-            @if(@ViewBag.ReqTypeId == 1){
+            @if (@ViewBag.ReqTypeId == 1)
+            {
                 <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white" style="background-color: #5fbc61;">Patient</span>
             }
-            else if(@ViewBag.ReqTypeId == 2){
-                <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white" style="background-color: #ed9124;">Family/Friend</span>
+            else if (@ViewBag.ReqTypeId == 2)
+            {
+                <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white"
+                    style="background-color: #ed9124;">Family/Friend</span>
             }
-            else if(@ViewBag.ReqTypeId == 3){
+            else if (@ViewBag.ReqTypeId == 3)
+            {
                 <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white" style="background-color: #e26277;">Concierge</span>
             }
-            else{
+            else
+            {
                 <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white" style="background-color: #007fc6;">Business</span>
             }
         </h3>
@@ -137,18 +144,16 @@
             <div class="d-flex justify-content-end">
                 @if (@ViewBag.ReqStatus == 1)
                 {
-                    <a asp-controller="Admin" asp-action="AdminDashboard">
-                        <button type="button" class="btn btn-info mx-1">
-                            Assign
-                        </button>
-                    </a>
+                    <button type="button" class="btn btn-info mx-1" data-bs-target="#assigned" data-bs-toggle="modal">
+                        Assign
+                    </button>
                 }
                 <a asp-controller="Admin" asp-action="ViewNotes">
                     <button type="button" class="btn btn-info mx-1">
                         View Notes
                     </button>
                 </a>
-                <button type="button" class="btn btn-danger mx-1" data-bs-toggle="modal" data-bs-target="#cancel">
+                <button type="button" class="btn btn-danger mx-1" data-bs-toggle="modal" data-bs-target="#cancelled">
                     Cancel
                 </button>
             </div>
@@ -156,8 +161,63 @@
     </main>
 </div>
 
+@* MODAL START - Assign Case*@
+<div class="modal" id="assigned" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Assign Request</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-3">
+                        <p>To assign this request, search and select another Physician.</p>
+                        <div class="form-floating">
+                            <select class="form-select mt-3 AssignSelect1">
+                                <option selected>Select any one Region</option>
+                                <option value="Raj">Raj</option>
+                                <option value="Ahm">Ahm</option>
+                                <option value="Surat">Surat</option>
+                            </select>
+                            <label for="floatingSelect">Narrow Search by Region</label>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <select class="form-select AssignSelect2">
+                                <option selected>Select any one Physician</option>
+                                <option value="1">One</option>
+                                <option value="2">Two</option>
+                                <option value="3">Three</option>
+                            </select>
+                            <label for="floatingSelect">Select Physician</label>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <textarea class="form-control AssignText"
+                                style="height: 100px; border: 1px solid #cfcfcf"></textarea>
+                            <label for="floatingTextarea2">Description</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="model-footer">
+                <div class="text-end mb-4 me-5 mt-4">
+                    <button type="submit" class="btn btnn Assignsubmit">
+                        Submit
+                    </button>
+                    &nbsp;
+                    &nbsp;
+                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* MODAL END *@
+
 @* MODAL START - Cancel Case *@
-<div class="modal" id="cancel" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+<div class="modal" id="cancelled" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-info">
@@ -176,10 +236,13 @@
                         </div>
                         <div class="form-floating">
                             <select class="form-select SelectId" id="select">
-                                <option>Select any one option</option>
-                                <option>One</option>
-                                <option>Two</option>
-                                <option>Three</option>
+                                <option value="No one Selected">Select any one option</option>
+                                <option value="No Respone to call or text, left message">No Respone to call or text, left message</option>
+                                <option value="Cost Issue">Cost Issue</option>
+                                <option value="Insurance Issue">Insurance Issue</option>
+                                <option value="Out of Service Area">Out of Service Area</option>
+                                <option value="Not appropriate for service">Not appropriate for service</option>
+                                <option value="Referral to Clinic or Hospital"> Referral to Clinic or Hospital</option>
                             </select>
                             <label for="floatingSelect">Reasons for Cancellation</label>
                         </div>
@@ -192,7 +255,7 @@
                 </div>
             </div>
             <div class="model-footer">
-                <div class="text-end mb-4 me-5 mt-5">
+                <div class="text-end mb-4 me-5 mt-4">
                     <button type="submit" id="confirm" class="btn btnn ConfirmId">
                         Confirm
                     </button>
@@ -211,6 +274,7 @@
 @section Scripts
 {
     <script>
+        // Edit & Updated Btns
         $(".dis").prop("disabled", true);
         $(".submitBtn").prop("hidden", true);
 
@@ -225,7 +289,7 @@
         $(document).ready(function () {
             $('.ConfirmId').click(function () {
 
-                var id = $('#ReqId').val();
+                var id = @Model.Requestid;
                 var textarea = $('.TextId').val();
                 var select = $('.SelectId').val();
 
@@ -249,5 +313,73 @@
                 $('.btn-close').click();
             });
         });
+
+       
+
     </script>
 };
+
+<script type="text/javascript">
+    // Cancel Case
+    $(document).ready(function () {
+        $('.ConfirmId').click(function () {
+
+            var id = @Model.Requestid;
+            var textarea = $('.TextId').val();
+            var select = $('.SelectId').val();
+
+            console.log(id);
+            console.log(textarea);
+            console.log(select);
+
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/CancelCase',
+                data: {
+                    id: id,
+                    text: textarea,
+                    select: select,
+                },
+                success: function (data) {
+                    alert("Cancelled");
+                    window.location.href = "/Admin/AdminDashboard";
+                }
+            });
+
+            $('.btn-close').click();
+        });
+    });
+
+    // Assign Case
+    $(document).ready(function () {
+        $('.Assignsubmit').click(function () {
+
+            var id = @Model.Requestid;
+            var textarea = $('.AssignText').val();
+            var select1 = $('.AssignSelect1').val();
+            var select2 = $('.AssignSelect2').val();
+
+            console.log(id);
+            console.log(textarea);
+            console.log(select1);
+            console.log(select2);
+
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/AssignCase',
+                data: {
+                    id: id,
+                    text: textarea,
+                    region: select1,
+                    phy: select2,
+                },
+                success: function (data) {
+                    alert("Assigned");
+                    window.location.href = "/Admin/AdminDashboard";
+                }
+            });
+
+            $('.btn-close').click();
+        });
+    });
+</script>
