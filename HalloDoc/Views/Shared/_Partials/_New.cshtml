@@ -223,7 +223,7 @@
                                     </div>
                                 </div>
                                 <div class="model-footer">
-                                    <div class="text-end mb-4 me-5 mt-5">
+                                    <div class="text-end mb-4 me-5 mt-4">
                                         <button type="submit" class="btn btnn Assignsubmit" id="submit-@Id">
                                             Submit
                                         </button>
@@ -254,7 +254,7 @@
                                                 <h4>Patient Name : <span class="text-info">Test Test</span></h4>
                                             </div>
                                             <div class="form-floating mt-3">
-                                                <textarea class="form-control" id="floatingTextarea2"
+                                                <textarea class="form-control BlockText" id="blocktext-@Id"
                                                           style="height: 100px; border: 1px solid #cfcfcf"></textarea>
                                                 <label for="floatingTextarea2">Reason for Block Request</label>
                                             </div>
@@ -262,8 +262,8 @@
                                     </div>
                                 </div>
                                 <div class="model-footer">
-                                    <div class="text-end mb-4 me-5 mt-5">
-                                        <button type="submit" class="btn btnn submit">
+                                    <div class="text-end mb-4 me-5 mt-4">
+                                        <button type="submit" class="btn btnn BlockSubmit" id="submit-@Id">
                                             Submit
                                         </button>
                                         &nbsp;
@@ -320,7 +320,7 @@
                                     </div>
                                 </div>
                                 <div class="model-footer">
-                                    <div class="text-end mb-4 me-5 mt-5">
+                                    <div class="text-end mb-4 me-5 mt-4">
                                         <button type="submit" id="confirm-@Id" class="btn btnn ConfirmId">
                                             Confirm
                                         </button>
@@ -342,6 +342,7 @@
 </div>
 
 <script type="text/javascript">
+    // Cancel Case
     $(document).ready(function () {
         $('.ConfirmId').click(function () {
 
@@ -371,6 +372,7 @@
         });
     });
     
+    // Assign Case
     $(document).ready(function () {
         $('.Assignsubmit').click(function () {
 
@@ -390,11 +392,38 @@
                 data: {
                     id: id,
                     text: textarea,
-                    select1: select1,
-                    select2: select2,
+                    region: select1,
+                    phy: select2,
                 },
                 success: function (data) {
                     alert("Assigned");
+                    location.reload();
+                }
+            });
+
+            $('.btn-close').click();
+        });
+    });
+    
+    // Block Case
+    $(document).ready(function () {
+        $('.BlockSubmit').click(function () {
+
+            var id = $('#ReqId').val();
+            var textarea = $('.BlockText').val();
+
+            console.log(id);
+            console.log(textarea);
+
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/BlockCase',
+                data: {
+                    id: id,
+                    text: textarea,
+                },
+                success: function (data) {
+                    alert("Blocked");
                     location.reload();
                 }
             });

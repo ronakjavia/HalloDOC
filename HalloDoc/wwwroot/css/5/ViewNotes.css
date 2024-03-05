@@ -42,6 +42,7 @@ footer {
   position: fixed;
   width: 100vw;
   bottom: 0;
+  padding-right: 15px;
   right: 0;
 }
 

@@ -172,6 +172,10 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> ViewCase(int id)
     {
+        var Req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+        ViewBag.ReqStatus = Req.Status;
+        ViewBag.ReqTypeId = Req.Requesttypeid;
+
         var viewCase = await db.Requestclients
                     .Where(r => r.Requestid == id)
                     .Select(r => new ViewCase
@@ -267,21 +271,26 @@ public class AdminController : Controller
         }
     }
 
-    public async Task<IActionResult> AssignCase(int id, string text, string select1, int select2)
+    [HttpPost]
+    public async Task<IActionResult> AssignCase(int id, string text, string region, int phy)
     {
         var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
         var ReqClientId = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        var ReqNote = new Requestnote();
 
         var statusLog = new Requeststatuslog();
 
         if (ReqID != null)
         {
             ReqID.Status = 2;
-            ReqID.Physicianid = select2;
-            
+            ReqID.Physicianid = phy;
+            ReqID.Modifieddate = DateTime.Now;
+
             db.Requests.Update(ReqID);
             await db.SaveChangesAsync();
+
 
             statusLog.Requestid = id;
             statusLog.Status = 2;
@@ -291,19 +300,27 @@ public class AdminController : Controller
             db.Requeststatuslogs.Add(statusLog);
             await db.SaveChangesAsync();
 
-            ReqClientId.State = select1;
+
+            ReqClientId.State = region;
 
             db.Requestclients.Update(ReqClientId);
             await db.SaveChangesAsync();
 
 
+            ReqNote.Adminnotes = text;
+            ReqNote.Requestid = id;
+            ReqNote.Createdby = "admin-rj";
+            ReqNote.Createddate = DateTime.Now;
+
+            db.Requestnotes.Add(ReqNote);
+            await db.SaveChangesAsync();
+
             return RedirectToAction("AdminDashboard");
         }
         else
         {
-            return RedirectToAction("Dashboard");
+            return View();
         }
-
     }
 
     [HttpPost]
@@ -329,6 +346,27 @@ public class AdminController : Controller
             statusLog.Notes = "Admin transferred to provider at " + statusLog.Createddate;
 
             db.Requeststatuslogs.Add(statusLog);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("AdminDashboard");
+        }
+        else
+        {
+            return RedirectToAction("AdminDashboard");
+        }
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> BlockCase(int id, string text)
+    {
+        var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+        var caseTag = new Casetag();
+
+       if (ReqID != null)
+        {
+            ReqID.Status = 7;
+
+            db.Requests.Update(ReqID);
             await db.SaveChangesAsync();
 
             return RedirectToAction("AdminDashboard");
