@@ -42,7 +42,7 @@
             }
         </h3>
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-            <a asp-controller="Admin" asp-action="AdminDashboard">
+            <a href="@Url.Action("AdminDashboard" , "Admin" )">
                 <button class="btn fw-bold" id="back">
                     <img width="15px" src="~/assets/back sign.png" alt="" />
                     Back

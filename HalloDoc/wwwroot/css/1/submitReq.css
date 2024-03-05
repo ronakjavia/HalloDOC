@@ -87,6 +87,7 @@ footer {
   height: 33px;
   background-color: #111111;
   position: fixed;
+  padding-right: 15px;
   bottom: 0;
   width: 100%;
 }

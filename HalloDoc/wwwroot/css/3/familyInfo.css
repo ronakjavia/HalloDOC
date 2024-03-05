@@ -54,11 +54,23 @@ textarea::placeholder {
   background-color: #00bafa;
 }
 
+.uploadBtn{
+  color: #ffffff;
+  background-color: #00bafa;
+  border: 2px solid #00bafa;
+}
+.uploadBtn:hover{
+  background-color: #16acdf;
+  color: #ffffff;
+  border: 2px solid #16acdf;
+}
+
 footer {
   height: 33px;
   background-color: #111111;
   position: fixed;
   bottom: 0;
+  padding-right: 15px;
   width: 100vw;
 }
 
