@@ -5,6 +5,7 @@ namespace DataAccessLayer.ViewModels.Admin
 {
     public class CombineReq
     {
+        public List<Physician> Physicians { get; set; }
 
         public List<Casetag> CaseTags { get; set; }
 

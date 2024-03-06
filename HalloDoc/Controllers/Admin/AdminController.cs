@@ -132,6 +132,7 @@ public class AdminController : Controller
         var combineReqs = new CombineReq();
 
         combineReqs.CaseTags = db.Casetags.ToList();
+        combineReqs.Physicians = db.Physicians.ToList();
         combineReqs.New = Newquery;
         combineReqs.Pending = Pendingquery;
         combineReqs.Active = Activequery;
@@ -139,9 +140,7 @@ public class AdminController : Controller
         combineReqs.ToClose = ToClosequery;
         combineReqs.UnPaid = UnPaidquery;
         
-
         return View(combineReqs);
-
     }
 
     public async Task<IActionResult> MyProfile()

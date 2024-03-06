@@ -14,7 +14,7 @@
 }
 
 <div class="px-4">
-    <div class="row mt-3 mx-3 nav" id="nav-tab" role="tablist">
+    <div class="row mt-3 mx-3 nav  " id="nav-tab" role="tablist">
         <div class="mt-2 col-xxl col-xl col-lg col-md-4 col-sm-6 col-6 d-flex flex-column status-tab active align-items-center"
             id="nav-new-tab" data-bs-toggle="tab" data-bs-target="#nav-new" type="button" role="tab"
             aria-controls="nav-new" aria-selected="true" id="status-new-tab">
@@ -217,7 +217,7 @@
         </div>
     </div>
 
-    <div class="d-flex justify-content-between mt-3" id="btns">
+    <div class="d-flex justify-content-between mt-3  " id="btns">
         <div class="d-flex align-items-center">
             <h5>Patients</h5>
             <span class="ms-1 fw-bold" style="color: #404a66; font-size: 12px;">(New)</span>
@@ -317,7 +317,7 @@
             <div class="d-flex normal-input rounded align-items-center ms-2 ps-2 searchBar">
                 <i class="bi bi-search mb-1"></i>
                 <select class="form-select border-0" id="myRegion" aria-label="Default select example">
-                    <option selected>Select any one Region</option>
+                    <option value="0" selected>Select any one Region</option>
                     <option>Gujarat</option>
                     <option>Kerala</option>
                     <option>Haryana</option>
@@ -334,30 +334,30 @@
 
         <div class="d-flex align-items-center">
 
-            <button class="active-filter filter-options d-flex align-items-center  px-2 py-1 rounded">
+            <button class="active-filter fs-6 filter-options d-md-flex align-items-center  px-2 py-1 rounded">
                 <span>All</span>
             </button>
 
-            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2" id="Patient">
+            <button class="filter-options px-2 py-1 rounded d-md-flex align-items-center ms-2" id="Patient">
                 <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle fill="#5fbc61" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
                 </svg>
                 <span class="ms-2">Patient</span>
             </button>
 
-            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2">
+            <button class="filter-options px-2 py-1 rounded d-md-flex align-items-center ms-2">
                 <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle fill="#ed9124" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
                 </svg>
                 <span class="ms-2">Family/Friend</span>
             </button>
-            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2">
+            <button class="filter-options px-2 py-1 rounded d-md-flex align-items-center ms-2">
                 <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle fill="#e26277" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
                 </svg>
                 <span class="ms-2">Concierge</span>
             </button>
-            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2">
+            <button class="filter-options px-2 py-1 rounded d-md-flex align-items-center ms-2">
                 <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle fill="#007fc6" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
                 </svg>
@@ -412,7 +412,8 @@
 
     $("#myRegion").change(function () {
         var value = $(this).val().toLowerCase();
-        
+        console.log(value);
+
         $("tbody tr").each(function () {
             if ($(this).text().toLowerCase().indexOf(value) > -1) {
                 $(this).show();
@@ -421,6 +422,8 @@
                 $(this).hide();
             }
         });
+
+
     });
 
 </script>
