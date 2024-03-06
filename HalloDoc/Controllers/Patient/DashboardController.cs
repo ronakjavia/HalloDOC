@@ -13,7 +13,7 @@ using Microsoft.Build.Experimental.ProjectCache;
 
 namespace HalloDoc.Controllers.Patient;
 
-[CheckAccess]
+[CheckAccess("user")]
 public class DashboardController : Controller
 {
 

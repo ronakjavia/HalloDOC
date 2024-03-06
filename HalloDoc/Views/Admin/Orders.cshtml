@@ -1,5 +1,4 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Orders Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
@@ -42,7 +41,7 @@
             <div>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select class="form-select" id="floatingSelect">
+                        <select required class="form-select" id="floatingSelect">
                             <option selected>Select Profession</option>
                             <option value="1">One</option>
                             <option value="2">Two</option>
@@ -51,22 +50,21 @@
                         <label for="floatingSelect">Select Profession</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="text" required="" class="form-control" id="floatingInput2"
-                            placeholder="Business" />
+                        <input type="text" required class="form-control" id="floatingInput2" placeholder="Business" />
                         <label for="floatingInput2">Business</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="text" required="" class="form-control" id="floatingInput2"
+                        <input type="text" required class="form-control" id="floatingInput2"
                             placeholder="Business Contact" />
                         <label for="floatingInput2">Business Contact</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="email" required="" class="form-control" id="floatingEmail" placeholder="email" />
+                        <input type="email" required class="form-control" id="floatingEmail" placeholder="email" />
                         <label for="floatingEmail">Email</label>
                     </div>
                 </div>
                 <div class="form-floating my-3">
-                    <textarea class="form-control" placeholder="textarea" id="floatingTextarea"
+                    <textarea required class="form-control" placeholder="textarea" id="floatingTextarea"
                         style="height: 100px; border: 1px solid #cfcfcf"></textarea>
                     <label class="text-wrap" for="floatingTextarea">
                         Prescription of Order details
@@ -74,7 +72,7 @@
                 </div>
                 <div class="row">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select class="form-select" id="floatingSelect">
+                        <select required class="form-select" id="floatingSelect">
                             <option selected>Not Required</option>
                             <option value="1">One</option>
                             <option value="2">Two</option>
@@ -85,12 +83,16 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end mt-3">
-                <button type="submit" class="btn btn-info mx-1">
-                    Submit
-                </button>
-                <button type="submit" class="btn btn-info mx-1">
-                    Cancel
-                </button>
+                <a asp-action="" asp-controller="">
+                    <button type="submit" class="btn btn-info mx-1">
+                        Submit
+                    </button>
+                </a>
+                <a asp-action="AdminDashboard" asp-controller="Admin">
+                    <button type="button" class="btn btn-info mx-1">
+                        Cancel
+                    </button>
+                </a>
             </div>
         </form>
     </main>

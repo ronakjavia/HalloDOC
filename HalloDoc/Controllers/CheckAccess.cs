@@ -5,10 +5,17 @@ namespace HalloDoc.Controllers
 {
     public class CheckAccess : ActionFilterAttribute, IAuthorizationFilter
     {
+        public string _role;
+
+        public CheckAccess(string role)
+        {
+            _role = role;
+        }
         #region CheckAccessOrNot
         public void OnAuthorization(AuthorizationFilterContext filterContext)
         {
             var rd = filterContext.RouteData;
+
             string currentAction = rd.Values["action"].ToString();
             string currentController = rd.Values["controller"].ToString();
 
@@ -17,6 +24,13 @@ namespace HalloDoc.Controllers
                 filterContext.Result = new RedirectResult("~/Login/PatientLoginPage");
             }
 
+            if (filterContext.HttpContext.Session.GetString("role") != null)
+            {
+                if (_role != filterContext.HttpContext.Session.GetString("role").ToString())
+                {
+                    filterContext.Result = new RedirectResult("~/Home/AccessDenied");
+                }
+            }
         }
         #endregion
 

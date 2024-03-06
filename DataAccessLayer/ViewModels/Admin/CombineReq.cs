@@ -1,10 +1,12 @@
 ﻿using DataAccessLayer.Models;
-using System.Drawing;
+using Region = DataAccessLayer.Models.Region;
 
 namespace DataAccessLayer.ViewModels.Admin
 {
     public class CombineReq
     {
+        public List<Region> Regions { get; set; }
+
         public List<Physician> Physicians { get; set; }
 
         public List<Casetag> CaseTags { get; set; }

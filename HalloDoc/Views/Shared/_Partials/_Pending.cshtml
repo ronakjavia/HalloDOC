@@ -241,22 +241,20 @@
                         <p>To transfer this request, search and select another Physician.</p>
                         <div class="form-floating">
                             <select class="form-select mt-3" id="floatingSelect">
-                                <option value="" selected>Select any one Region</option>
-                                @* @foreach(var x in Model){
+                                <option value="0" selected>Select any one Region</option>
+                                @foreach(var x in Model.Regions){
                                     <option value="@x.Name">@x.Name</option>
-                                } *@
-                                <option value="1">One</option>
-                                <option value="2">Two</option>
-                                <option value="3">Three</option> 
+                                } 
+                                
                             </select>
                             <label for="floatingSelect">Narrow Search by Region</label>
                         </div>
                         <div class="form-floating mt-3">
                             <select class="form-select" id="floatingSelect">
-                                <option selected>Select any one Physician</option>
-                                <option value="1">One</option>
-                                <option value="2">Two</option>
-                                <option value="3">Three</option>
+                                <option value="0" selected>Select any one Physician</option>
+                                @foreach(var x in Model.Physicians){
+                                    <option value="@x.Firstname">@x.Firstname</option>
+                                }
                             </select>
                             <label for="floatingSelect">Select Physician</label>
                         </div>

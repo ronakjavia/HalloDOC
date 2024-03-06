@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
 
-[CheckAccess]
+[CheckAccess("admin")]
 public class AdminController : Controller
 {
     private readonly HalloDocDbContext db;
@@ -133,6 +133,7 @@ public class AdminController : Controller
 
         combineReqs.CaseTags = db.Casetags.ToList();
         combineReqs.Physicians = db.Physicians.ToList();
+        combineReqs.Regions = db.Regions.ToList();
         combineReqs.New = Newquery;
         combineReqs.Pending = Pendingquery;
         combineReqs.Active = Activequery;

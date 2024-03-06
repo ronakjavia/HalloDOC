@@ -39,6 +39,7 @@ public class LoginController : Controller
             HttpContext.Session.SetString("UserName", username);
             var U = await db.Users.FirstOrDefaultAsync(m => m.Aspnetuserid == _uname.Id.ToString());
             HttpContext.Session.SetString("UserID", U.Userid.ToString());
+            HttpContext.Session.SetString("role","admin");
 
             if (username == "admin-rj")
             {

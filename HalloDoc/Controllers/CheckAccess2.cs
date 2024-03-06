@@ -5,6 +5,7 @@ namespace HalloDoc.Controllers
 {
     public class CheckAccess2 : ActionFilterAttribute, IAuthorizationFilter
     {
+       
         #region CheckAccessOrNot
         public void OnAuthorization(AuthorizationFilterContext filterContext)
         {
@@ -15,8 +16,8 @@ namespace HalloDoc.Controllers
             if (filterContext.HttpContext.Session.GetString("UserID") != null)
             {
                 filterContext.Result = new RedirectResult("~/Admin/AdminDashboard");
+                return;
             }
-
         }
         #endregion
 
