@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace HalloDoc.Controllers;
 
@@ -23,7 +24,7 @@ public class AdminController : Controller
         this.db = db;
     }
 
-    public async Task<IActionResult> AdminDashboard()
+    public async Task<IActionResult> AdminDashboard(int id)
     {
         ViewBag.New = await db.Requests.Where(x => x.Status == 1).CountAsync();
         ViewBag.Pending = await db.Requests.Where(x => x.Status == 2).CountAsync();
@@ -31,7 +32,6 @@ public class AdminController : Controller
         ViewBag.Conclude = await db.Requests.Where(x => x.Status == 4).CountAsync();
         ViewBag.ToClose = await db.Requests.Where(x => x.Status == 5).CountAsync();
         ViewBag.UnPaid = await db.Requests.Where(x => x.Status == 6).CountAsync();
-
 
         var Newquery = from ReqClient in db.Requestclients
                        join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
@@ -50,6 +50,7 @@ public class AdminController : Controller
                            MobileRequestor = Req.Phonenumber,
                            RequestTypeId = Req.Requesttypeid,
                        };
+
 
         var Pendingquery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
@@ -142,6 +143,7 @@ public class AdminController : Controller
         };
 
         return View(combineReqs);
+
     }
 
     public async Task<IActionResult> MyProfile()
@@ -315,7 +317,8 @@ public class AdminController : Controller
             db.Requestnotes.Add(ReqNote);
             await db.SaveChangesAsync();
 
-            return RedirectToAction("AdminDashboard");
+            return RedirectToAction("AdminDashboard")
+                ;
         }
         else
         {
@@ -362,7 +365,7 @@ public class AdminController : Controller
         var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
         var caseTag = new Casetag();
 
-       if (ReqID != null)
+        if (ReqID != null)
         {
             ReqID.Status = 7;
 
@@ -379,7 +382,7 @@ public class AdminController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> ViewUploads(int id, string name)
+    public async Task<IActionResult> ViewUploads(int id)
     {
         List<ViewUpload> viewUpload = await db.Requestwisefiles
                          .Where(r => r.Requestid == id && r.Isdeleted != true)
@@ -393,7 +396,6 @@ public class AdminController : Controller
                          .ToListAsync();
 
         ViewBag.ID = id;
-        ViewBag.Name = name;
 
         return View(viewUpload);
     }
@@ -404,7 +406,7 @@ public class AdminController : Controller
 
         try
         {
-            var result = await db.Requestwisefiles.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+            var result = await db.Requestwisefiles.Where(x => x.Requestid == id && x.Filename == fileName && x.Isdeleted != true).FirstOrDefaultAsync();
 
             if (result != null)
             {
@@ -412,7 +414,7 @@ public class AdminController : Controller
                 await db.SaveChangesAsync();
             }
 
-            return RedirectToAction("ViewUploads", new { id = id });
+            return RedirectToAction("ViewUploads", new { id = id,  });
 
         }
         catch (Exception e)
@@ -421,38 +423,9 @@ public class AdminController : Controller
         }
     }
 
-    public async Task<IActionResult> DeleteAllFiles(int id, string[] fileName)
-    {
-        for (int i = 0; i < fileName.Length; i++)
-        {
-            var filePath = "wwwroot/Files/" + fileName[i];
-
-            if (System.IO.File.Exists(filePath))
-            {
-                System.IO.File.Delete(filePath);
-
-                var result = await db.Requestwisefiles.Where(x => x.Requestid == id).FirstOrDefaultAsync();
-
-                if (result != null)
-                {
-                    db.Requestwisefiles.Remove(result);
-                    await db.SaveChangesAsync();
-                }
-            }
-        }
-
-        return RedirectToAction("ViewUploads", new { id = id });
-    }
-    
     public async Task<IActionResult> Orders()
     {
         return View();
-    }
-
-    public IActionResult Logout()
-    {
-        HttpContext.Session.Clear();
-        return RedirectToAction("PatientLoginPage", "Login");
     }
 
     [HttpPost]
@@ -462,27 +435,51 @@ public class AdminController : Controller
 
         if (Filename != null && Filename.Length > 0)
         {
-            var fileName = Path.GetFileName(Filename.FileName);
+            var file = await db.Requestwisefiles.Where(x => x.Requestid == Requestid 
+                        && x.Filename == Filename.FileName).FirstOrDefaultAsync();
+
+            var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
             var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
 
-            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            if (file == null)
             {
-                Filename.CopyTo(fileStream);
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    Filename.CopyTo(fileStream);
+                }
+
+                var ReqFile = new Requestwisefile()
+                {
+                    Requestid = Requestid,
+                    Filename = Filename.FileName,
+                    Createddate = DateTime.Now,
+                };
+
+                db.Requestwisefiles.Add(ReqFile);
+                await db.SaveChangesAsync();
             }
-
-            var data2 = new Requestwisefile()
+            else if(file.Isdeleted == true)
             {
-                Requestid = Requestid,
-                Filename = Filename.FileName,
-                Createddate = DateTime.Now,
-            };
+                var ReqFile = new Requestwisefile()
+                {
+                    Createddate = DateTime.Now,
+                    Requestid = Requestid,
+                    Filename = fileName + "-Updated",
+                    Isdeleted = false,
+                };
 
-            db.Requestwisefiles.Add(data2);
-            await db.SaveChangesAsync();
-
+                db.Requestwisefiles.Add(ReqFile);
+                await db.SaveChangesAsync();
+            }
         }
-        return RedirectToAction("AdminDashboard");
+        return RedirectToAction("ViewUploads", new{ id = Requestid });
 
+    }
+
+    public IActionResult Logout()
+    {
+        HttpContext.Session.Clear();
+        return RedirectToAction("PatientLoginPage", "Login");
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

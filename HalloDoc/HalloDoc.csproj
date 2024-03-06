@@ -22,4 +22,7 @@
     <ProjectReference Include="..\BusinessAccessLayer\BusinessAccessLayer.csproj" />
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="wwwroot\Files\" />
+  </ItemGroup>
 </Project>

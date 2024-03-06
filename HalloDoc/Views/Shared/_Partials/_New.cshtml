@@ -48,12 +48,13 @@
                 }
 
                 <tr>
-                    <td class="text-white ps-3 align-middle" id="Name" style="background-color: @background; ">
+                    <td class="text-white ps-3 align-middle" id="Nameee" style="background-color: @background; ">
                         @x.Firstname
                     </td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">
                         @x.Requestid
                         <input hidden id="ReqId" value="@x.Requestid" />
+                        <input hidden id="typeId" value="@x.RequestTypeId" />
                     </td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Requestor</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.RequesterDate</td>
@@ -425,7 +426,6 @@
                 success: function (data) {
                     alert("Blocked");
                     location.reload();
-
                 }
             });
 

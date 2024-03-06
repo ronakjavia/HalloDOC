@@ -1,4 +1,5 @@
 using DataAccessLayer.DataContext;
+using DataAccessLayer.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,13 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<HalloDocDbContext>(Options => Options.UseNpgsql(builder.Configuration.GetConnectionString("dbcs")));
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSession();
+
+var emailConfig = builder.Configuration
+                    .GetSection("EmailConfiguration")
+                    .Get<EmailConfiguration>();
+
+builder.Services.AddSingleton(emailConfig);
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -19,7 +27,9 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
 app.UseSession();
+
 app.UseStaticFiles();
 
 app.UseRouting();

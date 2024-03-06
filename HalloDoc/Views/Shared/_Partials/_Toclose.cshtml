@@ -127,7 +127,8 @@
                             </button>
                             <ul class="dropdown-menu">
                                 <li>
-                                    <a class="text-decoration-none" href="@Url.Action("ViewCase" , "Admin" , new{ id = x.Requestid })">
+                                    <a class="text-decoration-none"
+                                        href="@Url.Action("ViewCase" , "Admin" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-search pe-2"></i>
                                             View Case
@@ -135,13 +136,17 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <button class="dropdown-item px-4" type="button">
-                                        <i class="bi bi-file-earmark-arrow-up pe-2"></i>
-                                        View Uploads
-                                    </button>
+                                    <a class="text-decoration-none"
+                                        href="@Url.Action("ViewUploads" , "Admin" , new{ id = x.Requestid, name = x.Firstname })">
+                                        <button class="dropdown-item px-4" type="button">
+                                            <i class="bi bi-file-earmark-arrow-up pe-2"></i>
+                                            View Uploads
+                                        </button>
+                                    </a>
                                 </li>
                                 <li>
-                                    <a class="text-decoration-none" href="@Url.Action("ViewNotes" , "Admin" , new{ id = x.Requestid })">
+                                    <a class="text-decoration-none"
+                                        href="@Url.Action("ViewNotes" , "Admin" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-journal-text pe-2"></i>
                                             View Notes

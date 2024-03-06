@@ -3,6 +3,7 @@ using System.Text.Encodings.Web;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
+using Humanizer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -14,10 +15,12 @@ namespace HalloDoc.Controllers;
 public class LoginController : Controller
 {
     private readonly HalloDocDbContext db;
+    private readonly EmailConfiguration _emailConfiguration;
 
-    public LoginController(HalloDocDbContext _db)
+    public LoginController(HalloDocDbContext _db,EmailConfiguration emailConfiguration)
     {
         db = _db;
+        _emailConfiguration = emailConfiguration;
     }
 
     public IActionResult PatientLoginPage()
@@ -74,6 +77,7 @@ public class LoginController : Controller
         }
         else
         {
+            _emailConfiguration.SendMail("wekofa6479@bizatop.com", "hjbhj", "jhbhj");
             return RedirectToAction("Index", "Home");
         }
 

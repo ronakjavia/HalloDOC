@@ -316,7 +316,7 @@
 
             <div class="d-flex normal-input rounded align-items-center ms-2 ps-2 searchBar">
                 <i class="bi bi-search mb-1"></i>
-                <select class="form-select border-0" id="Region" aria-label="Default select example">
+                <select class="form-select border-0" id="myRegion" aria-label="Default select example">
                     <option selected>Select any one Region</option>
                     <option>Gujarat</option>
                     <option>Kerala</option>
@@ -327,7 +327,7 @@
                     <option>Delhi</option>
                     <option>Punjab</option>
                     <option>Rajasthan</option>
-                    <option>West Bengal</option> 
+                    <option>West Bengal</option>
                 </select>
             </div>
         </div>
@@ -338,7 +338,7 @@
                 <span>All</span>
             </button>
 
-            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2" onclick="">
+            <button class="filter-options px-2 py-1 rounded d-flex align-items-center ms-2" id="Patient">
                 <svg height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle fill="#5fbc61" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
                 </svg>
@@ -367,8 +367,8 @@
         </div>
 
     </div>
-   
-     <div class="tab-content mt-4" id="nav-tabContent">
+
+    <div class="tab-content mt-4" id="nav-tabContent">
         <div class="tab-pane fade show active" id="nav-new" role="tabpanel" aria-labelledby="nav-new-tab" tabindex="0">
             @Html.Partial("/Views/Shared/_Partials/_New.cshtml")
         </div>
@@ -395,44 +395,6 @@
     </div>
 </div>
 
-@* MODAL START - Transfer Pop-up*@
-<div class="modal" id="support" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header bg-info">
-                <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Request Support</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row d-flex justify-content-center">
-                    <div class="col-12 mt-3">
-                        <p>To all unscheduled Physicians: We are short on coverage and needs additional support On Call
-                            to respond to Requests.</p>
-
-                        <div class="form-floating mt-3">
-                            <textarea class="form-control" id="floatingTextarea2"
-                                style="height: 100px; border: 1px solid #cfcfcf"></textarea>
-                            <label for="floatingTextarea2">Message</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="model-footer">
-                <div class="text-end mb-4 me-5 mt-5">
-                    <button type="submit" class="btn btnn">
-                        Send
-                    </button>
-                    &nbsp;
-                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-@* MODAL END *@
-
 <script>
     $(".status-tab").click(function () {
         $(this).addClass("active");
@@ -448,4 +410,35 @@
         });
     });
 
+    $("myRegion").change(function () {
+        var value = $(this).val().toLowerCase();
+        $("tbody tr").each(function () {
+            if ($(this).text().toLowerCase().indexOf(value) > -1) {
+                $(this).show();
+            }
+            else {
+                $(this).hide();
+            }
+        });
+    });
+
+    $(document).ready(function () {
+        $('#Patient').click(function () {
+            var id = 2;
+            var typeId = $("#typeId").val();
+            console.log(id);
+            console.log(typeId);
+
+            $("tbody tr").each(function(){
+                if(id == typeId){
+                    $(this).show();
+                    console.log("If");
+                }
+                else{
+                    $(this).hide();
+                    console.log("else");
+                }
+            });
+        });
+    });
 </script>
