@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DataAccessLayer.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,5 +14,6 @@ namespace DataAccessLayer.ViewModels.Admin
         public DateTime? Createddate { get; set; }
         public string? Filename { get; set; }
         public string? Firstname { get; set; }
+        public List<Requestwisefile> requestwisefiles { get; set; }
     }
 }

@@ -410,8 +410,9 @@
         });
     });
 
-    $("myRegion").change(function () {
+    $("#myRegion").change(function () {
         var value = $(this).val().toLowerCase();
+        
         $("tbody tr").each(function () {
             if ($(this).text().toLowerCase().indexOf(value) > -1) {
                 $(this).show();
@@ -422,23 +423,4 @@
         });
     });
 
-    $(document).ready(function () {
-        $('#Patient').click(function () {
-            var id = 2;
-            var typeId = $("#typeId").val();
-            console.log(id);
-            console.log(typeId);
-
-            $("tbody tr").each(function(){
-                if(id == typeId){
-                    $(this).show();
-                    console.log("If");
-                }
-                else{
-                    $(this).hide();
-                    console.log("else");
-                }
-            });
-        });
-    });
 </script>

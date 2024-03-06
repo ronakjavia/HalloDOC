@@ -39,7 +39,7 @@
         <div id="main-section2" class="mt-4 px-5 py-3">
             <div class="my-3">
                 <h6>PATIENT NAME</h6>
-                <h3 class="my-3">@ViewBag.Name</h3>
+                <h3 class="my-3">@Model.Firstname</h3>
                 <p class="mb-4">
                     Check here to review and add files that you or the Client/Member has attached to the Request.
                 </p>
@@ -104,7 +104,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (var x in Model)
+                        @foreach (var x in Model.requestwisefiles)
                         {
                             <tr class="text-start">
                                 <td class="align-middle">

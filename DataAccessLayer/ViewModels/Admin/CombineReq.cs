@@ -1,7 +1,13 @@
-﻿namespace DataAccessLayer.ViewModels.Admin
+﻿using DataAccessLayer.Models;
+using System.Drawing;
+
+namespace DataAccessLayer.ViewModels.Admin
 {
     public class CombineReq
     {
+
+        public List<Casetag> CaseTags { get; set; }
+
         public IEnumerable<NewReq> New { get; set;}
 
         public IEnumerable<PendingReq> Pending { get; set;}

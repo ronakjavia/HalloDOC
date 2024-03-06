@@ -1,16 +1,13 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
 using System.Data;
 using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin;
-using DataAccessLayer.ViewModels.Patient;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+
 
 namespace HalloDoc.Controllers;
 
@@ -132,15 +129,16 @@ public class AdminController : Controller
                               RequestTypeId = Req.Requesttypeid,
                           };
 
-        var combineReqs = new CombineReq()
-        {
-            New = Newquery,
-            Pending = Pendingquery,
-            Active = Activequery,
-            Conclude = Concludequery,
-            ToClose = ToClosequery,
-            UnPaid = UnPaidquery,
-        };
+        var combineReqs = new CombineReq();
+
+        combineReqs.CaseTags = db.Casetags.ToList();
+        combineReqs.New = Newquery;
+        combineReqs.Pending = Pendingquery;
+        combineReqs.Active = Activequery;
+        combineReqs.Conclude = Concludequery;
+        combineReqs.ToClose = ToClosequery;
+        combineReqs.UnPaid = UnPaidquery;
+        
 
         return View(combineReqs);
 
@@ -384,20 +382,20 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> ViewUploads(int id)
     {
-        List<ViewUpload> viewUpload = await db.Requestwisefiles
-                         .Where(r => r.Requestid == id && r.Isdeleted != true)
-                         .OrderByDescending(x => x.Createddate)
-                         .Select(r => new ViewUpload
-                         {
-                             Requestid = r.Requestid,
-                             Createddate = r.Createddate,
-                             Filename = r.Filename,
-                         })
-                         .ToListAsync();
+        Requestclient reqCli = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+        List<Requestwisefile> reqFile = db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToList();
+
+        ViewUpload data = new ViewUpload()
+        {
+            Firstname = reqCli.Firstname + " " + reqCli.Lastname,
+            Requestid = reqCli.Requestid,
+            requestwisefiles = reqFile,
+        };
+              
 
         ViewBag.ID = id;
 
-        return View(viewUpload);
+        return View(data);
     }
 
     public async Task<IActionResult> DeleteFile(int id, string fileName)

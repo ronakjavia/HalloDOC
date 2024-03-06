@@ -1,9 +1,9 @@
 ﻿@{
     @* BOOTSTRAP CSS FILE *@
-    <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
+        <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
 }
 
@@ -301,14 +301,12 @@
                                                 </h5>
                                             </div>
                                             <div class="form-floating">
-                                                <select class="form-select SelectId" id="select-@Id">
-                                                    <option value="No one Selected">Select any one option</option>
-                                                    <option value="No Respone to call or text, left message">No Respone to call or text, left message</option>
-                                                    <option value="Cost Issue">Cost Issue</option>
-                                                    <option value="Insurance Issue">Insurance Issue</option>
-                                                    <option value="Out of Service Area">Out of Service Area</option>
-                                                    <option value="Not appropriate for service">Not appropriate for service</option>
-                                                    <option value="Referral to Clinic or Hospital"> Referral to Clinic or Hospital</option>
+                                                <select class="form-select SelectId" required id="select-@Id">
+                                                    <option value="0">Select any one option</option>
+                                                    @foreach(var y in Model.CaseTags)
+                                                    {
+                                                        <option value="@y.Name">@y.Name</option>
+                                                    }
                                                 </select>
                                                 <label for="floatingSelect">Reasons for Cancellation</label>
                                             </div>
@@ -355,21 +353,23 @@
             console.log(textarea);
             console.log(select);
 
-            $.ajax({
-                type: 'POST',
-                url: '/Admin/CancelCase',
-                data: {
-                    id: id,
-                    text: textarea,
-                    select: select,
-                },
-                success: function (data) {
-                    alert("Cancelled");
-                    location.reload();
-                }
-            });
+            if (select != 0) {
+                $.ajax({
+                    type: 'POST',
+                    url: '/Admin/CancelCase',
+                    data: {
+                        id: id,
+                        text: textarea,
+                        select: select,
+                    },
+                    success: function (data) {
+                        alert("Cancelled");
+                        location.reload();
+                    }
+                });
 
-            $('.btn-close').click();
+                $('.btn-close').click();
+            }
         });
     });
     
