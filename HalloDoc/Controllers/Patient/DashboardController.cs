@@ -13,7 +13,7 @@ using Microsoft.Build.Experimental.ProjectCache;
 
 namespace HalloDoc.Controllers.Patient;
 
-[CheckAccess("user")]
+[CheckAccess("rj")]
 public class DashboardController : Controller
 {
 
@@ -229,7 +229,7 @@ public class DashboardController : Controller
         HttpContext.Session.Clear();
 
         TempData["success"] = "Logout Successfully";
-        return RedirectToAction("PatientLoginPage", "Login");
+        return RedirectToAction("LoginPage", "Login");
     }
 
     [HttpPost]

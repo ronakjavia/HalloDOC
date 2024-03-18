@@ -47,7 +47,7 @@
             }
         </h3>
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-            <a href="@Url.Action("AdminDashboard" , "Admin" )">
+            <a asp-controller="Admin" asp-action="AdminDashboard">
                 <button class="btn fw-bold" id="back">
                     <img width="15px" src="~/assets/back sign.png" alt="" />
                     Back
@@ -85,7 +85,7 @@
                         <label for="floatingInput2">Date of Birth</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3  dis"
+                        <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 dis"
                             id="floatingInput111">
                         <label for="floatingInput111">Phone Number</label>
                     </div>
@@ -173,19 +173,22 @@
                         <p>To assign this request, search and select another Physician.</p>
                         <div class="form-floating">
                             <select class="form-select mt-3 AssignSelect1">
-                                <option selected>Select any one Region</option>
-                                <option value="Raj">Raj</option>
-                                <option value="Ahm">Ahm</option>
-                                <option value="Surat">Surat</option>
+                                <option value="0" selected>Select any one Region</option>
+                                @foreach(var x in Model.Regions)
+                                {
+                                    <option value="@x.Name">@x.Name</option>
+                                }
+                                
                             </select>
                             <label for="floatingSelect">Narrow Search by Region</label>
                         </div>
                         <div class="form-floating mt-3">
                             <select class="form-select AssignSelect2">
                                 <option selected>Select any one Physician</option>
-                                <option value="1">One</option>
-                                <option value="2">Two</option>
-                                <option value="3">Three</option>
+                                @foreach (var z in Model.Physicians)
+                                {
+                                    <option value="@z.Physicianid">@z.Firstname</option>
+                                }
                             </select>
                             <label for="floatingSelect">Select Physician</label>
                         </div>
@@ -234,10 +237,11 @@
                         </div>
                         <div class="form-floating">
                             <select class="form-select SelectId" id="select">
-                                <option>Select any one option</option>
-                                <option>One</option>
-                                <option>Two</option>
-                                <option>Three</option>
+                                <option value="0" selected>Select any one option</option>
+                                @foreach (var y in Model.CaseTags)
+                                {
+                                    <option value="@y.Name">@y.Name</option>
+                                }
                             </select>
                             <label for="floatingSelect">Reasons for Cancellation</label>
                         </div>
@@ -269,45 +273,6 @@
 @section Scripts
 {
     <script>
-        // Edit & Updated Btns
-        $(".dis").prop("disabled", true);
-        $(".submitBtn").prop("hidden", true);
-
-        const editBtn = document.getElementById("edit");
-
-        editBtn.addEventListener('click', function (e) {
-            $(".dis").prop('disabled', false);
-            editBtn.style.display = "none";
-            $(".submitBtn").prop("hidden", false);
-        })
-
-        $(document).ready(function () {
-            $('.ConfirmId').click(function () {
-
-                var id = @Model.Requestid;
-                var textarea = $('.TextId').val();
-                var select = $('.SelectId').val();
-
-                console.log(id);
-                console.log(textarea);
-                console.log(select);
-
-                $.ajax({
-                    type: 'POST',
-                    url: '/Admin/CancelCase',
-                    data: {
-                        id: id,
-                        text: textarea,
-                        select: select,
-                    },
-                    success: function (data) {
-                        alert("Cancelled");
-                    }
-                });
-
-                $('.btn-close').click();
-            });
-        });
 
         // Cancel Case
         $(document).ready(function () {
@@ -343,7 +308,7 @@
         $(document).ready(function () {
             $('.Assignsubmit').click(function () {
 
-                var id = $('#ReqId').val();
+                var id = @Model.Requestid;
                 var textarea = $('.AssignText').val();
                 var select1 = $('.AssignSelect1').val();
                 var select2 = $('.AssignSelect2').val();
@@ -371,6 +336,20 @@
                 $('.btn-close').click();
             });
         });
+        
+        // Edit & Updated Btns
+        $(".dis").prop("disabled", true);
+        $(".submitBtn").prop("hidden", true);
 
+        const editBtn = document.getElementById("edit");
+
+        if(editBtn)
+        {
+            editBtn.addEventListener('click', function () {
+                $(".dis").prop('disabled', false);
+                editBtn.style.display = "none";
+                $(".submitBtn").prop("hidden", false);
+            })
+        }
     </script>
 };

@@ -1,3 +1,5 @@
+using DataAccessLayer.Models;
+
 namespace DataAccessLayer.ViewModels.Admin
 {
     public class ViewCase
@@ -35,5 +37,11 @@ namespace DataAccessLayer.ViewModels.Admin
         public string? Requestor { get; set; }
 
         public int RequestTypeId { get; set; }
+
+        public List<Region> Regions { get; set; }
+
+        public List<Physician> Physicians { get; set; }
+
+        public List<Casetag> CaseTags { get; set; }
     }
 }

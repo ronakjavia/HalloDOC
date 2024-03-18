@@ -21,7 +21,7 @@ namespace HalloDoc.Controllers
 
             if (filterContext.HttpContext.Session.GetString("UserID") == null)
             {
-                filterContext.Result = new RedirectResult("~/Login/PatientLoginPage");
+                filterContext.Result = new RedirectResult("~/Login/LoginPage");
             }
 
             if (filterContext.HttpContext.Session.GetString("role") != null)

@@ -28,7 +28,5 @@ namespace DataAccessLayer.ViewModels.Admin
 
         // Requesttype Table
         public int? RequestTypeId { get; set; }
-
-        
     }
 }

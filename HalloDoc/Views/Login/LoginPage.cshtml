@@ -1,6 +1,6 @@
-@model Aspnetuser
+﻿@model Aspnetuser
 @{
-    ViewData["Title"] = "Patient Login Page";
+    ViewData["Title"] = "Login Page";
     Layout = "~/Views/Shared/_LoginLayout.cshtml";
 
     @* BOOTSTRAP ICON LINK *@
@@ -12,7 +12,7 @@
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/1/patientLogin.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/HalloDoc.styles.css" asp-append-version="true" />
-    
+
     @* BOOTSTRAP JS FILE *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
 
@@ -36,7 +36,7 @@
         <div>
             <div class="form-floating">
                 <input asp-for="Passwordhash" type="password" class="form-control " id="floatingPassword"
-                    placeholder="Password" />
+                       placeholder="Password" />
                 <label asp-for="Passwordhash" for="floatingPassword"> Password </label>
             </div>
             <div id="pswd">

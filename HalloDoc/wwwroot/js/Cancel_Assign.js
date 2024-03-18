@@ -2,7 +2,7 @@
 $(document).ready(function () {
     $('.ConfirmId').click(function () {
 
-        var id = @Model.Requestid;
+        var id = $('#ReqId').val();
         var textarea = $('.TextId').val();
         var select = $('.SelectId').val();
 

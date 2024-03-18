@@ -1,10 +1,9 @@
 ﻿@{
     @* BOOTSTRAP CSS FILE *@
-    <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
+            <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
+            <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 }
 
 <div class="table-responsive mx-4">
@@ -53,8 +52,6 @@
                     </td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">
                         @x.Requestid
-                        <input hidden id="ReqId" value="@x.Requestid" />
-                        <input hidden id="typeId" value="@x.RequestTypeId" />
                     </td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Requestor</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.RequesterDate</td>
@@ -134,14 +131,14 @@
                             <ul class="dropdown-menu">
                                 <li>
                                     <button class="dropdown-item px-4" type="button" data-bs-toggle="modal"
-                                        data-bs-target="#exampleModal">
+                                        data-bs-target="#assign" data-bs-id="@x.Requestid">
                                         <i class="bi bi-card-checklist pe-2"></i>
                                         Assign Case
                                     </button>
                                 </li>
                                 <li>
-                                    <button class="dropdown-item px-4 CancelId" type="button" data-bs-toggle="modal"
-                                        data-bs-target="#cancel-@Id">
+                                    <button class="dropdown-item px-4" type="button" data-bs-toggle="modal"
+                                        data-bs-target="#cancel" data-bs-id="@x.Requestid">
                                         <i class="bi bi-x-circle pe-2"></i>
                                         Cancel Case
                                     </button>
@@ -166,7 +163,7 @@
                                 </li>
                                 <li>
                                     <button class="dropdown-item px-4" type="button" data-bs-toggle="modal"
-                                        data-bs-target="#example">
+                                        data-bs-target="#block" data-bs-id="@x.Requestid">
                                         <svg fill="currentcolor" width="20px" height="20px" viewBox="-0.84 -3.84 45 45"
                                             version="1.1" xmlns="http://www.w3.org/2000/svg">
                                             <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -184,174 +181,214 @@
                             </ul>
                         </div>
                     </td>
-
-                    @* MODAL START - Assign Case*@
-                    <div class="modal" id="exampleModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header bg-info">
-                                    <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Assign Request</h1>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="row d-flex justify-content-center">
-                                        <div class="col-12 mt-3">
-                                            <p>To assign this request, search and select another Physician.</p>
-                                            <div class="form-floating">
-                                                <select class="form-select mt-3 AssignSelect1" id="assignselect1-@Id">
-                                                    <option value="0" selected>Select any one Region</option>
-                                                    @foreach (var m in Model.Regions)
-                                                    {
-                                                        <option value="@m.Name">@m.Name</option>
-                                                    }
-                                                </select>
-                                                <label for="floatingSelect">Narrow Search by Region</label>
-                                            </div>
-                                            <div class="form-floating mt-3">
-                                                <select class="form-select AssignSelect2" id="assignselect2-@Id">
-                                                    <option value="0" selected>Select any one Physician</option>
-                                                    @foreach (var z in Model.Physicians)
-                                                    {
-                                                        <option value="@z.Firstname">@z.Firstname</option>
-                                                    }
-                                                </select>
-                                                <label for="floatingSelect">Select Physician</label>
-                                            </div>
-                                            <div class="form-floating mt-3">
-                                                <textarea class="form-control AssignText" id="assigntextarea-@Id"
-                                                    style="height: 100px; border: 1px solid #cfcfcf"></textarea>
-                                                <label for="floatingTextarea2">Description</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="model-footer">
-                                    <div class="text-end mb-4 me-5 mt-4">
-                                        <button type="submit" class="btn btnn Assignsubmit" id="submit-@Id">
-                                            Submit
-                                        </button>
-                                        &nbsp;
-                                        <button data-bs-dismiss="modal" type="button" class="btn btnn">
-                                            Cancel
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    @* MODAL END *@
-
-                    @* MODAL START - Block Case*@
-                    <div class="modal" id="example" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header bg-info">
-                                    <h1 class="modal-title fs-5 text-white" id="exampleLabel">Confirm Block</h1>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="row d-flex justify-content-center">
-                                        <div class="col-12 mt-3">
-                                            <div>
-                                                <h4>Patient Name : <span class="text-info">Test Test</span></h4>
-                                            </div>
-                                            <div class="form-floating mt-3">
-                                                <textarea class="form-control BlockText" id="blocktext-@Id"
-                                                    style="height: 100px; border: 1px solid #cfcfcf"></textarea>
-                                                <label for="floatingTextarea2">Reason for Block Request</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="model-footer">
-                                    <div class="text-end mb-4 me-5 mt-4">
-                                        <button type="submit" class="btn btnn BlockSubmit" id="submit-@Id">
-                                            Submit
-                                        </button>
-                                        &nbsp;
-                                        <button data-bs-dismiss="modal" type="button" class="btn btnn">
-                                            Cancel
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    @* MODAL END *@
-
-                    @* MODAL START - Cancel Case *@
-                    <div class="modal modal1" id="cancel-@Id" tabindex="-1" data-bs-backdrop="static"
-                        data-bs-keyboard="false">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header bg-info">
-                                    <h1 class="modal-title fs-5 text-white" id="staticBackdropLabel">
-                                        Confirm Cancellation
-                                    </h1>
-                                    <button type="button" class="btn-close text-white" data-bs-dismiss="modal"
-                                        aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="row d-flex justify-content-center">
-                                        <div class="col-12 mt-2">
-                                            <div class="mb-4">
-                                                <h5>
-                                                    Patient Name : <span class="text-info fs-4">
-                                                        @x.Firstname
-                                                    </span>
-                                                </h5>
-                                            </div>
-                                            <div class="form-floating">
-                                                <select class="form-select SelectId" required id="select-@Id">
-                                                    <option value="0">Select any one option</option>
-                                                    @foreach (var y in Model.CaseTags)
-                                                    {
-                                                        <option value="@y.Name">@y.Name</option>
-                                                    }
-                                                </select>
-                                                <label for="floatingSelect">Reasons for Cancellation</label>
-                                            </div>
-                                            <div class="form-floating mt-3">
-                                                <textarea class="form-control TextId" id="text-@Id"
-                                                    style="height: 100px; border: 1px solid #cfcfcf"></textarea>
-                                                <label for="text-@Id">Provide Additional Notes</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="model-footer">
-                                    <div class="text-end mb-4 me-5 mt-4">
-                                        <button type="submit" id="confirm-@Id" class="btn btnn ConfirmId">
-                                            Confirm
-                                        </button>
-                                        &nbsp;
-                                        &nbsp;
-                                        <button data-bs-dismiss="modal" type="button" class="btn btnn">
-                                            Cancel
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    @* MODAL END *@
                 </tr>
             }
         </tbody>
     </table>
 </div>
 
+@* MODAL START - Cancel Case *@
+<div class="modal" id="cancel" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="staticBackdropLabel">
+                    Confirm Cancellation
+                </h1>
+                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-2">
+                        <div class="mb-4">
+                            <h5>
+                                Patient Name : <span class="text-info fs-4"></span>
+                            </h5>
+                        </div>
+                        <div class="form-floating">
+
+                            <input type="hidden" name="requestid" id="requestid" />
+
+                            <select class="form-select" required id="SelectId">
+                                <option value="0">Select any one option</option>
+                                @foreach (var y in Model.CaseTags)
+                                {
+                                    <option value="@y.Name">@y.Name</option>
+                                }
+                            </select>
+                            <label for="SelectId">Reasons for Cancellation</label>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <textarea class="form-control" id="TextId"
+                                style="height: 100px; border: 1px solid #cfcfcf"></textarea>
+                            <label for="TextId">Provide Additional Notes</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="model-footer">
+                <div class="text-end mb-4 me-5 mt-4">
+                    <button type="submit" class="btn btnn AssignConfirm">
+                        Confirm
+                    </button>
+                    &nbsp;
+                    &nbsp;
+                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* MODAL END *@
+
+@* MODAL START - Assign Case*@
+<div class="modal" id="assign" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Assign Request</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-3">
+                        <p>To assign this request, search and select another Physician.</p>
+                        <div class="form-floating">
+
+                            <input type="hidden" name="requestid2" id="requestid2" />
+                            
+                            <select class="form-select mt-3" id="assignselect1">
+                                <option value="0" selected>Select any one Region</option>
+                                @foreach (var m in Model.Regions)
+                                {
+                                    <option value="@m.Name">@m.Name</option>
+                                }
+                            </select>
+                            <label for="assignselect1">Narrow Search by Region</label>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <select class="form-select" id="assignselect2">
+                                <option value="0" selected>Select any one Physician</option>
+                                @foreach (var z in Model.Physicians)
+                                {
+                                    <option value="@z.Physicianid">@z.Firstname</option>
+                                }
+                            </select>
+                            <label for="assignselect2">Select Physician</label>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <textarea class="form-control" id="assigntextarea"
+                                style="height: 100px; border: 1px solid #cfcfcf"></textarea>
+                            <label for="assigntextarea">Description</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="model-footer">
+                <div class="text-end mb-4 me-5 mt-4">
+                    <button type="submit" class="btn btnn AssignSubmit">
+                        Submit
+                    </button>
+                    &nbsp;
+                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* MODAL END *@
+
+@* MODAL START - Block Case*@
+<div class="modal" id="block" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="exampleLabel">Confirm Block</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-3">
+                        <div>
+                            <h4>Patient Name : <span class="text-info">x.Firstname</span></h4>
+                        </div>
+                        <div class="form-floating mt-3">
+
+                            <input type="hidden" name="requestid3" id="requestid3" />
+
+                            <textarea class="form-control" id="blocktext"
+                                style="height: 100px; border: 1px solid #cfcfcf"></textarea>
+                            <label for="blocktext">Reason for Block Request</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="model-footer">
+                <div class="text-end mb-4 me-5 mt-4">
+                    <button type="submit" class="btn btnn BlockSubmit">
+                        Submit
+                    </button>
+                    &nbsp;
+                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* MODAL END *@
+
 <script type="text/javascript">
+
+    const exampleModal = document.getElementById('cancel')
+    const exampleModal2 = document.getElementById('assign')
+    const exampleModal3 = document.getElementById('block')
+
+    if (exampleModal) {
+        exampleModal.addEventListener('show.bs.modal', event => {
+            let button = event.relatedTarget
+            let recipient = button.getAttribute('data-bs-id');
+            let modalBodyInput = exampleModal.querySelector('#requestid')
+
+            modalBodyInput.value = recipient
+        })
+    }
+
+    if (exampleModal2) {
+        exampleModal2.addEventListener('show.bs.modal', event => {
+            let button = event.relatedTarget
+            let recipient = button.getAttribute('data-bs-id');
+            let modalBodyInput = exampleModal2.querySelector('#requestid2')
+
+            modalBodyInput.value = recipient
+        })
+    }
+    
+    if (exampleModal3) {
+        exampleModal3.addEventListener('show.bs.modal', event => {
+            let button = event.relatedTarget
+            let recipient = button.getAttribute('data-bs-id');
+            let modalBodyInput = exampleModal3.querySelector('#requestid3')
+
+            modalBodyInput.value = recipient
+        })
+    }
 
     // Cancel Case
     $(document).ready(function () {
-        $('.ConfirmId').click(function () {
+        $('.AssignConfirm').click(function () {
+            var id = $('#requestid').val();
+            var textarea = $('#TextId').val();
+            var select = $('#SelectId').val();
 
-            var id = $('#ReqId').val();
-            var textarea = $('.TextId').val();
-            var select = $('.SelectId').val();
+            console.log(id);
+            console.log(textarea);
+            console.log(select);
 
             if (select != 0) {
                 $.ajax({
@@ -374,13 +411,18 @@
     });
 
     // Assign Case
-    $(document).ready(function () {
-        $('.Assignsubmit').click(function () {
+    $(document).ready(function () { 
+            $('.AssignSubmit').click(function () {
 
-            var id = $('#ReqId').val();
-            var textarea = $('.AssignText').val();
-            var select1 = $('.AssignSelect1').val();
-            var select2 = $('.AssignSelect2').val();
+            var id = $('#requestid2').val();
+            var textarea = $('#assigntextarea').val();
+            var select1 = $('#assignselect1').val();
+            var select2 = $('#assignselect2').val();
+
+            console.log(id);
+            console.log(textarea);
+            console.log(select1);
+            console.log(select2);
 
             if (select1 != 0 && select2 != 0) {
                 $.ajax({
@@ -407,8 +449,11 @@
     $(document).ready(function () {
         $('.BlockSubmit').click(function () {
 
-            var id = $('#ReqId').val();
-            var textarea = $('.BlockText').val();
+            var id = $('#requestid3').val();
+            var textarea = $('#blocktext').val();
+
+            console.log(id);
+            console.log(textarea);
 
             $.ajax({
                 type: 'POST',

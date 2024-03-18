@@ -58,9 +58,10 @@
 
                 <tr>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Firstname</td>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">01/01/2001 - @x.Requestid</td>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">01/01/2001 -
+                        @x.Requestid</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Requestor</td>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">Physician Name</td>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">provider name</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.RequesterDate</td>
                     <td class="text-white ps-3 align-middle" id="phone" style="background-color: @background; ">
                         <div>
@@ -146,7 +147,8 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="text-decoration-none" href="@Url.Action("ViewUploads" , "Admin" , new{ id = x.Requestid, name = x.Firstname })">
+                                    <a class="text-decoration-none"
+                                        href="@Url.Action("ViewUploads" , "Admin" , new{ id = x.Requestid, name = x.Firstname })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-file-earmark-arrow-up pe-2"></i>
                                             View Uploads
@@ -154,7 +156,8 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="text-decoration-none" href="@Url.Action("ViewNotes" , "Admin" , new{ id = x.Requestid })">
+                                    <a class="text-decoration-none"
+                                        href="@Url.Action("ViewNotes" , "Admin" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-journal-text pe-2"></i>
                                             View Notes
@@ -163,21 +166,21 @@
                                 </li>
                                 <li>
                                     <button class="dropdown-item px-4" type="button" data-bs-toggle="modal"
-                                        data-bs-target="#transfer2">
+                                        data-bs-target="#transfer" data-bs-id="@x.Requestid">
                                         <i class="bi bi-card-checklist pe-2"></i>
                                         Transfer
                                     </button>
                                 </li>
                                 <li>
                                     <button class="dropdown-item px-4" type="button" data-bs-toggle="modal"
-                                        data-bs-target="#clear2">
+                                        data-bs-target="#clear" data-bs-id="@x.Requestid">
                                         <i class="bi bi-x-circle pe-2"></i>
                                         Clear Case
                                     </button>
                                 </li>
                                 <li>
                                     <button class="dropdown-item px-4" type="button" data-bs-toggle="modal"
-                                        data-bs-target="#agreement2">
+                                        data-bs-target="#agreement">
                                         <i class="bi bi-file-earmark-text pe-2"></i>
                                         Send Agreement
                                     </button>
@@ -186,20 +189,22 @@
                         </div>
                     </td>
                 </tr>
-
             }
         </tbody>
     </table>
 </div>
 
 @* MODAL START - Clear Case*@
-<div class="modal" id="clear2" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+<div class="modal" id="clear" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-body">
                 <div class="text-center">
                     <i class="bi bi-exclamation-circle" id="exclamation"></i>
                 </div>
+
+                <input type="hidden" name="requestid5" id="requestid5" />
+
                 <div class="d-flex justify-content-center mt-2">
                     <h4>Conformation for Clear Case</h4>
                 </div>
@@ -212,7 +217,7 @@
                     </div>
                 </div>
                 <div class="d-flex justify-content-center mb-4 mt-3">
-                    <button type="submit" class="btn btnn">
+                    <button type="submit" class="btn btnn ClearBtn">
                         Clear
                     </button>
                     &nbsp;
@@ -228,7 +233,7 @@
 @* MODAL END *@
 
 @* MODAL START - Transfer Pop-up*@
-<div class="modal" id="transfer2" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+<div class="modal" id="transfer" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-info">
@@ -239,36 +244,41 @@
                 <div class="row d-flex justify-content-center">
                     <div class="col-12 mt-3">
                         <p>To transfer this request, search and select another Physician.</p>
+
+                        <input type="hidden" name="requestid4" id="requestid4" />
+
                         <div class="form-floating">
-                            <select class="form-select mt-3" id="floatingSelect">
+                            <select class="form-select mt-3" id="select1">
                                 <option value="0" selected>Select any one Region</option>
-                                @foreach(var x in Model.Regions){
+                                @foreach (var x in Model.Regions)
+                                {
                                     <option value="@x.Name">@x.Name</option>
-                                } 
-                                
+                                }
+
                             </select>
-                            <label for="floatingSelect">Narrow Search by Region</label>
+                            <label for="select1">Narrow Search by Region</label>
                         </div>
                         <div class="form-floating mt-3">
-                            <select class="form-select" id="floatingSelect">
+                            <select class="form-select" id="select2">
                                 <option value="0" selected>Select any one Physician</option>
-                                @foreach(var x in Model.Physicians){
-                                    <option value="@x.Firstname">@x.Firstname</option>
+                                @foreach (var x in Model.Physicians)
+                                {
+                                    <option value="@x.Physicianid">@x.Firstname</option>
                                 }
                             </select>
-                            <label for="floatingSelect">Select Physician</label>
+                            <label for="select2">Select Physician</label>
                         </div>
                         <div class="form-floating mt-3">
-                            <textarea class="form-control" id="floatingTextarea2"
+                            <textarea class="form-control" id="textarea"
                                 style="height: 100px; border: 1px solid #cfcfcf"></textarea>
-                            <label for="floatingTextarea2">Description</label>
+                            <label for="textarea">Description</label>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="model-footer">
                 <div class="text-end mb-4 me-5 mt-5">
-                    <button type="submit" class="btn btnn">
+                    <button type="submit" class="btn btnn TransferSubmit">
                         Submit
                     </button>
                     &nbsp;
@@ -283,7 +293,7 @@
 @* MODAL END *@
 
 @* MODAL START - Send Agreement Pop-up*@
-<div class="modal" id="agreement2" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+<div class="modal" id="agreement" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header bg-info">
@@ -335,3 +345,88 @@
     </div>
 </div>
 @* MODAL END *@
+
+<script type="text/javascript">
+
+    const exampleModal4 = document.getElementById('transfer')
+    const exampleModal5 = document.getElementById('clear')
+
+    if (exampleModal4) {
+        exampleModal4.addEventListener('show.bs.modal', event => {
+            let button = event.relatedTarget
+            let recipient = button.getAttribute('data-bs-id');
+            let modalBodyInput = exampleModal4.querySelector('#requestid4')
+
+            modalBodyInput.value = recipient
+        })
+    }
+
+    if (exampleModal5) {
+        exampleModal5.addEventListener('show.bs.modal', event => {
+            let button = event.relatedTarget
+            let recipient = button.getAttribute('data-bs-id');
+            let modalBodyInput = exampleModal5.querySelector('#requestid5')
+
+            modalBodyInput.value = recipient
+        })
+    }
+
+    // Transfer Case
+    $(document).ready(function () {
+        $('.TransferSubmit').click(function () {
+            var id = $('#requestid4').val();
+            var textarea = $('#textarea').val();
+            var select1 = $('#select1').val();
+            var select2 = $('#select2').val();
+
+            console.log(id);
+            console.log(textarea);
+            console.log(select1);
+            console.log(select2);
+
+            if (select1 != 0 && select2 != 0) {
+                $.ajax({
+                    type: 'POST',
+                    url: '/Admin/TansferCase',
+                    data: {
+                        id: id,
+                        text: textarea,
+                        select1: select1,
+                        select2: select2,
+                    },
+                    success: function (data) {
+                        alert("Transfered");
+                        location.reload();
+                    }
+                });
+
+                $('.btn-close').click();
+            }
+        });
+    });
+
+    // Cancel Case
+    $(document).ready(function () {
+        $('.ClearBtn').click(function () {
+            var id = $('#requestid5').val();
+
+            console.log(id);
+
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/ClearCase',
+                data: {
+                    id: id,
+                },
+                success: function (data) {
+                    alert("Cleared");
+                    location.reload();
+                }
+            });
+
+            $('.btn-close').click();
+
+        });
+    });
+
+</script>

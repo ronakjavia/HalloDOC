@@ -23,13 +23,13 @@ public class LoginController : Controller
         _emailConfiguration = emailConfiguration;
     }
 
-    public IActionResult PatientLoginPage()
+    public IActionResult LoginPage()
     {
         return View();
     }
 
     [HttpPost]
-    public async Task<IActionResult> PatientLoginPage(Aspnetuser user)
+    public async Task<IActionResult> LoginPage(Aspnetuser user)
     {
         var _uname = await db.Aspnetusers.Where(x => x.Username == user.Username && x.Passwordhash == user.Passwordhash).FirstOrDefaultAsync();
 
@@ -39,7 +39,7 @@ public class LoginController : Controller
             HttpContext.Session.SetString("UserName", username);
             var U = await db.Users.FirstOrDefaultAsync(m => m.Aspnetuserid == _uname.Id.ToString());
             HttpContext.Session.SetString("UserID", U.Userid.ToString());
-            HttpContext.Session.SetString("role","admin");
+            HttpContext.Session.SetString("role", username);
 
             if (username == "admin-rj")
             {
@@ -74,11 +74,11 @@ public class LoginController : Controller
 
         if (user != null)
         {
-            return RedirectToAction("PatientLoginPage");
+            return RedirectToAction("LoginPage");
         }
         else
         {
-            _emailConfiguration.SendMail("wekofa6479@bizatop.com", "hjbhj", "jhbhj");
+            _emailConfiguration.SendMail("wekofa6479@bizatop.com", "sub", "body");
             return RedirectToAction("Index", "Home");
         }
 

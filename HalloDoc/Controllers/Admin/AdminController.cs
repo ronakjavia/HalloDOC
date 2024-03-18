@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
 
-[CheckAccess("admin")]
+[CheckAccess("admin-rj")]
 public class AdminController : Controller
 {
     private readonly HalloDocDbContext db;
@@ -30,6 +30,7 @@ public class AdminController : Controller
         ViewBag.ToClose = await db.Requests.Where(x => x.Status == 5).CountAsync();
         ViewBag.UnPaid = await db.Requests.Where(x => x.Status == 6).CountAsync();
 
+
         var Newquery = from ReqClient in db.Requestclients
                        join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                        where Req.Status == 1
@@ -47,7 +48,6 @@ public class AdminController : Controller
                            MobileRequestor = Req.Phonenumber,
                            RequestTypeId = Req.Requesttypeid,
                        };
-
 
         var Pendingquery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
@@ -140,9 +140,12 @@ public class AdminController : Controller
         combineReqs.Conclude = Concludequery;
         combineReqs.ToClose = ToClosequery;
         combineReqs.UnPaid = UnPaidquery;
-        
+
         return View(combineReqs);
+
+
     }
+
 
     public async Task<IActionResult> MyProfile()
     {
@@ -176,21 +179,21 @@ public class AdminController : Controller
         ViewBag.ReqStatus = Req.Status;
         ViewBag.ReqTypeId = Req.Requesttypeid;
 
-        var viewCase = await db.Requestclients
-                    .Where(r => r.Requestid == id)
-                    .Select(r => new ViewCase
-                    {
-                        Requestid = r.Requestid,
-                        Requestclientid = r.Requestclientid,
-                        Notes = r.Notes,
-                        Firstname = r.Firstname,
-                        Lastname = r.Lastname,
-                        Email = r.Email,
-                        Phonenumber = r.Phonenumber,
-                        Address = r.Street + r.City + " - " + r.Zipcode,
-                        Region = r.State,
-                    })
-                    .FirstOrDefaultAsync();
+        var ReqClient = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+        var viewCase = new ViewCase();
+
+        viewCase.Physicians = db.Physicians.ToList();
+        viewCase.Regions = db.Regions.ToList();
+        viewCase.CaseTags = db.Casetags.ToList();
+        viewCase.Requestid = id;
+        viewCase.Requestclientid = ReqClient.Requestclientid;
+        viewCase.Notes = ReqClient.Notes;
+        viewCase.Firstname = ReqClient.Firstname;
+        viewCase.Lastname = ReqClient.Lastname;
+        viewCase.Email = ReqClient.Email;
+        viewCase.Phonenumber = ReqClient.Phonenumber;
+        viewCase.Address = ReqClient.Street + ReqClient.City + " - " + ReqClient.Zipcode;
+        viewCase.Region = ReqClient.State;
 
         return View(viewCase);
     }
@@ -210,7 +213,7 @@ public class AdminController : Controller
             await db.SaveChangesAsync();
         }
 
-        return View();
+        return RedirectToAction("ViewCase", new { id = id });
     }
 
     [HttpGet]
@@ -275,11 +278,9 @@ public class AdminController : Controller
     public async Task<IActionResult> AssignCase(int id, string text, string region, int phy)
     {
         var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
-
         var ReqClientId = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
         var ReqNote = new Requestnote();
-
         var statusLog = new Requeststatuslog();
 
         if (ReqID != null)
@@ -349,6 +350,8 @@ public class AdminController : Controller
             db.Requeststatuslogs.Add(statusLog);
             await db.SaveChangesAsync();
 
+
+            TempData["success"] = "Cancelled Successfully";
             return RedirectToAction("AdminDashboard");
         }
         else
@@ -391,7 +394,6 @@ public class AdminController : Controller
             Requestid = reqCli.Requestid,
             requestwisefiles = reqFile,
         };
-              
 
         ViewBag.ID = id;
 
@@ -412,7 +414,7 @@ public class AdminController : Controller
                 await db.SaveChangesAsync();
             }
 
-            return RedirectToAction("ViewUploads", new { id = id,  });
+            return RedirectToAction("ViewUploads", new { id = id, });
 
         }
         catch (Exception e)
@@ -421,9 +423,99 @@ public class AdminController : Controller
         }
     }
 
-    public async Task<IActionResult> Orders()
+    [HttpGet]
+    public async Task<IActionResult> Orders(int id)
     {
-        return View();
+        var orders = new Orders();
+
+        orders.HealthProfessionType = db.Healthprofessionaltypes.ToList();
+        orders.HealthProfession = db.Healthprofessionals.ToList();
+
+        return View(orders);
+    }
+
+    public async Task<IActionResult> Orderss(int id, string ProfessionType)
+    {
+        var Orders = new Orderdetail();
+
+        var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
+        var vendors = db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).ToList();
+
+        //var data = new Orders();
+        //var data = from profession in db.Healthprofessionals 
+        //         where
+        //data.Vendorid = vendors;
+        //data.Requestid = id;
+        //data.Faxnumber = data.Faxnumber;
+        //data.Email = data.Email;
+        //data.Businesscontact = data.Businesscontact;
+        //data.Createddate = DateTime.Now;
+        //data.Prescription = data.Prescription;
+        //data.Noofrefill = data.Noofrefill;
+
+        //db.Orderdetails.Add(Orders);
+        //await db.SaveChangesAsync();
+
+        return Json(vendors);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> TransferCase(int id, string text, string select1, string select2)
+    {
+        var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        var ReqClientId = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        var statusLog = new Requeststatuslog();
+
+        if (ReqID != null)
+        {
+            statusLog.Requestid = id;
+            statusLog.Status = 2;
+            statusLog.Createddate = DateTime.Now;
+            statusLog.Notes = "Admin transferred to provider" + select2 + " at " + statusLog.Createddate;
+
+            db.Requeststatuslogs.Add(statusLog);
+            await db.SaveChangesAsync();
+
+            TempData["success"] = "Transfered Successfully";
+            return RedirectToAction("AdminDashboard");
+        }
+        else
+        {
+            return RedirectToAction("AdminDashboard");
+        }
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> ClearCase(int id)
+    {
+        var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+        var statusLog = new Requeststatuslog();
+
+        if (ReqID != null)
+        {
+            ReqID.Status = 5;
+
+            db.Requests.Update(ReqID);
+            await db.SaveChangesAsync();
+
+            statusLog.Requestid = id;
+            statusLog.Status = 5;
+            statusLog.Createddate = DateTime.Now;
+            statusLog.Notes = "Admin clear case at " + statusLog.Createddate;
+
+            db.Requeststatuslogs.Add(statusLog);
+            await db.SaveChangesAsync();
+
+
+            TempData["success"] = "Cancelled Successfully";
+            return RedirectToAction("AdminDashboard");
+        }
+        else
+        {
+            return RedirectToAction("AdminDashboard");
+        }
     }
 
     [HttpPost]
@@ -433,7 +525,7 @@ public class AdminController : Controller
 
         if (Filename != null && Filename.Length > 0)
         {
-            var file = await db.Requestwisefiles.Where(x => x.Requestid == Requestid 
+            var file = await db.Requestwisefiles.Where(x => x.Requestid == Requestid
                         && x.Filename == Filename.FileName).FirstOrDefaultAsync();
 
             var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
@@ -456,7 +548,7 @@ public class AdminController : Controller
                 db.Requestwisefiles.Add(ReqFile);
                 await db.SaveChangesAsync();
             }
-            else if(file.Isdeleted == true)
+            else if (file.Isdeleted == true)
             {
                 var ReqFile = new Requestwisefile()
                 {
@@ -470,14 +562,20 @@ public class AdminController : Controller
                 await db.SaveChangesAsync();
             }
         }
-        return RedirectToAction("ViewUploads", new{ id = Requestid });
+        return RedirectToAction("ViewUploads", new { id = Requestid });
 
+    }
+
+    public IActionResult DownloadFile(string filename)
+    {
+        var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
+        return PhysicalFile(path, "application/jpg", filename);
     }
 
     public IActionResult Logout()
     {
         HttpContext.Session.Clear();
-        return RedirectToAction("PatientLoginPage", "Login");
+        return RedirectToAction("LoginPage", "Login");
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
