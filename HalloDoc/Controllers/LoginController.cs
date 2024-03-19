@@ -78,7 +78,7 @@ public class LoginController : Controller
         }
         else
         {
-            _emailConfiguration.SendMail("wekofa6479@bizatop.com", "sub", "body");
+            _emailConfiguration.SendMail("tatva.dotnet.ronakjavia@outlook.com", "sub", "body");
             return RedirectToAction("Index", "Home");
         }
 

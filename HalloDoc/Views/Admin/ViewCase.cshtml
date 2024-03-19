@@ -9,9 +9,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.7/js/intlTelInput.js"></script>
 
     @* LOCAL JS FILE *@
-    @section InternationalNum {
         <script src="~/js/numValidation.js" asp-append-version="true"></script>
-    }
+    
 
     @* BOOTSTRAP ICON LINK *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
@@ -22,12 +21,13 @@
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-        asp-append-version="true" />
+          asp-append-version="true" />
 }
 
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
-        <h3>New Request
+        <h3>
+            New Request
             @if (@ViewBag.ReqTypeId == 1)
             {
                 <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white" style="background-color: #5fbc61;">Patient</span>
@@ -35,7 +35,7 @@
             else if (@ViewBag.ReqTypeId == 2)
             {
                 <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white"
-                    style="background-color: #ed9124;">Family/Friend</span>
+                      style="background-color: #ed9124;">Family/Friend</span>
             }
             else if (@ViewBag.ReqTypeId == 3)
             {
@@ -63,7 +63,7 @@
                 <h4 class="text-info mb-3">@Model.Requestid</h4>
                 <div class="form-floating mb-4">
                     <textarea asp-for="Notes" class="form-control" disabled placeholder="textarea"
-                        id="floatingTextarea"></textarea>
+                              id="floatingTextarea"></textarea>
                     <label class="text-wrap" for="floatingTextarea">
                         Enter Brief Details of Symptons
                     </label>
@@ -71,27 +71,27 @@
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Firstname" type="text" required="" class="form-control" disabled
-                            id="floatingInput1" placeholder="FirstName" />
+                               id="floatingInput1" placeholder="FirstName" />
                         <label for="floatingInput1">First Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Lastname" type="text" required="" class="form-control" disabled
-                            id="floatingInput2" placeholder="LastName" />
+                               id="floatingInput2" placeholder="LastName" />
                         <label for="floatingInput2">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="BirthDate" type="date" required="" class="form-control" disabled
-                            id="floatingInput2" placeholder="DateOfBirth" />
+                               id="floatingInput2" placeholder="DateOfBirth" />
                         <label for="floatingInput2">Date of Birth</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Phonenumber" type="tel" required="" class="form-control py-3 dis"
-                            id="floatingInput111">
+                               id="floatingInput111">
                         <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Email" type="email" required="" class="form-control dis" id="floatingEmail"
-                            placeholder="email" />
+                               placeholder="email" />
                         <label for="floatingEmail">Email</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-4">
@@ -116,17 +116,17 @@
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Region" type="text" required="" class="form-control" disabled
-                            id="floatingInput5" placeholder="Region" />
+                               id="floatingInput5" placeholder="Region" />
                         <label for="floatingInput5">Region</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Address" type="text" required="" class="form-control" disabled
-                            id="floatingInput6" placeholder="City" />
+                               id="floatingInput6" placeholder="City" />
                         <label for="floatingInput6">Business Name / Addreess</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="RoomSite" type="text" class="form-control" disabled id="floatingInput9"
-                            placeholder="Room # / Suite (Optional)" />
+                               placeholder="Room # / Suite (Optional)" />
                         <label for="floatingInput9">Room # / Suite (Optional)</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-4">
@@ -174,11 +174,11 @@
                         <div class="form-floating">
                             <select class="form-select mt-3 AssignSelect1">
                                 <option value="0" selected>Select any one Region</option>
-                                @foreach(var x in Model.Regions)
+                                @foreach (var x in Model.Regions)
                                 {
                                     <option value="@x.Name">@x.Name</option>
                                 }
-                                
+
                             </select>
                             <label for="floatingSelect">Narrow Search by Region</label>
                         </div>
@@ -194,7 +194,7 @@
                         </div>
                         <div class="form-floating mt-3">
                             <textarea class="form-control AssignText"
-                                style="height: 100px; border: 1px solid #cfcfcf"></textarea>
+                                      style="height: 100px; border: 1px solid #cfcfcf"></textarea>
                             <label for="floatingTextarea2">Description</label>
                         </div>
                     </div>
@@ -247,7 +247,7 @@
                         </div>
                         <div class="form-floating mt-3">
                             <textarea class="form-control TextId" id="text"
-                                style="height: 100px; border: 1px solid #cfcfcf"></textarea>
+                                      style="height: 100px; border: 1px solid #cfcfcf"></textarea>
                             <label for="text">Provide Additional Notes</label>
                         </div>
                     </div>
@@ -270,86 +270,83 @@
 </div>
 @* MODAL END *@
 
-@section Scripts
-{
-    <script>
 
-        // Cancel Case
-        $(document).ready(function () {
-            $('.ConfirmId').click(function () {
+<script>
 
-                var id = @Model.Requestid;
-                var textarea = $('.TextId').val();
-                var select = $('.SelectId').val();
+    // Cancel Case
+    $(document).ready(function () {
+        $('.ConfirmId').click(function () {
 
-                console.log(id);
-                console.log(textarea);
-                console.log(select);
+            var id = @Model.Requestid;
+            var textarea = $('.TextId').val();
+            var select = $('.SelectId').val();
 
-                $.ajax({
-                    type: 'POST',
-                    url: '/Admin/CancelCase',
-                    data: {
-                        id: id,
-                        text: textarea,
-                        select: select,
-                    },
-                    success: function (data) {
-                        alert("Cancelled");
-                        location.reload();
-                    }
-                });
+            console.log(id);
+            console.log(textarea);
+            console.log(select);
 
-                $('.btn-close').click();
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/CancelCase',
+                data: {
+                    id: id,
+                    text: textarea,
+                    select: select,
+                },
+                success: function (data) {
+                    alert("Cancelled");
+                    location.reload();
+                }
             });
+
+            $('.btn-close').click();
         });
+    });
 
-        // Assign Case
-        $(document).ready(function () {
-            $('.Assignsubmit').click(function () {
+    // Assign Case
+    $(document).ready(function () {
+        $('.Assignsubmit').click(function () {
 
-                var id = @Model.Requestid;
-                var textarea = $('.AssignText').val();
-                var select1 = $('.AssignSelect1').val();
-                var select2 = $('.AssignSelect2').val();
+            var id = @Model.Requestid;
+            var textarea = $('.AssignText').val();
+            var select1 = $('.AssignSelect1').val();
+            var select2 = $('.AssignSelect2').val();
 
-                console.log(id);
-                console.log(textarea);
-                console.log(select1);
-                console.log(select2);
+            console.log(id);
+            console.log(textarea);
+            console.log(select1);
+            console.log(select2);
 
-                $.ajax({
-                    type: 'POST',
-                    url: '/Admin/AssignCase',
-                    data: {
-                        id: id,
-                        text: textarea,
-                        region: select1,
-                        phy: select2,
-                    },
-                    success: function (data) {
-                        alert("Assigned");
-                        location.reload();
-                    }
-                });
-
-                $('.btn-close').click();
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/AssignCase',
+                data: {
+                    id: id,
+                    text: textarea,
+                    region: select1,
+                    phy: select2,
+                },
+                success: function (data) {
+                    alert("Assigned");
+                    location.reload();
+                }
             });
+
+            $('.btn-close').click();
         });
-        
-        // Edit & Updated Btns
-        $(".dis").prop("disabled", true);
-        $(".submitBtn").prop("hidden", true);
+    });
 
-        const editBtn = document.getElementById("edit");
+    // Edit & Updated Btns
+    $(".dis").prop("disabled", true);
+    $(".submitBtn").prop("hidden", true);
 
-        if(editBtn)
-        {
-            editBtn.addEventListener('click', function () {
-                $(".dis").prop('disabled', false);
-                editBtn.style.display = "none";
-                $(".submitBtn").prop("hidden", false);
-            })
-        }
-    </script>
-};
+    const editBtn = document.getElementById("edit");
+
+    if (editBtn) {
+        editBtn.addEventListener('click', function () {
+            $(".dis").prop('disabled', false);
+            editBtn.style.display = "none";
+            $(".submitBtn").prop("hidden", false);
+        })
+    }
+</script>

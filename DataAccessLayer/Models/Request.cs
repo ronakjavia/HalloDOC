@@ -106,6 +106,9 @@ public partial class Request
     [Column("createduserid")]
     public int? Createduserid { get; set; }
 
+    [InverseProperty("Request")]
+    public virtual ICollection<Encounterformdetail> Encounterformdetails { get; set; } = new List<Encounterformdetail>();
+
     [ForeignKey("Physicianid")]
     [InverseProperty("Requests")]
     public virtual Physician? Physician { get; set; }

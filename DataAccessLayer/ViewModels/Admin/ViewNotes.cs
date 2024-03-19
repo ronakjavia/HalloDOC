@@ -36,6 +36,6 @@ namespace DataAccessLayer.ViewModels.Admin
 
         public string? Ip { get; set; }
 
-        public string? Administrativenotes { get; set; }
+        public string Administrativenotes { get; set; }
     }
 }

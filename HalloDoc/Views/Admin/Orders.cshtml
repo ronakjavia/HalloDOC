@@ -4,25 +4,25 @@
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* International No. *@
-                <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.6/css/intlTelInput.css" rel="stylesheet" />
-                <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-                <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.7/js/intlTelInput.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.6/css/intlTelInput.css" rel="stylesheet" />
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.7/js/intlTelInput.js"></script>
 
     @* LOCAL JS FILE *@
     @section InternationalNum {
-                    <script src="~/js/numValidation.js" asp-append-version="true"></script>
+        <script src="~/js/numValidation.js" asp-append-version="true"></script>
     }
 
     @* BOOTSTRAP ICON LINK *@
-                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-                <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
-                <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
-                <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-                    asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+        asp-append-version="true" />
 }
 
 <div class="mx-auto">
@@ -41,21 +41,21 @@
         <form method="post" asp-action="Orders" asp-controller="Admin">
             <div>
                 <div class="row g-3">
-                    <input hidden type="text" asp-for="Requestid"/>
+                    <input hidden type="text" asp-for="Requestid" />
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <select required class="form-select" id="profession">
                             <option selected>Select any Profession</option>
-                            @foreach(var y in Model.HealthProfessionType)
+                            @foreach (var y in Model.HealthProfessionType)
                             {
                                 <option value="@y.Professionname">@y.Professionname</option>
                             }
-                            </select>
+                        </select>
                         <label for="profession">Select Profession</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <select asp-for="Vendorid" required class="form-select" id="vendor">
-                            @* <option value="0" selected>Select any Business</option> *@
-                            @* @foreach(var x in Model.HealthProfession)
+                            @* <option value="0" selected>Select any Business</option>
+                            @foreach (var x in Model.HealthProfession)
                             {
                                 <option value="@x.Vendorname">@x.Vendorname</option>
                             } *@
@@ -63,22 +63,24 @@
                         <label for="vendor">Business</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Businesscontact" type="tel" required class="form-control py-3" id="floatingInput111"
-                            placeholder="Business Contact" />
+                        <input asp-for="Businesscontact" type="tel" required class="form-control py-3"
+                            id="floatingInput111" placeholder="Business Contact" />
                         <label for="floatingInput111">Business Contact</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" required class="form-control" id="floatingEmail" placeholder="email" />
+                        <input asp-for="Email" type="email" required class="form-control" id="floatingEmail"
+                            placeholder="email" />
                         <label for="floatingEmail">Email</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Faxnumber" type="number" class="form-control" id="floatingInput12" placeholder="Fax-Number" />
+                        <input asp-for="Faxnumber" type="number" class="form-control" id="floatingInput12"
+                            placeholder="Fax-Number" />
                         <label for="floatingInput12">Fax-Number</label>
                     </div>
                 </div>
                 <div class="form-floating my-3">
-                    <textarea asp-for="Prescription" required class="form-control" placeholder="textarea" id="floatingTextarea"
-                        style="height: 100px;"></textarea>
+                    <textarea asp-for="Prescription" required class="form-control" placeholder="textarea"
+                        id="floatingTextarea" style="height: 100px;"></textarea>
                     <label class="text-wrap" for="floatingTextarea">
                         Prescription of Order details
                     </label>
@@ -98,9 +100,9 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end mt-3">
-                    <button type="submit" class="btn btn-info mx-1">
-                        Submit
-                    </button>
+                <button type="submit" class="btn btn-info mx-1">
+                    Submit
+                </button>
                 <a asp-action="AdminDashboard" asp-controller="Admin">
                     <button type="button" class="btn btn-info mx-1">
                         Cancel

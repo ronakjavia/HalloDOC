@@ -168,12 +168,11 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="text-decoration-none" asp-action="" asp-controller="">
-                                        <button class="dropdown-item px-4" type="button">
+                                        <button class="dropdown-item px-4" type="button" data-bs-toggle="modal"
+                                            data-bs-target="#encounter1" data-bs-id="@x.Requestid">
                                             <i class="bi bi-file-earmark-text pe-2"></i>
                                             Encounter
                                         </button>
-                                    </a>
                                 </li>
 
                             </ul>
@@ -184,3 +183,42 @@
         </tbody>
     </table>
 </div>
+
+@* MODAL START - Encounter Case*@
+<div class="modal" id="encounter1" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="exampleLabel">Select Type Of Care</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-3">
+                        <div class="form-floating mx-auto mt-3" style="width: fit-content;">
+                            <button type="button" class="btn btnn encounterBtn">
+                                Housecall
+                            </button>
+                            &nbsp;
+                            <button type="button" class="btn btnn encounterBtn">
+                                Consult
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="model-footer">
+                <div class="text-end mb-4 me-5 mt-4">
+                    <button type="submit" class="btn btnn" id="save">
+                        Save
+                    </button>
+                    &nbsp;
+                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* MODAL END *@

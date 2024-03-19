@@ -59,6 +59,16 @@
                         <div>
                             <h5 class="fw-bold">Transfer Notes</h5>
                             <p>Admin transferred to Dr. Agola on 11/11/2022 at 6:6:06 AM : Test Design</p>
+                            @if (Model != null && Model.Administrativenotes != null)
+                            {
+                                <p asp-for="Administrativenotes">
+                                    @Model.Administrativenotes
+                                </p>
+                            }
+                            else
+                            {
+                                <p>No Administrative Notes</p>
+                            }
                         </div>
                     </div>
                 </div>

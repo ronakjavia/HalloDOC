@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using DataAccessLayer.Models;
-using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.DataContext;
@@ -36,6 +35,8 @@ public partial class HalloDocDbContext : DbContext
     public virtual DbSet<Concierge> Concierges { get; set; }
 
     public virtual DbSet<Emaillog> Emaillogs { get; set; }
+
+    public virtual DbSet<Encounterformdetail> Encounterformdetails { get; set; }
 
     public virtual DbSet<Healthprofessional> Healthprofessionals { get; set; }
 
@@ -88,7 +89,9 @@ public partial class HalloDocDbContext : DbContext
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    { }
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseNpgsql("Host=localhost;Database=HalloDOC_DB;Username=postgres;Password=1111;Integrated Security=true;Pooling=true;");
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Admin>(entity =>
@@ -144,6 +147,11 @@ public partial class HalloDocDbContext : DbContext
             entity.HasOne(d => d.Region).WithMany(p => p.Businesses).HasConstraintName("business_regionid_fkey");
         });
 
+        modelBuilder.Entity<Casetag>(entity =>
+        {
+            entity.HasKey(e => e.Casetagid).HasName("casetag_pkey");
+        });
+
         modelBuilder.Entity<Concierge>(entity =>
         {
             entity.HasKey(e => e.Conciergeid).HasName("concierge_pkey");
@@ -156,6 +164,23 @@ public partial class HalloDocDbContext : DbContext
             entity.HasKey(e => e.Emaillogid).HasName("emaillog_pkey");
 
             entity.HasOne(d => d.Admin).WithMany(p => p.Emaillogs).HasConstraintName("emaillog_adminid_fkey");
+        });
+
+        modelBuilder.Entity<Encounterformdetail>(entity =>
+        {
+            entity.HasKey(e => e.Encounterformid).HasName("encounterformdetails_pkey");
+
+            entity.Property(e => e.Encounterformid).HasIdentityOptions(5L, null, null, 11111111L, null, null);
+
+            entity.HasOne(d => d.Admin).WithMany(p => p.Encounterformdetails).HasConstraintName("adminid_fkey");
+
+            entity.HasOne(d => d.Physician).WithMany(p => p.Encounterformdetails).HasConstraintName("physicianid_fkey");
+
+            entity.HasOne(d => d.Requestclient).WithMany(p => p.Encounterformdetails).HasConstraintName("reqclient_fkey");
+
+            entity.HasOne(d => d.Request).WithMany(p => p.Encounterformdetails)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("Reqid_fkey");
         });
 
         modelBuilder.Entity<Healthprofessional>(entity =>
@@ -401,5 +426,4 @@ public partial class HalloDocDbContext : DbContext
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
-
 }

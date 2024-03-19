@@ -14,7 +14,7 @@ public partial class Orderdetail
     public int Id { get; set; }
 
     [Column("vendorid")]
-    public int? Vendorid { get; set; }
+    public int Vendorid { get; set; }
 
     [Column("requestid")]
     public int? Requestid { get; set; }

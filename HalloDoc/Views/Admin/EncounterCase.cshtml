@@ -1,0 +1,274 @@
+﻿@model DataAccessLayer.ViewModels.Admin.EncounterCase;
+@{
+    ViewData["Title"] = "ViewCase Page";
+    Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
+
+    @* International No. *@
+
+    @* LOCAL JS FILE *@
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js" asp-append-version="true"></script>
+    <script src="~/js/IntNum.js" asp-append-version="true"></script>
+    <script src="~/js/numValidation.js" asp-append-version="true"></script>
+    
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/IntNum.css" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/5/EncounterCase.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
+}
+
+<div class="mx-auto">
+    <div class="d-flex justify-content-between mx-auto my-3 w-75">
+        <h4 class="fw-bold">Encounter Form</h4>
+        <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
+            <a asp-controller="Admin" asp-action="AdminDashboard">
+                <button class="btn fw-bold" id="back">
+                    <img width="15px" src="~/assets/back sign.png" alt="" />
+                    Back
+                </button>
+            </a>
+        </div>
+    </div>
+    <main id="main-section" class="m-4 p-4 mx-auto">
+        <form method="post" asp-action="EncounterCase" asp-controller="Admin">
+            <div>
+                <h2 class="text-info fw-bold mx-auto my-3 mb-5" style="width: fit-content">Medical Report-Confidentail</h2>
+
+                <div class="row gx-3 my-3">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="FirstName" type="text" required="" class="form-control dis"
+                               id="floatingInput1" placeholder="FirstName" />
+                        <label for="floatingInput1">First Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="LastName" type="text" required="" class="form-control dis"
+                               id="floatingInput2" placeholder="LastName" />
+                        <label for="floatingInput2">Last Name</label>
+                    </div>
+                </div>
+                <div class="row gx-3 my-3">
+                    <div class="form-floating col-lg-12 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Location" type="text" required="" class="form-control dis"
+                               id="floatingInput01" placeholder="Location" />
+                        <label for="floatingInput01">Location</label>
+                    </div>
+                </div>
+                <div class="row g-3 my-3">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="DOB" type="date" required="" class="form-control dis"
+                               id="floatingInput3" placeholder="DateOfBirth" />
+                        <label for="floatingInput3">Date of Birth</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Date" type="date" required="" class="form-control dis"
+                               id="floatingInput4" placeholder="Date" />
+                        <label for="floatingInput4">Date</label>
+                    </div>
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="PhoneNumber" type="tel" required="" class="form-control py-3 dis"
+                               id="floatingInput111">
+                        <label for="floatingInput111">Phone Number</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Email" type="email" required="" class="form-control dis" id="floatingEmail"
+                               placeholder="email" />
+                        <label for="floatingEmail">Email</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="HistoryOfP" required class="form-control dis" placeholder="History Of Present Illness Or Injury"
+                                  id="floatingTextarea1" style="height: 100px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea1">
+                            History Of Present Illness Or Injury
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="HistoryOfMedical" required class="form-control dis" placeholder="Medical History"
+                                  id="floatingTextarea2" style="height: 100px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea2">
+                            Medical History
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Medications" required class="form-control dis" placeholder="Medications"
+                                  id="floatingTextarea3" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea3">
+                            Medications
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Allergies" required class="form-control dis" placeholder="textareAllergies"
+                                  id="floatingTextarea4" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea4">
+                            Allergies
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-4 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Temp" type="text" required="" class="form-control dis"
+                               id="floatingInput5" placeholder="Temp" />
+                        <label for="floatingInput5">Temp</label>
+                    </div>
+                    <div class="form-floating col-lg-4 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Hr" type="text" required="" class="form-control dis"
+                               id="floatingInput6" placeholder="HR" />
+                        <label for="floatingInput6">HR</label>
+                    </div>
+                    <div class="form-floating col-lg-4 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Rr" type="text" required="" class="form-control dis"
+                               id="floatingInput7" placeholder="RR" />
+                        <label for="floatingInput7">RR</label>
+                    </div>
+                    <div class="form-floating col-lg-2 col-md-12 col-sm-12 col-12">
+                        <input asp-for="BloodPressureS" type="text" required="" class="form-control dis"
+                               id="floatingInput5" placeholder="Blood Pressure(Systolic)" />
+                        <label for="floatingInput5">Blood Pressure(Systolic)</label>
+                    </div>
+                    <div class="form-floating col-lg-2 col-md-12 col-sm-12 col-12">
+                        <input asp-for="BloodPressureD" type="text" required="" class="form-control dis"
+                               id="floatingInput6" placeholder="Blood Pressure(Diastolic)" />
+                        <label for="floatingInput6">Blood Pressure(Diastolic)</label>
+                    </div>
+                    <div class="form-floating col-lg-4 col-md-12 col-sm-12 col-12">
+                        <input asp-for="O2" type="text" required="" class="form-control dis"
+                               id="floatingInput7" placeholder="O2" />
+                        <label for="floatingInput7">O2</label>
+                    </div>
+                    <div class="form-floating col-lg-4 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Pain" type="text" required="" class="form-control dis"
+                               id="floatingInput7" placeholder="Pain" />
+                        <label for="floatingInput7">Pain</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Heent" required class="form-control dis" placeholder="Heent"
+                                  id="floatingTextarea4" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea4">
+                            Heent
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="CV" required class="form-control dis" placeholder="CV"
+                                  id="floatingTextarea5" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea5">
+                            CV
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Chest" required class="form-control dis" placeholder="Chest"
+                                  id="floatingTextarea6" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea6">
+                            Chest
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="ABD" required class="form-control dis" placeholder="ABD"
+                                  id="floatingTextarea7" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea7">
+                            ABD
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Extr" required class="form-control dis" placeholder="Extr"
+                                  id="floatingTextarea8" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea8">
+                            Extr
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Skin" required class="form-control dis" placeholder="Skin"
+                                  id="floatingTextarea9" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea9">
+                            Skin
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Neuro" required class="form-control dis" placeholder="Neuro"
+                                  id="floatingTextarea10" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea10">
+                            Neuro
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Other" required class="form-control dis" placeholder="Other"
+                                  id="floatingTextarea11" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea11">
+                            Other
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Diagnosis" required class="form-control dis" placeholder="Diagnosis"
+                                  id="floatingTextarea12" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea12">
+                            Diagnosis
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Treatment" required class="form-control dis" placeholder="Treatment"
+                                  id="floatingTextarea13" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea13">
+                            Treatment Plan
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="MedicationsDispensed" required class="form-control dis" placeholder="MedicationsDispensed"
+                                  id="floatingTextarea14" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea14">
+                            Medications Dispensed
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Procedures" required class="form-control dis" placeholder="Procedures"
+                                  id="floatingTextarea15" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea15">
+                            Procedures
+                        </label>
+                    </div>
+                    <div class="form-floating col-lg-12 col-md-12 col-sm-12 col-12">
+                        <textarea asp-for="Followup" required class="form-control dis" placeholder="FollowUp"
+                                  id="floatingTextarea4" style="height: 90px;"></textarea>
+                        <label class="text-wrap" for="floatingTextarea4">
+                            FollowUp
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end my-4">
+                <button type="button" class="btn btn-secondary mx-1" id="edit2">
+                    Edit
+                </button>
+                <a text-decoration="none" href="@Url.Action("EncounterCase", "Admin", new{id = @Model.Requestid})">
+                    <button type="submit" class="btn btn-info mx-1 fw-bold btnGrp" id="save2">
+                        Save Changes
+                    </button>
+                </a>
+                <button type="button" class="btn btn-danger mx-1 ">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </main>
+</div>
+
+<script type="text/javascript">
+
+    // Edit & Updated Btns
+    $(".dis").prop("disabled", true);
+    $(".btnGrp").prop("hidden", true);
+
+    const editBtn = document.getElementById("edit2");
+    const saveBtn = document.getElementById("save2");
+
+    if (editBtn) {
+        editBtn.addEventListener('click', function () {
+            $(".dis").prop('disabled', false);
+            editBtn.style.display = "none";
+            $(".btnGrp").prop("hidden", false);
+        })
+    }
+
+</script>

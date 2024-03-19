@@ -142,8 +142,6 @@ public class AdminController : Controller
         combineReqs.UnPaid = UnPaidquery;
 
         return View(combineReqs);
-
-
     }
 
 
@@ -219,25 +217,45 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> ViewNotes(int id)
     {
-        var viewNotes = await db.Requestnotes
-                    .Where(r => r.Requestid == id)
-                    .Select(r => new ViewNotes
-                    {
-                        Requestid = r.Requestid,
-                        Adminnotes = r.Adminnotes,
-                        Createdby = r.Createdby,
-                        Createddate = r.Createddate,
-                        Intdate = r.Intdate,
-                        Intyear = r.Intyear,
-                        Ip = r.Ip,
-                        Modifiedby = r.Modifiedby,
-                        Modifieddate = r.Modifieddate,
-                        Physiciannotes = r.Physiciannotes,
-                        Requestnotesid = r.Requestnotesid,
-                    })
-                    .FirstOrDefaultAsync();
+        //var viewNotes = await db.Requestnotes
+        //            .Where(r => r.Requestid == id)
+        //            .Select(r => new ViewNotes
+        //            {
+        //                Requestid = r.Requestid,
+        //                Adminnotes = r.Adminnotes,
+        //                Createdby = r.Createdby,
+        //                Createddate = r.Createddate,
+        //                Intdate = r.Intdate,
+        //                Intyear = r.Intyear,
+        //                Ip = r.Ip,
+        //                Modifiedby = r.Modifiedby,
+        //                Modifieddate = r.Modifieddate,
+        //                Physiciannotes = r.Physiciannotes,
+        //                Requestnotesid = r.Requestnotesid,
+        //            })
+        //            .FirstOrDefaultAsync();
 
-        return View(viewNotes);
+        var viewNotes = await db.Requestnotes.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+        var notes = new ViewNotes();
+        var statuslog = await db.Requeststatuslogs.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+
+        if(viewNotes != null)
+        {
+            notes.Administrativenotes = statuslog.Notes;
+            notes.Requestid = id;
+            notes.Adminnotes = viewNotes.Adminnotes;
+            notes.Createdby = viewNotes.Createdby;
+            notes.Createddate = viewNotes.Createddate;
+            notes.Intdate = viewNotes.Intdate;
+            notes.Intyear = viewNotes.Intyear;
+            notes.Ip = viewNotes.Ip;
+            notes.Modifiedby = viewNotes.Modifiedby;
+            notes.Modifieddate = viewNotes.Modifieddate;
+            notes.Physiciannotes = viewNotes.Physiciannotes;
+            notes.Requestnotesid = viewNotes.Requestnotesid;
+        }
+
+        return View(notes);
     }
 
     [HttpPost]
@@ -434,7 +452,7 @@ public class AdminController : Controller
         return View(orders);
     }
 
-    public async Task<IActionResult> Orderss(int id, string ProfessionType)
+    public async Task<IActionResult> Orderss(string ProfessionType)
     {
         var Orders = new Orderdetail();
 
@@ -516,6 +534,71 @@ public class AdminController : Controller
         {
             return RedirectToAction("AdminDashboard");
         }
+    }
+
+    public async Task<IActionResult> SendAgreementCase(int id)
+    {
+        var Req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+        ViewBag.ReqTypeId = Req.Requesttypeid;
+
+        return View();
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EncounterCase(int id)
+    {
+        var data = new EncounterCase();
+        var req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+        var reqclient = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+
+        data.FirstName = req.Firstname;
+        data.LastName = req.Lastname;
+        data.Email = req.Email;
+        data.PhoneNumber = req.Phonenumber;
+        data.Date = DateTime.Now;
+        data.Location = reqclient.Street + ", " + reqclient.City + ", " + reqclient.State + " - " + reqclient.Zipcode;
+
+        return View(data);
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> EncounterCase(int id, EncounterCase data)
+    {
+        var req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+        var reqclient = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+        var encounter = new Encounterformdetail();
+
+        
+        encounter.Requestid = id;
+        encounter.Requestclientid = reqclient.Requestclientid;
+        encounter.Abd = data.ABD;
+        encounter.Allergies = data.Allergies;
+        encounter.BpD = data.BloodPressureD;
+        encounter.BpS = data.BloodPressureS;
+        encounter.Chest = data.Chest;
+        encounter.Cv = data.CV;
+        encounter.Diagnosis = data.Diagnosis;
+        encounter.Extr = data.Extr;
+        encounter.Heent = data.Heent;
+        encounter.Hr = data.Hr;
+        encounter.Injuryhistory = data.HistoryOfP;
+        encounter.Medicalhistory = data.HistoryOfMedical;
+        encounter.Medicationdispensed = data.MedicationsDispensed;
+        encounter.Medications = data.Medications;
+        encounter.Neuro = data.Neuro;
+        encounter.Other = data.Other;
+        encounter.O2 = data.O2;
+        encounter.Pain = data.Pain;
+        encounter.Rr = data.Rr;
+        encounter.Procedure = data.Procedures;
+        encounter.Skin = data.Skin;
+        encounter.Temp = data.Temp;
+        encounter.Treatmentplan = data.Treatment;
+
+        db.Encounterformdetails.Add(encounter);
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("AdminDashboard");
     }
 
     [HttpPost]

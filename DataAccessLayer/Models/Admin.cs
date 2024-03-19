@@ -89,6 +89,9 @@ public partial class Admin
     [InverseProperty("Admin")]
     public virtual ICollection<Emaillog> Emaillogs { get; set; } = new List<Emaillog>();
 
+    [InverseProperty("Admin")]
+    public virtual ICollection<Encounterformdetail> Encounterformdetails { get; set; } = new List<Encounterformdetail>();
+
     [ForeignKey("Modifiedby")]
     [InverseProperty("AdminModifiedbyNavigations")]
     public virtual Aspnetuser? ModifiedbyNavigation { get; set; }

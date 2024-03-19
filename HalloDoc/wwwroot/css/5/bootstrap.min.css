@@ -2933,9 +2933,9 @@ textarea.form-control.is-invalid {
   border-color: var(--bs-btn-hover-border-color);
 }
 .btn-check + .btn:hover {
-  color: var(--bs-btn-color);
-  background-color: var(--bs-btn-bg);
-  border-color: var(--bs-btn-border-color);
+  color: #fff;
+  background-color: #00bafa;
+  border: 2px solid #00bafa;
 }
 .btn:focus-visible {
   color: var(--bs-btn-hover-color);
@@ -2954,9 +2954,9 @@ textarea.form-control.is-invalid {
 .btn.show,
 .btn:first-child:active,
 :not(.btn-check) + .btn:active {
-  color: var(--bs-btn-active-color);
-  background-color: var(--bs-btn-active-bg);
-  border-color: var(--bs-btn-active-border-color);
+  color: #fff;
+  background-color: #00bafa;
+  border: 2px solid #00bafa;
 }
 .btn-check:checked + .btn:focus-visible,
 .btn.active:focus-visible,

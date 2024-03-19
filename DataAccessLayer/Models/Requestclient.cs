@@ -111,6 +111,9 @@ public partial class Requestclient
     [Precision(9, 0)]
     public decimal? Longitude { get; set; }
 
+    [InverseProperty("Requestclient")]
+    public virtual ICollection<Encounterformdetail> Encounterformdetails { get; set; } = new List<Encounterformdetail>();
+
     [ForeignKey("Regionid")]
     [InverseProperty("Requestclients")]
     public virtual Region? Region { get; set; }

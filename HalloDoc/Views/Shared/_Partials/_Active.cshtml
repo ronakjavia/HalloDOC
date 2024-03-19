@@ -171,11 +171,12 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <button class="dropdown-item px-4 EncounterBtn" type="button" data-bs-toggle="modal"
-                                        data-bs-target="#encounter-@Id">
-                                        <i class="bi bi-file-earmark-text pe-2"></i>
-                                        Encounter
-                                    </button>
+                                    <a class="text-decoration-none" href="@Url.Action("EncounterCase", "Admin", new{ id = x.Requestid })">
+                                        <button class="dropdown-item px-4" type="button">
+                                            <i class="bi bi-file-earmark-text pe-2"></i>
+                                            Encounter
+                                        </button>
+                                    </a>
                                 </li>
 
                             </ul>
@@ -187,45 +188,20 @@
     </table>
 </div>
 
-@* MODAL START - Encounter Case*@
-<div class="modal" id="encounter" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header bg-info">
-                <h1 class="modal-title fs-5 text-white" id="exampleLabel">Select Type Of Care</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row d-flex justify-content-center">
-                    <div class="col-12 mt-3">
-                        <div class="form-floating mx-auto mt-3" style="width: fit-content;">
-                            <button type="button" class="btn btnn encounterBtn">
-                                Housecall
-                            </button>
-                            &nbsp;
-                            <button type="button" class="btn btnn encounterBtn">
-                                Consult
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="model-footer">
-                <div class="text-end mb-4 me-5 mt-4">
-                    <button type="submit" class="btn btnn" id="save">
-                        Save
-                    </button>
-                    &nbsp;
-                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-@* MODAL END *@
 
 <script type="text/javascript">
+
+    @* document.getElementById('SaveBtn').addEventListener('click', function () {
+        var selectedOption = document.querySelector('input[name="options-outlined"]:checked').id
+
+        if (selectedOption === 'housecall') {
+        console.log("if");
+        window.location.href = '@Url.Action("EncounterCase", "Admin")'
+        } else if (selectedOption === 'consult') {
+        console.log("else if");
+        } else {
+        console.log("else");
+        }
+        }) *@
 
 </script>
