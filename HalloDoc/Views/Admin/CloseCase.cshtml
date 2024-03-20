@@ -1,0 +1,171 @@
+﻿@model DataAccessLayer.ViewModels.Admin.CloseCase;
+
+@{
+    ViewData["Title"] = "Close Case Page";
+    Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
+
+    @* BOOTSTRAP ICON LINK *@
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS FILE *@
+        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+
+    @* CSS FILE *@
+        <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+
+    @* JS FILE *@
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+}
+
+<main class="mx-auto w-75">
+    <div class="mx-5">
+        <div class="d-flex justify-content-between mb-5 w-100 ">
+            <h3>Close Case</h3>
+            <div id="back-btn" class="py-2 px-2 ">
+                <a asp-controller="Admin" asp-action="AdminDashboard">
+                    <button class="btn fw-bold mx-auto" id="back">
+                        <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                            <g id="SVGRepo_iconCarrier">
+                                <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z">
+                                </path>
+                            </g>
+                        </svg>
+                        <span class="me-2">Back</span>
+                    </button>
+                </a>
+            </div>
+        </div>
+        <div id="main-section2" class="mt-4 mb-5 px-5 py-3">
+            <div class="my-3">
+                <h6>PATIENT NAME</h6>
+                <input hidden name="reqId" id="reqId" value="@Model.Requestid"/>
+                <h3 class="my-3 text-info">@Model.FirstName</h3>
+                <h5 class="mt-4 fw-bold">Documents</h5>
+            </div>
+
+            <div class="table-responsive rounded-1 mt-2 mb-4" id="table">
+                <table class="table table-md">
+                    <thead>
+                        <tr id="tr1" class="text-start">
+                            <th class="fs-5 fw-normal bg-secondary">Documents</th>
+                            <th class="fs-5 fw-normal bg-secondary text-center">Upload Date</th>
+                            <th class="fs-5 fw-normal bg-secondary ">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.requestwisefiles == null)
+                        {
+
+                        }
+                        else
+                        {
+                            
+                        @foreach (var x in Model.requestwisefiles)
+                        {
+                            <tr class="text-start">
+                                <td>
+                                    <span class="align-middle text-start">@x.Filename-@x.Requestid</span>
+                                </td>
+                                <td class="align-middle text-center">@x.Createddate</td>
+                                <td class="">
+                                    <a class="download-button"
+                                       href="@Url.Action("DownloadFile" , "Admin" , new{filename = x.Filename})">
+                                        <button class="btn btnn">
+                                            <i class="bi bi-cloud-download"></i>
+                                        </button>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <form method="post" asp-action="CloseCase" asp-controller="Admin">
+                <div>
+                    <h4 class="mb-4 mt-2">Patient Information</h4>
+
+                    <div class="row g-3">
+                        <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                            <input asp-for="FirstName" type="text" class="form-control" disabled
+                                   id="floatingInput1" placeholder="FirstName" />
+                            <label for="floatingInput1">First Name</label>
+                        </div>
+                        <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                            <input asp-for="LastName" type="text" class="form-control" disabled
+                                   id="floatingInput2" placeholder="LastName" />
+                            <label for="floatingInput2">Last Name</label>
+                        </div>
+                        <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                            <input asp-for="DOB" type="date" class="form-control" disabled
+                                   id="floatingInput2" placeholder="DateOfBirth" />
+                            <label for="floatingInput2">Date of Birth</label>
+                        </div>
+                        <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                            <input asp-for="PhoneNumber" type="tel" class="form-control py-3 dis"
+                                   id="floatingInput111">
+                            <label for="floatingInput111">Phone Number</label>
+                        </div>
+                        <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                            <input asp-for="Email" type="email" class="form-control dis" id="floatingEmail"
+                                   placeholder="email" />
+                            <label for="floatingEmail">Email</label>
+                        </div>
+                    </div>
+                    <div class=" mt-4 ms-auto" style="width: fit-content;">
+                        <button type="button" id="edit" class="btn btn-white btnn mx-1">
+                            Edit
+                        </button>
+                        <button type="submit" class="btn btn-white btnn mx-1 submitBtns">
+                            Save
+                        </button>
+                        <button type="button" class="btn btn-white btnn mx-1 submitBtns">
+                            Cancel
+                        </button>
+                        <button type="button" class="btn btn-white btnn mx-1" id="closeBtn">
+                            Close Case
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+</main>
+
+<script type="text/javascript">
+
+    // Edit & Updated Btns
+    $(".dis").prop("disabled", true);
+    $(".submitBtns").prop("hidden", true);
+
+    const editBtn = document.getElementById("edit");
+
+    if (editBtn) {
+        editBtn.addEventListener('click', function () {
+            $(".dis").prop('disabled', false);
+            editBtn.style.display = "none";
+            $(".submitBtns").prop("hidden", false);
+        });
+    }
+   
+    $('#closeBtn').click(function (e) {
+        e.preventDefault();
+        var id = $('#reqId').val();
+
+        console.log(id);
+
+        $.ajax({
+            type: 'POST',
+            url: '/Admin/CloseTheCase',
+            data: {
+                id: id,
+            },
+        });
+    });
+
+</script>

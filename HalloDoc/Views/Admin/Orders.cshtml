@@ -3,21 +3,17 @@
     ViewData["Title"] = "Orders Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
-    @* International No. *@
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.6/css/intlTelInput.css" rel="stylesheet" />
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.7/js/intlTelInput.js"></script>
-
     @* LOCAL JS FILE *@
-    @section InternationalNum {
-        <script src="~/js/numValidation.js" asp-append-version="true"></script>
-    }
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js" asp-append-version="true"></script>
+    <script src="~/js/IntNum.js" asp-append-version="true"></script>
+    <script src="~/js/numValidation.js" asp-append-version="true"></script>
 
     @* BOOTSTRAP ICON LINK *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/IntNum.css" />
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
@@ -28,6 +24,7 @@
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
         <h3>Send Order</h3>
+        <input hidden name="reqID" id="reqID" value="@Model.Requestid" />
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
             <a asp-controller="Admin" asp-action="AdminDashboard">
                 <button class="btn fw-bold" id="back">
@@ -41,7 +38,6 @@
         <form method="post" asp-action="Orders" asp-controller="Admin">
             <div>
                 <div class="row g-3">
-                    <input hidden type="text" asp-for="Requestid" />
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <select required class="form-select" id="profession">
                             <option selected>Select any Profession</option>
@@ -54,10 +50,10 @@
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <select asp-for="Vendorid" required class="form-select" id="vendor">
-                            @* <option value="0" selected>Select any Business</option>
-                            @foreach (var x in Model.HealthProfession)
+                            @* <option value="0" selected>Select any Business</option> *@
+                            @* @foreach (var x in Model.HealthProfession)
                             {
-                                <option value="@x.Vendorname">@x.Vendorname</option>
+                            <option value="@x.Vendorname">@x.Vendorname</option>
                             } *@
                         </select>
                         <label for="vendor">Business</label>
@@ -88,12 +84,6 @@
                 <div class="row">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <select asp-for="Noofrefill" required class="form-select" id="floatingSelect">
-                            <option value="0" selected>Not Required</option>
-                            <option>1</option>
-                            <option>2</option>
-                            <option>3</option>
-                            <option>4</option>
-                            <option>5</option>
                         </select>
                         <label for="floatingSelect">Number of Refill</label>
                     </div>
@@ -114,24 +104,54 @@
 </div>
 
 <script type="text/javascript">
+
     $("#profession").change(function () {
         var ProfessionType = $(this).val();
 
         console.log(ProfessionType);
 
         $.ajax({
-            type: 'GET',
+            type: 'POST',
             url: '/Admin/Orderss',
             data: {
-                 ProfessionType: ProfessionType,
+                ProfessionType: ProfessionType,
             },
             success: function (vendors) {
                 console.log("Hiii");
+                console.log(vendors);
 
                 $("#vendor").empty();
                 $("#vendor").append('<option value="0" selected>Select any Business</option>');
-                
+
+                $.each(vendors, function (x) {
+                    $("#vendor").append('<option value=' + vendors[x] + ' selected>' + vendors[x] + '</option>');
+                });
             },
         });
-    })    
+    })
+
+    $('#vendor').change(function () {
+        var vendor = $(this).val();
+
+        console.log(vendor);
+
+        $.ajax({
+            type: 'POST',
+            url: '/Admin/Orderss',
+            data: {
+                vendorName: vendor,
+            },
+            success: function (data) {
+                console.log(data);
+                console.log(data.email);
+
+                $('#floatingInput111').val(data.businesscontact);
+                $('#floatingEmail').val(data.email);
+                $('#floatingInput12').val(data.faaxnumber);
+                $('#floatingTextarea').val(data.prescription);
+                $("#floatingSelect").append('<option value=' + data.noofrefill + ' selected>' + data.noofrefill + '</option>');
+            }
+        });
+    })
+
 </script>

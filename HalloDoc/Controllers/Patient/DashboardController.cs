@@ -120,7 +120,7 @@ public class DashboardController : Controller
         db.Requestwisefiles.Add(requestwisefile);
         await db.SaveChangesAsync();
 
-        return View("Dashboard", Dashboard);
+        return RedirectToAction("Dashboard");
     }
 
     [HttpGet]
@@ -177,7 +177,7 @@ public class DashboardController : Controller
         db.Requestwisefiles.Add(requestwisefile);
         await db.SaveChangesAsync();
 
-        return View("Dashboard", Dashboard);
+        return RedirectToAction("Dashboard");
     }
 
     [HttpGet]

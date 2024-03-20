@@ -5,6 +5,7 @@ using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,7 +22,7 @@ public class AdminController : Controller
         this.db = db;
     }
 
-    public async Task<IActionResult> AdminDashboard(int id)
+    public async Task<IActionResult> AdminDashboard()
     {
         ViewBag.New = await db.Requests.Where(x => x.Status == 1).CountAsync();
         ViewBag.Pending = await db.Requests.Where(x => x.Status == 2).CountAsync();
@@ -141,6 +142,7 @@ public class AdminController : Controller
         combineReqs.ToClose = ToClosequery;
         combineReqs.UnPaid = UnPaidquery;
 
+
         return View(combineReqs);
     }
 
@@ -217,29 +219,11 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> ViewNotes(int id)
     {
-        //var viewNotes = await db.Requestnotes
-        //            .Where(r => r.Requestid == id)
-        //            .Select(r => new ViewNotes
-        //            {
-        //                Requestid = r.Requestid,
-        //                Adminnotes = r.Adminnotes,
-        //                Createdby = r.Createdby,
-        //                Createddate = r.Createddate,
-        //                Intdate = r.Intdate,
-        //                Intyear = r.Intyear,
-        //                Ip = r.Ip,
-        //                Modifiedby = r.Modifiedby,
-        //                Modifieddate = r.Modifieddate,
-        //                Physiciannotes = r.Physiciannotes,
-        //                Requestnotesid = r.Requestnotesid,
-        //            })
-        //            .FirstOrDefaultAsync();
-
         var viewNotes = await db.Requestnotes.Where(x => x.Requestid == id).FirstOrDefaultAsync();
         var notes = new ViewNotes();
         var statuslog = await db.Requeststatuslogs.Where(x => x.Requestid == id).FirstOrDefaultAsync();
 
-        if(viewNotes != null)
+        if (viewNotes != null)
         {
             notes.Administrativenotes = statuslog.Notes;
             notes.Requestid = id;
@@ -378,6 +362,12 @@ public class AdminController : Controller
         }
     }
 
+    [HttpGet]
+    public async Task<IActionResult> BloackCase(int id)
+    {
+        return View();
+    }
+
     [HttpPost]
     public async Task<IActionResult> BlockCase(int id, string text)
     {
@@ -452,30 +442,38 @@ public class AdminController : Controller
         return View(orders);
     }
 
-    public async Task<IActionResult> Orderss(string ProfessionType)
+    [HttpPost]
+    public async Task<IActionResult> Orderss(string ProfessionType, string vendorName)
     {
-        var Orders = new Orderdetail();
+        if (ProfessionType != null)
+        {
+            var Orders = new Orderdetail();
 
-        var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
-        var vendors = db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).ToList();
+            var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
+            var vendors = db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToList();
 
-        //var data = new Orders();
-        //var data = from profession in db.Healthprofessionals 
-        //         where
-        //data.Vendorid = vendors;
-        //data.Requestid = id;
-        //data.Faxnumber = data.Faxnumber;
-        //data.Email = data.Email;
-        //data.Businesscontact = data.Businesscontact;
-        //data.Createddate = DateTime.Now;
-        //data.Prescription = data.Prescription;
-        //data.Noofrefill = data.Noofrefill;
+            return Json(vendors);
+        }
+        else
+        {
+            var order = new Orders();
 
-        //db.Orderdetails.Add(Orders);
-        //await db.SaveChangesAsync();
+            var data = await db.Healthprofessionals.Where(x=> x.Vendorname == vendorName).FirstOrDefaultAsync();
+            var detail = await db.Orderdetails.Where(x=> x.Vendorid == data.Vendorid).FirstOrDefaultAsync();
 
-        return Json(vendors);
+            order.Requestid = detail.Requestid;
+            order.Faxnumber = detail.Faxnumber;
+            order.Email = detail.Email;
+            order.Businesscontact = detail.Businesscontact;
+            order.Createddate = DateTime.Now;
+            order.Prescription = detail.Prescription;
+            order.Noofrefill = detail.Noofrefill;
+
+            return Json(order);
+        }
+
     }
+
 
     [HttpPost]
     public async Task<IActionResult> TransferCase(int id, string text, string select1, string select2)
@@ -539,7 +537,7 @@ public class AdminController : Controller
     public async Task<IActionResult> SendAgreementCase(int id)
     {
         var Req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
-        ViewBag.ReqTypeId = Req.Requesttypeid;
+        ViewBag.RequestTypeId = Req.Requesttypeid;
 
         return View();
     }
@@ -560,7 +558,7 @@ public class AdminController : Controller
 
         return View(data);
     }
-    
+
     [HttpPost]
     public async Task<IActionResult> EncounterCase(int id, EncounterCase data)
     {
@@ -568,7 +566,7 @@ public class AdminController : Controller
         var reqclient = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
         var encounter = new Encounterformdetail();
 
-        
+
         encounter.Requestid = id;
         encounter.Requestclientid = reqclient.Requestclientid;
         encounter.Abd = data.ABD;
@@ -599,6 +597,55 @@ public class AdminController : Controller
         await db.SaveChangesAsync();
 
         return RedirectToAction("AdminDashboard");
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> CloseCase(int id)
+    {
+        Requestclient reqCli = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+        List<Requestwisefile> reqFile = db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToList();
+
+        CloseCase data = new CloseCase();
+        if (reqCli != null)
+        {
+            data.FirstName = reqCli.Firstname;
+            data.LastName = reqCli.Lastname;
+            data.PhoneNumber = reqCli.Phonenumber;
+            data.Email = reqCli.Email;
+            data.Requestid = reqCli.Requestid;
+            data.requestwisefiles = reqFile;
+        }
+        return View(data);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CloseCase(int id, CloseCase data)
+    {
+        var reqcli = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        reqcli.Phonenumber = data.PhoneNumber;
+        reqcli.Email = data.Email;
+
+        db.Requestclients.Update(reqcli);
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("CloseCase", new { id = id });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CloseTheCase(int id)
+    {
+        var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+        if (ReqID != null)
+        {
+            ReqID.Status = 6;
+
+            db.Requests.Update(ReqID);
+            await db.SaveChangesAsync();
+        }
+
+        return RedirectToAction("CloseCase", new { id = id });
     }
 
     [HttpPost]
