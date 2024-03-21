@@ -3,17 +3,15 @@
     ViewData["Title"] = "ViewCase Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
-    @* LOCAL JS FILE *@
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js" asp-append-version="true"></script>
-    <script src="~/js/IntNum.js" asp-append-version="true"></script>
-    <script src="~/js/numValidation.js" asp-append-version="true"></script>
-    
+    @* International No. *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
+    
     @* BOOTSTRAP ICON LINK *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-    <link rel="stylesheet" href="~/css/IntNum.css" />
     <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
@@ -269,4 +267,15 @@
         })
     }
 
+</script>
+
+<script>
+  const input = document.querySelector("#floatingInput111");
+  const input1 = document.querySelector("#floatingInput1111");
+  window.intlTelInput(input, {
+    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+  });
+  window.intlTelInput(input1, {
+    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+  });
 </script>

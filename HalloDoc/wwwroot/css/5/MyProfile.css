@@ -34,11 +34,53 @@ header {
 #dashboard:hover,
 #profile {
   color: #00bafa;
+  font-weight: bold;
   border-bottom: 2px solid #00bafa;
   border-radius: 0%;
 }
 
 .navBtn, #dashboard{
-    color: #000000;
+    color: #707070;
+    font-weight: normal;
     border: none;
+}
+
+h4* {
+  color: #545454;
+}
+
+.navBtn:hover{
+  color: #00bafa;
+  border-bottom: 2px solid #00bafa;
+  border-radius: 0%;
+}
+
+main {
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  width: 80vw;
+  border-radius: 15px;
+}
+
+.num > * {
+  width: 100%;
+  z-index: 50;
+}
+
+footer {
+  height: 33px;
+  background-color: #111111;
+  position: fixed;
+  width: 100vw;
+  padding-right: 15px;
+  bottom: 0;
+  right: 0;
+}
+
+.foot {
+  font-size: 13px;
+}
+
+#terms {
+  border-right: 1px solid #aaaaaa;
+  height: 20px;
 }

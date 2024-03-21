@@ -52,6 +52,7 @@ public class AdminController : Controller
 
         var Pendingquery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                           join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
                            where Req.Status == 2
                            select new PendingReq()
                            {
@@ -64,10 +65,13 @@ public class AdminController : Controller
                                Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId = Req.Requesttypeid,
+                               PhysicianId = phy.Physicianid,
+                               PhysicianName = phy.Firstname,
                            };
 
         var Activequery = from ReqClient in db.Requestclients
                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                          join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
                           where Req.Status == 3
                           select new ActiveReq()
                           {
@@ -80,10 +84,13 @@ public class AdminController : Controller
                               Notes = ReqClient.Notes,
                               MobileRequestor = Req.Phonenumber,
                               RequestTypeId = Req.Requesttypeid,
+                              PhysicianId = phy.Physicianid,
+                              PhysicianName = phy.Firstname,
                           };
 
         var Concludequery = from ReqClient in db.Requestclients
                             join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                            join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
                             where Req.Status == 4
                             select new ConcludeReq()
                             {
@@ -96,10 +103,13 @@ public class AdminController : Controller
                                 Notes = ReqClient.Notes,
                                 MobileRequestor = Req.Phonenumber,
                                 RequestTypeId = Req.Requesttypeid,
+                                PhysicianId = phy.Physicianid,
+                                PhysicianName = phy.Firstname,
                             };
 
         var ToClosequery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                           join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
                            where Req.Status == 5
                            select new ToCloseReq()
                            {
@@ -112,10 +122,13 @@ public class AdminController : Controller
                                Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId = Req.Requesttypeid,
+                               PhysicianId = phy.Physicianid,
+                               PhysicianName = phy.Firstname,
                            };
 
         var UnPaidquery = from ReqClient in db.Requestclients
                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                          join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
                           where Req.Status == 6
                           select new UnPaidReq()
                           {
@@ -128,6 +141,8 @@ public class AdminController : Controller
                               Notes = ReqClient.Notes,
                               MobileRequestor = Req.Phonenumber,
                               RequestTypeId = Req.Requesttypeid,
+                              PhysicianId = phy.Physicianid,
+                              PhysicianName = phy.Firstname,
                           };
 
         var combineReqs = new CombineReq();
@@ -147,26 +162,31 @@ public class AdminController : Controller
     }
 
 
-    public async Task<IActionResult> MyProfile()
+    public async Task<IActionResult> MyProfile(int id)
     {
         return View();
     }
+
     public async Task<IActionResult> Provider()
     {
         return View();
     }
+
     public async Task<IActionResult> ProviderLocation()
     {
         return View();
     }
+
     public async Task<IActionResult> Partners()
     {
         return View();
     }
+
     public async Task<IActionResult> Access()
     {
         return View();
     }
+
     public async Task<IActionResult> Records()
     {
         return View();
@@ -458,23 +478,39 @@ public class AdminController : Controller
         {
             var order = new Orders();
 
-            var data = await db.Healthprofessionals.Where(x=> x.Vendorname == vendorName).FirstOrDefaultAsync();
-            var detail = await db.Orderdetails.Where(x=> x.Vendorid == data.Vendorid).FirstOrDefaultAsync();
+            var data = await db.Healthprofessionals.Where(x => x.Vendorname == vendorName).FirstOrDefaultAsync();
 
-            order.Requestid = detail.Requestid;
-            order.Faxnumber = detail.Faxnumber;
-            order.Email = detail.Email;
-            order.Businesscontact = detail.Businesscontact;
-            order.Createddate = DateTime.Now;
-            order.Prescription = detail.Prescription;
-            order.Noofrefill = detail.Noofrefill;
+            order.Faxnumber = data.Faxnumber;
+            order.Email = data.Email;
+            order.Businesscontact = data.Businesscontact;
 
             return Json(order);
         }
 
     }
 
+    [HttpPost]
+    public async Task<IActionResult> Orders(int id, Orders data)
+    {
+        var x = await db.Healthprofessionals.Where(x => x.Vendorname == data.VendorName).FirstOrDefaultAsync();
+        var y = new Orderdetail();
 
+        y.Requestid = id;
+        y.Vendorid = x.Vendorid;
+        y.Email = data.Email;
+        y.Businesscontact = data.Businesscontact;
+        y.Faxnumber = data.Faxnumber;
+        y.Createddate = DateTime.Now;
+        y.Prescription = data.Prescription;
+        y.Noofrefill = data.Noofrefill;
+
+        db.Orderdetails.Add(y);
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("AdminDashboard");
+
+
+    }
     [HttpPost]
     public async Task<IActionResult> TransferCase(int id, string text, string select1, string select2)
     {

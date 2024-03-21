@@ -10,15 +10,13 @@
     <table class="table table-lg">
         <thead>
             <tr>
-                <td>Name</td>
-                <td>Date of Birth</td>
-                <td>Requestor</td>
-                <td>Date of Service</td>
-                <td>Phone</td>
-                <td>Address</td>
-                <td>Notes</td>
-                <td>Chat With</td>
-                <td>Actions</td>
+                <td class="text-white" style="background-color: #646567;">Name</td>
+                <td class="text-white" style="background-color: #646567;">Physician Name</td>
+                <td class="text-white" style="background-color: #646567;">Date of Service</td>
+                <td class="text-white" style="background-color: #646567;">Phone</td>
+                <td class="text-white" style="background-color: #646567;">Address</td>
+                @* <td class="text-white" style="background-color: #646567;">Chat With</td> *@
+                <td class="text-white" style="background-color: #646567;">Actions</td>
             </tr>
         </thead>
         <tbody>
@@ -47,8 +45,7 @@
 
                 <tr>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Firstname</td>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">01/01/2001</td>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Requestor</td>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.PhysicianName</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.RequesterDate</td>
                     <td class="text-white ps-3 align-middle" id"phone" style="background-color: @background; ">
                         <div>
@@ -92,8 +89,7 @@
                         }
                     </td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Address</td>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Notes</td>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">
+                    @* <td class="text-white ps-3 align-middle" style="background-color: @background; ">
                         <button class="p-1 nums btn">
                             <svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
                                 xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="-10 0 80 80"
@@ -116,7 +112,7 @@
                             </svg>
                             <span class="px-1 text-white">Provider</span>
                         </button>
-                    </td>
+                    </td> *@
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">
                         <div class="dropdown p-1">
                             <button class="btn nums text-white dropdown" type="button" data-bs-toggle="dropdown"

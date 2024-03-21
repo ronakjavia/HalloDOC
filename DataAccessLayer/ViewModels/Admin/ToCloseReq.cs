@@ -28,5 +28,9 @@ namespace DataAccessLayer.ViewModels.Admin
 
         // Requesttype Table
         public int? RequestTypeId { get; set; }
+        
+        // Physician Table
+        public int? PhysicianId { get; set; }
+        public string? PhysicianName { get; set; }
     }
 }

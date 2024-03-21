@@ -16,10 +16,6 @@
     @* BOOTSTRAP JS FILE *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
 
-    @* LOCAL JS FILE *@
-        <script src="~/js/pswdEye.js" asp-append-version="true"></script>
-    
-
 }
 
 <form method="post">
@@ -35,7 +31,7 @@
         <div>
             <div class="form-floating">
                 <input asp-for="Passwordhash" type="password" class="form-control " id="floatingPassword"
-                       placeholder="Password" />
+                    placeholder="Password" />
                 <label asp-for="Passwordhash" for="floatingPassword"> Password </label>
             </div>
             <div id="pswd">
@@ -56,3 +52,15 @@
         </div>
     </div>
 </form>
+
+<script type="text/javascript">
+    // PASSWORD-EYE
+    const Pswd = document.querySelector('#togglePswd')
+    const pswd = document.querySelector('#floatingPassword')
+    Pswd.addEventListener('click', function (e) {
+        const changeType = pswd.getAttribute('type') === 'password' ? 'text' : 'password'
+        pswd.setAttribute('type', changeType)
+
+        this.classList.toggle('bi-eye')
+    })
+</script>

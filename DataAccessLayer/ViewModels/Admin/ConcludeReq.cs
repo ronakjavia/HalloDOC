@@ -22,11 +22,17 @@ namespace DataAccessLayer.ViewModels.Admin
 
         // Request Table
         public string? Requestor { get; set; }
+        
         public DateTime? RequesterDate { get; set; }
 
         public string? MobileRequestor { get; set; }
 
         // Requesttype Table
         public int? RequestTypeId { get; set; }
+
+        // Physician Table
+        public int? PhysicianId { get; set; }
+
+        public string? PhysicianName { get; set; }
     }
 }

@@ -20,11 +20,13 @@ header {
 .navBtn:hover,
 #dashboard {
   color: #00bafa;
+  font-weight: bold;
   border-bottom: 2px solid #00bafa;
   border-radius: 0%;
 }
 .navBtn{
   border: none;
+  color: #707070;
 }
 
 #btnn:active {
@@ -224,26 +226,6 @@ td > button {
   background-color: #00bafa;
 }
 
-
-/* Footer */
-
-footer {
-  height: 36px;
-  background-color: #111111;
-  position: fixed;
-  bottom: 0;
-  padding-right: 15px;
-  width: 100vw;
-}
-
-.foot {
-  font-size: 13px;
-}
-
-#terms {
-  border-right: 1px solid #aaaaaa;
-  height: 20px;
-}
 
 @media only screen and (max-width: 900px) {
   #requests,

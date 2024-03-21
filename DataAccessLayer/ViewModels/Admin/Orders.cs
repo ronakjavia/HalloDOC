@@ -13,6 +13,8 @@ namespace DataAccessLayer.ViewModels.Admin
     {
         public int? Vendorid { get; set; }
 
+        public string VendorName { get; set; }
+
         public int? Requestid { get; set; }
 
         public string? Faxnumber { get; set; }
@@ -27,7 +29,7 @@ namespace DataAccessLayer.ViewModels.Admin
 
         public DateTime? Createddate { get; set; }
 
-        public List<Healthprofessional> HealthProfession { get; set; }
+        public List<Healthprofessional>? HealthProfession { get; set; }
 
         public List<Healthprofessionaltype> HealthProfessionType { get; set; }
     }

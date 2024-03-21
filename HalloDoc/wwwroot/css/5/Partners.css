@@ -34,11 +34,32 @@ header {
 #dashboard:hover,
 #partners {
   color: #00bafa;
+  font-weight: bold;
   border-bottom: 2px solid #00bafa;
   border-radius: 0%;
 }
 
 .navBtn, #dashboard{
-    color: #000000;
+    color: #707070;
+    font-weight: normal;
     border: none;
+}
+
+footer {
+  height: 33px;
+  background-color: #111111;
+  position: fixed;
+  width: 100vw;
+  padding-right: 15px;
+  bottom: 0;
+  right: 0;
+}
+
+.foot {
+  font-size: 13px;
+}
+
+#terms {
+  border-right: 1px solid #aaaaaa;
+  height: 20px;
 }

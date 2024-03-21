@@ -6,15 +6,14 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* International No. *@
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.7/js/intlTelInput.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.6/css/intlTelInput.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* LOCAL JS FILE *@
-        <script src="~/js/numValidation.js" asp-append-version="true"></script>
-    
-        <script src="~/js/PopUp.js" asp-append-version="true"></script>
-    
+    <script src="~/js/numValidation.js" asp-append-version="true"></script>
+
+    <script src="~/js/PopUp.js" asp-append-version="true"></script>
+
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/3/bootstrap.min.css" />
@@ -197,3 +196,14 @@
     </form>
 
 </main>
+
+<script>
+    const input = document.querySelector("#floatingInput111");
+    const input1 = document.querySelector("#floatingInput1111");
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+    window.intlTelInput(input1, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+</script>

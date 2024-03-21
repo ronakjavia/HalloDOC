@@ -5,13 +5,12 @@
     Layout = "~/Views/Shared/_ReqLayout.cshtml";
 
     @* International No. *@
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.6/css/intlTelInput.css" rel="stylesheet" />
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/8.4.7/js/intlTelInput.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* LOCAL JS FILE *@
-        <script src="~/js/numValidation.js" asp-append-version="true"></script>
-    
+    <script src="~/js/numValidation.js" asp-append-version="true"></script>
+
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/3/bootstrap.min.css" />
@@ -155,43 +154,51 @@
     </form>
 </main>
 
-@section Script {
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 
-    <script>
-        $(document).ready(function () {
+<script>
+    $(document).ready(function () {
 
-            $('#checkEmail').on('focusout', function () {
+        $('#checkEmail').on('focusout', function () {
 
-                var email = $(this).val();
-                $.ajax({
-                    url: '/PatientReq/CheckEmail',
-                    type: 'POST',
-                    data: { email: email },
-                    success: function (data) {
-                        if (!data.token) {
-                            $('#hiddendiv').show();
-                        }
-                        else {
-                            $('#hiddendiv').hide();
-                        }
+            var email = $(this).val();
+            $.ajax({
+                url: '/PatientReq/CheckEmail',
+                type: 'POST',
+                data: { email: email },
+                success: function (data) {
+                    if (!data.token) {
+                        $('#hiddendiv').show();
                     }
-                });
+                    else {
+                        $('#hiddendiv').hide();
+                    }
+                }
             });
         });
+    });
 
-        function ppd() {
-            var password = $("#password").val();
-            var confirm_password = $("#confirm").val();
-            console.log($("#password").val());
-            if (password != confirm_password) {
-                $("#confirm").css('border-color', "red");
-                $("#error").show();
-            }
-            else {
-                $("#confirm").css('border-color', "green");
-                $("#error").hide();
-            }
+    function ppd() {
+        var password = $("#password").val();
+        var confirm_password = $("#confirm").val();
+        console.log($("#password").val());
+        if (password != confirm_password) {
+            $("#confirm").css('border-color', "red");
+            $("#error").show();
         }
-    </script>
-}
+        else {
+            $("#confirm").css('border-color', "green");
+            $("#error").hide();
+        }
+    }
+</script>
+<script>
+    const input = document.querySelector("#floatingInput111");
+    const input1 = document.querySelector("#floatingInput1111");
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+    window.intlTelInput(input1, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+</script>
