@@ -3,9 +3,8 @@ using System.Data;
 using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
-using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin;
-using Microsoft.AspNetCore.Http.HttpResults;
+using DataAccessLayer.ViewModels.Patient;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -161,9 +160,95 @@ public class AdminController : Controller
         return View(combineReqs);
     }
 
-
+    [HttpGet]
     public async Task<IActionResult> MyProfile(int id)
     {
+        if (id != null)
+        {
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
+            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
+            var adminRegion = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).FirstOrDefaultAsync();
+            var profile = new MyProfile();
+
+            // profile.Regions = db.Regions.ToList();
+            profile.Aspnetuserid = admin.Aspnetuserid;
+            profile.UserName = aspnetuser.Username;
+            profile.Firstname = admin.Firstname;
+            profile.Lastname = admin.Lastname;
+            profile.Email = admin.Email;
+            profile.Mobile = admin.Mobile;
+            profile.Address1 = admin.Address1;
+            profile.Address2 = admin.Address2;
+            profile.City = admin.City;
+            profile.Zipcode = admin.Zip;
+            profile.AltMobile = admin.Altphone;
+
+            return View(profile);
+        }
+        else
+        {
+            return View();
+        }
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> MyProfile(int val, int id, MyProfile data)
+    {
+        if (val == 1)
+        {
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
+            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
+            var profile = new MyProfile();
+
+            profile.UserName = aspnetuser.Username;
+
+            db.Aspnetusers.Update(aspnetuser);
+            await db.SaveChangesAsync();
+
+            profile.Aspnetuserid = admin.Aspnetuserid;
+            profile.Address1 = admin.Address1;
+            profile.Address2 = admin.Address2;
+            profile.City = admin.City;
+            profile.Zipcode = admin.Zip;
+            profile.AltMobile = admin.Altphone;
+
+            db.Admins.Update(admin);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("AdminDashboard");
+        }
+        else if(val == 2)
+        {
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
+            var profile = new MyProfile();
+
+            profile.Firstname = admin.Firstname;
+            profile.Lastname = admin.Lastname;
+            profile.Email = admin.Email;
+            profile.Mobile = admin.Mobile;
+
+            db.Admins.Update(admin);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("AdminDashboard");
+        }
+        else if(val == 3)
+        {
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
+            var profile = new MyProfile();
+
+            profile.Address1 = admin.Address1;
+            profile.Address2 = admin.Address2;
+            profile.City = admin.City;
+            profile.Zipcode = admin.Zip;
+            profile.AltMobile = admin.Altphone;
+
+            db.Admins.Update(admin);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("AdminDashboard");
+        }
+
         return View();
     }
 
@@ -190,6 +275,45 @@ public class AdminController : Controller
     public async Task<IActionResult> Records()
     {
         return View();
+    }
+
+    public async Task<IActionResult> CreateReq()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CreateReq(CreateReq data)
+    {
+        var Req = new Request();
+
+        Req.Requesttypeid = 1;
+        Req.Status = 1;
+        Req.Firstname = data.Firstname;
+        Req.Lastname = data.Lastname;
+        Req.Email = data.Email;
+        Req.Phonenumber = data.Phonenumber;
+        Req.Isurgentemailsent = true;
+        Req.Createddate = DateTime.Now;
+
+        db.Requests.Add(Req);
+        await db.SaveChangesAsync();
+
+        var ReqClient = new Requestclient();
+
+        ReqClient.Requestid = Req.Requestid;
+        ReqClient.Firstname = "Admin-rj";
+        ReqClient.Street = data.Street;
+        ReqClient.City = data.City;
+        ReqClient.State = data.State;
+        ReqClient.Zipcode = data.Zipcode;
+        
+        db.Requestclients.Add(ReqClient);
+        await db.SaveChangesAsync();
+
+        TempData["success"] = "Data Added Successfully";
+        return RedirectToAction("AdminDashboard");
+
     }
 
     [HttpGet]

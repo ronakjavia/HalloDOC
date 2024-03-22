@@ -2761,7 +2761,7 @@ textarea.form-control-lg {
 }
 
 .form-check-input[type="checkbox"] {
-  border-radius: 0.25em;
+  border-radius: 0.1em;
 }
 
 .form-check-input[type="radio"] {
@@ -2773,14 +2773,14 @@ textarea.form-control-lg {
 }
 
 .form-check-input:focus {
-  border-color: #86b7fe;
+  border-color: #ffffff;
   outline: 0;
-  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  box-shadow: 0 0 0 0.1rem rgba(0, 0, 0, 0.1);
 }
 
 .form-check-input:checked {
-  background-color: #0d6efd;
-  border-color: #0d6efd;
+  background-color: #00bafa;
+  border: 1px solid #00bafa;
 }
 
 .form-check-input:checked[type="checkbox"] {
@@ -2819,7 +2819,7 @@ textarea.form-control-lg {
   margin-left: -2.5em;
   background-image: var(--bs-form-switch-bg);
   background-position: left center;
-  border-radius: 2em;
+  border-radius: 1em;
   transition: background-position 0.15s ease-in-out;
 }
 
@@ -3072,7 +3072,7 @@ textarea.form-control-lg {
   height: fit-content;
   background-color: transparent;
   transition-duration: 400ms;
-  transform: scale(0.85) translateY(-1.8rem) translateX(0.5rem);
+  transform: scale(0.85) translateY(-1.8rem) translateX(0.4rem);
 }
 
 .form-floating > .form-control:not(:-moz-placeholder-shown) ~ label::after {

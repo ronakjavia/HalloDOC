@@ -2015,8 +2015,7 @@ progress {
   appearance: none;
   background-color: var(--bs-body-bg);
   background-clip: padding-box;
-  /* border: var(--bs-border-width) solid var(--bs-border-color); */
-  border: none;
+  border: var(--bs-border-width) solid var(--bs-border-color);
   border-radius: var(--bs-border-radius);
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
@@ -2032,12 +2031,12 @@ progress {
   cursor: pointer;
 }
 .form-control:focus {
-    color: var(--bs-body-color);
-    background-color: var(--bs-body-bg);
-    /* border-color: #86b7fe; */
-    
-    outline: 0;
-    /* box-shadow: 0 0 0 0.1rem #00bafa; */
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  /* border-color: #86b7fe; */
+
+  outline: 0;
+  /* box-shadow: 0 0 0 0.1rem #00bafa; */
 }
 .form-control::-webkit-date-and-time-value {
   min-width: 85px;
@@ -2553,8 +2552,14 @@ textarea.form-control-lg {
 .form-floating > .form-control:focus ~ label,
 .form-floating > .form-control:not(:placeholder-shown) ~ label,
 .form-floating > .form-select ~ label {
-  color: rgba(var(--bs-body-color-rgb), 0.65);
-  transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+  /* color: rgba(var(--bs-body-color-rgb), .65);
+    transform: scale(.85) translateY(-.5rem) translateX(.15rem) */
+    color: #00bafa;
+    width: fit-content;
+    height: fit-content;
+    background-color: transparent;
+    transition-duration: 400ms;
+    transform: scale(0.85) translateY(-1.7rem) translateX(0.1rem);
 }
 .form-floating > .form-control:not(:-moz-placeholder-shown) ~ label::after {
   position: absolute;

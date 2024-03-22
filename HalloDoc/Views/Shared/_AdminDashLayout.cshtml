@@ -2,6 +2,7 @@
 
 @{
     var userName = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
 }
 
 <!DOCTYPE html>
@@ -78,18 +79,16 @@
             <div class="navbar navbar-expand-md" id="navbar">
                 <div class="w-100 collapse navbar-collapse mx-5" id="navbarSupportedContent">
                     <a class="text-decoration-none" asp-action="AdminDashboard" asp-controller="Admin">
-                        <button class="btn fs-6 navBtn" style="font-family: Roboto" id="dashboard"
-                            type="button">
+                        <button class="btn fs-6 navBtn" style="font-family: Roboto" id="dashboard" type="button">
                             Dashboard
                         </button>
                     </a>
                     <a class="text-decoration-none" asp-action="ProviderLocation" asp-controller="Admin">
-                        <button class="btn fs-6 navBtn" style="font-family: Roboto" id="providerLoc"
-                            type="button">
+                        <button class="btn fs-6 navBtn" style="font-family: Roboto" id="providerLoc" type="button">
                             Provider Location
                         </button>
                     </a>
-                    <a class="text-decoration-none" asp-action="MyProfile" asp-controller="Admin">
+                    <a class="text-decoration-none" href=@Url.Action("MyProfile", "Admin", new{id = userID})>
                         <button class="btn fs-6 navBtn" style="font-family: Roboto" id="profile" type="button">
                             My Profile
                         </button>
@@ -99,6 +98,17 @@
                             Provider
                         </button>
                     </a>
+                    <div class="dropdown">
+                        <a class="btn fs-6 navAction" role="button" data-bs-toggle="dropdown">
+                            Provider
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item">Action</a></li>
+                            <li><a class="dropdown-item">Another action</a></li>
+                            <li><a class="dropdown-item">Something else here</a></li>
+                        </ul>
+                    </div>
                     <a class="text-decoration-none" asp-action="Partners" asp-controller="Admin">
                         <button class="btn fs-6 navBtn" style="font-family: Roboto" id="partners" type="button">
                             Partners

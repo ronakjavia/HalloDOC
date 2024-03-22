@@ -3,6 +3,13 @@
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
+    @* International No. *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+
+    @* LOCAL JS FILE *@
+    <script src="~/js/numValidation.js" asp-append-version="true"></script>
+
     @* BOOTSTRAP ICON LINK *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -62,7 +69,6 @@
             <svg fill="#203f9a" height="10px" width="20px" viewBox="0 0 200 100">
                 <polygon points="0,0 100,100 200,0 " />
             </svg>
-
         </div>
 
         <div class="mt-2 col-xxl col-xl col-lg col-md-4 col-sm-6 col-6 d-flex flex-column status-tab align-items-center"
@@ -219,7 +225,14 @@
             aria-controls="nav-unpaid" aria-selected="false">
             <div class="py-2 ps-2 w-100 status-unpaid">
                 <div class="d-flex">
-                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="24px" height="24px" fill="currentcolor" x="0px" y="0px" viewBox="5 15 50 30" style="enable-background:new 0 0 60 60;" xml:space="preserve"><path d="M43.0681763,30.6616821c0.9899902,0,1.960022,0.1199951,2.8900146,0.3400269  c0.3900146-1.5700073,0.5900269-3.2000122,0.5900269-4.8599854c0-11.1099854-9.0300293-20.1400146-20.1300049-20.1400146  c-11.1100464,0-20.1500244,9.0300293-20.1500244,20.1400146s9.039978,20.1399536,20.1500244,20.1399536  c1.4400024,0,2.8599854-0.1499634,4.2299805-0.4499512c-0.1599731-0.8100586-0.25-1.6500244-0.25-2.5  C30.3981934,36.3416748,36.078186,30.6616821,43.0681763,30.6616821z M26.4082031,25.1417236  c3.0999756,0,5.6199951,2.5199585,5.6199951,5.6199951c0,2.75-2,5.039978-4.6199951,5.5199585v1.4700317  c0,0.5499878-0.4500122,1-1,1s-1-0.4500122-1-1v-1.4700317c-2.6199951-0.4799805-4.6099854-2.7699585-4.6099854-5.5199585  c0-0.5599976,0.4400024-1,1-1c0.5499878,0,1,0.4400024,1,1c0,1.9899902,1.6199951,3.6099854,3.6099854,3.6099854  s3.6199951-1.6199951,3.6199951-3.6099854c0-2-1.6300049-3.6199951-3.6199951-3.6199951  c-3.0900269,0-5.6099854-2.5200195-5.6099854-5.6099854c0-2.7600098,1.9899902-5.0500488,4.6099854-5.5200195V14.541687  c0-0.5599976,0.4500122-1,1-1s1,0.4400024,1,1v1.4700317c2.6199951,0.4699707,4.6199951,2.7600098,4.6199951,5.5200195  c0,0.5499878-0.4500122,1-1,1c-0.5599976,0-1-0.4500122-1-1c0-2-1.6300049-3.6200562-3.6199951-3.6200562  s-3.6099854,1.6200562-3.6099854,3.6200562C22.7982178,23.5217285,24.4182129,25.1417236,26.4082031,25.1417236z"/><path d="M43.06427,53.998291c5.8915405,0,10.6675415-4.776001,10.6675415-10.6675415S48.9558105,32.663147,43.06427,32.663147  s-10.6675415,4.776062-10.6675415,10.6676025S37.1727295,53.998291,43.06427,53.998291z M39.2023315,40.8831177  c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625s1.0234375-0.390625,1.4140625,0l2.4477539,2.4477539l2.4477539-2.4477539  c0.390625-0.390625,1.0234375-0.390625,1.4140625,0s0.390625,1.0234375,0,1.4140625l-2.4477539,2.4477539l2.4477539,2.4477539  c0.390625,0.390625,0.390625,1.0234375,0,1.4140625c-0.1953125,0.1953125-0.4511719,0.2929688-0.7070313,0.2929688  s-0.5117188-0.0976563-0.7070313-0.2929688l-2.4477539-2.4477539L40.616394,47.192688  c-0.1953125,0.1953125-0.4511719,0.2929688-0.7070313,0.2929688s-0.5117188-0.0976563-0.7070313-0.2929688  c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625l2.4477539-2.4477539L39.2023315,40.8831177z"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"
+                        width="24px" height="24px" fill="currentcolor" x="0px" y="0px" viewBox="5 15 50 30"
+                        style="enable-background:new 0 0 60 60;" xml:space="preserve">
+                        <path
+                            d="M43.0681763,30.6616821c0.9899902,0,1.960022,0.1199951,2.8900146,0.3400269  c0.3900146-1.5700073,0.5900269-3.2000122,0.5900269-4.8599854c0-11.1099854-9.0300293-20.1400146-20.1300049-20.1400146  c-11.1100464,0-20.1500244,9.0300293-20.1500244,20.1400146s9.039978,20.1399536,20.1500244,20.1399536  c1.4400024,0,2.8599854-0.1499634,4.2299805-0.4499512c-0.1599731-0.8100586-0.25-1.6500244-0.25-2.5  C30.3981934,36.3416748,36.078186,30.6616821,43.0681763,30.6616821z M26.4082031,25.1417236  c3.0999756,0,5.6199951,2.5199585,5.6199951,5.6199951c0,2.75-2,5.039978-4.6199951,5.5199585v1.4700317  c0,0.5499878-0.4500122,1-1,1s-1-0.4500122-1-1v-1.4700317c-2.6199951-0.4799805-4.6099854-2.7699585-4.6099854-5.5199585  c0-0.5599976,0.4400024-1,1-1c0.5499878,0,1,0.4400024,1,1c0,1.9899902,1.6199951,3.6099854,3.6099854,3.6099854  s3.6199951-1.6199951,3.6199951-3.6099854c0-2-1.6300049-3.6199951-3.6199951-3.6199951  c-3.0900269,0-5.6099854-2.5200195-5.6099854-5.6099854c0-2.7600098,1.9899902-5.0500488,4.6099854-5.5200195V14.541687  c0-0.5599976,0.4500122-1,1-1s1,0.4400024,1,1v1.4700317c2.6199951,0.4699707,4.6199951,2.7600098,4.6199951,5.5200195  c0,0.5499878-0.4500122,1-1,1c-0.5599976,0-1-0.4500122-1-1c0-2-1.6300049-3.6200562-3.6199951-3.6200562  s-3.6099854,1.6200562-3.6099854,3.6200562C22.7982178,23.5217285,24.4182129,25.1417236,26.4082031,25.1417236z" />
+                        <path
+                            d="M43.06427,53.998291c5.8915405,0,10.6675415-4.776001,10.6675415-10.6675415S48.9558105,32.663147,43.06427,32.663147  s-10.6675415,4.776062-10.6675415,10.6676025S37.1727295,53.998291,43.06427,53.998291z M39.2023315,40.8831177  c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625s1.0234375-0.390625,1.4140625,0l2.4477539,2.4477539l2.4477539-2.4477539  c0.390625-0.390625,1.0234375-0.390625,1.4140625,0s0.390625,1.0234375,0,1.4140625l-2.4477539,2.4477539l2.4477539,2.4477539  c0.390625,0.390625,0.390625,1.0234375,0,1.4140625c-0.1953125,0.1953125-0.4511719,0.2929688-0.7070313,0.2929688  s-0.5117188-0.0976563-0.7070313-0.2929688l-2.4477539-2.4477539L40.616394,47.192688  c-0.1953125,0.1953125-0.4511719,0.2929688-0.7070313,0.2929688s-0.5117188-0.0976563-0.7070313-0.2929688  c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625l2.4477539-2.4477539L39.2023315,40.8831177z" />
+                    </svg>
                     <span class="ms-2 text-uppercase">unpaid</span>
                 </div>
                 <span class="fw-bold fs-4">@ViewBag.UnPaid</span>
@@ -239,7 +252,8 @@
         </div>
 
         <div class="d-flex align-items-center" id="buttons">
-            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
+            <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa"
+                data-bs-toggle="modal" data-bs-target="#sendLink">
                 <svg width="25px" height="25px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                     <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -251,31 +265,33 @@
                 </svg>
                 <span class="ms-1 text-white">Send Link</span>
             </button>
-
-            <button type="submit" class="mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
-                <svg fill="currentcolor" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
-                    xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 -80 500 750"
-                    xml:space="preserve">
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                    <g id="SVGRepo_iconCarrier">
-                        <g>
+            
+            <a asp-action="CreateReq" asp-controller="Admin">
+                <button type="submit" class="mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
+                    <svg fill="currentcolor" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 -80 500 750"
+                        xml:space="preserve">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
                             <g>
-                                <polygon
-                                    points="386.605,508.282 66.022,508.282 66.022,56.797 131.992,56.797 131.992,103.132 336.09,103.132 336.09,56.797 386.605,56.797 386.605,248.536 410.521,225.076 410.521,32.883 336.09,32.883 336.09,0 274.038,0 274.038,23.915 195.329,23.915 195.329,0 131.992,0 131.992,32.883 42.107,32.883 42.107,532.196 410.521,532.196 410.521,373.667 386.605,403.141 ">
-                                </polygon>
-                                <rect x="111.125" y="165.908" width="245.82" height="17.936"></rect>
-                                <rect x="111.125" y="209.254" width="245.82" height="17.936"></rect>
-                                <rect x="111.125" y="254.322" width="245.82" height="17.936"></rect>
-                                <path
-                                    d="M490.088,255.051l-38.511-36.83l-17.516,18.298l-8.618-8.244l-155.13,162.184l-1.244,5.23l-17.136,71.523l70.693-20.295 l5.173-1.483l155.13-162.172l-10.357-9.908L490.088,255.051z M450.946,270.284L310.19,417.421l-11.116-10.638L439.83,259.641 L450.946,270.284z M425.841,246.276l9.388,8.98L294.473,402.393l-9.388-8.991L425.841,246.276z M281.301,445.54l-9.026-8.629 l7.438-31.037l32.275,30.85L281.301,445.54z M324.18,430.792l-9.389-8.991l140.756-147.125l9.389,8.985L324.18,430.792z">
-                                </path>
+                                <g>
+                                    <polygon
+                                        points="386.605,508.282 66.022,508.282 66.022,56.797 131.992,56.797 131.992,103.132 336.09,103.132 336.09,56.797 386.605,56.797 386.605,248.536 410.521,225.076 410.521,32.883 336.09,32.883 336.09,0 274.038,0 274.038,23.915 195.329,23.915 195.329,0 131.992,0 131.992,32.883 42.107,32.883 42.107,532.196 410.521,532.196 410.521,373.667 386.605,403.141 ">
+                                    </polygon>
+                                    <rect x="111.125" y="165.908" width="245.82" height="17.936"></rect>
+                                    <rect x="111.125" y="209.254" width="245.82" height="17.936"></rect>
+                                    <rect x="111.125" y="254.322" width="245.82" height="17.936"></rect>
+                                    <path
+                                        d="M490.088,255.051l-38.511-36.83l-17.516,18.298l-8.618-8.244l-155.13,162.184l-1.244,5.23l-17.136,71.523l70.693-20.295 l5.173-1.483l155.13-162.172l-10.357-9.908L490.088,255.051z M450.946,270.284L310.19,417.421l-11.116-10.638L439.83,259.641 L450.946,270.284z M425.841,246.276l9.388,8.98L294.473,402.393l-9.388-8.991L425.841,246.276z M281.301,445.54l-9.026-8.629 l7.438-31.037l32.275,30.85L281.301,445.54z M324.18,430.792l-9.389-8.991l140.756-147.125l9.389,8.985L324.18,430.792z">
+                                    </path>
+                                </g>
                             </g>
                         </g>
-                    </g>
-                </svg>
-                <span class="ms-1 text-white">Create Request</span>
-            </button>
+                    </svg>
+                    <span class="ms-1 text-white">Create Request</span>
+                </button>
+            </a>
 
             <button type="submit" class=" mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
                 <svg width="25px" height="25px" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="white"
@@ -296,27 +312,41 @@
             </button>
 
             @* <button type="submit" class="mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa"
-                data-bs-target="#support" data-bs-toggle="modal">
-                <svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
-                    xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="-15 0 90 65"
-                    enable-background="new 0 0 64 64" xml:space="preserve" fill="currentcolor">
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                    <g id="SVGRepo_iconCarrier">
-                        <g>
-                            <path fill="currentcolor"
-                                d="M62.242,47.758l0.014-0.014c-5.847-4.753-12.84-8.137-20.491-9.722C44.374,35.479,46,31.932,46,28 c1.657,0,3-1.343,3-3v-2c0-0.886-0.391-1.673-1-2.222V12c0-6.627-5.373-12-12-12h-8c-6.627,0-12,5.373-12,12v8.778 c-0.609,0.549-1,1.336-1,2.222v2c0,1.657,1.343,3,3,3c0,3.932,1.626,7.479,4.236,10.022c-7.652,1.586-14.646,4.969-20.492,9.722 l0.014,0.014C0.672,48.844,0,50.344,0,52v8c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4v-8C64,50.344,63.328,48.844,62.242,47.758z M20,28v-1c0-0.553-0.447-1-1-1h-1c-0.553,0-1-0.447-1-1v-2c0-0.553,0.447-1,1-1h1c0.553,0,1-0.447,1-1v-1v-1c0-2.209,1.791-4,4-4 c2.088,0,3.926-1.068,5-2.687C30.074,13.932,31.912,15,34,15h6c2.209,0,4,1.791,4,4v1v1c0,0.553,0.447,1,1,1h1c0.553,0,1,0.447,1,1 v2c0,0.553-0.447,1-1,1h-1c-0.553,0-1,0.447-1,1v1c0,6.627-5.373,12-12,12S20,34.627,20,28z M24.285,39.678 C26.498,41.143,29.147,42,32,42s5.502-0.857,7.715-2.322c1.66,0.281,3.297,0.63,4.892,1.084C41.355,43.983,36.911,46,31.973,46 c-4.932,0-9.371-2.011-12.621-5.226C20.96,40.315,22.61,39.961,24.285,39.678z">
-                            </path>
-                            <path fill="currentcolor"
-                                d="M24.537,21.862c0.475,0.255,1.073,0.068,1.345-0.396C25.91,21.419,26.18,21,26.998,21 c0.808,0,1.096,0.436,1.111,0.458C28.287,21.803,28.637,22,28.999,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C29.592,19.969,28.651,19,26.998,19c-1.691,0-2.618,0.983-2.9,1.564 C23.864,21.047,24.063,21.609,24.537,21.862z">
-                            </path>
-                            <path fill="currentcolor"
-                                d="M34.539,21.862c0.475,0.255,1.073,0.068,1.345-0.396C35.912,21.419,36.182,21,37,21 c0.808,0,1.096,0.436,1.111,0.458C38.289,21.803,38.639,22,39.001,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C39.594,19.969,38.653,19,37,19c-1.691,0-2.618,0.983-2.9,1.564 C33.866,21.047,34.065,21.609,34.539,21.862z">
-                            </path>
-                        </g>
-                    </g>
-                </svg>
-                <span class="ms-1 text-white">Request DTY Support</span>
+            data-bs-target="#support" data-bs-toggle="modal">
+            <svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="-15 0 90 65"
+            enable-background="new 0 0 64 64" xml:space="preserve" fill="currentcolor">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+            <g>
+            <path fill="currentcolor"
+            d="M62.242,47.758l0.014-0.014c-5.847-4.753-12.84-8.137-20.491-9.722C44.374,35.479,46,31.932,46,28
+            c1.657,0,3-1.343,3-3v-2c0-0.886-0.391-1.673-1-2.222V12c0-6.627-5.373-12-12-12h-8c-6.627,0-12,5.373-12,12v8.778
+            c-0.609,0.549-1,1.336-1,2.222v2c0,1.657,1.343,3,3,3c0,3.932,1.626,7.479,4.236,10.022c-7.652,1.586-14.646,4.969-20.492,9.722
+            l0.014,0.014C0.672,48.844,0,50.344,0,52v8c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4v-8C64,50.344,63.328,48.844,62.242,47.758z
+            M20,28v-1c0-0.553-0.447-1-1-1h-1c-0.553,0-1-0.447-1-1v-2c0-0.553,0.447-1,1-1h1c0.553,0,1-0.447,1-1v-1v-1c0-2.209,1.791-4,4-4
+            c2.088,0,3.926-1.068,5-2.687C30.074,13.932,31.912,15,34,15h6c2.209,0,4,1.791,4,4v1v1c0,0.553,0.447,1,1,1h1c0.553,0,1,0.447,1,1
+            v2c0,0.553-0.447,1-1,1h-1c-0.553,0-1,0.447-1,1v1c0,6.627-5.373,12-12,12S20,34.627,20,28z M24.285,39.678
+            C26.498,41.143,29.147,42,32,42s5.502-0.857,7.715-2.322c1.66,0.281,3.297,0.63,4.892,1.084C41.355,43.983,36.911,46,31.973,46
+            c-4.932,0-9.371-2.011-12.621-5.226C20.96,40.315,22.61,39.961,24.285,39.678z">
+            </path>
+            <path fill="currentcolor"
+            d="M24.537,21.862c0.475,0.255,1.073,0.068,1.345-0.396C25.91,21.419,26.18,21,26.998,21
+            c0.808,0,1.096,0.436,1.111,0.458C28.287,21.803,28.637,22,28.999,22c0.154,0,0.311-0.035,0.457-0.111
+            c0.491-0.253,0.684-0.856,0.431-1.347C29.592,19.969,28.651,19,26.998,19c-1.691,0-2.618,0.983-2.9,1.564
+            C23.864,21.047,24.063,21.609,24.537,21.862z">
+            </path>
+            <path fill="currentcolor"
+            d="M34.539,21.862c0.475,0.255,1.073,0.068,1.345-0.396C35.912,21.419,36.182,21,37,21
+            c0.808,0,1.096,0.436,1.111,0.458C38.289,21.803,38.639,22,39.001,22c0.154,0,0.311-0.035,0.457-0.111
+            c0.491-0.253,0.684-0.856,0.431-1.347C39.594,19.969,38.653,19,37,19c-1.691,0-2.618,0.983-2.9,1.564
+            C33.866,21.047,34.065,21.609,34.539,21.862z">
+            </path>
+            </g>
+            </g>
+            </svg>
+            <span class="ms-1 text-white">Request DTY Support</span>
             </button> *@
         </div>
 
@@ -404,6 +434,57 @@
     </div>
 </div>
 
+@* MODAL START - Send Link*@
+<div class="modal" id="sendLink" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Send Mail to Patient for Submitting
+                    Request</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-3">
+                        <div class="form-floating mb-3">
+                            <input type="text" required="" class="form-control" id="floatingInput1"
+                                placeholder="FirstName" />
+                            <label for="floatingInput1">First Name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="text" required="" class="form-control" id="floatingInput2"
+                                placeholder="LastName" />
+                            <label for="floatingInput2">Last Name</label>
+                        </div>
+                        <div class="form-floating num mb-3">
+                            <input type="tel" required="" class="form-control py-3" id="floatingInput111">
+                            <label for="floatingInput111">Phone Number</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" required="" class="form-control " id="floatingEmail"
+                                placeholder="email" />
+                            <label for="floatingEmail">Email</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="model-footer">
+                    <div class="text-end mb-4 me-5 mt-4">
+                        <button type="submit" class="btn btnn Assignsubmit">
+                            send
+                        </button>
+                        &nbsp;
+                        &nbsp;
+                        <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* MODAL END *@
+
 <script>
     $(".status-tab").click(function () {
         $(this).addClass("active");
@@ -429,6 +510,11 @@
                 $(this).hide();
             }
         });
+    });
+
+    const input = document.querySelector("#floatingInput111")
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
     });
 
 </script>

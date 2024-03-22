@@ -32,8 +32,5 @@ namespace DataAccessLayer.Models.CV
             }
             return UserID;
         }
-
-
-
     }
 }

@@ -17,6 +17,15 @@ header {
   width: fit-content;
 }
 
+.navAction:hover{
+  color: #00bafa;
+  font-weight: bold;
+  border-bottom: 2px solid #00bafa;
+  border-radius: 0%;
+}
+.navAction:focus{
+  background-color: #000000;
+}
 .navBtn:hover,
 #dashboard {
   color: #00bafa;
@@ -24,7 +33,7 @@ header {
   border-bottom: 2px solid #00bafa;
   border-radius: 0%;
 }
-.navBtn{
+.navBtn, .navAction{
   border: none;
   color: #707070;
 }
@@ -198,6 +207,11 @@ td > button {
 #exclamation{
   color: #F7AC01;
   font-size: 70px;
+}
+
+.num > * {
+  width: 100%;
+  z-index: 50;
 }
 
 .nums{

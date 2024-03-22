@@ -42,8 +42,7 @@ public class PatientReqController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreatePatientReq(PatientReq viewuser)
-    {
-            
+    {    
         if (ModelState.IsValid)
         {
             var Req = new Request();

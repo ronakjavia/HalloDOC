@@ -61,6 +61,20 @@ main {
   border-radius: 15px;
 }
 
+#pswd {
+  display: flex;
+  justify-content: end;
+}
+
+i {
+  position: relative;
+  bottom: 45px;
+  right: 10px;
+  font-size: 20px;
+  width: fit-content;
+  cursor: pointer;
+}
+
 .num > * {
   width: 100%;
   z-index: 50;
