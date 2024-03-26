@@ -23,28 +23,31 @@
 
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
-        <h4 class="fw-bold">My Profile</h4>
+        <h3 class="fw-bold">My Profile</h3>
     </div>
-    <main id="main-section" class="m- p-4 mx-auto">
-        <form method="post" asp-action="MyProfile" asp-controller="Admin">
+    <main id="main-section" class="m-4 p-4 mx-auto">
+        <form id="formprofile" asp-action="MyProfile" asp-controller="Admin">
+            <input hidden id="profilecount" asp-for="profilecount" />
             <div>
-                <h3 class="mb-4">Account Information</h3>
-                <input hidden id="input1" value="1" />
+                <h4 class="mb-4">Account Information</h4>
                 <div class="row g-3">
-                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
                         <input asp-for="UserName" type="text" class="form-control dis1" id="floatingInput1"
                                placeholder="UserName" />
                         <label for="floatingInput1">User Name</label>
                     </div>
-                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Password" type="password" class="form-control dis1" id="floatingInput22"
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0 mt-xl-3 mt-lg-3">
+                        <input asp-for="Password" type="password" class="form-control" id="floatingInput22"
                                placeholder="password" />
                         <label for="floatingInput22">Password</label>
+
+                        <input hidden id="input4" value="4" />
+
                         <div id="pswd">
                             <i class="bi bi-eye-slash" id="togglePswd"></i>
                         </div>
                     </div>
-                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0 mb-lg-0 mb-md-4">
                         <select class="form-select dis1" id="floatingSelect">
                             <option selected>Select any one Status</option>
                             <option value="New">New</option>
@@ -70,35 +73,38 @@
                         <button type="button" class="btn btn-danger mx-1 btnGrp1" id="cancel1">
                             Cancel
                         </button>
+                        <button type="submit" class="btn btnn mx-1" id="reset">
+                            Reset Password
+                        </button>
                     </div>
                 </div>
             </div>
+
             <div>
-                <h3 class="mb-4">Administrator Information</h3>
-                <input hidden id="input2" value="1" />
+                <h4 class="mb-4">Administrator Information</h4>
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Firstname" type="text" required="" class="form-control dis2" id="floatingInput3"
+                        <input asp-for="Firstname" type="text" class="form-control dis2" id="floatingInput3"
                                placeholder="FirstName" />
                         <label for="floatingInput3">First Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Lastname" type="text" required="" class="form-control dis2" id="floatingInput4"
+                        <input asp-for="Lastname" type="text" class="form-control dis2" id="floatingInput4"
                                placeholder="LastName" />
                         <label for="floatingInput4">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" required="" class="form-control dis2" id="floatingEmail1"
+                        <input asp-for="Email" type="email" class="form-control dis2" id="floatingEmail1"
                                placeholder="email" />
                         <label for="floatingEmail1">Email</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" required="" class="form-control dis2" id="floatingEmail2"
+                        <input asp-for="Email" type="email" class="form-control dis2" id="floatingEmail2"
                                placeholder="confirmemail" />
                         <label for="floatingEmail2">Confirm Email</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Mobile" type="tel" required="" class="form-control py-3 dis2"
+                        <input asp-for="Mobile" type="tel" class="form-control py-3 dis2" placeholder="0123-456-789"
                                id="floatingInput111">
                         <label for="floatingInput111">Phone Number</label>
                     </div>
@@ -125,9 +131,9 @@
                     </div>
                 </div>
             </div>
+
             <div>
-                <h3 class="mb-4">Mailing & Billing Information</h3>
-                <input hidden id="input3" value="1" />
+                <h4 class="mb-4">Mailing & Billing Information</h4>
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Address1" type="text" class="form-control dis3" id="floatingInput5"
@@ -145,9 +151,14 @@
                         <label for="floatingInput7">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="text" class="form-control dis3" id="floatingInput8"
-                               placeholder="state" />
-                        <label for="floatingInput8">State</label>
+                        <select asp-for="Regionid" class="form-select dis3" id="floatingSelect2">
+                            <option value="0" selected>Select any one state</option>
+                            @* @foreach (var z in Model.Regions)
+                            {
+                                <option value="@z.Name">@z.Name</option>
+                            } *@
+                        </select>
+                        <label for="floatingSelect2">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Zipcode" type="number" class="form-control dis3" id="floatingInput9"
@@ -155,8 +166,7 @@
                         <label for="floatingInput9">Zip Code</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="AltMobile" type="tel" class="form-control py-3 dis3"
-                               id="floatingInput1111">
+                        <input asp-for="AltMobile" type="tel" class="form-control py-3 dis3" id="floatingInput1111">
                         <label for="floatingInput1111">Phone Number</label>
                     </div>
                     <div class="d-flex justify-content-end my-4">
@@ -172,97 +182,91 @@
                     </div>
                 </div>
             </div>
+
         </form>
     </main>
 </div>
 
 <script type="text/javascript">
 
-    // Edit & Updated Btns - 1
-    $(".dis1").prop("disabled", true);
-    $(".btnGrp1").prop("hidden", true);
-    $(".btnGrp2").prop("hidden", true);
-    $(".btnGrp3").prop("hidden", true);
+    $(document).ready(function () {
 
-    $('#edit1').click(function () {
-        $(".dis1").prop('disabled', false);
-        $(".btnGrp1").prop("hidden", false);
-        $(this).attr('hidden', true);
-    });
-
-    // $('#save1').click(function () {
-    //     var input1 = $('#input1').val();
-
-    //     $.ajax({
-    //         type: 'POST',
-    //         url: '/Admin/MyProfile',
-    //         data: {
-    //             val = input1;
-    //         },
-    //     });
-    // });
-
-    $('#cancel1').click(function () {
+        // Edit & Updated Btns - 1
         $(".dis1").prop("disabled", true);
         $(".btnGrp1").prop("hidden", true);
-        $('#edit1').attr('hidden', false);
+        $(".btnGrp2").prop("hidden", true);
+        $(".btnGrp3").prop("hidden", true);
+
+        $('#edit1').click(function () {
+            $(".dis1").prop('disabled', false);
+            $(".btnGrp1").prop("hidden", false);
+            $(this).attr('hidden', true);
+        });
+
+        $('#save1').click(function () {
+            $('#profilecount').val(1);
+            $('#formprofile').submit();
+        });
+
+        $('#cancel1').click(function () {
+            $(".dis1").prop("disabled", true);
+            $(".btnGrp1").prop("hidden", true);
+            $('#edit1').attr('hidden', false);
+        });
+
+        $('#reset').click(function () {
+            $('#profilecount').val(1);
+            $('#formprofile').submit();
+        });
     });
 
-    // Edit & Updated Btns - 2
-    $(".dis2").prop("disabled", true);
-    $(".btnGrp2").prop("hidden", true);
+    $(document).ready(function () {
+        // Edit & Updated Btns - 2
 
-    $('#edit2').click(function () {
-        $(".dis2").prop('disabled', false);
-        $(".btnGrp2").prop("hidden", false);
-        $(this).attr('hidden', true);
-    });
-
-    $('#cancel2').click(function () {
         $(".dis2").prop("disabled", true);
         $(".btnGrp2").prop("hidden", true);
-        $('#edit2').attr('hidden', false);
+
+        $('#edit2').click(function () {
+            $(".dis2").prop('disabled', false);
+            $(".btnGrp2").prop("hidden", false);
+            $(this).attr('hidden', true);
+        });
+
+        $('#save2').click(function () {
+            $('#profilecount').val(2);
+            $('#formprofile').submit();
+        });
+
+        $('#cancel2').click(function () {
+            $(".dis2").prop("disabled", true);
+            $(".btnGrp2").prop("hidden", true);
+            $('#edit2').attr('hidden', false);
+        });
     });
 
-    // $('#save2').click(function () {
-    //     var input2 = $('#input2').val();
+    $(document).ready(function () {
 
-    //     $.ajax({
-    //         type: 'POST',
-    //         url: '/Admin/MyProfile',
-    //         data: {
-    //             val = input2;
-    //         },
-    //     });
-    // });
-
-    // Edit & Updated Btns - 3
-    $(".dis3").prop("disabled", true);
-    $(".btnGrp3").prop("hidden", true);
-
-    $('#edit3').click(function () {
-        $(".dis3").prop('disabled', false);
-        $(".btnGrp3").prop("hidden", false);
-        $(this).attr('hidden', true);
-    });
-
-    $('#cancel3').click(function () {
+        // Edit & Updated Btns - 3
         $(".dis3").prop("disabled", true);
         $(".btnGrp3").prop("hidden", true);
-        $('#edit3').attr('hidden', false);
+
+        $('#edit3').click(function () {
+            $(".dis3").prop('disabled', false);
+            $(".btnGrp3").prop("hidden", false);
+            $(this).attr('hidden', true);
+        });
+
+        $('#cancel3').click(function () {
+            $(".dis3").prop("disabled", true);
+            $(".btnGrp3").prop("hidden", true);
+            $('#edit3').attr('hidden', false);
+        });
+
+        $('#save3').click(function () {
+            v$('#profilecount').val(3);
+            $('#formprofile').submit();
+        });
     });
-
-    // $('#save3').click(function () {
-    //     var input3 = $('#input3').val();
-
-    //     $.ajax({
-    //         type: 'POST',
-    //         url: '/Admin/MyProfile',
-    //         data: {
-    //             id = input3;
-    //         },
-    //     });
-    // });
 
     const input = document.querySelector("#floatingInput111");
     const input1 = document.querySelector("#floatingInput1111");

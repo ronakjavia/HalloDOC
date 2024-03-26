@@ -9,8 +9,7 @@ namespace DataAccessLayer.ViewModels.Admin
 {
     public class MyProfile
     {
-        public int? AdminId { get; set; }
-        public string? Aspnetuserid { get; set; }
+        public string Aspnetuserid { get; set; }
 
 
         public string? UserName { get; set; }
@@ -36,5 +35,7 @@ namespace DataAccessLayer.ViewModels.Admin
         public DateTime? Createddate { get; set; }
         public string? Modifiedby { get; set; }
         public DateTime? Modifieddate { get; set; }
+
+        public int? profilecount { get; set; }
     }
 }

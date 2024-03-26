@@ -161,14 +161,15 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> MyProfile(int id)
     {
-        if (id == null)
+        if (id != null)
         {
             var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
             var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
             var adminRegion = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).FirstOrDefaultAsync();
             var profile = new MyProfile();
 
-            profile.Aspnetuserid = admin.Aspnetuserid;
+            profile.Aspnetuserid = Convert.ToString(id);
+            //profile.Regions = db.Regions.ToList();
             profile.UserName = aspnetuser.Username;
             profile.Firstname = admin.Firstname;
             profile.Lastname = admin.Lastname;
@@ -189,58 +190,62 @@ public class AdminController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> MyProfile(int val, int id, MyProfile data)
+    public async Task<IActionResult> MyProfile(MyProfile mpf)
     {
-        if (val == 1)
+        if (mpf.profilecount == 1)
         {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
-            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
-            var profile = new MyProfile();
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
+            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
 
-            profile.UserName = aspnetuser.Username;
+            aspnetuser.Username = mpf.UserName;
 
             db.Aspnetusers.Update(aspnetuser);
             await db.SaveChangesAsync();
 
-            profile.Aspnetuserid = admin.Aspnetuserid;
-            profile.Address1 = admin.Address1;
-            profile.Address2 = admin.Address2;
-            profile.City = admin.City;
-            profile.Zipcode = admin.Zip;
-            profile.AltMobile = admin.Altphone;
+            admin.Aspnetuserid = admin.Aspnetuserid;
 
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
             return RedirectToAction("AdminDashboard");
         }
-        else if (val == 2)
+        else if (mpf.profilecount == 2)
         {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
-            var profile = new MyProfile();
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
 
-            profile.Firstname = admin.Firstname;
-            profile.Lastname = admin.Lastname;
-            profile.Email = admin.Email;
-            profile.Mobile = admin.Mobile;
+            admin.Aspnetuserid = mpf.Aspnetuserid;
+            admin.Firstname = mpf.Firstname;
+            admin.Lastname = mpf.Lastname;
+            admin.Email = mpf.Email;
+            admin.Mobile = mpf.Mobile;
 
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
             return RedirectToAction("AdminDashboard");
         }
-        else if (val == 3)
+        else if (mpf.profilecount == 3)
         {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
-            var profile = new MyProfile();
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
 
-            profile.Address1 = admin.Address1;
-            profile.Address2 = admin.Address2;
-            profile.City = admin.City;
-            profile.Zipcode = admin.Zip;
-            profile.AltMobile = admin.Altphone;
+            admin.Address1 = mpf.Address1;
+            admin.Address2 = mpf.Address2;
+            admin.City = mpf.City;
+            admin.Zip = mpf.Zipcode;
+            admin.Altphone = mpf.AltMobile;
 
             db.Admins.Update(admin);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("AdminDashboard");
+        }
+        else if (mpf.profilecount == 4)
+        {
+            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
+
+            aspnetuser.Passwordhash = mpf.Password;
+
+            db.Aspnetusers.Update(aspnetuser);
             await db.SaveChangesAsync();
 
             return RedirectToAction("AdminDashboard");
@@ -256,9 +261,25 @@ public class AdminController : Controller
         combineReqs.Regions = db.Regions.ToList();
         return View(combineReqs);
     }
-    
+
     public async Task<IActionResult> EditProvider()
     {
+        
+        return View();
+    }
+
+    public async Task<IActionResult> CreateProvider()
+    {
+        var create = new CreateProvider();
+        create.Regions = db.Regions.ToList();
+
+        return View(create);
+    }
+    
+    [HttpPost]
+    public async Task<IActionResult> CreateProvider(int id)
+    {
+
         return View();
     }
 
@@ -274,7 +295,8 @@ public class AdminController : Controller
 
     public async Task<IActionResult> Access()
     {
-        return View();
+        var role = db.Roles.ToList();
+        return View(role);
     }
 
     public async Task<IActionResult> Records()

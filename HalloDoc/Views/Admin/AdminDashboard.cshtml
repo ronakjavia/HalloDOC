@@ -3,16 +3,14 @@
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
-    @* International No. *@
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
-    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+    @* JS FILE *@
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     @* LOCAL JS FILE *@
     <script src="~/js/numValidation.js" asp-append-version="true"></script>
 
     @* BOOTSTRAP ICON LINK *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
@@ -265,7 +263,7 @@
                 </svg>
                 <span class="ms-1 text-white">Send Link</span>
             </button>
-            
+
             <a asp-action="CreateReq" asp-controller="Admin">
                 <button type="submit" class="mx-1 px-2 py-1 btn btn-primary border-0" style="background-color:#00bafa">
                     <svg fill="currentcolor" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"
@@ -510,11 +508,6 @@
                 $(this).hide();
             }
         });
-    });
-
-    const input = document.querySelector("#floatingInput111")
-    window.intlTelInput(input, {
-        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
     });
 
 </script>

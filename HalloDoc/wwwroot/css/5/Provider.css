@@ -57,10 +57,10 @@ main {
   justify-content: end;
 }
 
-i {
+#pswd i {
   position: relative;
-  bottom: 25px;
-  right: 5px;
+  bottom: 45px;
+  right: 15px;
   font-size: 20px;
   width: fit-content;
   cursor: pointer;
@@ -69,6 +69,17 @@ i {
 .num > * {
   width: 100%;
   z-index: 5;
+}
+
+.uploadBtn{
+  color: #ffffff;
+  background-color: #00bafa;
+  border: 2px solid #00bafa;
+}
+.uploadBtn:hover{
+  background-color: #16acdf;
+  color: #ffffff;
+  border: 2px solid #16acdf;
 }
 
 footer {
