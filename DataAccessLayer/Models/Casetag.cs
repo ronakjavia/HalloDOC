@@ -6,12 +6,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccessLayer.Models;
 
+[Keyless]
 [Table("casetag")]
 public partial class Casetag
 {
-    [Key]
     [Column("casetagid")]
-    public int Casetagid { get; set; }
+    public int? Casetagid { get; set; }
 
     [Column("name")]
     [StringLength(50)]

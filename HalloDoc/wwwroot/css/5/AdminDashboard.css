@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
 * {
   padding: 0;
@@ -7,7 +7,7 @@
 }
 
 body {
-  font-family: "Roboto";
+  font-family: 'Roboto';
   overflow-x: hidden;
   width: 100vw;
 }
@@ -17,15 +17,6 @@ header {
   width: fit-content;
 }
 
-.navAction:hover{
-  color: #00bafa;
-  font-weight: bold;
-  border-bottom: 2px solid #00bafa;
-  border-radius: 0%;
-}
-.navAction:focus{
-  background-color: #000000;
-}
 .navBtn:hover,
 #dashboard {
   color: #00bafa;
@@ -33,7 +24,7 @@ header {
   border-bottom: 2px solid #00bafa;
   border-radius: 0%;
 }
-.navBtn, .navAction{
+.navBtn {
   border: none;
   color: #707070;
 }
@@ -53,14 +44,14 @@ header {
   width: 100vw;
 }
 
-.btnn{
+.btnn {
   color: #00bafa;
   font-weight: bold;
   background-color: #ffffff;
   border: 2px solid #00bafa;
 }
 
-.btnn:hover{
+.btnn:hover {
   color: #ffffff;
   background-color: #00bafa;
 }
@@ -190,7 +181,32 @@ header {
 /*END*/
 
 /* New CSS */
-ul li{
+.provider:hover {
+  background-color: #fff;
+  color: #00bafa;
+  border-bottom: 2px solid #00bafa;
+  border-radius: 0%;
+}
+
+.provider a:hover {
+  font-weight: bold;
+}
+
+.provider a {
+  color: #707070;
+}
+
+.provider ul li a {
+  margin: 5px 0px;
+  color: #707070;
+  background-color: #fff;
+}
+.provider ul li a:hover {
+  color: #00bafa;
+  background-color: #d0f3ff;
+}
+
+ul li {
   background-color: #989898;
 }
 
@@ -204,22 +220,22 @@ td > button {
   width: fit-content;
 }
 
-#exclamation{
-  color: #F7AC01;
+#exclamation {
+  color: #f7ac01;
   font-size: 70px;
 }
 
 .num > * {
   width: 100%;
-  z-index: 50;
+  z-index: 5;
 }
 
-.nums{
+.nums {
   border: 2px solid #ffffff;
   color: #ffffff;
 }
 
-.nums:hover{
+.nums:hover {
   border: 2px solid rgb(0, 0, 0, 0.6);
   color: #ffffff;
   background-color: rgb(0, 0, 0, 0.5);
@@ -240,7 +256,6 @@ td > button {
   background-color: #00bafa;
 }
 
-
 @media only screen and (max-width: 900px) {
   #requests,
   #btns {
@@ -258,17 +273,17 @@ td > button {
     display: none;
   }
 
-  .searchBar{
+  .searchBar {
     width: 100%;
   }
 
-  .filter-options{
+  .filter-options {
     height: fit-content;
     width: 100%;
     font-size: 10px;
   }
 
-  html > *{
+  html > * {
     width: 100%;
   }
 }

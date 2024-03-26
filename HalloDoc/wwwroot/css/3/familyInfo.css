@@ -42,7 +42,7 @@ textarea::placeholder {
 
 .num > * {
   width: 100%;
-  z-index: 50;
+  z-index: 5;
 }
 .btnn {
   border: 0.15em solid #00bafa;
@@ -54,12 +54,12 @@ textarea::placeholder {
   background-color: #00bafa;
 }
 
-.uploadBtn{
+.uploadBtn {
   color: #ffffff;
   background-color: #00bafa;
   border: 2px solid #00bafa;
 }
-.uploadBtn:hover{
+.uploadBtn:hover {
   background-color: #16acdf;
   color: #ffffff;
   border: 2px solid #16acdf;
@@ -72,6 +72,7 @@ footer {
   bottom: 0;
   padding-right: 15px;
   width: 100vw;
+  z-index: 10;
 }
 
 .foot {
@@ -83,25 +84,25 @@ footer {
   height: 20px;
 }
 
-i{
-  color: #F7AC01;
+i {
+  color: #f7ac01;
   font-size: 70px;
 }
-.modal-body div button{
+.modal-body div button {
   background-color: #ffffff;
   border: 2px solid #00bafa;
   color: #00bafa;
   font-weight: bold;
 }
-.modal-body div button:hover{
+.modal-body div button:hover {
   color: #ffffff;
   background-color: #00bafa;
 }
-.modal-body p{
+.modal-body p {
   text-align: justify;
 }
-@media only screen and (max-width:500px){
-  #upload{
+@media only screen and (max-width: 500px) {
+  #upload {
     display: none;
   }
 }

@@ -1,0 +1,304 @@
+﻿@{
+    ViewData["Title"] = "Edit Provider Page";
+    Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
+
+    @* International No. *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+
+    @* JS FILE *@
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/5/Provider.css" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
+}
+
+<div class="mx-auto">
+    <div class="d-flex justify-content-between mx-auto my-3 w-75">
+        <h4 class="fw-bold">Edit Provider Account</h4>
+    <div class="d-flex justify-content-end">
+        <a asp-controller="Admin" asp-action="Provider">
+            <button class="btn btnn fw-bold" id="back">
+                <img width="15px" src="~/assets/back sign.png" alt="" />
+                Back
+            </button>
+        </a>
+    </div>
+    </div>
+    <main id="main-section" class="m-4 mb-5 p-4 mx-auto">
+        <form method="post" asp-action="EditProvider" asp-controller="Admin">
+            <div>
+                <h3 class="mb-4">Account Information</h3>
+                <input hidden id="input1" value="1" />
+                <div class="row g-3">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
+                        <input type="text" class="form-control dis1" id="floatingInput1"
+                               placeholder="UserName" />
+                        <label for="floatingInput1">User Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mb-4 mt-xl-3 mt-lg-3 mt-0">
+                        <inpu type="password" class="form-control dis1" id="floatingInput22"
+                               placeholder="password" />
+                        <label for="floatingInput22">Password</label>
+                        <div id="pswd">
+                            <i class="bi bi-eye-slash" id="togglePswd"></i>
+                        </div>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0 mb-lg-0 mb-md-4 mb-0">
+                        <select class="form-select dis1" id="floatingSelect">
+                            <option selected>Select any one Status</option>
+                            <option value="New">New</option>
+                            <option value="Active">Active</option>
+                        </select>
+                        <label for="floatingSelect">Status</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0">
+                        <select class="form-select dis1" id="floatingSelect2">
+                            <option selected>Select any one Role</option>
+                            <option value="MasterAdmin">Master Admin</option>
+                            <option value="MasterAdmin2">Master Admin2</option>
+                        </select>
+                        <label for="floatingSelect2">Role</label>
+                    </div>
+                    <div class="d-flex justify-content-end my-4">
+                        <button type="button" class="btn btn-primary mx-1" id="edit1">
+                            Edit
+                        </button>
+                        <button type="submit" class="btn btn-info mx-1 fw-bold btnGrp1" id="save1">
+                            Save Changes
+                        </button>
+                        <button type="button" class="btn btn-danger mx-1 btnGrp1" id="cancel1">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="mb-4">Physician Information</h3>
+                <input hidden id="input2" value="1" />
+                <div class="row g-3 gy-4">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="text" required="" class="form-control dis2" id="floatingInput3"
+                               placeholder="FirstName" />
+                        <label for="floatingInput3">First Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="text" required="" class="form-control dis2" id="floatingInput4"
+                               placeholder="LastName" />
+                        <label for="floatingInput4">Last Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="email" required="" class="form-control dis2" id="floatingEmail1"
+                               placeholder="email" />
+                        <label for="floatingEmail1">Email</label>
+                    </div>
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="tel" required="" class="form-control py-3 dis2"
+                               id="floatingInput111" placeholder="1234-567-890">
+                        <label for="floatingInput111">Phone Number</label>
+                    </div>
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="tel" required="" class="form-control py-3 dis2"
+                               id="floatingInput11" placeholder="Medical Licence">
+                        <label for="floatingInput11">Medical Licence #</label>
+                    </div>
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="tel" required="" class="form-control py-3 dis2"
+                               id="floatingInput12" placeholder="NPI Number">
+                        <label for="floatingInput12">NPI Number</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="email" required="" class="form-control dis2" id="floatingEmail2"
+                               placeholder="Synchronization Email Address" />
+                        <label for="floatingEmail2">Synchronization Email Address</label>
+                    </div>
+                    <div class="form-floating d-flex num col-lg-6 col-md-12 col-sm-12 col-12">
+                        @* @foreach(var x in @Model.Regions) *@
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Rajasthan" id="flexCheckDefault1"
+                                   checked>
+                            <label class="form-check-label" for="flexCheckDefault1">
+                                Rajasthan
+                            </label>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end my-4">
+                        <button type="button" class="btn btn-primary mx-1" id="edit2">
+                            Edit
+                        </button>
+                        <button type="submit" class="btn btn-info mx-1 fw-bold btnGrp2" id="save2">
+                            Save Changes
+                        </button>
+                        <button type="button" class="btn btn-danger mx-1 btnGrp2" id="cancel2">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 class="mb-4">Mailing & Billing Information</h3>
+                <input hidden id="input3" value="1" />
+                <div class="row g-3 gy-4">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="text" class="form-control dis3" id="floatingInput5"
+                               placeholder="address1" />
+                        <label for="floatingInput5">Address 1</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="text" class="form-control dis3" id="floatingInput6"
+                               placeholder="address2" />
+                        <label for="floatingInput6">Address 2</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="text" class="form-control dis3" id="floatingInput7"
+                               placeholder="city" />
+                        <label for="floatingInput7">City</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="text" class="form-control dis3" id="floatingInput8"
+                               placeholder="state" />
+                        <label for="floatingInput8">State</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="number" class="form-control dis3" id="floatingInput9"
+                               placeholder="zipcode" />
+                        <label for="floatingInput9">Zip Code</label>
+                    </div>
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input type="tel" class="form-control py-3 dis3"
+                               id="floatingInput1111">
+                        <label for="floatingInput1111">Phone Number</label>
+                    </div>
+                    <div class="d-flex justify-content-end my-4">
+                        <button type="button" class="btn btn-primary mx-1" id="edit3">
+                            Edit
+                        </button>
+                        <button type="submit" class="btn btn-info mx-1 fw-bold btnGrp3" id="save3">
+                            Save Changes
+                        </button>
+                        <button type="button" class="btn btn-danger mx-1 btnGrp3" id="cancel3">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+</div>
+
+<script type="text/javascript">
+
+    // Edit & Updated Btns - 1
+    $(".dis1").prop("disabled", true);
+    $(".btnGrp1").prop("hidden", true);
+    $(".btnGrp2").prop("hidden", true);
+    $(".btnGrp3").prop("hidden", true);
+
+    $('#edit1').click(function () {
+        $(".dis1").prop('disabled', false);
+        $(".btnGrp1").prop("hidden", false);
+        $(this).attr('hidden', true);
+    });
+
+    // $('#save1').click(function () {
+    //     var input1 = $('#input1').val();
+
+    //     $.ajax({
+    //         type: 'POST',
+    //         url: '/Admin/MyProfile',
+    //         data: {
+    //             val = input1;
+    //         },
+    //     });
+    // });
+
+    $('#cancel1').click(function () {
+        $(".dis1").prop("disabled", true);
+        $(".btnGrp1").prop("hidden", true);
+        $('#edit1').attr('hidden', false);
+    });
+
+    // Edit & Updated Btns - 2
+    $(".dis2").prop("disabled", true);
+    $(".btnGrp2").prop("hidden", true);
+
+    $('#edit2').click(function () {
+        $(".dis2").prop('disabled', false);
+        $(".btnGrp2").prop("hidden", false);
+        $(this).attr('hidden', true);
+    });
+
+    $('#cancel2').click(function () {
+        $(".dis2").prop("disabled", true);
+        $(".btnGrp2").prop("hidden", true);
+        $('#edit2').attr('hidden', false);
+    });
+
+    // $('#save2').click(function () {
+    //     var input2 = $('#input2').val();
+
+    //     $.ajax({
+    //         type: 'POST',
+    //         url: '/Admin/MyProfile',
+    //         data: {
+    //             val = input2;
+    //         },
+    //     });
+    // });
+
+    // Edit & Updated Btns - 3
+    $(".dis3").prop("disabled", true);
+    $(".btnGrp3").prop("hidden", true);
+
+    $('#edit3').click(function () {
+        $(".dis3").prop('disabled', false);
+        $(".btnGrp3").prop("hidden", false);
+        $(this).attr('hidden', true);
+    });
+
+    $('#cancel3').click(function () {
+        $(".dis3").prop("disabled", true);
+        $(".btnGrp3").prop("hidden", true);
+        $('#edit3').attr('hidden', false);
+    });
+
+    // $('#save3').click(function () {
+    //     var input3 = $('#input3').val();
+
+    //     $.ajax({
+    //         type: 'POST',
+    //         url: '/Admin/MyProfile',
+    //         data: {
+    //             id = input3;
+    //         },
+    //     });
+    // });
+
+    const input = document.querySelector("#floatingInput111");
+    const input1 = document.querySelector("#floatingInput1111");
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+    window.intlTelInput(input1, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+    // PASSWORD-EYE
+    const Pswd = document.querySelector('#togglePswd');
+    const pswd = document.querySelector('#floatingPassword');
+
+    Pswd.addEventListener('click', function (e) {
+        const changeType = pswd.getAttribute('type') === 'password' ? 'text' : 'password';
+        pswd.setAttribute('type', changeType);
+
+        this.classList.toggle('bi-eye');
+    });
+
+</script>

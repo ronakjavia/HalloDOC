@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
 h4* {
   color: #545454;
@@ -7,15 +7,10 @@ header {
   height: 135px;
   width: fit-content;
 }
-.navBtn:hover{
+.navBtn:hover {
   color: #00bafa;
   border-bottom: 2px solid #00bafa;
   border-radius: 0%;
-}
-
-#back {
-  color: #00bafa;
-  border: 0.1em solid #00bafa;
 }
 
 main {
@@ -24,12 +19,10 @@ main {
   border-radius: 15px;
 }
 
-
 textarea::placeholder {
   color: #000000;
 }
 
-  
 .btnn {
   border: 0.15em solid #00bafa;
   color: #00bafa;
@@ -42,7 +35,7 @@ textarea::placeholder {
 
 .num > * {
   width: 100%;
-  z-index: 50;
+  z-index: 5;
 }
 
 footer {
@@ -53,6 +46,7 @@ footer {
   padding-right: 15px;
   bottom: 0;
   right: 0;
+  z-index: 10;
 }
 
 .foot {

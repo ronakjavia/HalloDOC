@@ -88,25 +88,20 @@
                             Provider Location
                         </button>
                     </a>
-                    <a class="text-decoration-none" href=@Url.Action("MyProfile", "Admin", new{id = userID})>
+                    <a class="text-decoration-none" href="@Url.Action("MyProfile", "Admin", new{id = userID })">
                         <button class="btn fs-6 navBtn" style="font-family: Roboto" id="profile" type="button">
                             My Profile
                         </button>
                     </a>
-                    <a class="text-decoration-none" asp-action="Provider" asp-controller="Admin">
-                        <button class="btn fs-6 navBtn" style="font-family: Roboto" id="provider" type="button">
-                            Provider
-                        </button>
-                    </a>
-                    <div class="dropdown">
-                        <a class="btn fs-6 navAction" role="button" data-bs-toggle="dropdown">
-                            Provider
+                    <div class="dropdown provider">
+                        <a class="btn fs-6" id="providerBtn" role="button" data-bs-toggle="dropdown">
+                            Providers
                         </a>
 
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item">Action</a></li>
-                            <li><a class="dropdown-item">Another action</a></li>
-                            <li><a class="dropdown-item">Something else here</a></li>
+                            <li><a class="dropdown-item" asp-action="Provider" asp-controller="Admin">Provider</a></li>
+                            <li><a class="dropdown-item">Scheduling</a></li>
+                            <li><a class="dropdown-item">Invoicing</a></li>
                         </ul>
                     </div>
                     <a class="text-decoration-none" asp-action="Partners" asp-controller="Admin">
@@ -144,7 +139,7 @@
                 </button>
             </a>
         </div>
-    </footer>
+    </footer> 
 
     @* @RenderSectionAsync("InternationalNum", false)
     @RenderSectionAsync("Scripts", false)

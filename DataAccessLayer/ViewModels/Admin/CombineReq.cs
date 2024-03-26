@@ -22,5 +22,6 @@ namespace DataAccessLayer.ViewModels.Admin
         public IEnumerable<ToCloseReq> ToClose { get; set; }
 
         public IEnumerable<UnPaidReq> UnPaid { get; set; }
+
     }
 }

@@ -1,10 +1,8 @@
-﻿
-using System.Data;
+﻿using System.Data;
 using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin;
-using DataAccessLayer.ViewModels.Patient;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,7 +12,7 @@ namespace HalloDoc.Controllers;
 [CheckAccess("admin-rj")]
 public class AdminController : Controller
 {
-    private readonly HalloDocDbContext db;
+    private readonly DataAccessLayer.DataContext.HalloDocDbContext db;
 
     public AdminController(HalloDocDbContext db)
     {
@@ -163,14 +161,13 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> MyProfile(int id)
     {
-        if (id != null)
+        if (id == null)
         {
             var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
             var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
             var adminRegion = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).FirstOrDefaultAsync();
             var profile = new MyProfile();
 
-            // profile.Regions = db.Regions.ToList();
             profile.Aspnetuserid = admin.Aspnetuserid;
             profile.UserName = aspnetuser.Username;
             profile.Firstname = admin.Firstname;
@@ -217,7 +214,7 @@ public class AdminController : Controller
 
             return RedirectToAction("AdminDashboard");
         }
-        else if(val == 2)
+        else if (val == 2)
         {
             var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
             var profile = new MyProfile();
@@ -232,7 +229,7 @@ public class AdminController : Controller
 
             return RedirectToAction("AdminDashboard");
         }
-        else if(val == 3)
+        else if (val == 3)
         {
             var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
             var profile = new MyProfile();
@@ -253,6 +250,14 @@ public class AdminController : Controller
     }
 
     public async Task<IActionResult> Provider()
+    {
+        var combineReqs = new CombineReq();
+
+        combineReqs.Regions = db.Regions.ToList();
+        return View(combineReqs);
+    }
+    
+    public async Task<IActionResult> EditProvider()
     {
         return View();
     }
@@ -307,7 +312,7 @@ public class AdminController : Controller
         ReqClient.City = data.City;
         ReqClient.State = data.State;
         ReqClient.Zipcode = data.Zipcode;
-        
+
         db.Requestclients.Add(ReqClient);
         await db.SaveChangesAsync();
 
