@@ -13,8 +13,7 @@ public partial class Admin
     [Column("adminid")]
     public int Adminid { get; set; }
 
-    [Column("aspnetuserid")]
-    [StringLength(128)]
+    [Column("aspnetuserid", TypeName = "character varying")]
     public string? Aspnetuserid { get; set; }
 
     [Column("firstname")]

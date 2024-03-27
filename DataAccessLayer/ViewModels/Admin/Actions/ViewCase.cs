@@ -1,6 +1,6 @@
 using DataAccessLayer.Models;
 
-namespace DataAccessLayer.ViewModels.Admin
+namespace DataAccessLayer.ViewModels.Admin.Actions
 {
     public class ViewCase
     {

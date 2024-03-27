@@ -1,0 +1,205 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+
+@model DataAccessLayer.ViewModels.Admin.Access.AdminAccount;
+@{
+    ViewData["Title"] = "Edit Provider Page";
+    Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
+
+    @* International No. *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+
+    @* JS FILE *@
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/5/Provider.css" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
+}
+
+<div class="mx-auto">
+    <div class="d-flex justify-content-between mx-auto my-3 w-75">
+        <h3 class="fw-bold">Create Admin Account</h3>
+        <div class="d-flex justify-content-end">
+            <a asp-controller="Admin" asp-action="Provider">
+                <button class="btn btnn fw-bold" id="back">
+                    <img width="15px" src="~/assets/back sign.png" alt="" />
+                    Back
+                </button>
+            </a>
+        </div>
+    </div>
+    <main id="main-section" class="m-6 mb-5 p-4 px-5 mx-auto">
+        <form method="post" asp-action="AdminAccount" asp-controller="Admin">
+            <input hidden asp-for="Aspnetuserid" value="@userID" />
+            <div class="mt-4">
+                <h4 class="mb-4">Account Information</h4>
+                <input hidden id="input1" value="1" />
+                <div class="row g-3">
+                    <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mb-4">
+                        <input asp-for="UserName" type="text" class="form-control" id="floatingInput1"
+                               placeholder="User Name" />
+                        <label for="floatingInput1">User Name</label>
+                    </div>
+                    <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mt-xl-3 mt-lg-3 mt-0">
+                        <input asp-for="Password" type="password" class="form-control" id="floatingPassword1"
+                               placeholder="password" />
+                        <label for="floatingPassword1">Password</label>
+                        <div id="pswd">
+                            <i class="bi bi-eye-slash" id="togglePswd"></i>
+                        </div>
+                    </div>
+                    <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mt-xl-3 mt-lg-3 mt-0 mb-4">
+                        <select asp-for="Roleid" class="form-select dis1" id="floatingSelect2">
+                            <option selected>Select any one Role</option>
+                            @foreach (var x in Model.Roles)
+                            {
+                                <option value="@x.Roleid">@x.Name</option>
+                            }
+                        </select>
+                        <label for="floatingSelect2">Role</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4 class="mb-4">Administrator Information</h4>
+                <input hidden id="input2" value="2" />
+                <div class="row g-3 gy-4">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Firstname" type="text" required="" class="form-control dis2" id="floatingInput3"
+                               placeholder="FirstName" />
+                        <label for="floatingInput3">First Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Lastname" type="text" required="" class="form-control dis2" id="floatingInput4"
+                               placeholder="LastName" />
+                        <label for="floatingInput4">Last Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Email" type="email" required="" class="form-control dis2" id="floatingEmail1"
+                               placeholder="email" />
+                        <label for="floatingEmail1">Email</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Email" type="email" required="" class="form-control dis2" id="floatingEmail2"
+                               placeholder="ConfirmEmail" />
+                        <label for="floatingEmail2">Confirm Email</label>
+                    </div>
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Mobile" type="tel" required="" class="form-control py-3 dis2"
+                               id="floatingInput111" placeholder="1234-567-890">
+                        <label for="floatingInput111">Phone Number</label>
+                    </div>
+                    <div class="form-floating d-flex col-lg-6 col-md-12 col-sm-12 col-12 mb-4 w-100">
+                        @foreach (var x in Model.Regions)
+                        {
+                            Guid Id = Guid.NewGuid();
+
+                            <div class="form-check me-5" style="width: fit-content;">
+                                <input class="form-check-input regions" type="checkbox" value="@x.Regionid" id="id-@Id">
+                                <label class="form-check-label" for="id-@Id">
+                                    @x.Abbreviation
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <h4 class="mb-4">Mailing & Billing Information</h4>
+                <input hidden id="input3" value="3" />
+                <div class="row g-3 gy-4">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Address1" type="text" class="form-control dis3" id="floatingInput5"
+                               placeholder="address1" />
+                        <label for="floatingInput5">Address 1</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Address2" type="text" class="form-control dis3" id="floatingInput6"
+                               placeholder="address2" />
+                        <label for="floatingInput6">Address 2</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="City" type="text" class="form-control dis3" id="floatingInput7"
+                               placeholder="city" />
+                        <label for="floatingInput7">City</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <select asp-for="Regionid" class="form-select dis2" id="floatingSelect2">
+                            <option value="0" selected>Select any one state</option>
+                            @foreach (var m in Model.Regions)
+                            {
+                                <option value="@m.Regionid">@m.Name</option>
+                            }
+                        </select>
+                        <label for="floatingSelect2">State</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Zipcode" type="number" class="form-control dis3" id="floatingInput9"
+                               placeholder="zipcode" />
+                        <label for="floatingInput9">Zip Code</label>
+                    </div>
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
+                        <input asp-for="AltMobile" type="tel" class="form-control py-3 dis3" placeholder="0123-456-789"
+                               id="floatingInput1111">
+                        <label for="floatingInput1111">Phone Number</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end my-4">
+                <button type="submit" class="btn bg-success text-white mx-1 fw-bold create">
+                    Create Account
+                </button>
+            </div>
+        </form>
+    </main>
+</div>
+
+<script type="text/javascript">
+
+    $('.hide').prop('hidden', true);
+
+    const input = document.querySelector("#floatingInput111");
+    const input1 = document.querySelector("#floatingInput1111");
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+    window.intlTelInput(input1, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+    // PASSWORD-EYE
+    const Pswd = document.querySelector('#togglePswd');
+    const pswd = document.querySelector('#floatingPassword');
+
+    Pswd.addEventListener('click', function (e) {
+        const changeType = pswd.getAttribute('type') === 'password' ? 'text' : 'password';
+        pswd.setAttribute('type', changeType);
+
+        this.classList.toggle('bi-eye');
+    });
+
+    $('document').ready(function () {
+        var checkedBox = [];
+
+        $('.create').click(function () {
+            $('input:checkbox:checked').each(function () {
+                console.log(this.value);
+                checkedBox.push($(this).value);
+            });
+        })
+    });
+
+</script>

@@ -28,6 +28,7 @@
     <main id="main-section" class="m-4 p-4 mx-auto">
         <form id="formprofile" asp-action="MyProfile" asp-controller="Admin">
             <input hidden id="profilecount" asp-for="profilecount" />
+            <input hidden id="Aspnetuserid" asp-for="Aspnetuserid" />
             <div>
                 <h4 class="mb-4">Account Information</h4>
                 <div class="row g-3">
@@ -109,14 +110,17 @@
                         <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="form-floating d-flex num col-lg-6 col-md-12 col-sm-12 col-12">
-                        @* @foreach(var x in @Model.Regions) *@
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="Rajasthan" id="flexCheckDefault1"
-                                   checked>
-                            <label class="form-check-label" for="flexCheckDefault1">
-                                Rajasthan
-                            </label>
-                        </div>
+                        @* @foreach (var x in Model.Regions)
+                        {
+                            Guid Id = Guid.NewGuid();
+
+                            <div class="form-check me-5">
+                                <input class="form-check-input regions" type="checkbox" value="@x.Regionid" id="id-@Id">
+                                <label class="form-check-label" for="id-@Id">
+                                    @x.Abbreviation
+                                </label>
+                            </div>
+                        } *@
                     </div>
                     <div class="d-flex justify-content-end my-4">
                         <button type="button" class="btn btn-primary mx-1" id="edit2">
@@ -263,7 +267,7 @@
         });
 
         $('#save3').click(function () {
-            v$('#profilecount').val(3);
+            $('#profilecount').val(3);
             $('#formprofile').submit();
         });
     });

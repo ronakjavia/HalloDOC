@@ -227,8 +227,6 @@ public class DashboardController : Controller
     public IActionResult Logout()
     {
         HttpContext.Session.Clear();
-
-        TempData["success"] = "Logout Successfully";
         return RedirectToAction("LoginPage", "Login");
     }
 
@@ -258,7 +256,6 @@ public class DashboardController : Controller
             db.SaveChanges();
 
         }
-
         return RedirectToAction("Dashboard");
 
     }

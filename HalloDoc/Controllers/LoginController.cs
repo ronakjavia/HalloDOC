@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using NuGet.Protocol.Plugins;
 
 namespace HalloDoc.Controllers;
 
@@ -43,19 +44,16 @@ public class LoginController : Controller
 
             if (username == "admin-rj")
             {
-                TempData["success"] = "Login Successfully";
                 return RedirectToAction("AdminDashboard", "Admin");
             }
             else
             {
-                TempData["success"] = "Login Successfully";
                 return RedirectToAction("Dashboard", "Dashboard");
             }
         }
 
         else
         {
-            TempData["error"] = "Login Failed";
             return View();
         }
 

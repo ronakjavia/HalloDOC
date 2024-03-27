@@ -124,12 +124,10 @@ public class PatientReqController : Controller
             db.Requestwisefiles.Add(data2);
             await db.SaveChangesAsync();
 
-            TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
         else
         {
-            TempData["error"] = "Data Adding Failed";
             return View();
         }
     }
@@ -192,12 +190,10 @@ public class PatientReqController : Controller
             db.Requestwisefiles.Add(data3);
             await db.SaveChangesAsync();
 
-            TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
         else
         {
-            TempData["error"] = "Data Adding Failed";
             return View();
         }
 
@@ -264,12 +260,10 @@ public class PatientReqController : Controller
             };
 
             
-            TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
         else
         {
-            TempData["error"] = "Data Adding Failed";
             return View();
         }
     }
@@ -331,12 +325,10 @@ public class PatientReqController : Controller
             db.Requestclients.Add(ReqClient);
             await db.SaveChangesAsync();
 
-            TempData["success"] = "Data Added Successfully";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
         else
         {
-            TempData["error"] = "Data Adding Failed";
             return View();
         }
     }

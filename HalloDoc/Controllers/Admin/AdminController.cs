@@ -3,6 +3,9 @@ using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin;
+using DataAccessLayer.ViewModels.Admin.Access;
+using DataAccessLayer.ViewModels.Admin.Actions;
+using DataAccessLayer.ViewModels.Admin.Provider;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -144,9 +147,9 @@ public class AdminController : Controller
 
         var combineReqs = new CombineReq();
 
-        combineReqs.CaseTags = db.Casetags.ToList();
-        combineReqs.Physicians = db.Physicians.ToList();
-        combineReqs.Regions = db.Regions.ToList();
+        combineReqs.CaseTags = await db.Casetags.ToListAsync();
+        combineReqs.Physicians = await db.Physicians.ToListAsync();
+        combineReqs.Regions = await db.Regions.ToListAsync();
         combineReqs.New = Newquery;
         combineReqs.Pending = Pendingquery;
         combineReqs.Active = Activequery;
@@ -161,15 +164,18 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> MyProfile(int id)
     {
+        var profile = new MyProfile();
+
+        // profile.Regions = await db.Regions.ToListAsync();
+
         if (id != null)
         {
             var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
             var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
+            var region = await db.Regions.Where(x => x.Regionid == admin.Regionid).FirstOrDefaultAsync();
             var adminRegion = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).FirstOrDefaultAsync();
-            var profile = new MyProfile();
 
             profile.Aspnetuserid = Convert.ToString(id);
-            //profile.Regions = db.Regions.ToList();
             profile.UserName = aspnetuser.Username;
             profile.Firstname = admin.Firstname;
             profile.Lastname = admin.Lastname;
@@ -179,6 +185,7 @@ public class AdminController : Controller
             profile.Address2 = admin.Address2;
             profile.City = admin.City;
             profile.Zipcode = admin.Zip;
+            profile.Regionid = admin.Regionid;
             profile.AltMobile = admin.Altphone;
 
             return View(profile);
@@ -202,7 +209,7 @@ public class AdminController : Controller
             db.Aspnetusers.Update(aspnetuser);
             await db.SaveChangesAsync();
 
-            admin.Aspnetuserid = admin.Aspnetuserid;
+            admin.Aspnetuserid = mpf.Aspnetuserid;
 
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
@@ -254,33 +261,134 @@ public class AdminController : Controller
         return View();
     }
 
-    public async Task<IActionResult> Provider()
+    public async Task<IActionResult> Provider(int id)
     {
-        var combineReqs = new CombineReq();
+        var sp = from phy in db.Physicians
+                 select new subProvider()
+                 {
+                     Id = phy.Physicianid,
+                     Firstname = phy.Firstname,
+                     RoleId = phy.Roleid,
+                     StatusId = phy.Status,
+                 };
 
-        combineReqs.Regions = db.Regions.ToList();
-        return View(combineReqs);
+        var provider = new Providers
+        {
+            subProvider = sp,
+            Regions = await db.Regions.ToListAsync()
+        };
+
+        return View(provider);
     }
 
-    public async Task<IActionResult> EditProvider()
+    [HttpPost]
+    public async Task<IActionResult> Providers(int id)
     {
+        var phyNoti = await db.Physiciannotifications.Where(x => x.Physicianid == id).FirstOrDefaultAsync();
+
+        if(phyNoti == null)
+        {
+            phyNoti.Physicianid = id;
+            phyNoti.Isnotificationstopped = true;
+
+            db.Physiciannotifications.Add(phyNoti);
+            await db.SaveChangesAsync();
         
-        return View();
+            return RedirectToAction("Provider", new { id = id });
+        }
+        else
+        {
+            phyNoti.Isnotificationstopped = true;
+
+            db.Physiciannotifications.Update(phyNoti);
+            await db.SaveChangesAsync();
+            
+            return RedirectToAction("Provider", new { id = id });
+        }
+
     }
 
-    public async Task<IActionResult> CreateProvider()
+    public async Task<IActionResult> EditProvider(int id)
+    {
+        var phy = await db.Physicians.Where(x => x.Physicianid == id).FirstOrDefaultAsync();
+        var asp = await db.Aspnetusers.Where(x => x.Id == phy.Aspnetuserid).FirstOrDefaultAsync();
+        var cp = new CreateProvider
+        {
+            UserName = asp.Username,
+            Firstname = phy.Firstname,
+            Lastname = phy.Lastname,
+            Email = phy.Email,
+            Mobile = phy.Mobile,
+            MedicalLicense = phy.Medicallicense,
+            NPInumber = phy.Npinumber,
+            SynEmail = phy.Syncemailaddress,
+            Address1 = phy.Address1,
+            Address2 = phy.Address2,
+            City = phy.City,
+            Zipcode = phy.Zip,
+            AltMobile = phy.Altphone,
+            BusinessName = phy.Businessname,
+            BusinessWebsite = phy.Businesswebsite,
+            AdminNotes = phy.Adminnotes,
+            Regions = db.Regions.ToList(),
+            Roles = db.Roles.ToList(),
+        };
+
+        return View(cp);
+    }
+
+    public async Task<IActionResult> CreateProvider(int aspid)
     {
         var create = new CreateProvider();
-        create.Regions = db.Regions.ToList();
+
+        create.Aspnetuserid = Convert.ToString(aspid);
+        create.Regions = await db.Regions.ToListAsync();
+        create.Roles = await db.Roles.ToListAsync();
 
         return View(create);
     }
-    
-    [HttpPost]
-    public async Task<IActionResult> CreateProvider(int id)
-    {
 
-        return View();
+    [HttpPost]
+    public async Task<IActionResult> CreateProvider(CreateProvider data)
+    {
+        var aspCount = await db.Aspnetusers.CountAsync();
+        var phyCount = await db.Physicians.CountAsync();
+        var cp = new Physician();
+        var asp = new Aspnetuser();
+
+        asp.Id = Convert.ToString(aspCount + 1);
+        asp.Username = data.UserName;
+        asp.Passwordhash = data.Password;
+        asp.Createddate = DateTime.Now;
+        asp.Email = data.Email;
+
+        db.Aspnetusers.Add(asp);
+        await db.SaveChangesAsync();
+
+        cp.Physicianid = phyCount + 1;
+        cp.Aspnetuserid = data.Aspnetuserid;
+        cp.Roleid = data.Roleid;
+        cp.Firstname = data.Firstname;
+        cp.Lastname = data.Lastname;
+        cp.Email = data.Email;
+        cp.Mobile = data.Mobile;
+        cp.Medicallicense = data.MedicalLicense;
+        cp.Npinumber = data.NPInumber;
+        cp.Address1 = data.Address1;
+        cp.Address2 = data.Address2;
+        cp.City = data.City;
+        cp.Zip = data.Zipcode;
+        cp.Createdby = data.Aspnetuserid;
+        cp.Createddate = DateTime.Now;
+        cp.Regionid = data.Regionid;
+        cp.Businessname = data.BusinessName;
+        cp.Businesswebsite = data.BusinessWebsite;
+        cp.Adminnotes = data.AdminNotes;
+
+        db.Physicians.Add(cp);
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("Provider");
     }
 
     public async Task<IActionResult> ProviderLocation()
@@ -297,6 +405,59 @@ public class AdminController : Controller
     {
         var role = db.Roles.ToList();
         return View(role);
+    }
+    
+    public async Task<IActionResult> CreateAccess()
+    {
+        return View();
+    }
+    
+    public async Task<IActionResult> AdminAccount()
+    {
+        var admin = new AdminAccount();
+
+        admin.Regions = await db.Regions.ToListAsync();
+        admin.Roles = await db.Roles.ToListAsync();
+
+        return View(admin);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> AdminAccount(AdminAccount data)
+    {
+        var adminCount = await db.Admins.CountAsync();
+        var aspCount = await db.Aspnetusers.CountAsync();
+        var admin = new Admin();
+        var asp = new Aspnetuser();
+
+        asp.Id = Convert.ToString(aspCount + 1);
+        asp.Username = data.UserName;
+        asp.Passwordhash = data.Password;
+        asp.Createddate = DateTime.Now;
+        asp.Email = data.Email;
+
+        db.Aspnetusers.Add(asp);
+        await db.SaveChangesAsync();
+
+        admin.Adminid = adminCount + 1;
+        admin.Aspnetuserid = data.Aspnetuserid;
+        admin.Roleid = data.Roleid;
+        admin.Firstname = data.Firstname;
+        admin.Lastname = data.Lastname;
+        admin.Email = data.Email;
+        admin.Mobile = data.Mobile;
+        admin.Address1 = data.Address1;
+        admin.Address2 = data.Address2;
+        admin.City = data.City;
+        admin.Zip = data.Zipcode;
+        admin.Createdby = data.Aspnetuserid;
+        admin.Createddate = DateTime.Now;
+        admin.Regionid = data.Regionid;
+
+        db.Admins.Add(admin);
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("AdminDashboard");
     }
 
     public async Task<IActionResult> Records()
@@ -338,7 +499,6 @@ public class AdminController : Controller
         db.Requestclients.Add(ReqClient);
         await db.SaveChangesAsync();
 
-        TempData["success"] = "Data Added Successfully";
         return RedirectToAction("AdminDashboard");
 
     }
@@ -523,8 +683,6 @@ public class AdminController : Controller
             db.Requeststatuslogs.Add(statusLog);
             await db.SaveChangesAsync();
 
-
-            TempData["success"] = "Cancelled Successfully";
             return RedirectToAction("AdminDashboard");
         }
         else
@@ -681,7 +839,6 @@ public class AdminController : Controller
             db.Requeststatuslogs.Add(statusLog);
             await db.SaveChangesAsync();
 
-            TempData["success"] = "Transfered Successfully";
             return RedirectToAction("AdminDashboard");
         }
         else
@@ -711,8 +868,6 @@ public class AdminController : Controller
             db.Requeststatuslogs.Add(statusLog);
             await db.SaveChangesAsync();
 
-
-            TempData["success"] = "Cancelled Successfully";
             return RedirectToAction("AdminDashboard");
         }
         else
