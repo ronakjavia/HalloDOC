@@ -141,18 +141,20 @@
     @RenderBody()
 
     <footer>
-        <div class="float-end">
-            <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none" id="terms">
-                <button type="button" class="btn foot fw-bold text-secondary">
-                    Terms of Conditions
-                </button>
-            </a>
-            <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none">
-                <button type="button" class="btn foot fw-bold text-secondary">
-                    Privacy Policy
-                </button>
-            </a>
-        </div>
+        <span class="footer">
+            <div class="float-end">
+                <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none" id="terms">
+                    <button type="button" class="btn foot fw-bold text-secondary">
+                        Terms of Conditions
+                    </button>
+                </a>
+                <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none">
+                    <button type="button" class="btn foot fw-bold text-secondary">
+                        Privacy Policy
+                    </button>
+                </a>
+            </div>
+        </span>
     </footer>
 
     @* @RenderSectionAsync("InternationalNum", false)

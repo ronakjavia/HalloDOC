@@ -241,11 +241,6 @@ td > button {
   background-color: rgb(0, 0, 0, 0.5);
 }
 
-/* .encounterBtn:focus{
-  background-color: #00bafa;
-  color: #ffffff;
-} */
-
 .encounterBtn {
   border: 0.15em solid #00bafa;
   color: #00bafa;
@@ -254,6 +249,26 @@ td > button {
 .encounterBtn:hover {
   color: #ffffff;
   background-color: #00bafa;
+}
+
+footer {
+  height: 33px;
+  background-color: #111111;
+  position: fixed;
+  width: 100vw;
+  padding-right: 15px;
+  bottom: 0;
+  right: 0;
+  z-index: 10;
+}
+
+.foot {
+  font-size: 13px;
+}
+
+#terms {
+  border-right: 1px solid #aaaaaa;
+  height: 20px;
 }
 
 @media only screen and (max-width: 900px) {
