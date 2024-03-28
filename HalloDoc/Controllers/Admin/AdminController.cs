@@ -441,7 +441,7 @@ public class AdminController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AdminAccount(AdminAccount data)
+    public async Task<IActionResult> AdminAccount(AdminAccount data, List<string> Checks)
     {
         var adminCount = await db.Admins.CountAsync();
         var aspCount = await db.Aspnetusers.CountAsync();

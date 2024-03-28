@@ -39,7 +39,7 @@
         </div>
     </div>
     <main id="main-section" class="m-6 mb-5 p-4 px-5 mx-auto">
-        <form method="post" asp-action="AdminAccount" asp-controller="Admin">
+        <form method="post" id="myForm">
             <input hidden asp-for="Aspnetuserid" value="@userID" />
             <div class="mt-4">
                 <h4 class="mb-4">Account Information</h4>
@@ -195,9 +195,17 @@
 
         $('.create').click(function () {
             $('input:checkbox:checked').each(function () {
-                console.log(this.value);
                 checkedBox.push($(this).value);
             });
+        })
+
+        var formData = $('#myForm').serialize() + "&Checks=" + JSON.stringify(checkedBox);
+
+        $.ajax({
+            type: 'POST',
+            url: '/Admin/AdminAccount',
+            data: formData,
+            dataType: 'json',
         })
     });
 
