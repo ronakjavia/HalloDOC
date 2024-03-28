@@ -15,6 +15,8 @@
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
+
+    @* TOASTR FILE *@
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 }
 
@@ -245,6 +247,7 @@
         <div class="d-flex align-items-center">
             <h5>Patients</h5>
             <span class="ms-1 fw-bold" style="color: #404a66; font-size: 12px;">(New)</span>
+
         </div>
 
         <div class="d-flex align-items-center" id="buttons">
@@ -357,7 +360,7 @@
 
             <div class="d-flex normal-input rounded align-items-center ms-2 ps-2 searchBar">
                 <i class="bi bi-search mb-1"></i>
-                <select class="form-select border-0" id="myRegion" aria-label="Default select example">
+                <select class="form-select border-0" id="myRegion">
                     <option value="0" selected>Select any one Region</option>
                     @foreach (var m in Model.Regions)
                     {
@@ -498,6 +501,7 @@
 
     $("#myRegion").change(function () {
         var value = $(this).val().toLowerCase();
+
         $("tbody tr").each(function () {
             if ($(this).text().toLowerCase().indexOf(value) > -1) {
                 $(this).show();

@@ -18,10 +18,14 @@ public partial class Menu
     public string Name { get; set; } = null!;
 
     [Column("accounttype")]
-    public short Accounttype { get; set; }
+    public short? Accounttype { get; set; }
 
     [Column("sortorder")]
     public int? Sortorder { get; set; }
+
+    [ForeignKey("Accounttype")]
+    [InverseProperty("Menus")]
+    public virtual Accounttype? AccounttypeNavigation { get; set; }
 
     [InverseProperty("Menu")]
     public virtual ICollection<Rolemenu> Rolemenus { get; set; } = new List<Rolemenu>();

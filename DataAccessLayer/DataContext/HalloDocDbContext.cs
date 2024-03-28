@@ -16,6 +16,8 @@ public partial class HalloDocDbContext : DbContext
     {
     }
 
+    public virtual DbSet<Accounttype> Accounttypes { get; set; }
+
     public virtual DbSet<Admin> Admins { get; set; }
 
     public virtual DbSet<Adminregion> Adminregions { get; set; }
@@ -47,6 +49,8 @@ public partial class HalloDocDbContext : DbContext
     public virtual DbSet<Orderdetail> Orderdetails { get; set; }
 
     public virtual DbSet<Physician> Physicians { get; set; }
+
+    public virtual DbSet<Physicianfile> Physicianfiles { get; set; }
 
     public virtual DbSet<Physicianlocation> Physicianlocations { get; set; }
 
@@ -90,12 +94,17 @@ public partial class HalloDocDbContext : DbContext
 
     public virtual DbSet<User> Users { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseNpgsql("Host=localhost;Database=HalloDOC_DB;Username=postgres;Password=1111;Integrated Security=true;Pooling=true;");
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) { }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Accounttype>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("accounttype_pkey");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+        });
+
         modelBuilder.Entity<Admin>(entity =>
         {
             entity.HasKey(e => e.Adminid).HasName("admin_pkey");
@@ -200,6 +209,8 @@ public partial class HalloDocDbContext : DbContext
         modelBuilder.Entity<Menu>(entity =>
         {
             entity.HasKey(e => e.Menuid).HasName("menu_pkey");
+
+            entity.HasOne(d => d.AccounttypeNavigation).WithMany(p => p.Menus).HasConstraintName("menu_accounttype_fkey");
         });
 
         modelBuilder.Entity<Orderdetail>(entity =>
@@ -218,6 +229,13 @@ public partial class HalloDocDbContext : DbContext
                 .HasConstraintName("physician_createdby_fkey");
 
             entity.HasOne(d => d.ModifiedbyNavigation).WithMany(p => p.PhysicianModifiedbyNavigations).HasConstraintName("physician_modifiedby_fkey");
+        });
+
+        modelBuilder.Entity<Physicianfile>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("providerfiles_pkey");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<Physicianlocation>(entity =>
@@ -358,6 +376,10 @@ public partial class HalloDocDbContext : DbContext
         modelBuilder.Entity<Role>(entity =>
         {
             entity.HasKey(e => e.Roleid).HasName("Role_pkey");
+
+            entity.HasOne(d => d.AccounttypeNavigation).WithMany(p => p.Roles)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("Role_accounttype_fkey");
         });
 
         modelBuilder.Entity<Rolemenu>(entity =>

@@ -15,5 +15,7 @@ namespace DataAccessLayer.ViewModels.Admin.Provider
         public int? StatusId { get; set; }
 
         public string? Firstname { get; set; }
+
+        public string? Region { get; set; }
     }
 }

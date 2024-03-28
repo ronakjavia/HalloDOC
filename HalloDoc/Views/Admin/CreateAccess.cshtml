@@ -1,22 +1,27 @@
-﻿@{
+﻿@model DataAccessLayer.ViewModels.Admin.Access.CreateAccess;
+
+@{
     ViewData["Title"] = "Create Access Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* BOOTSTRAP ICON LINK *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
+    @* JS FILE *@
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/Access.css" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-        asp-append-version="true" />
+          asp-append-version="true" />
 }
 
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
         <h3 cLass="mt-3">Create Role</h3>
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-            <a asp-controller="Admin" asp-action="AdminDashboard">
+            <a asp-controller="Admin" asp-action="Access">
                 <button class="btn fw-bold btnn">
                     <img width="15px" src="~/assets/back sign.png" alt="" />
                     Back
@@ -33,20 +38,51 @@
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input type="text" required="" class="form-control" id="floatingInput1"
-                            placeholder="RoleName" />
+                               placeholder="RoleName" />
                         <label for="floatingInput1">Role Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <select class="form-select" required="" id="floatingSelect2">
+">
                             <option selected>Select any one AccountType</option>
-                            @* @foreach (var x in Model.Roles)
+                            @foreach (var x in Model.accountType)
                             {
-                                <option value="@x.Roleid">@x.Name</option>
-                            } *@
+                                <option value="@x.Id">@x.Accounttype1</option>
+                            }
                         </select>
                         <label for="floatingSelect2">Account Type</label>
                     </div>
                 </div>
             </div>
+            <div class="w-100 mb-3 mt-4">
+                <span id="menuList">
+                </span>
+            </div>
         </form>
-    </main
+    </main>
+</div>
+
+<script type="text/javascript">
+
+    $("#floatingSelect2").change(function () {
+        var AccountType = $(this).val();
+
+        $('#menuList').empty();
+        console.log(AccountType);
+
+        $.ajax({
+            type: 'POST',
+            url: '/Admin/CreateAccessList',
+            data: {
+                AccountType: AccountType,
+            },
+            success: function (data) {
+                $.each(data, function (x) {
+                    $('#menuList').append('<input class="form-check-input me-2" type="checkbox" value=' + data[x] + ' id=' + data[x] + '>');
+                    $('#menuList').append('<label class="form-check-label me-5" for=' + data[x] + '>' + data[x] + ' </label>');
+                });
+            },
+        });
+    });
+
+</script>

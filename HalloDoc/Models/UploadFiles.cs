@@ -10,7 +10,23 @@ namespace DataAccessLayer.ViewModels
             if (UploadFile != null && UploadFile.Length > 0)
             {
                 var fileName = Path.GetFileName(UploadFile.FileName);
-                filePath = Path.Combine( "wwwroot", "Files", fileName);
+                filePath = Path.Combine(fileName);
+
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    UploadFile.CopyTo(fileStream);
+                }
+            }
+            return filePath;
+        }
+        
+        public static string phyUpload(IFormFile UploadFile, int Physicianid)
+        {
+            string filePath = null;
+            if (UploadFile != null && UploadFile.Length > 0)
+            {
+                var fileName = Path.GetFileName(UploadFile.FileName);
+                filePath = Path.Combine(fileName);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {

@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Http;
 
 namespace DataAccessLayer.ViewModels.Admin.Provider
 {
@@ -11,8 +12,8 @@ namespace DataAccessLayer.ViewModels.Admin.Provider
 
 
 
+        public int Physicianid { get; set; }
         public string Aspnetuserid { get; set; }
-
         public string? UserName { get; set; }
         public string? Password { get; set; }
         public short? Status { get; set; }
@@ -39,5 +40,8 @@ namespace DataAccessLayer.ViewModels.Admin.Provider
         public string? BusinessWebsite { get; set; }
         public string? AdminNotes { get; set; }
 
+
+        public string? UploadFile { get; set; }
+        public IFormFile? Filename { get; set; }
     }
 }

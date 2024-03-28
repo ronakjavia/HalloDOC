@@ -46,11 +46,11 @@
             </div>
 
 
-            <form method="post" id="myForm" asp-action="AdminUpload" asp-controller="Admin"
-                enctype="multipart/form-data">
+            <form method="post" asp-action="AdminUpload" asp-controller="Admin" enctype="multipart/form-data">
                 <div class="input-group d-flex flex-row mb-5">
                     <input type="hidden" name="Requestid" value="@ViewBag.ID" />
                     <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
+
                     <button asp-for="Filename" type="submit"
                         class="border-1 rounded-1 fw-bold px-3 uploadBtn mx-auto input-group-text"
                         for="inputGroupFile02">

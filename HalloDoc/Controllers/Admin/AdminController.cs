@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
+using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Admin.Access;
 using DataAccessLayer.ViewModels.Admin.Actions;
@@ -15,7 +16,7 @@ namespace HalloDoc.Controllers;
 [CheckAccess("admin-rj")]
 public class AdminController : Controller
 {
-    private readonly DataAccessLayer.DataContext.HalloDocDbContext db;
+    private readonly HalloDocDbContext db;
 
     public AdminController(HalloDocDbContext db)
     {
@@ -30,7 +31,6 @@ public class AdminController : Controller
         ViewBag.Conclude = await db.Requests.Where(x => x.Status == 4).CountAsync();
         ViewBag.ToClose = await db.Requests.Where(x => x.Status == 5).CountAsync();
         ViewBag.UnPaid = await db.Requests.Where(x => x.Status == 6).CountAsync();
-
 
         var Newquery = from ReqClient in db.Requestclients
                        join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
@@ -264,12 +264,15 @@ public class AdminController : Controller
     public async Task<IActionResult> Provider(int id)
     {
         var sp = from phy in db.Physicians
+                 join reg in db.Regions
+                 on phy.Regionid equals reg.Regionid
                  select new subProvider()
                  {
                      Id = phy.Physicianid,
                      Firstname = phy.Firstname,
                      RoleId = phy.Roleid,
                      StatusId = phy.Status,
+                     Region = reg.Name,
                  };
 
         var provider = new Providers
@@ -286,14 +289,14 @@ public class AdminController : Controller
     {
         var phyNoti = await db.Physiciannotifications.Where(x => x.Physicianid == id).FirstOrDefaultAsync();
 
-        if(phyNoti == null)
+        if (phyNoti == null)
         {
             phyNoti.Physicianid = id;
             phyNoti.Isnotificationstopped = true;
 
             db.Physiciannotifications.Add(phyNoti);
             await db.SaveChangesAsync();
-        
+
             return RedirectToAction("Provider", new { id = id });
         }
         else
@@ -302,7 +305,7 @@ public class AdminController : Controller
 
             db.Physiciannotifications.Update(phyNoti);
             await db.SaveChangesAsync();
-            
+
             return RedirectToAction("Provider", new { id = id });
         }
 
@@ -314,6 +317,7 @@ public class AdminController : Controller
         var asp = await db.Aspnetusers.Where(x => x.Id == phy.Aspnetuserid).FirstOrDefaultAsync();
         var cp = new CreateProvider
         {
+            Physicianid = phy.Physicianid,
             UserName = asp.Username,
             Firstname = phy.Firstname,
             Lastname = phy.Lastname,
@@ -339,8 +343,10 @@ public class AdminController : Controller
 
     public async Task<IActionResult> CreateProvider(int aspid)
     {
+        var phy = await db.Physicians.CountAsync();
         var create = new CreateProvider();
 
+        create.Physicianid = phy + 1;
         create.Aspnetuserid = Convert.ToString(aspid);
         create.Regions = await db.Regions.ToListAsync();
         create.Roles = await db.Roles.ToListAsync();
@@ -406,12 +412,24 @@ public class AdminController : Controller
         var role = db.Roles.ToList();
         return View(role);
     }
-    
+
     public async Task<IActionResult> CreateAccess()
     {
-        return View();
+        var ca = new CreateAccess();
+
+        ca.accountType = await db.Accounttypes.ToListAsync();
+        ca.menu = await db.Menus.ToListAsync();
+
+        return View(ca);
     }
-    
+
+    public async Task<IActionResult> CreateAccessList(int accountType)
+    {
+        var menu = await db.Menus.Where(x => x.Accounttype == accountType).Select(x => x.Name).ToListAsync();
+
+        return Json(menu);
+    }
+
     public async Task<IActionResult> AdminAccount()
     {
         var admin = new AdminAccount();
@@ -994,7 +1012,6 @@ public class AdminController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AdminUpload(IFormFile Filename, int Requestid)
     {
-
         if (Filename != null && Filename.Length > 0)
         {
             var file = await db.Requestwisefiles.Where(x => x.Requestid == Requestid
@@ -1036,6 +1053,40 @@ public class AdminController : Controller
         }
         return RedirectToAction("ViewUploads", new { id = Requestid });
 
+    }
+
+    public async Task<IActionResult> PhysicianUpload(IFormFile Filename, int Physicianid)
+    {
+        if (Filename != null && Filename.Length > 0)
+        {
+            var file = await db.Physicianfiles.Where(x => x.Physicianid == Physicianid
+                        && x.Filename == Filename.FileName).FirstOrDefaultAsync();
+
+            var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "PhyFiles", fileName);
+
+            if (file == null)
+            {
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    Filename.CopyTo(fileStream);
+                }
+
+                var phyFile = new Physicianfile()
+                {
+                    Physicianid = Physicianid,
+                    Filename = Filename.FileName,
+                    Createddate = DateTime.Now,
+                    Aspnetuserid = 3,
+                };
+
+                db.Physicianfiles.Add(phyFile);
+                await db.SaveChangesAsync();
+            }
+
+            return Ok();
+        }
+        return BadRequest("Failed");
     }
 
     public IActionResult DownloadFile(string filename)

@@ -18,7 +18,7 @@ public partial class Role
     public string Name { get; set; } = null!;
 
     [Column("accounttype")]
-    public short? Accounttype { get; set; }
+    public short Accounttype { get; set; }
 
     [Column("createdby")]
     [StringLength(128)]
@@ -40,6 +40,10 @@ public partial class Role
     [Column("ip")]
     [StringLength(20)]
     public string? Ip { get; set; }
+
+    [ForeignKey("Accounttype")]
+    [InverseProperty("Roles")]
+    public virtual Accounttype AccounttypeNavigation { get; set; } = null!;
 
     [InverseProperty("Role")]
     public virtual ICollection<Rolemenu> Rolemenus { get; set; } = new List<Rolemenu>();

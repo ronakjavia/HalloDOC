@@ -17,7 +17,7 @@ namespace DataAccessLayer.ViewModels.Patient
 
         public string? FF_RelationWithPatient { get; set; }
 
-        public string Id { get; set; } = null!;
+        public int Id { get; set; }
         // RequestClient Data
         public string? UserName { get; set; }
 

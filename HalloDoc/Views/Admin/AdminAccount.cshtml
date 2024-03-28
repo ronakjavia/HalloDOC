@@ -59,14 +59,14 @@
                         </div>
                     </div>
                     <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mt-xl-3 mt-lg-3 mt-0 mb-4">
-                        <select asp-for="Roleid" class="form-select dis1" id="floatingSelect2">
+                        <select asp-for="Roleid" class="form-select dis1" id="floatingSelect1">
                             <option selected>Select any one Role</option>
                             @foreach (var x in Model.Roles)
                             {
                                 <option value="@x.Roleid">@x.Name</option>
                             }
                         </select>
-                        <label for="floatingSelect2">Role</label>
+                        <label for="floatingSelect1">Role</label>
                     </div>
                 </div>
             </div>
@@ -101,17 +101,16 @@
                         <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="form-floating d-flex col-lg-6 col-md-12 col-sm-12 col-12 mb-4 w-100">
-                        @foreach (var x in Model.Regions)
-                        {
-                            Guid Id = Guid.NewGuid();
-
-                            <div class="form-check me-5" style="width: fit-content;">
-                                <input class="form-check-input regions" type="checkbox" value="@x.Regionid" id="id-@Id">
-                                <label class="form-check-label" for="id-@Id">
+                        <span>
+                            @foreach (var x in Model.Regions)
+                            {
+                                Guid Id = Guid.NewGuid();
+                                <input class="form-check-input regions me-2" type="checkbox" value="@x.Regionid" id="id-@Id">
+                                <label class="form-check-label me-5" for="id-@Id">
                                     @x.Abbreviation
                                 </label>
-                            </div>
-                        }
+                            }
+                        </span>
                     </div>
                 </div>
             </div>

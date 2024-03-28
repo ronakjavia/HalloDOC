@@ -19,15 +19,14 @@
     <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
 
-    @* CSS FILE *@
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-          asp-append-version="true" />
-
     @* BOOTSTRAP JS FILE *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
 
     @* LOCAL JS FILE *@
     <script src="~/js/darkMode.js" asp-append-version="true"></script>
+
+    @* TOASTR FILE *@
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
 </head>
 
@@ -138,6 +137,7 @@
         </nav>
     </header>
 
+    @* <partial name="_Toastr" /> *@
     @RenderBody()
 
     <footer>

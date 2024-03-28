@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Drawing;
 
 namespace DataAccessLayer.ViewModels.Admin
 {
     public class MyProfile
     {
+        public List<Region> Regions {  get; set; }
         public string Aspnetuserid { get; set; }
 
 
@@ -29,7 +25,6 @@ namespace DataAccessLayer.ViewModels.Admin
         public string? City { get; set; }
         public string? State { get; set; }
         public int? Regionid { get; set; }
-        public List<Region> Regions { get; set; }
         public string? Zipcode { get; set; }
         public string? Createdby { get; set; } = null!;
         public DateTime? Createddate { get; set; }

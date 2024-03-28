@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/Provider.css" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-        asp-append-version="true" />
+          asp-append-version="true" />
 }
 
 <div class="mx-auto">
@@ -41,18 +41,19 @@
     <main id="main-section" class="m-6 mb-5 p-4 px-5 mx-auto">
         <form method="post" asp-action="CreateProvider" asp-controller="Admin">
             <input hidden asp-for="Aspnetuserid" value="@userID" />
+            <span hidden id="Physicianid">@Model.Physicianid</span>
             <div class="mt-4">
                 <h4 class="mb-4">Account Information</h4>
                 <input hidden id="input1" value="1" />
                 <div class="row g-3">
                     <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mb-4">
                         <input asp-for="UserName" type="text" class="form-control" id="floatingInput1"
-                            placeholder="User Name" />
+                               placeholder="User Name" />
                         <label for="floatingInput1">User Name</label>
                     </div>
                     <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mt-xl-3 mt-lg-3 mt-0">
                         <input asp-for="Password" type="password" class="form-control" id="floatingPassword1"
-                            placeholder="password" />
+                               placeholder="password" />
                         <label for="floatingPassword1">Password</label>
                         <div id="pswd">
                             <i class="bi bi-eye-slash" id="togglePswd"></i>
@@ -76,46 +77,44 @@
                 <input hidden id="input2" value="2" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Firstname" type="text" required="" class="form-control dis2" id="floatingInput3"
-                            placeholder="FirstName" />
+                        <input asp-for="Firstname" type="text" class="form-control dis2" id="floatingInput3"
+                               placeholder="FirstName" />
                         <label for="floatingInput3">First Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Lastname" type="text" required="" class="form-control dis2" id="floatingInput4"
-                            placeholder="LastName" />
+                        <input asp-for="Lastname" type="text" class="form-control dis2" id="floatingInput4"
+                               placeholder="LastName" />
                         <label for="floatingInput4">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" required="" class="form-control dis2" id="floatingEmail1"
-                            placeholder="email" />
+                        <input asp-for="Email" type="email" class="form-control dis2" id="floatingEmail1"
+                               placeholder="email" />
                         <label for="floatingEmail1">Email</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Mobile" type="tel" required="" class="form-control py-3 dis2"
-                            id="floatingInput111" placeholder="1234-567-890">
+                        <input asp-for="Mobile" type="tel" class="form-control py-3 dis2" id="floatingInput111"
+                               placeholder="1234-567-890">
                         <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="MedicalLicense" type="tel" required="" class="form-control py-3 dis2"
-                            id="floatingInput11" placeholder="Medical License">
+                        <input asp-for="MedicalLicense" type="tel" class="form-control py-3 dis2" id="floatingInput11"
+                               placeholder="Medical License">
                         <label for="floatingInput11">Medical License #</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="NPInumber" type="tel" required="" class="form-control py-3 dis2"
-                            id="floatingInput12" placeholder="NPI Number">
+                        <input asp-for="NPInumber" type="tel" class="form-control py-3 dis2" id="floatingInput12"
+                               placeholder="NPI Number">
                         <label for="floatingInput12">NPI Number</label>
                     </div>
-                    <div class="form-floating d-flex col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
+                    <div class="w-100">
                         @foreach (var x in Model.Regions)
                         {
                             Guid Id = Guid.NewGuid();
 
-                            <div class="form-check me-5" style="width: fit-content;">
-                                <input class="form-check-input regions" type="checkbox" value="@x.Regionid" id="id-@Id">
-                                <label class="form-check-label" for="id-@Id">
-                                    @x.Abbreviation
-                                </label>
-                            </div>
+                            <input class="form-check-input regions me-2" type="checkbox" value="@x.Regionid" id="id-@Id">
+                            <label class="form-check-label me-5" for="id-@Id">
+                                @x.Abbreviation
+                            </label>
                         }
                     </div>
                 </div>
@@ -127,37 +126,37 @@
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Address1" type="text" class="form-control dis3" id="floatingInput5"
-                            placeholder="address1" />
+                               placeholder="address1" />
                         <label for="floatingInput5">Address 1</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Address2" type="text" class="form-control dis3" id="floatingInput6"
-                            placeholder="address2" />
+                               placeholder="address2" />
                         <label for="floatingInput6">Address 2</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="City" type="text" class="form-control dis3" id="floatingInput7"
-                            placeholder="city" />
+                               placeholder="city" />
                         <label for="floatingInput7">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="Regionid" class="form-select dis2" id="floatingSelect2">
+                        <select asp-for="Regionid" class="form-select dis2" id="floatingSelect3">
                             <option value="0" selected>Select any one state</option>
                             @foreach (var m in Model.Regions)
                             {
                                 <option value="@m.Regionid">@m.Name</option>
                             }
                         </select>
-                        <label for="floatingSelect2">State</label>
+                        <label for="floatingSelect3">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Zipcode" type="number" class="form-control dis3" id="floatingInput9"
-                            placeholder="zipcode" />
+                               placeholder="zipcode" />
                         <label for="floatingInput9">Zip Code</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
                         <input asp-for="AltMobile" type="tel" class="form-control py-3 dis3" placeholder="0123-456-789"
-                            id="floatingInput1111">
+                               id="floatingInput1111">
                         <label for="floatingInput1111">Phone Number</label>
                     </div>
                 </div>
@@ -168,45 +167,44 @@
                 <input hidden id="input4" value="4" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="BusinessName" type="text" required="" class="form-control dis4"
-                            id="floatingInput10" placeholder="Business Name" />
+                        <input asp-for="BusinessName" type="text" class="form-control dis4" id="floatingInput10"
+                               placeholder="Business Name" />
                         <label for="floatingInput10">Business Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="BusinessWebsite" type="email" required="" class="form-control dis4"
-                            id="floatingEmail4" placeholder="Business Website" />
+                        <input asp-for="BusinessWebsite" type="email" class="form-control dis4" id="floatingEmail4"
+                               placeholder="Business Website" />
                         <label for="floatingEmail4">Business Website</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <form method="post" enctype="multipart/form-data">
-                            <div class="input-group d-flex flex-row">
-                                <input type="file" class="form-control dis4" id="inputGroupFile01" />
-                                <button type="submit"
-                                    class="border-1 rounded-1 fw-bold px-3 uploadBtn mx-auto input-group-text dis4"
-                                    for="inputGroupFile01">
-                                    <svg height="23px" width="23px" version="1.1" id="Capa_1"
-                                        xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                                        viewBox="0 0 350 333" xml:space="preserve" fill="currentcolor"
-                                        stroke="currentcolor" stroke-width="9.37806">
-                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"
-                                            stroke="#CCCCCC" stroke-width="0.625204"></g>
-                                        <g id="SVGRepo_iconCarrier">
-                                            <path style="fill:currentcolor;"
-                                                d="M251.52,137.244c-3.966,0-7.889,0.38-11.738,1.134c-1.756-47.268-40.758-85.181-88.448-85.181 c-43.856,0-80.964,32.449-87.474,75.106C28.501,129.167,0,158.201,0,193.764c0,36.106,29.374,65.48,65.48,65.48h54.782 c4.143,0,7.5-3.357,7.5-7.5c0-4.143-3.357-7.5-7.5-7.5H65.48c-27.835,0-50.48-22.645-50.48-50.48c0-27.835,22.646-50.48,50.48-50.48 c1.367,0,2.813,0.067,4.419,0.206l7.6,0.658l0.529-7.61c2.661-38.322,34.861-68.341,73.306-68.341 c40.533,0,73.51,32.977,73.51,73.51c0,1.863-0.089,3.855-0.272,6.088l-0.983,11.968l11.186-4.367 c5.356-2.091,10.99-3.151,16.747-3.151c25.409,0,46.081,20.672,46.081,46.081c0,25.408-20.672,46.08-46.081,46.08 c-0.668,0-20.608-0.04-40.467-0.08c-19.714-0.04-39.347-0.08-39.999-0.08c-4.668,0-7.108-2.248-7.254-6.681v-80.959l8.139,9.667 c2.667,3.17,7.399,3.576,10.567,0.907c3.169-2.667,3.575-7.398,0.907-10.567l-18.037-21.427c-2.272-2.699-5.537-4.247-8.958-4.247 c-3.421,0-6.686,1.548-8.957,4.247l-18.037,21.427c-2.668,3.169-2.262,7.9,0.907,10.567c1.407,1.185,3.121,1.763,4.826,1.763 c2.137,0,4.258-0.908,5.741-2.67l7.901-9.386v80.751c0,8.686,5.927,21.607,22.254,21.607c0.652,0,20.27,0.04,39.968,0.079 c19.874,0.041,39.829,0.081,40.498,0.081c33.681,0,61.081-27.4,61.081-61.08C312.602,164.644,285.201,137.244,251.52,137.244z">
+                        <div class="input-group d-flex flex-row mb-3">
+                            <input asp-for="Filename" type="file" name="Filename" class="form-control"
+                                   id="inputGroupFile02" />
+                            <button id="upload"
+                                    class="border-1 rounded-1 fw-bold px-3 uploadBtn mx-auto input-group-text"
+                                    for="inputGroupFile02">
+                                <svg height="23px" width="23px" version="1.1" id="Capa_1"
+                                     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                     viewBox="0 0 350 333" xml:space="preserve" fill="currentcolor"
+                                     stroke="currentcolor" stroke-width="9.37806">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"
+                                   stroke="#CCCCCC" stroke-width="0.625204"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                <path style="fill:currentcolor;"
+                                      d="M251.52,137.244c-3.966,0-7.889,0.38-11.738,1.134c-1.756-47.268-40.758-85.181-88.448-85.181 c-43.856,0-80.964,32.449-87.474,75.106C28.501,129.167,0,158.201,0,193.764c0,36.106,29.374,65.48,65.48,65.48h54.782 c4.143,0,7.5-3.357,7.5-7.5c0-4.143-3.357-7.5-7.5-7.5H65.48c-27.835,0-50.48-22.645-50.48-50.48c0-27.835,22.646-50.48,50.48-50.48 c1.367,0,2.813,0.067,4.419,0.206l7.6,0.658l0.529-7.61c2.661-38.322,34.861-68.341,73.306-68.341 c40.533,0,73.51,32.977,73.51,73.51c0,1.863-0.089,3.855-0.272,6.088l-0.983,11.968l11.186-4.367 c5.356-2.091,10.99-3.151,16.747-3.151c25.409,0,46.081,20.672,46.081,46.081c0,25.408-20.672,46.08-46.081,46.08 c-0.668,0-20.608-0.04-40.467-0.08c-19.714-0.04-39.347-0.08-39.999-0.08c-4.668,0-7.108-2.248-7.254-6.681v-80.959l8.139,9.667 c2.667,3.17,7.399,3.576,10.567,0.907c3.169-2.667,3.575-7.398,0.907-10.567l-18.037-21.427c-2.272-2.699-5.537-4.247-8.958-4.247 c-3.421,0-6.686,1.548-8.957,4.247l-18.037,21.427c-2.668,3.169-2.262,7.9,0.907,10.567c1.407,1.185,3.121,1.763,4.826,1.763 c2.137,0,4.258-0.908,5.741-2.67l7.901-9.386v80.751c0,8.686,5.927,21.607,22.254,21.607c0.652,0,20.27,0.04,39.968,0.079 c19.874,0.041,39.829,0.081,40.498,0.081c33.681,0,61.081-27.4,61.081-61.08C312.602,164.644,285.201,137.244,251.52,137.244z">
                                             </path>
                                         </g>
                                     </svg>
-                                    &nbsp;
-                                    Upload
-                                </button>
-                            </div>
-                        </form>
+                                &nbsp;
+                                Upload
+                            </button>
+                        </div>
                     </div>
 
                     <div class="form-floating col-12 mb-4">
                         <textarea asp-for="AdminNotes" class="form-control dis4" placeholder="Leave a comment here"
-                            id="floatingTextarea2" style="height: 100px"></textarea>
+                                  id="floatingTextarea2" style="height: 100px"></textarea>
                         <label for="floatingTextarea2">Admin Notes</label>
                     </div>
                 </div>
@@ -344,6 +342,33 @@
                 checkedBox.push($(this).value);
             });
         })
+    });
+
+    document.getElementById('upload').addEventListener('click', function () {
+        var fileInput = document.getElementById('inputGroupFile02');
+        var Filename = fileInput.files[0];
+        var Physicianid = document.getElementById('Physicianid').innerText;
+
+        console.log(Physicianid);
+        console.log("ghg");
+
+        var formData = new FormData();
+        formData.append('Filename', Filename);
+        formData.append('Physicianid', Physicianid);
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/Admin/PhysicianUpload', true);
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                console.log('File uploaded successfully');
+            } else {
+                console.log("d");
+                console.error('Error occurred while uploading file');
+            }
+        };
+
+        xhr.send(formData);
     });
 
 </script>

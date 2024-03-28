@@ -34,6 +34,7 @@
     </div>
     <main id="main-section" class="m-4 mb-5 p-4 mx-auto">
         <form method="post" asp-action="EditProvider" asp-controller="Admin">
+            <span hidden id="Physicianid">@Model.Physicianid</span>
             <div>
                 <h4 class="mb-4">Account Information</h4>
                 <input hidden id="input1" value="1" />
@@ -59,14 +60,14 @@
                         <label for="floatingSelect">Status</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0">
-                        <select class="form-select dis1" id="floatingSelect2">
+                        <select class="form-select dis1" id="floatingSelect1">
                             <option selected>Select any one Role</option>
-                            @foreach(var x in Model.Roles)
+                            @foreach (var x in Model.Roles)
                             {
                                 <option value="@x.Roleid">@x.Name</option>
                             }
                         </select>
-                        <label for="floatingSelect2">Role</label>
+                        <label for="floatingSelect1">Role</label>
                     </div>
                     <div class="d-flex justify-content-end my-4">
                         <button type="button" class="btn btn-info fw-bold mx-1" id="edit1">
@@ -124,17 +125,15 @@
                                placeholder="Synchronization Email Address" />
                         <label for="floatingEmail2">Synchronization Email Address</label>
                     </div>
-                    <div class="form-floating d-flex num col-lg-6 col-md-12 col-sm-12 col-12" style="width: fit-content;">
+                    <div class="w-100">
                         @foreach (var x in @Model.Regions)
                         {
                             Guid Id = Guid.NewGuid();
 
-                            <div class="form-check me-5">
-                                <input class="form-check-input regions" type="checkbox" value="@x.Regionid" id="id-@Id">
-                                <label class="form-check-label" for="id-@Id">
-                                    @x.Abbreviation
-                                </label>
-                            </div>
+                            <input class="form-check-input regions me-2" type="checkbox" value="@x.Regionid" id="id-@Id">
+                            <label class="form-check-label me-5" for="id-@Id">
+                                @x.Abbreviation
+                            </label>
                         }
                     </div>
                     <div class="d-flex justify-content-end my-4">
@@ -215,10 +214,9 @@
                         <label for="floatingEmail4">Business Website</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <form method="post" enctype="multipart/form-data">
                             <div class="input-group d-flex flex-row">
-                                <input type="file" class="form-control dis4" id="inputGroupFile01" />
-                                <button type="submit"
+                                <input asp-for="Filename" type="file" name="Filename" class="form-control dis4" id="inputGroupFile01" />
+                                <button id="upload1"
                                         class="border-1 rounded-1 fw-bold px-3 uploadBtn mx-auto input-group-text dis4"
                                         for="inputGroupFile01">
                                     <svg height="23px" width="23px" version="1.1" id="Capa_1"
@@ -238,13 +236,12 @@
                                     Upload Photo
                                 </button>
                             </div>
-                        </form>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <form method="post" enctype="multipart/form-data">
                             <div class="input-group d-flex flex-row">
-                                <input type="file" class="form-control dis4" id="inputGroupFile02" />
-                                <button type="submit"
+                                <input asp-for="Filename" name="Filename" type="file" class="form-control dis4" id="inputGroupFile02" />
+                                <button id="upload2"
                                         class="border-1 rounded-1 fw-bold px-3 uploadBtn mx-auto input-group-text dis4"
                                         for="inputGroupFile02">
                                     <svg height="23px" width="23px" version="1.1" id="Capa_1"
@@ -396,6 +393,61 @@
 <script type="text/javascript">
 
     $('.hide').prop('hidden', true);
+
+    
+    document.getElementById('upload1').addEventListener('click', function () {
+        var fileInput = document.getElementById('inputGroupFile01');
+        var Filename = fileInput.files[0];
+        var Physicianid = document.getElementById('Physicianid').innerText;
+
+        console.log(Physicianid);
+        console.log("ghg");
+
+        var formData = new FormData();
+        formData.append('Filename', Filename);
+        formData.append('Physicianid', Physicianid);
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/Admin/PhysicianUpload', true);
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                console.log('File uploaded successfully');
+            } else {
+                console.log("d");
+                console.error('Error occurred while uploading file');
+            }
+        };
+
+        xhr.send(formData);
+    });
+
+    document.getElementById('upload2').addEventListener('click', function () {
+        var fileInput = document.getElementById('inputGroupFile02');
+        var Filename = fileInput.files[0];
+        var Physicianid = document.getElementById('Physicianid').innerText;
+
+        console.log(Physicianid);
+        console.log("ghg");
+
+        var formData = new FormData();
+        formData.append('Filename', Filename);
+        formData.append('Physicianid', Physicianid);
+
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/Admin/PhysicianUpload', true);
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                console.log('File uploaded successfully');
+            } else {
+                console.log("d");
+                console.error('Error occurred while uploading file');
+            }
+        };
+
+        xhr.send(formData);
+    });
 
     // Edit & Updated Btns - 1
     $(".dis1").prop("disabled", true);

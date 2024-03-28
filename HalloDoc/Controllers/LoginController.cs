@@ -1,14 +1,9 @@
 using System.Diagnostics;
-using System.Text.Encodings.Web;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
-using Humanizer;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using NuGet.Protocol.Plugins;
 
 namespace HalloDoc.Controllers;
 
@@ -18,7 +13,7 @@ public class LoginController : Controller
     private readonly HalloDocDbContext db;
     private readonly EmailConfiguration _emailConfiguration;
 
-    public LoginController(HalloDocDbContext _db,EmailConfiguration emailConfiguration)
+    public LoginController(HalloDocDbContext _db, EmailConfiguration emailConfiguration)
     {
         db = _db;
         _emailConfiguration = emailConfiguration;
@@ -44,16 +39,19 @@ public class LoginController : Controller
 
             if (username == "admin-rj")
             {
+                TempData["success"] = "Login Successfully";
                 return RedirectToAction("AdminDashboard", "Admin");
             }
             else
             {
+                TempData["success"] = "Login Successfully";
                 return RedirectToAction("Dashboard", "Dashboard");
             }
         }
 
         else
         {
+            TempData["error"] = "Login Failed";
             return View();
         }
 

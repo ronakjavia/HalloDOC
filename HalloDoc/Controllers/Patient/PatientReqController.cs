@@ -43,7 +43,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreatePatientReq(PatientReq viewuser)
     {    
-        if (ModelState.IsValid)
+        if (true)
         {
             var Req = new Request();
 
@@ -133,7 +133,7 @@ public class PatientReqController : Controller
     }
 
     public IActionResult FriendReq()
-    {
+    {        
         return View();
     }
 
@@ -141,7 +141,7 @@ public class PatientReqController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> FriendReq(FamilyFriendReq viewuser)
     {
-        if (!ModelState.IsValid)
+        if (ModelState.IsValid)
         {
             // Family/Friend Data
             var Req = new Request()
@@ -333,6 +333,51 @@ public class PatientReqController : Controller
         }
     }
 
+    //public async Task<IActionResult> Upload(IFormFile Filename, int Requestid)
+    //{
+    //    if (Filename != null && Filename.Length > 0)
+    //    {
+    //        var file = await db.Requestwisefiles.Where(x => x.Requestid == Requestid
+    //                    && x.Filename == Filename.FileName).FirstOrDefaultAsync();
+
+    //        var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
+    //        var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
+
+    //        if (file == null)
+    //        {
+    //            using (var fileStream = new FileStream(filePath, FileMode.Create))
+    //            {
+    //                Filename.CopyTo(fileStream);
+    //            }
+
+    //            var ReqFile = new Requestwisefile()
+    //            {
+    //                Requestid = Requestid,
+    //                Filename = Filename.FileName,
+    //                Createddate = DateTime.Now,
+    //            };
+
+    //            db.Requestwisefiles.Add(ReqFile);
+    //            await db.SaveChangesAsync();
+    //        }
+    //        else if (file.Isdeleted == true)
+    //        {
+    //            var ReqFile = new Requestwisefile()
+    //            {
+    //                Createddate = DateTime.Now,
+    //                Requestid = Requestid,
+    //                Filename = fileName + "-Updated",
+    //                Isdeleted = false,
+    //            };
+
+    //            db.Requestwisefiles.Add(ReqFile);
+    //            await db.SaveChangesAsync();
+    //        }
+    //    return Ok();
+    //    }
+    //    return BadRequest("no");
+
+    //}
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 
