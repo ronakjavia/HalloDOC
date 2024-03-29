@@ -34,6 +34,7 @@
     </div>
     <main id="main-section" class="m-4 mb-5 p-4 mx-auto">
         <form method="post" asp-action="EditProvider" asp-controller="Admin">
+            <input hidden asp-for="CheckBoxList" id="check" />
             <input hidden id="proivdercount" asp-for="providercount" />
             <span hidden id="Physicianid">@Model.Physicianid</span>
             <div>
@@ -463,6 +464,16 @@
     });
 
     $('#save1').click(function () {
+        var checkBox = $('#check').val("1,2,3");
+
+        $("input[name='check']:checked").each(function () {
+            checkBox += $(this).val() + ', ';
+        });
+
+        checkBox = checkBox.slice(0, -2);
+
+        $('#check').val = checkBox;
+
         $('#proivdercount').val(1);
         $('#providerForm').submit();
     });
