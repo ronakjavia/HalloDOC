@@ -17,7 +17,7 @@
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-        asp-append-version="true" />
+          asp-append-version="true" />
 }
 
 <div class="mx-auto">
@@ -54,23 +54,23 @@
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Businesscontact" type="tel" required class="form-control py-3"
-                            id="floatingInput111" placeholder="Business Contact" />
+                               id="floatingInput111" placeholder="Business Contact" />
                         <label for="floatingInput111">Business Contact</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Email" type="email" required class="form-control" id="floatingEmail"
-                            placeholder="email" />
+                               placeholder="email" />
                         <label for="floatingEmail">Email</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Faxnumber" type="number" class="form-control" id="floatingInput12"
-                            placeholder="Fax-Number" />
+                               placeholder="Fax-Number" />
                         <label for="floatingInput12">Fax-Number</label>
                     </div>
                 </div>
                 <div class="form-floating my-3">
                     <textarea asp-for="Prescription" required class="form-control" placeholder="textarea"
-                        id="floatingTextarea" style="height: 100px;"></textarea>
+                              id="floatingTextarea" style="height: 100px;"></textarea>
                     <label class="text-wrap" for="floatingTextarea">
                         Prescription of Order details
                     </label>
@@ -152,17 +152,15 @@
                 $('#floatingInput111').attr('disabled')
             }
         });
-    })
+    });
 
-</script>
+    const input = document.querySelector("#floatingInput111");
+    const input1 = document.querySelector("#floatingInput1111");
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+    window.intlTelInput(input1, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
 
-<script>
-  const input = document.querySelector("#floatingInput111");
-  const input1 = document.querySelector("#floatingInput1111");
-  window.intlTelInput(input, {
-    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
-  });
-  window.intlTelInput(input1, {
-    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
-  });
 </script>

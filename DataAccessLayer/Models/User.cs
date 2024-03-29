@@ -102,5 +102,4 @@ public partial class User
 
     [InverseProperty("User")]
     public virtual ICollection<Request> Requests { get; set; } = new List<Request>();
-
 }

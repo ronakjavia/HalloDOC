@@ -1,5 +1,7 @@
 ﻿using System.Data;
 using System.Diagnostics;
+using System.Net.NetworkInformation;
+using System.Xml.Linq;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
@@ -166,7 +168,7 @@ public class AdminController : Controller
     {
         var profile = new MyProfile();
 
-        // profile.Regions = await db.Regions.ToListAsync();
+        //profile.Regions = await db.Regions.ToListAsync();
 
         if (id != null)
         {
@@ -341,6 +343,87 @@ public class AdminController : Controller
         return View(cp);
     }
 
+    [HttpPost]
+    public async Task<IActionResult> EditProvider(CreateProvider data)
+    {
+        if (data.providercount == 1)
+        {
+            var aspCount = await db.Aspnetusers.CountAsync();
+            var asp = new Aspnetuser();
+
+            asp.Id = Convert.ToString(aspCount + 1);
+            asp.Username = data.UserName;
+            asp.Passwordhash = data.Password;
+            asp.Createddate = DateTime.Now;
+            asp.Email = data.Email;
+
+            db.Aspnetusers.Add(asp);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("Provider");
+
+        }
+        else if (data.providercount == 2)
+        {
+            var phyCount = await db.Physicians.CountAsync();
+            var cp = new Physician();
+
+            cp.Aspnetuserid = data.Aspnetuserid;
+            cp.Roleid = data.Roleid;
+            cp.Firstname = data.Firstname;
+            cp.Lastname = data.Lastname;
+            cp.Email = data.Email;
+            cp.Syncemailaddress = data.SynEmail;
+            cp.Mobile = data.Mobile;
+            cp.Medicallicense = data.MedicalLicense;
+            cp.Npinumber = data.NPInumber;
+
+            db.Physicians.Update(cp);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("Provider");
+
+        }
+
+        else if (data.providercount == 3)
+        {
+            var phyCount = await db.Physicians.CountAsync();
+            var cp = new Physician();
+
+            cp.Address1 = data.Address1;
+            cp.Address2 = data.Address2;
+            cp.City = data.City;
+            cp.Zip = data.Zipcode;
+            cp.Createdby = data.Aspnetuserid;
+            cp.Createddate = DateTime.Now;
+            cp.Regionid = data.Regionid;
+
+            db.Physicians.Update(cp);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("Provider");
+        }
+
+        else if (data.providercount == 4)
+        {
+            var phyCount = await db.Physicians.CountAsync();
+            var cp = new Physician();
+
+            cp.Businessname = data.BusinessName;
+            cp.Businesswebsite = data.BusinessWebsite;
+            cp.Adminnotes = data.AdminNotes;
+
+            db.Physicians.Update(cp);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("Provider");
+        }
+        else
+        {
+            return View();
+        }
+    }
+
     public async Task<IActionResult> CreateProvider(int aspid)
     {
         var phy = await db.Physicians.CountAsync();
@@ -358,8 +441,6 @@ public class AdminController : Controller
     public async Task<IActionResult> CreateProvider(CreateProvider data)
     {
         var aspCount = await db.Aspnetusers.CountAsync();
-        var phyCount = await db.Physicians.CountAsync();
-        var cp = new Physician();
         var asp = new Aspnetuser();
 
         asp.Id = Convert.ToString(aspCount + 1);
@@ -370,6 +451,9 @@ public class AdminController : Controller
 
         db.Aspnetusers.Add(asp);
         await db.SaveChangesAsync();
+
+        var phyCount = await db.Physicians.CountAsync();
+        var cp = new Physician();
 
         cp.Physicianid = phyCount + 1;
         cp.Aspnetuserid = data.Aspnetuserid;
@@ -393,6 +477,20 @@ public class AdminController : Controller
 
         db.Physicians.Add(cp);
         await db.SaveChangesAsync();
+
+        List<int> List = data.CheckBoxList.Split(", ").Select(int.Parse).ToList();
+
+        foreach (int x in List)
+        {
+            var ar = new Physicianregion()
+            {
+                Regionid = x,
+                Physicianid = cp.Physicianid
+            };
+
+            db.Physicianregions.Add(ar);
+            await db.SaveChangesAsync();
+        }
 
         return RedirectToAction("Provider");
     }
@@ -425,11 +523,44 @@ public class AdminController : Controller
 
     public async Task<IActionResult> CreateAccessList(int accountType)
     {
-        var menu = await db.Menus.Where(x => x.Accounttype == accountType).Select(x => x.Name).ToListAsync();
+        var menu = await db.Menus.Where(x => x.Accounttype == accountType).ToListAsync();
 
         return Json(menu);
     }
 
+    [HttpPost]
+    public async Task<IActionResult> CreateAccess(string checkBox, short accId, string name, int userid)
+    {
+        var aspuserid = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(userid)).FirstOrDefaultAsync();
+        
+        var role = new Role()
+        {
+            Name = name,
+            Accounttype = accId,
+            Createddate = DateTime.Now,
+            Isdeleted = false,
+            Createdby = aspuserid.Username,
+        };
+
+        db.Roles.Add(role);
+        await db.SaveChangesAsync();
+
+        List<int> List = checkBox.Split(", ").Select(int.Parse).ToList();
+
+        foreach (int x in List)
+        {
+            var roleMenu = new Rolemenu()
+            {
+                Roleid = role.Roleid,
+                Menuid = x
+            };
+
+            db.Rolemenus.Add(roleMenu);
+            await db.SaveChangesAsync();
+        }
+
+        return RedirectToAction("Access");
+    }
     public async Task<IActionResult> AdminAccount()
     {
         var admin = new AdminAccount();
@@ -441,7 +572,7 @@ public class AdminController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AdminAccount(AdminAccount data, List<string> Checks)
+    public async Task<IActionResult> AdminAccount(AdminAccount data)
     {
         var adminCount = await db.Admins.CountAsync();
         var aspCount = await db.Aspnetusers.CountAsync();
@@ -1077,7 +1208,7 @@ public class AdminController : Controller
                     Physicianid = Physicianid,
                     Filename = Filename.FileName,
                     Createddate = DateTime.Now,
-                    Aspnetuserid = 3,
+                    Aspnetuserid = "3",
                 };
 
                 db.Physicianfiles.Add(phyFile);

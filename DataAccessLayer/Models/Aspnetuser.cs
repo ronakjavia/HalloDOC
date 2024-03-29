@@ -62,6 +62,9 @@ public partial class Aspnetuser
     [InverseProperty("ModifiedbyNavigation")]
     public virtual ICollection<Physician> PhysicianModifiedbyNavigations { get; set; } = new List<Physician>();
 
+    [InverseProperty("Aspnetuser")]
+    public virtual ICollection<Physicianfile> Physicianfiles { get; set; } = new List<Physicianfile>();
+
     [InverseProperty("ModifiedbyNavigation")]
     public virtual ICollection<Shiftdetail> Shiftdetails { get; set; } = new List<Shiftdetail>();
 

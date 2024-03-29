@@ -190,23 +190,4 @@
         this.classList.toggle('bi-eye');
     });
 
-    $('document').ready(function () {
-        var checkedBox = [];
-
-        $('.create').click(function () {
-            $('input:checkbox:checked').each(function () {
-                checkedBox.push($(this).value);
-            });
-        })
-
-        var formData = $('#myForm').serialize() + "&Checks=" + JSON.stringify(checkedBox);
-
-        $.ajax({
-            type: 'POST',
-            url: '/Admin/AdminAccount',
-            data: formData,
-            dataType: 'json',
-        })
-    });
-
 </script>

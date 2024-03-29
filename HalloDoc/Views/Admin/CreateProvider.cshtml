@@ -39,9 +39,11 @@
         </div>
     </div>
     <main id="main-section" class="m-6 mb-5 p-4 px-5 mx-auto">
-        <form method="post" asp-action="CreateProvider" asp-controller="Admin">
+        <form method="post" id="providerform" asp-action="CreateProvider" asp-controller="Admin">
+            <input hidden asp-for="CheckBoxList" id="check" />
             <input hidden asp-for="Aspnetuserid" value="@userID" />
             <span hidden id="Physicianid">@Model.Physicianid</span>
+
             <div class="mt-4">
                 <h4 class="mb-4">Account Information</h4>
                 <input hidden id="input1" value="1" />
@@ -111,7 +113,7 @@
                         {
                             Guid Id = Guid.NewGuid();
 
-                            <input class="form-check-input regions me-2" type="checkbox" value="@x.Regionid" id="id-@Id">
+                            <input class="form-check-input regions me-2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
                             <label class="form-check-label me-5" for="id-@Id">
                                 @x.Abbreviation
                             </label>
@@ -215,87 +217,103 @@
             <div class="mt-4">
                 <h4 class="mb-4">Onboarding</h4>
                 <input hidden id="input5" value="5" />
-                <div class="table-responsive" id="table">
-                    <table class="table table-md w-50">
-                        <tbody>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">Independent Contractor Agreement</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">Background Check</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">HIPAA Compliance</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">Non-Disclosure Agreement</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">License Document</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="bg-transparent">
+                                <input type="checkbox" id="Isagreementdoc" />
+                            </th>
+                            <td class="bg-transparent">
+                                <p class="d-inline">Independent Contractor Agreement</p>
+                            </td>
+                            <td class="bg-transparent">
+                                <div class="file btn btnn position-relative overflow-hidden">
+                                    <span class="d-none d-xl-inline d-lg-inline">Upload</span>
+                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" asp-for="IsAgreementDoc" />
+                                </div>
+                                &nbsp;
+                                <div id="view-1" class="btn btnn position-relative overflow-hidden views">
+                                    <span class="d-none d-xl-inline d-lg-inline">View</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" class="bg-transparent">
+                                <input type="checkbox" id="Isbackgrounddoc" />
+                            </th>
+                            <td class="bg-transparent">
+                                <p class="d-inline">Background Check</p>
+                            </td>
+                            <td class="bg-transparent">
+                                <div class="file btn btnn position-relative overflow-hidden">
+                                    <span class="d-none d-xl-inline d-lg-inline">Upload</span>
+                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(2)" asp-for="IsBackgroundCheck" />
+                                </div>
+                                &nbsp;
+                                <div id="view-2" class="btn btnn position-relative overflow-hidden views">
+                                    <span class="d-none d-xl-inline d-lg-inline">View</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" class="bg-transparent">
+                                <input type="checkbox" id="Iscredentialdoc" />
+                            </th>
+                            <td class="bg-transparent">
+                                <p class="d-inline">HIPPA Compliance</p>
+                            </td>
+                            <td class="bg-transparent">
+                                <div class="file btn btnn position-relative overflow-hidden">
+                                    <span class="d-none d-xl-inline d-lg-inline">Upload</span>
+                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(3)" asp-for="IsHippa" />
+                                </div>
+                                &nbsp;
+                                <div id="view-3" class="btn btnn position-relative overflow-hidden views">
+                                    <span class="d-none d-xl-inline d-lg-inline">View</span>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" class="bg-transparent">
+                                <input type="checkbox" id="Isnondisclosuredoc" />
+                            </th>
+                            <td class="bg-transparent">
+                                <p class="d-inline">Non Disclouser Aggrement</p>
+                            </td>
+                            <td class="bg-transparent">
+                                <div class="file btn btnn position-relative overflow-hidden">
+                                    <span class="d-none d-xl-inline d-lg-inline">Upload</span>
+                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(4)" asp-for="IsDisclosure" />
+                                </div>
+                                &nbsp;
+                                <div id="view-4" class="btn btnn position-relative overflow-hidden views">
+                                    <span class="d-none d-xl-inline d-lg-inline">View</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="bg-transparent">
+                                <input type="checkbox" id="IsLicenseDoc" />
+                            </th>
+                            <td class="bg-transparent">
+                                <p class="d-inline">License Document</p>
+                            </td>
+                            <td class="bg-transparent">
+                                <div class="file btn btnn position-relative overflow-hidden">
+                                    <span class="d-none d-xl-inline d-lg-inline">Upload</span>
+                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(5)" asp-for="IsLicenseDoc" />
+                                </div>
+                                &nbsp;
+                                <div id="view-5" class="btn btnn position-relative overflow-hidden views">
+                                    <span class="d-none d-xl-inline d-lg-inline">View</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
             <hr class="pb-1 border-0 " style="background-color: #7c7c7c; opacity: 1" />
@@ -312,6 +330,7 @@
 <script type="text/javascript">
 
     $('.hide').prop('hidden', true);
+    $('.views').prop('hidden', true);
 
     const input = document.querySelector("#floatingInput111");
     const input1 = document.querySelector("#floatingInput1111");
@@ -333,24 +352,12 @@
         this.classList.toggle('bi-eye');
     });
 
-    $('document').ready(function () {
-        var checkedBox = [];
-
-        $('.create').click(function () {
-            $('input:checkbox:checked').each(function () {
-                console.log(this.value);
-                checkedBox.push($(this).value);
-            });
-        })
-    });
-
     document.getElementById('upload').addEventListener('click', function () {
         var fileInput = document.getElementById('inputGroupFile02');
         var Filename = fileInput.files[0];
         var Physicianid = document.getElementById('Physicianid').innerText;
 
         console.log(Physicianid);
-        console.log("ghg");
 
         var formData = new FormData();
         formData.append('Filename', Filename);
@@ -369,6 +376,42 @@
         };
 
         xhr.send(formData);
+    });
+
+    function checkbox(number) {
+
+        if (number == 1) {
+            document.getElementById("Isagreementdoc").checked = true;
+            document.getElementById("view-1").hidden = false;
+        }
+        if (number == 2) {
+            document.getElementById("Isbackgrounddoc").checked = true;
+            document.getElementById("view-2").hidden = false;
+        }
+        if (number == 3) {
+            document.getElementById("Iscredentialdoc").checked = true;
+            document.getElementById("view-3").hidden = false;
+        }
+        if (number == 4) {
+            document.getElementById("Isnondisclosuredoc").checked = true;
+            document.getElementById("view-4").hidden = false;
+        }
+        if (number == 5) {
+            document.getElementById("IsLicenseDoc").checked = true;
+            document.getElementById("view-5").hidden = false;
+        }
+    }
+
+    $('.create').click(function () {
+        var checkBox = $('#check').val("1,2,3");
+
+        $("input[name='check']:checked").each(function () {
+            checkBox += $(this).val() + ', ';
+        });
+
+        checkBox = checkBox.slice(0, -2);
+
+        $('#check').val = checkBox;
     });
 
 </script>

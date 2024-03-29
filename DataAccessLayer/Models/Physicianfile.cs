@@ -11,10 +11,10 @@ public partial class Physicianfile
 {
     [Key]
     [Column("id")]
-    public long Id { get; set; }
+    public int Id { get; set; }
 
     [Column("physicianid")]
-    public long Physicianid { get; set; }
+    public int Physicianid { get; set; }
 
     [Column("filename")]
     [StringLength(128)]
@@ -23,6 +23,14 @@ public partial class Physicianfile
     [Column("createddate", TypeName = "timestamp without time zone")]
     public DateTime Createddate { get; set; }
 
-    [Column("aspnetuserid")]
-    public long Aspnetuserid { get; set; }
+    [Column("aspnetuserid", TypeName = "character varying")]
+    public string Aspnetuserid { get; set; } = null!;
+
+    [ForeignKey("Aspnetuserid")]
+    [InverseProperty("Physicianfiles")]
+    public virtual Aspnetuser Aspnetuser { get; set; } = null!;
+
+    [ForeignKey("Physicianid")]
+    [InverseProperty("Physicianfiles")]
+    public virtual Physician Physician { get; set; } = null!;
 }

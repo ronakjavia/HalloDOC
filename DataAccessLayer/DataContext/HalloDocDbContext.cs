@@ -95,7 +95,6 @@ public partial class HalloDocDbContext : DbContext
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) { }
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Accounttype>(entity =>
@@ -235,7 +234,15 @@ public partial class HalloDocDbContext : DbContext
         {
             entity.HasKey(e => e.Id).HasName("providerfiles_pkey");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Id).HasIdentityOptions(3L, null, null, null, null, null);
+
+            entity.HasOne(d => d.Aspnetuser).WithMany(p => p.Physicianfiles)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("physicianfiles_aspnetuserid_fkey");
+
+            entity.HasOne(d => d.Physician).WithMany(p => p.Physicianfiles)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("physicianfiles_physicianid_fkey");
         });
 
         modelBuilder.Entity<Physicianlocation>(entity =>

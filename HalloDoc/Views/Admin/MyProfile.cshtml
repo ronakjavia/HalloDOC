@@ -112,14 +112,14 @@
                     <div class="form-floating d-flex num col-lg-6 col-md-12 col-sm-12 col-12">
                         @* @foreach (var x in Model.Regions)
                         {
-                            Guid Id = Guid.NewGuid();
+                        Guid Id = Guid.NewGuid();
 
-                            <div class="form-check me-5">
-                                <input class="form-check-input regions" type="checkbox" value="@x.Regionid" id="id-@Id">
-                                <label class="form-check-label" for="id-@Id">
-                                    @x.Abbreviation
-                                </label>
-                            </div>
+                        <div class="form-check me-5">
+                        <input class="form-check-input regions" type="checkbox" value="@x.Regionid" id="id-@Id">
+                        <label class="form-check-label" for="id-@Id">
+                        @x.Abbreviation
+                        </label>
+                        </div>
                         } *@
                     </div>
                     <div class="d-flex justify-content-end my-4">
@@ -159,7 +159,7 @@
                             <option value="0" selected>Select any one state</option>
                             @* @foreach (var z in Model.Regions)
                             {
-                                <option value="@z.Name">@z.Name</option>
+                            <option value="@z.Name">@z.Name</option>
                             } *@
                         </select>
                         <label for="floatingSelect3">State</label>
@@ -193,83 +193,77 @@
 
 <script type="text/javascript">
 
-    $(document).ready(function () {
 
-        // Edit & Updated Btns - 1
+    // Edit & Updated Btns - 1
+    $(".dis1").prop("disabled", true);
+    $(".btnGrp1").prop("hidden", true);
+    $(".btnGrp2").prop("hidden", true);
+    $(".btnGrp3").prop("hidden", true);
+
+    $('#edit1').click(function () {
+        $(".dis1").prop('disabled', false);
+        $(".btnGrp1").prop("hidden", false);
+        $(this).attr('hidden', true);
+    });
+
+    $('#save1').click(function () {
+        $('#profilecount').val(1);
+        $('#formprofile').submit();
+    });
+
+    $('#cancel1').click(function () {
         $(".dis1").prop("disabled", true);
         $(".btnGrp1").prop("hidden", true);
-        $(".btnGrp2").prop("hidden", true);
-        $(".btnGrp3").prop("hidden", true);
-
-        $('#edit1').click(function () {
-            $(".dis1").prop('disabled', false);
-            $(".btnGrp1").prop("hidden", false);
-            $(this).attr('hidden', true);
-        });
-
-        $('#save1').click(function () {
-            $('#profilecount').val(1);
-            $('#formprofile').submit();
-        });
-
-        $('#cancel1').click(function () {
-            $(".dis1").prop("disabled", true);
-            $(".btnGrp1").prop("hidden", true);
-            $('#edit1').attr('hidden', false);
-        });
-
-        $('#reset').click(function () {
-            $('#profilecount').val(1);
-            $('#formprofile').submit();
-        });
+        $('#edit1').attr('hidden', false);
     });
 
-    $(document).ready(function () {
-        // Edit & Updated Btns - 2
+    $('#reset').click(function () {
+        $('#profilecount').val(1);
+        $('#formprofile').submit();
+    });
 
+    // Edit & Updated Btns - 2
+
+    $(".dis2").prop("disabled", true);
+    $(".btnGrp2").prop("hidden", true);
+
+    $('#edit2').click(function () {
+        $(".dis2").prop('disabled', false);
+        $(".btnGrp2").prop("hidden", false);
+        $(this).attr('hidden', true);
+    });
+
+    $('#save2').click(function () {
+        $('#profilecount').val(2);
+        $('#formprofile').submit();
+    });
+
+    $('#cancel2').click(function () {
         $(".dis2").prop("disabled", true);
         $(".btnGrp2").prop("hidden", true);
-
-        $('#edit2').click(function () {
-            $(".dis2").prop('disabled', false);
-            $(".btnGrp2").prop("hidden", false);
-            $(this).attr('hidden', true);
-        });
-
-        $('#save2').click(function () {
-            $('#profilecount').val(2);
-            $('#formprofile').submit();
-        });
-
-        $('#cancel2').click(function () {
-            $(".dis2").prop("disabled", true);
-            $(".btnGrp2").prop("hidden", true);
-            $('#edit2').attr('hidden', false);
-        });
+        $('#edit2').attr('hidden', false);
     });
 
-    $(document).ready(function () {
 
-        // Edit & Updated Btns - 3
+    // Edit & Updated Btns - 3
+    $(".dis3").prop("disabled", true);
+    $(".btnGrp3").prop("hidden", true);
+
+    $('#edit3').click(function () {
+        $(".dis3").prop('disabled', false);
+        $(".btnGrp3").prop("hidden", false);
+        $(this).attr('hidden', true);
+    });
+
+    $('#cancel3').click(function () {
         $(".dis3").prop("disabled", true);
         $(".btnGrp3").prop("hidden", true);
+        $('#edit3').attr('hidden', false);
+    });
 
-        $('#edit3').click(function () {
-            $(".dis3").prop('disabled', false);
-            $(".btnGrp3").prop("hidden", false);
-            $(this).attr('hidden', true);
-        });
-
-        $('#cancel3').click(function () {
-            $(".dis3").prop("disabled", true);
-            $(".btnGrp3").prop("hidden", true);
-            $('#edit3').attr('hidden', false);
-        });
-
-        $('#save3').click(function () {
-            $('#profilecount').val(3);
-            $('#formprofile').submit();
-        });
+    $('#save3').click(function () {
+        $('#profilecount').val(3);
+        $('#formprofile').submit();
     });
 
     const input = document.querySelector("#floatingInput111");

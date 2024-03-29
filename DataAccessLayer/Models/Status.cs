@@ -11,7 +11,7 @@ public partial class Status
 {
     [Key]
     [Column("id")]
-    public long Id { get; set; }
+    public int Id { get; set; }
 
     [Column("name")]
     [StringLength(128)]

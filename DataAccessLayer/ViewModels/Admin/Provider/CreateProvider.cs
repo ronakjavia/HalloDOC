@@ -41,7 +41,17 @@ namespace DataAccessLayer.ViewModels.Admin.Provider
         public string? AdminNotes { get; set; }
 
 
+        public bool? IsAgreementDoc { get; set; }
+        public bool? IsBackgroundCheck { get; set; }
+        public bool? IsHippa { get; set; }
+        public bool? IsDisclosure { get; set; }
+        public bool? IsLicenseDoc { get; set; }
+
         public string? UploadFile { get; set; }
         public IFormFile? Filename { get; set; }
+
+
+        public string? CheckBoxList {  get; set; }
+        public int? providercount { get; set; }
     }
 }

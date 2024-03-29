@@ -1,4 +1,9 @@
 ﻿@model DataAccessLayer.ViewModels.Admin.Access.CreateAccess;
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
 
 @{
     ViewData["Title"] = "Create Access Page";
@@ -31,20 +36,21 @@
     </div>
 
     <main id="main-section" class="m-4 py-4 px-5 mx-auto">
-        <form method="post" enctype="multipart/form-data" asp-action="CreateReq">
+        <form method="post" enctype="multipart/form-data">
+            <input hidden asp-for="CheckBoxList" id="check" />
+            <input hidden id="userid" value="@userID" />
             <div>
                 <h4 class="mb-4">Details</h4>
 
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input type="text" required="" class="form-control" id="floatingInput1"
+                        <input asp-for="Name" type="text" required="" class="form-control" id="floatingInput1"
                                placeholder="RoleName" />
                         <label for="floatingInput1">Role Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select class="form-select" required="" id="floatingSelect2">
-">
-                            <option selected>Select any one AccountType</option>
+                        <select asp-for="AccId" class="form-select" required="" id="floatingSelect2">
+                            <option value="0" selected>Select any one AccountType</option>
                             @foreach (var x in Model.accountType)
                             {
                                 <option value="@x.Id">@x.Accounttype1</option>
@@ -58,17 +64,26 @@
                 <span id="menuList">
                 </span>
             </div>
+            <div class="d-flex justify-content-end my-4">
+                <button type="submit" class="btn btnn mx-1 fw-bold btns" id="save">
+                    Save
+                </button>
+                <button type="reset" class="btn btnn mx-1 fw-bold btns" id="cancel">
+                    Cancel
+                </button>
+            </div>
         </form>
     </main>
 </div>
 
 <script type="text/javascript">
 
+    $('.btns').prop('hidden', true);
+
     $("#floatingSelect2").change(function () {
         var AccountType = $(this).val();
 
         $('#menuList').empty();
-        console.log(AccountType);
 
         $.ajax({
             type: 'POST',
@@ -77,12 +92,50 @@
                 AccountType: AccountType,
             },
             success: function (data) {
-                $.each(data, function (x) {
-                    $('#menuList').append('<input class="form-check-input me-2" type="checkbox" value=' + data[x] + ' id=' + data[x] + '>');
-                    $('#menuList').append('<label class="form-check-label me-5" for=' + data[x] + '>' + data[x] + ' </label>');
+
+                data.forEach(function (item) {
+                    $('#menuList').append('<input class="form-check-input me-2 my-1" name="check" type="checkbox" value=' + item.menuid + ' id=' + item.menuid + '>');
+                    $('#menuList').append('<label class="form-check-label me-5 my-1" for=' + item.menuid + '>' + item.name + ' </label>');
                 });
+
+                $('.btns').prop('hidden', false);
             },
         });
+    });
+
+
+    $('#save').click(function () {
+        var checkBox = $('#check').val();
+        var name = $('#floatingInput1').val();
+        var accId = $('#floatingSelect2').val();
+        var userid = $('#userid').val();
+
+        $("input[name='check']:checked").each(function () {
+            checkBox += $(this).val() + ', ';
+        });
+
+        checkBox = checkBox.slice(0, -2);
+        console.log(checkBox);
+        console.log(userid);
+
+        $.ajax({
+            type: 'POST',
+            url: '/Admin/CreateAccess',
+            data: {
+                name: name,
+                accId: accId,
+                checkBox: checkBox,
+                userid: userid
+            },
+            error: function (e) {
+                console.log(e.message);
+            }
+        });
+    });
+
+    $('#cancel').click(function () {
+        $('#floatingInput1').val = null;
+        $('#menuList').empty();
     });
 
 </script>
