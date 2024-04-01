@@ -50,11 +50,6 @@ h4* {
   color: #545454;
 }
 
-.navBtn:hover {
-  color: #00bafa;
-  border-bottom: 2px solid #00bafa;
-  border-radius: 0%;
-}
 
 main {
   box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;

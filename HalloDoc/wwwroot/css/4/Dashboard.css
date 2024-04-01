@@ -119,6 +119,9 @@ footer {
         padding: 0rem;
     }
 
+    #i, #create, #medical {
+        margin-top: 20px;
+    }
     #main-section {
         padding: 0.5rem 1.5rem;
     }
@@ -129,6 +132,22 @@ footer {
 
     #sm {
         display: block;
+        margin: auto;
+        width: fit-content;
+    }
+
+    .btnn{
+        background-color: #fff;
+        color: #00bafa;
+        border: 2px solid #00bafa;
+        border-radius: 5px;
+    }
+    
+    .btnn:hover{
+        background-color: #00bafa;
+        color: #fff;
+        border: 2px solid #00bafa;
+        border-radius: 5px;
     }
 
     #head {

@@ -2544,7 +2544,7 @@ textarea.form-control-lg {
 }
 .form-floating > .form-control:not(:-moz-placeholder-shown) ~ label {
   color: rgba(var(--bs-body-color-rgb), 0.65);
-  transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+  transform: scale(0.85) translateY(-1.8rem) translateX(0.4rem);
 }
 .form-floating > .form-control-plaintext ~ label,
 .form-floating > .form-control:focus ~ label,
@@ -2557,7 +2557,7 @@ textarea.form-control-lg {
   height: fit-content;
   background-color: transparent;
   transition-duration: 400ms;
-  transform: scale(0.85) translateY(-1.7rem) translateX(0.1rem);
+  transform: scale(0.85) translateY(-1.8rem) translateX(0.4rem);
 }
 .form-floating > .form-control:not(:-moz-placeholder-shown) ~ label::after {
   position: absolute;
@@ -2581,8 +2581,8 @@ textarea.form-control-lg {
   border-radius: var(--bs-border-radius);
 }
 .form-floating > .form-control:-webkit-autofill ~ label {
-  color: rgba(var(--bs-body-color-rgb), 0.65);
-  transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+  color: #00bafa;
+  transform: scale(0.85) translateY(-1.8rem) translateX(0.4rem);
 }
 .form-floating > .form-control-plaintext ~ label {
   border-width: var(--bs-border-width) 0;

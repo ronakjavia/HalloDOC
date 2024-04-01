@@ -1,10 +1,9 @@
 ﻿using System.Drawing;
 
-namespace DataAccessLayer.ViewModels.Admin
+namespace DataAccessLayer.ViewModels.Admin.MyProfile
 {
     public class MyProfile
     {
-        public List<Region> Regions {  get; set; }
         public string Aspnetuserid { get; set; }
 
 

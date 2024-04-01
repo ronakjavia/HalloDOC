@@ -181,16 +181,6 @@ header {
 /*END*/
 
 /* New CSS */
-.provider:hover {
-  background-color: #fff;
-  color: #00bafa;
-  border-bottom: 2px solid #00bafa;
-  border-radius: 0%;
-}
-
-.provider a:hover {
-  font-weight: bold;
-}
 
 .provider a {
   color: #707070;

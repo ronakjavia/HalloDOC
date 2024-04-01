@@ -113,7 +113,7 @@
                         {
                             Guid Id = Guid.NewGuid();
 
-                            <input class="form-check-input regions me-2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
+                            <input class="form-check-input me-2 check" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
                             <label class="form-check-label me-5" for="id-@Id">
                                 @x.Abbreviation
                             </label>
@@ -259,7 +259,7 @@
 
                         <tr>
                             <th scope="row" class="bg-transparent">
-                                <input type="checkbox" id="Iscredentialdoc" />
+                                <input type="checkbox" id="IsHippadoc" />
                             </th>
                             <td class="bg-transparent">
                                 <p class="d-inline">HIPPA Compliance</p>
@@ -296,7 +296,7 @@
                         </tr>
                         <tr>
                             <th scope="row" class="bg-transparent">
-                                <input type="checkbox" id="IsLicenseDoc" />
+                                <input type="checkbox" id="IsLicense" />
                             </th>
                             <td class="bg-transparent">
                                 <p class="d-inline">License Document</p>
@@ -397,13 +397,13 @@
             document.getElementById("view-4").hidden = false;
         }
         if (number == 5) {
-            document.getElementById("IsLicenseDoc").checked = true;
+            document.getElementById("IsLicense").checked = true;
             document.getElementById("view-5").hidden = false;
         }
     }
 
     $('.create').click(function () {
-        var checkBox = $('#check').val("1,2,3");
+        var checkBox = $('.check').val();
 
         $("input[name='check']:checked").each(function () {
             checkBox += $(this).val() + ', ';
@@ -411,7 +411,8 @@
 
         checkBox = checkBox.slice(0, -2);
 
-        $('#check').val = checkBox;
+        console.log(checkBox);
+        $('.check').val(checkBox);
     });
 
 </script>

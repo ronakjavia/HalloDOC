@@ -30,7 +30,7 @@
                 </a>
             </div>
         </div>
-        <div id="main-section2" class="mt-4 px-5 py-3">
+        <div id="main-section2" class="mt-4 px-xxl-5 py-xxl-3 px-md-5 py-md-3 px-3 py-1">
             <div class="my-3">
                 <h5>PATIENT NAME</h5>
                 <h3 class="my-3">jij</h3>
@@ -65,7 +65,7 @@
                 </div>
             </form>
        
-            <div class="d-flex justify-content-between mb-5 w-100 ">
+            <div class="d-flex justify-content-between mb-5 w-100" id="downAll">
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
                     <button class="btn btnn fw-bold" onclick="dow()">
@@ -78,7 +78,7 @@
             <div class="table-responsive" id="table">
                 <table class="table table-md">
                     <thead>
-                        <tr id="tr1" class="text-start">
+                        <tr id="tr1" class="text-start align-middle">
                             <th class="fs-5 fw-normal text-secondary">
                                 <input type="checkbox" id="select_all">
                             </th>
@@ -91,13 +91,13 @@
                     <tbody>
                         @foreach(var x in Model)
                         {
-                            <tr class="text-start">
-                                <td class="align-middle">
+                            <tr class="text-start align-middle">
+                                <td>
                                     <input class="checkbox form-check-input" type="checkbox">
                                 <td>
-                                <span class="align-middle text-start">@x.Filename-@x.Requestid</span>
-                                <td class="align-middle text-center">@x.Status</td>
-                                <td class="align-middle text-center">@x.Createddate</td>
+                                <span class="text-start">@x.Filename-@x.Requestid</span>
+                                <td class="text-center">@x.Status</td>
+                                <td class="text-center">@x.Createddate</td>
                                 <td class="">
                                     <a class="document-button" href="@Url.Action("DownloadFile", "Dashboard", new{filename = x.Filename})">
                                         <button class="btn btnn">

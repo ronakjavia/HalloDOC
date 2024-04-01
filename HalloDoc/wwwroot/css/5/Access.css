@@ -17,6 +17,7 @@ header {
 #navbar {
   width: 100vw;
 }
+
 main {
   box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
   width: 80vw;
@@ -50,8 +51,7 @@ main {
   border: none;
 }
 
-footer,
-.footer {
+footer, .footer {
   height: 33px;
   background-color: #111111;
   position: fixed;

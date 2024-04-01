@@ -1,23 +1,28 @@
 ﻿@model DataAccessLayer.ViewModels.Admin.Provider.CreateProvider;
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+
 @{
     ViewData["Title"] = "Edit Provider Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* International No. *@
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
-    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+        <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* JS FILE *@
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     @* BOOTSTRAP ICON LINK *@
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/5/Provider.css" />
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-          asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/5/Provider.css" />
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 }
 
 <div class="mx-auto">
@@ -35,8 +40,9 @@
     <main id="main-section" class="m-4 mb-5 p-4 mx-auto">
         <form method="post" asp-action="EditProvider" asp-controller="Admin">
             <input hidden asp-for="CheckBoxList" id="check" />
+            <input hidden asp-for="Aspnetuserid" />
+            <input hidden asp-for="Physicianid" id="Physicianid" value="@Model.Physicianid" />
             <input hidden id="proivdercount" asp-for="providercount" />
-            <span hidden id="Physicianid">@Model.Physicianid</span>
             <div>
                 <h4 class="mb-4">Account Information</h4>
                 <input hidden id="input1" value="1" />
@@ -53,17 +59,17 @@
                         </div>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0 mb-lg-0 mb-md-4">
-                        <select class="form-select dis1" id="floatingSelect">
+                        <select asp-for="Status" class="form-select dis1" id="floatingSelect">
                             <option selected>Select any one Status</option>
-                            <option value="Pending">Pending</option>
-                            <option value="Active">Active</option>
-                            <option value="NotActive">Not Active</option>
+                            <option value="1">Active</option>
+                            <option value="2">Pending</option>
+                            <option value="3">Not Active</option>
                         </select>
                         <label for="floatingSelect">Status</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0">
-                        <select class="form-select dis1" id="floatingSelect1">
-                            <option selected>Select any one Role</option>
+                        <select asp-for="Roleid" class="form-select dis1" id="floatingSelect1">
+                            <option value="0" selected>Select any one Role</option>
                             @foreach (var x in Model.Roles)
                             {
                                 <option value="@x.Roleid">@x.Name</option>
@@ -93,37 +99,37 @@
                 <input hidden id="input2" value="2" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Firstname" type="text" required="" class="form-control dis2" id="floatingInput3"
+                        <input asp-for="Firstname" type="text" class="form-control dis2" id="floatingInput3"
                                placeholder="FirstName" />
                         <label for="floatingInput3">First Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Lastname" type="text" required="" class="form-control dis2" id="floatingInput4"
+                        <input asp-for="Lastname" type="text" class="form-control dis2" id="floatingInput4"
                                placeholder="LastName" />
                         <label for="floatingInput4">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" required="" class="form-control dis2" id="floatingEmail1"
+                        <input asp-for="Email" type="email" class="form-control dis2" id="floatingEmail1"
                                placeholder="email" />
                         <label for="floatingEmail1">Email</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Mobile" type="tel" required="" class="form-control py-3 dis2" id="floatingInput111"
+                        <input asp-for="Mobile" type="tel" class="form-control py-3 dis2" id="floatingInput111"
                                placeholder="1234-567-890">
                         <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="MedicalLicense" type="tel" required="" class="form-control py-3 dis2" id="floatingInput11"
+                        <input asp-for="MedicalLicense" type="tel" class="form-control py-3 dis2" id="floatingInput11"
                                placeholder="Medical Licence">
                         <label for="floatingInput11">Medical Licence #</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="NPInumber" type="tel" required="" class="form-control py-3 dis2" id="floatingInput12"
+                        <input asp-for="NPInumber" type="tel" class="form-control py-3 dis2" id="floatingInput12"
                                placeholder="NPI Number">
                         <label for="floatingInput12">NPI Number</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="SynEmail" type="email" required="" class="form-control dis2" id="floatingEmail2"
+                        <input asp-for="SynEmail" type="email" class="form-control dis2" id="floatingEmail2"
                                placeholder="Synchronization Email Address" />
                         <label for="floatingEmail2">Synchronization Email Address</label>
                     </div>
@@ -132,7 +138,7 @@
                         {
                             Guid Id = Guid.NewGuid();
 
-                            <input class="form-check-input regions me-2" type="checkbox" value="@x.Regionid" id="id-@Id">
+                            <input class="form-check-input me-2 dis2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
                             <label class="form-check-label me-5" for="id-@Id">
                                 @x.Abbreviation
                             </label>
@@ -206,12 +212,12 @@
                 <input hidden id="input4" value="4" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="BusinessName" type="text" required="" class="form-control dis4" id="floatingInput10"
+                        <input asp-for="BusinessName" type="text" class="form-control dis4" id="floatingInput10"
                                placeholder="Business Name" />
                         <label for="floatingInput10">Business Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="BusinessWebsite" type="email" required="" class="form-control dis4" id="floatingEmail4"
+                        <input asp-for="BusinessWebsite" type="email" class="form-control dis4" id="floatingEmail4"
                                placeholder="Business Website" />
                         <label for="floatingEmail4">Business Website</label>
                     </div>
@@ -272,11 +278,13 @@
                             </div>
                         </form>
                     </div>
+
                     <div class="form-floating col-12">
                         <textarea asp-for="AdminNotes" class="form-control dis4" placeholder="Leave a comment here" id="floatingTextarea2"
                                   style="height: 100px"></textarea>
                         <label for="floatingTextarea2">Admin Notes</label>
                     </div>
+
                     <div class="d-flex justify-content-end my-4">
                         <button type="button" class="btn btn-info mx-1 fw-bold" id="edit4">
                             Edit
@@ -378,6 +386,7 @@
                     </table>
                 </div>
             </div>
+
             <hr class="pb-1 border-0 " style="background-color: #7c7c7c; opacity: 1" />
 
             <div class="d-flex justify-content-end my-4">
@@ -394,8 +403,20 @@
 
 <script type="text/javascript">
 
-    $('.hide').prop('hidden', true);
+    $('document').ready(function () {
+        $('.hide').prop('hidden', true);
 
+        var str = $('#check').val();
+        console.log(str);
+
+        var List = str.split(", ");
+        console.log(List);
+
+        var check = $('#check').val();
+        $("input[name='check']").each(function () {
+
+        });
+    });
 
     document.getElementById('upload1').addEventListener('click', function () {
         var fileInput = document.getElementById('inputGroupFile01');
@@ -464,16 +485,6 @@
     });
 
     $('#save1').click(function () {
-        var checkBox = $('#check').val("1,2,3");
-
-        $("input[name='check']:checked").each(function () {
-            checkBox += $(this).val() + ', ';
-        });
-
-        checkBox = checkBox.slice(0, -2);
-
-        $('#check').val = checkBox;
-
         $('#proivdercount').val(1);
         $('#providerForm').submit();
     });
@@ -501,6 +512,17 @@
     });
 
     $('#save2').click(function () {
+        var checkBox = $('#check').val();
+
+        $("input[name='check']:checked").each(function () {
+            checkBox += $(this).val() + ', ';
+        });
+
+        checkBox = checkBox.slice(0, -2);
+
+        console.log(checkBox);
+        $('#check').val(checkBox);
+
         $('#proivdercount').val(2);
         $('#providerForm').submit();
     });

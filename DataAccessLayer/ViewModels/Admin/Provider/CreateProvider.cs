@@ -32,8 +32,8 @@ namespace DataAccessLayer.ViewModels.Admin.Provider
         public string? City { get; set; }
         public int? Regionid { get; set; }
         public string? Zipcode { get; set; }
-        public string? Createdby { get; set; } = null!;
-        public DateTime? Createddate { get; set; }
+        public string Createdby { get; set; } = null!;
+        public DateTime Createddate { get; set; }
         public string? Modifiedby { get; set; }
         public DateTime? Modifieddate { get; set; }
         public string? BusinessName { get; set; }

@@ -36,7 +36,7 @@
     </div>
 
     <main id="main-section" class="m-4 py-4 px-5 mx-auto">
-        <form method="post" enctype="multipart/form-data">
+        <form method="post">
             <input hidden asp-for="CheckBoxList" id="check" />
             <input hidden id="userid" value="@userID" />
             <div>
@@ -115,8 +115,6 @@
         });
 
         checkBox = checkBox.slice(0, -2);
-        console.log(checkBox);
-        console.log(userid);
 
         $.ajax({
             type: 'POST',

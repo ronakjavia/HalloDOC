@@ -19,6 +19,10 @@
     <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
 
+    @* JS FILE *@
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.rawgit.com/rainabba/jquery-table2excel/1.1.0/dist/jquery.table2excel.min.js"></script>
+
     @* BOOTSTRAP JS FILE *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
 
@@ -92,8 +96,8 @@
                             My Profile
                         </button>
                     </a>
-                    <div class="dropdown provider">
-                        <a class="btn fs-6" id="providerBtn" role="button" id="providers" data-bs-toggle="dropdown">
+                    <span class="dropdown provider" id="provider">
+                        <a class="btn fs-6 " role="button" data-bs-toggle="dropdown">
                             Providers
                         </a>
 
@@ -104,15 +108,15 @@
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item">Scheduling</a>
+                                <a class="dropdown-item" href="@Url.Action("Scheduling", "Admin", new{id = userID})">Scheduling</a>
                             </li>
                             <li>
                                 <a class="dropdown-item">Invoicing</a>
                             </li>
                         </ul>
-                    </div>
-                    <div class="dropdown provider">
-                        <a class="btn fs-6" id="providerBtn" role="button" id="access" data-bs-toggle="dropdown">
+                    </span>
+                    <span class="dropdown provider" id="access">
+                        <a class="btn fs-6" role="button" data-bs-toggle="dropdown">
                             Access
                         </a>
 
@@ -126,7 +130,7 @@
                                 <a class="dropdown-item" href="@Url.Action("AdminAccount", "Admin")">Admin Account</a>
                             </li>
                         </ul>
-                    </div>
+                    </span>
                     <a class="text-decoration-none" asp-action="Records" asp-controller="Admin">
                         <button class="btn fs-6 navBtn" style="font-family: Roboto" id="records" type="button">
                             Records
