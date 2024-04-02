@@ -186,6 +186,13 @@ header {
   color: #707070;
 }
 
+.provider a:hover {
+  color: #00bafa;
+  font-weight: bold;
+  border-bottom: 2px solid #00bafa;
+  border-radius: 0%;
+}
+
 .provider ul li a {
   margin: 5px 0px;
   color: #707070;
@@ -194,6 +201,7 @@ header {
 .provider ul li a:hover {
   color: #00bafa;
   background-color: #d0f3ff;
+  border: none;
 }
 
 ul li {

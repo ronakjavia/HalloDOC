@@ -49,12 +49,12 @@
                 <input hidden id="input1" value="1" />
                 <div class="row g-3">
                     <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mb-4">
-                        <input asp-for="UserName" type="text" class="form-control" id="floatingInput1"
+                        <input asp-for="UserName" type="text" required="" class="form-control" id="floatingInput1"
                                placeholder="User Name" />
                         <label for="floatingInput1">User Name</label>
                     </div>
                     <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mt-xl-3 mt-lg-3 mt-0">
-                        <input asp-for="Password" type="password" class="form-control" id="floatingPassword1"
+                        <input asp-for="Password" type="password" required="" class="form-control" id="floatingPassword1"
                                placeholder="password" />
                         <label for="floatingPassword1">Password</label>
                         <div id="pswd">
@@ -62,7 +62,7 @@
                         </div>
                     </div>
                     <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mt-xl-3 mt-lg-3 mt-0 mb-4">
-                        <select asp-for="Roleid" class="form-select dis1" id="floatingSelect2">
+                        <select asp-for="Roleid" required="" class="form-select dis1" id="floatingSelect2">
                             <option selected>Select any one Role</option>
                             @foreach (var x in Model.Roles)
                             {
@@ -79,32 +79,32 @@
                 <input hidden id="input2" value="2" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Firstname" type="text" class="form-control dis2" id="floatingInput3"
+                        <input asp-for="Firstname" type="text" required="" class="form-control dis2" id="floatingInput3"
                                placeholder="FirstName" />
                         <label for="floatingInput3">First Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Lastname" type="text" class="form-control dis2" id="floatingInput4"
+                        <input asp-for="Lastname" type="text" required="" class="form-control dis2" id="floatingInput4"
                                placeholder="LastName" />
                         <label for="floatingInput4">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" class="form-control dis2" id="floatingEmail1"
+                        <input asp-for="Email" type="email" required="" class="form-control dis2" id="floatingEmail1"
                                placeholder="email" />
                         <label for="floatingEmail1">Email</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Mobile" type="tel" class="form-control py-3 dis2" id="floatingInput111"
+                        <input asp-for="Mobile" type="tel" required="" class="form-control py-3 dis2" id="floatingInput111"
                                placeholder="1234-567-890">
                         <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="MedicalLicense" type="tel" class="form-control py-3 dis2" id="floatingInput11"
+                        <input asp-for="MedicalLicense" type="tel" required="" class="form-control py-3 dis2" id="floatingInput11"
                                placeholder="Medical License">
                         <label for="floatingInput11">Medical License #</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="NPInumber" type="tel" class="form-control py-3 dis2" id="floatingInput12"
+                        <input asp-for="NPInumber" type="tel" required="" class="form-control py-3 dis2" id="floatingInput12"
                                placeholder="NPI Number">
                         <label for="floatingInput12">NPI Number</label>
                     </div>
@@ -127,22 +127,22 @@
                 <input hidden id="input3" value="3" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Address1" type="text" class="form-control dis3" id="floatingInput5"
+                        <input asp-for="Address1" type="text" required="" class="form-control dis3" id="floatingInput5"
                                placeholder="address1" />
                         <label for="floatingInput5">Address 1</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Address2" type="text" class="form-control dis3" id="floatingInput6"
+                        <input asp-for="Address2" type="text" required="" class="form-control dis3" id="floatingInput6"
                                placeholder="address2" />
                         <label for="floatingInput6">Address 2</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="City" type="text" class="form-control dis3" id="floatingInput7"
+                        <input asp-for="City" type="text" required="" class="form-control dis3" id="floatingInput7"
                                placeholder="city" />
                         <label for="floatingInput7">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="Regionid" class="form-select dis2" id="floatingSelect3">
+                        <select asp-for="Regionid" required="" class="form-select dis2" id="floatingSelect3">
                             <option value="0" selected>Select any one state</option>
                             @foreach (var m in Model.Regions)
                             {
@@ -152,12 +152,12 @@
                         <label for="floatingSelect3">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Zipcode" type="number" class="form-control dis3" id="floatingInput9"
+                        <input asp-for="Zipcode" type="number" required="" class="form-control dis3" id="floatingInput9"
                                placeholder="zipcode" />
                         <label for="floatingInput9">Zip Code</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
-                        <input asp-for="AltMobile" type="tel" class="form-control py-3 dis3" placeholder="0123-456-789"
+                        <input asp-for="AltMobile" type="tel" required="" class="form-control py-3 dis3" placeholder="0123-456-789"
                                id="floatingInput1111">
                         <label for="floatingInput1111">Phone Number</label>
                     </div>
@@ -169,12 +169,12 @@
                 <input hidden id="input4" value="4" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="BusinessName" type="text" class="form-control dis4" id="floatingInput10"
+                        <input asp-for="BusinessName" type="text" required="" class="form-control dis4" id="floatingInput10"
                                placeholder="Business Name" />
                         <label for="floatingInput10">Business Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="BusinessWebsite" type="email" class="form-control dis4" id="floatingEmail4"
+                        <input asp-for="BusinessWebsite" type="email" required="" class="form-control dis4" id="floatingEmail4"
                                placeholder="Business Website" />
                         <label for="floatingEmail4">Business Website</label>
                     </div>
@@ -219,6 +219,7 @@
                 <input hidden id="input5" value="5" />
                 <table class="table table-borderless">
                     <tbody>
+
                         <tr>
                             <th scope="row" class="bg-transparent">
                                 <input type="checkbox" id="Isagreementdoc" />
@@ -227,10 +228,10 @@
                                 <p class="d-inline">Independent Contractor Agreement</p>
                             </td>
                             <td class="bg-transparent">
-                                <div class="file btn btnn position-relative overflow-hidden">
-                                    <span class="d-none d-xl-inline d-lg-inline">Upload</span>
-                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" asp-for="IsAgreementDoc" />
-                                </div>
+                                    <div class="file btn btnn position-relative overflow-hidden">
+                                        <span class="d-none d-xl-inline d-lg-inline">Upload</span>
+                                    <input asp-for="IsAgreementDoc" type="file" name="Filename" id="File1" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" />
+                                    </div>
                                 &nbsp;
                                 <div id="view-1" class="btn btnn position-relative overflow-hidden views">
                                     <span class="d-none d-xl-inline d-lg-inline">View</span>
@@ -248,7 +249,7 @@
                             <td class="bg-transparent">
                                 <div class="file btn btnn position-relative overflow-hidden">
                                     <span class="d-none d-xl-inline d-lg-inline">Upload</span>
-                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(2)" asp-for="IsBackgroundCheck" />
+                                    <input asp-for="IsBackgroundCheck" type="file" name="Filename" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(2)" />
                                 </div>
                                 &nbsp;
                                 <div id="view-2" class="btn btnn position-relative overflow-hidden views">
@@ -267,7 +268,7 @@
                             <td class="bg-transparent">
                                 <div class="file btn btnn position-relative overflow-hidden">
                                     <span class="d-none d-xl-inline d-lg-inline">Upload</span>
-                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(3)" asp-for="IsHippa" />
+                                    <input asp-for="IsHippa" type="file" name="Filename" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(3)" />
                                 </div>
                                 &nbsp;
                                 <div id="view-3" class="btn btnn position-relative overflow-hidden views">
@@ -286,7 +287,7 @@
                             <td class="bg-transparent">
                                 <div class="file btn btnn position-relative overflow-hidden">
                                     <span class="d-none d-xl-inline d-lg-inline">Upload</span>
-                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(4)" asp-for="IsDisclosure" />
+                                    <input asp-for="IsDisclosure" type="file" name="Filename" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(4)" />
                                 </div>
                                 &nbsp;
                                 <div id="view-4" class="btn btnn position-relative overflow-hidden views">
@@ -294,6 +295,7 @@
                                 </div>
                             </td>
                         </tr>
+
                         <tr>
                             <th scope="row" class="bg-transparent">
                                 <input type="checkbox" id="IsLicense" />
@@ -304,7 +306,7 @@
                             <td class="bg-transparent">
                                 <div class="file btn btnn position-relative overflow-hidden">
                                     <span class="d-none d-xl-inline d-lg-inline">Upload</span>
-                                    <input type="file" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(5)" asp-for="IsLicenseDoc" />
+                                    <input asp-for="IsLicenseDoc" type="file" name="Filename" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(5)" />
                                 </div>
                                 &nbsp;
                                 <div id="view-5" class="btn btnn position-relative overflow-hidden views">
@@ -312,6 +314,7 @@
                                 </div>
                             </td>
                         </tr>
+
                     </tbody>
                 </table>
             </div>
@@ -376,13 +379,40 @@
         };
 
         xhr.send(formData);
-    });
+    });   
 
     function checkbox(number) {
 
         if (number == 1) {
             document.getElementById("Isagreementdoc").checked = true;
             document.getElementById("view-1").hidden = false;
+
+            var fileInput = document.getElementById('File1');
+            var Filename = fileInput.files[0];
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 1;
+
+            console.log(Physicianid);
+
+            var formData = new FormData();
+            formData.append('Filename', Filename);
+            formData.append('Physicianid', Physicianid);
+            formData.append('OnBoard', onBoard);
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    console.log('File uploaded successfully');
+                } else {
+                    console.log("d");
+                    console.error('Error occurred while uploading file');
+                }
+            };
+
+            xhr.send(formData);
+
         }
         if (number == 2) {
             document.getElementById("Isbackgrounddoc").checked = true;

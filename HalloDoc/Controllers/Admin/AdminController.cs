@@ -12,6 +12,7 @@ using DataAccessLayer.ViewModels.Admin.MyProfile;
 using DataAccessLayer.ViewModels.Admin.Provider;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace HalloDoc.Controllers;
@@ -178,7 +179,7 @@ public class AdminController : Controller
             var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
             var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
             var region = await db.Regions.Where(x => x.Regionid == admin.Regionid).FirstOrDefaultAsync();
-            var adminRegion = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).FirstOrDefaultAsync();
+            List<int?> AdminList = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Adminid).ToListAsync();
 
             profile.Aspnetuserid = Convert.ToString(id);
             profile.UserName = aspnetuser.Username;
@@ -196,6 +197,8 @@ public class AdminController : Controller
             profile.Status = admin.Status;
             profile.Modifiedby = aspnetuser.Username;
             profile.Modifieddate = DateTime.Now;
+            main.List = AdminList;
+            main.Profile=profile;
 
             return View(main);
         }
@@ -206,60 +209,61 @@ public class AdminController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> MyProfile(MyProfile mpf)
+    public async Task<IActionResult> MyProfile(Main mpf)
     {
-        if (mpf.profilecount == 1)
+        if (mpf.Profile.profilecount == 1)
         {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
-            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
+            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
 
-            aspnetuser.Username = mpf.UserName;
+            aspnetuser.Username = mpf.Profile.UserName;
 
             db.Aspnetusers.Update(aspnetuser);
             await db.SaveChangesAsync();
 
-            admin.Aspnetuserid = mpf.Aspnetuserid;
+            admin.Aspnetuserid = mpf.Profile.Aspnetuserid;
+            admin.Roleid = mpf.Profile.Roleid;
+            admin.Status = mpf.Profile.Status;
 
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
             return RedirectToAction("AdminDashboard");
         }
-        else if (mpf.profilecount == 2)
+        else if (mpf.Profile.profilecount == 2)
         {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
 
-            admin.Aspnetuserid = mpf.Aspnetuserid;
-            admin.Firstname = mpf.Firstname;
-            admin.Lastname = mpf.Lastname;
-            admin.Email = mpf.Email;
-            admin.Mobile = mpf.Mobile;
+            admin.Firstname = mpf.Profile.Firstname;
+            admin.Lastname = mpf.Profile.Lastname;
+            admin.Email = mpf.Profile.Email;
+            admin.Mobile = mpf.Profile.Mobile;
 
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
             return RedirectToAction("AdminDashboard");
         }
-        else if (mpf.profilecount == 3)
+        else if (mpf.Profile.profilecount == 3)
         {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
 
-            admin.Address1 = mpf.Address1;
-            admin.Address2 = mpf.Address2;
-            admin.City = mpf.City;
-            admin.Zip = mpf.Zipcode;
-            admin.Altphone = mpf.AltMobile;
+            admin.Address1 = mpf.Profile.Address1;
+            admin.Address2 = mpf.Profile.Address2;
+            admin.City = mpf.Profile.City;
+            admin.Zip = mpf.Profile.Zipcode;
+            admin.Altphone = mpf.Profile.AltMobile;
 
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
             return RedirectToAction("AdminDashboard");
         }
-        else if (mpf.profilecount == 4)
+        else if (mpf.Profile.profilecount == 4)
         {
-            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(mpf.Aspnetuserid)).FirstOrDefaultAsync();
+            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
 
-            aspnetuser.Passwordhash = mpf.Password;
+            aspnetuser.Passwordhash = mpf.Profile.Password;
 
             db.Aspnetusers.Update(aspnetuser);
             await db.SaveChangesAsync();
@@ -323,8 +327,7 @@ public class AdminController : Controller
     public async Task<IActionResult> EditProvider(int id)
     {
         var phy = await db.Physicians.Where(x => x.Physicianid == id).FirstOrDefaultAsync();
-        List<int> List = db.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToList();
-        String CheckList = string.Join(", ", List);
+        List<int> List = await db.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
         var asp = await db.Aspnetusers.Where(x => x.Id == phy.Aspnetuserid).FirstOrDefaultAsync();
         var cp = new CreateProvider
         {
@@ -348,7 +351,12 @@ public class AdminController : Controller
             AdminNotes = phy.Adminnotes,
             Regions = db.Regions.ToList(),
             Roles = db.Roles.ToList(),
-            CheckBoxList = CheckList,
+            List = List,
+            IsAgreementDoc = phy.Isagreementdoc,
+            IsBackgroundCheck = phy.Isbackgrounddoc,
+            IsDisclosure = phy.Isnondisclosuredoc,
+            IsHippa = phy.Iscredentialdoc,
+            IsLicenseDoc = phy.Islicensedoc,
         };
 
         return View(cp);
@@ -384,7 +392,6 @@ public class AdminController : Controller
         {
             var cp = await db.Physicians.Where(x => x.Physicianid == data.Physicianid).SingleOrDefaultAsync();
 
-            cp.Roleid = data.Roleid;
             cp.Firstname = data.Firstname;
             cp.Lastname = data.Lastname;
             cp.Email = data.Email;
@@ -398,19 +405,19 @@ public class AdminController : Controller
             db.Physicians.Update(cp);
             await db.SaveChangesAsync();
 
-            //List<int> List = data.CheckBoxList.Split(", ").Select(int.Parse).ToList();
+            List<int> List = data.CheckBoxList.Split(", ").Select(int.Parse).ToList();
 
-            //foreach (int x in List)
-            //{
-            //    var ar = new Physicianregion()
-            //    {
-            //        Regionid = x,
-            //        Physicianid = cp.Physicianid
-            //    };
+            foreach (int x in List)
+            {
+                var ar = new Physicianregion()
+                {
+                    Regionid = x,
+                    Physicianid = cp.Physicianid
+                };
 
-            //    db.Physicianregions.Add(ar);
-            //    await db.SaveChangesAsync();
-            //}
+                db.Physicianregions.Add(ar);
+                await db.SaveChangesAsync();
+            }
 
             return View();
         }
@@ -907,7 +914,7 @@ public class AdminController : Controller
     public async Task<IActionResult> ViewUploads(int id)
     {
         Requestclient reqCli = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
-        List<Requestwisefile> reqFile = db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToList();
+        List<Requestwisefile> reqFile = await db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToListAsync();
 
         ViewUpload data = new ViewUpload()
         {
@@ -963,7 +970,7 @@ public class AdminController : Controller
             var Orders = new Orderdetail();
 
             var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
-            var vendors = db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToList();
+            var vendors = await db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToListAsync();
 
             return Json(vendors);
         }
@@ -1129,7 +1136,7 @@ public class AdminController : Controller
     public async Task<IActionResult> CloseCase(int id)
     {
         Requestclient reqCli = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
-        List<Requestwisefile> reqFile = db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToList();
+        List<Requestwisefile> reqFile = await db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToListAsync();
 
         CloseCase data = new CloseCase();
         if (reqCli != null)
@@ -1184,7 +1191,7 @@ public class AdminController : Controller
                         && x.Filename == Filename.FileName).FirstOrDefaultAsync();
 
             var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
-            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "UploadFiles", fileName);
 
             if (file == null)
             {
@@ -1229,7 +1236,7 @@ public class AdminController : Controller
                         && x.Filename == Filename.FileName).FirstOrDefaultAsync();
 
             var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
-            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "PhyFiles", fileName);
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "PhyFiles", fileName);
 
             if (file == null)
             {
@@ -1237,6 +1244,7 @@ public class AdminController : Controller
                 {
                     Filename.CopyTo(fileStream);
                 }
+
 
                 var phyFile = new Physicianfile()
                 {
@@ -1253,6 +1261,98 @@ public class AdminController : Controller
             return Ok();
         }
         return BadRequest("Failed");
+    }
+
+    public async Task<IActionResult> OnBoardingUpload(IFormFile Filename, int Physicianid, int OnBoard)
+    {
+        if (Filename != null && Filename.Length > 0)
+        {
+            var file = await db.Onboardingfiles.Where(x => x.Physicianid == Physicianid
+                        && x.Filename == Filename.FileName).FirstOrDefaultAsync();
+
+            var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "OnBoardingFile", fileName);
+
+            if (file == null)
+            {
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    Filename.CopyTo(fileStream);
+                }
+
+                if (OnBoard == 1)
+                {
+                    var phy = await db.Physicians.Where(x => x.Physicianid == Physicianid).SingleOrDefaultAsync();
+
+                    phy.Isagreementdoc = true;
+
+                    db.Physicians.Update(phy);
+                    await db.SaveChangesAsync();
+                }
+                else if (OnBoard == 2)
+                {
+                    var phy = await db.Physicians.Where(x => x.Physicianid == Physicianid).SingleOrDefaultAsync();
+
+                    phy.Isbackgrounddoc = true;
+
+                    db.Physicians.Update(phy);
+                    await db.SaveChangesAsync();
+                }
+                else if (OnBoard == 3)
+                {
+                    var phy = await db.Physicians.Where(x => x.Physicianid == Physicianid).SingleOrDefaultAsync();
+
+                    phy.Iscredentialdoc = true;
+
+                    db.Physicians.Update(phy);
+                    await db.SaveChangesAsync();
+                }
+                else if (OnBoard == 4)
+                {
+                    var phy = await db.Physicians.Where(x => x.Physicianid == Physicianid).SingleOrDefaultAsync();
+
+                    phy.Isnondisclosuredoc = true;
+
+                    db.Physicians.Update(phy);
+                    await db.SaveChangesAsync();
+                }
+                else if (OnBoard == 5)
+                {
+                    var phy = await db.Physicians.Where(x => x.Physicianid == Physicianid).SingleOrDefaultAsync();
+
+                    phy.Islicensedoc = true;
+
+                    db.Physicians.Update(phy);
+                    await db.SaveChangesAsync();
+                }
+
+                var phyFile = new Onboardingfile()
+                {
+                    Physicianid = Physicianid,
+                    Filename = Filename.FileName,
+                    Filetype = OnBoard,
+                };
+
+                db.Onboardingfiles.Add(phyFile);
+                await db.SaveChangesAsync();
+            }
+
+            return Ok();
+        }
+        return BadRequest("Failed");
+    }
+
+    public async Task<IActionResult> ViewDoc(int OnBoard, int Physicianid)
+    {
+        var phyFile = await db.Onboardingfiles.Where(x => x.Physicianid == Physicianid && x.Filetype == OnBoard).Select(x => x.Filename).FirstOrDefaultAsync();
+
+        if (phyFile != null)
+        {
+            var FilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "OnBoardingFile", phyFile);
+
+            return Json(FilePath);
+        }
+        return View();
     }
 
     public IActionResult DownloadFile(string filename)

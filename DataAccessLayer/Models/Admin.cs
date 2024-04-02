@@ -96,6 +96,9 @@ public partial class Admin
     public virtual Aspnetuser? ModifiedbyNavigation { get; set; }
 
     [InverseProperty("Admin")]
+    public virtual ICollection<Onboardingfile> Onboardingfiles { get; set; } = new List<Onboardingfile>();
+
+    [InverseProperty("Admin")]
     public virtual ICollection<Requeststatuslog> Requeststatuslogs { get; set; } = new List<Requeststatuslog>();
 
     [InverseProperty("Admin")]

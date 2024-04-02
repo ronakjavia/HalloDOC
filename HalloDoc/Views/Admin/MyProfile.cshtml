@@ -27,6 +27,7 @@
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
         <form id="formprofile" asp-action="MyProfile" asp-controller="Admin">
+            <input hidden asp-for="@Model.Profile.CheckBoxList" id="check" />
             <input hidden id="profilecount" asp-for="@Model.Profile.profilecount" />
             <input hidden id="Aspnetuserid" asp-for="@Model.Profile.Aspnetuserid" />
             <div>
@@ -58,7 +59,7 @@
                         <label for="floatingSelect">Status</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0">
-                        <select class="form-select dis1" id="floatingSelect2">
+                        <select asp-for="@Model.Profile.Roleid" class="form-select dis1" id="floatingSelect2">
                             <option value="0" selected>Select any one Role</option>
                             @foreach (var z in Model.Roles)
                             {
@@ -113,14 +114,34 @@
                         <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="w-100">
-                        @foreach (var x in Model.Regions)
+                        @foreach (var x in @Model.Regions)
                         {
-                            Guid Id = Guid.NewGuid();
+                            int z = 0;
 
-                            <input class="form-check-input dis2 me-2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
-                            <label class="form-check-label me-5" for="id-@Id">
-                                @x.Abbreviation
-                            </label>
+                            @foreach (var y in @Model.List)
+                            {
+                                @if (@x.Regionid == @y)
+                                {
+                                    z = 1;
+                                    Guid Id = Guid.NewGuid();
+
+                                    <input class="form-check-input me-2 dis2" checked name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
+                                    <label class="form-check-label me-5" for="id-@Id">
+                                        @x.Abbreviation
+                                    </label>
+                                    break;
+                                }
+                            }
+
+                            @if (z == 0)
+                            {
+                                Guid Id1 = Guid.NewGuid();
+
+                                <input class="form-check-input me-2 dis2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id1">
+                                <label class="form-check-label me-5" for="id-@Id1">
+                                    @x.Abbreviation
+                                </label>
+                            }
                         }
                     </div>
                     <div class="d-flex justify-content-end my-4">
@@ -235,6 +256,17 @@
     });
 
     $('#save2').click(function () {
+        var checkBox = $('#check').val();
+
+        $("input[name='check']:checked").each(function () {
+            checkBox += $(this).val() + ', ';
+        });
+
+        checkBox = checkBox.slice(0, -2);
+
+        console.log(checkBox);
+        $('#check').val(checkBox);
+
         $('#profilecount').val(2);
         $('#formprofile').submit();
     });

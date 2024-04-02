@@ -1,7 +1,5 @@
 document.getElementById('continue').addEventListener('click', function () {
-  var selectedOption = document.querySelector(
-    'input[name="options-outlined"]:checked',
-  ).id
+  var selectedOption = document.querySelector('input[name="options-outlined"]:checked').id
 
   if (selectedOption === 'me') {
     window.location.href = '/Dashboard/Me'

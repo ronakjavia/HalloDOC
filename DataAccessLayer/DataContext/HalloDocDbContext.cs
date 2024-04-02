@@ -46,6 +46,10 @@ public partial class HalloDocDbContext : DbContext
 
     public virtual DbSet<Menu> Menus { get; set; }
 
+    public virtual DbSet<Onboardingfile> Onboardingfiles { get; set; }
+
+    public virtual DbSet<Onboardingfiletype> Onboardingfiletypes { get; set; }
+
     public virtual DbSet<Orderdetail> Orderdetails { get; set; }
 
     public virtual DbSet<Physician> Physicians { get; set; }
@@ -94,7 +98,10 @@ public partial class HalloDocDbContext : DbContext
 
     public virtual DbSet<User> Users { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) { }
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseNpgsql("Host=localhost;Database=HalloDOC_DB;Username=postgres;Password=1111;Integrated Security=true;Pooling=true;");
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Accounttype>(entity =>
@@ -212,6 +219,22 @@ public partial class HalloDocDbContext : DbContext
             entity.HasOne(d => d.AccounttypeNavigation).WithMany(p => p.Menus).HasConstraintName("menu_accounttype_fkey");
         });
 
+        modelBuilder.Entity<Onboardingfile>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("onboardingfiles_pkey");
+
+            entity.HasOne(d => d.Admin).WithMany(p => p.Onboardingfiles).HasConstraintName("onboardingfiles_adminid_fkey");
+
+            entity.HasOne(d => d.FiletypeNavigation).WithMany(p => p.Onboardingfiles).HasConstraintName("onboardingfiles_filetype_fkey");
+
+            entity.HasOne(d => d.Physician).WithMany(p => p.Onboardingfiles).HasConstraintName("onboardingfiles_physicianid_fkey");
+        });
+
+        modelBuilder.Entity<Onboardingfiletype>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("onboardingfiletype_pkey");
+        });
+
         modelBuilder.Entity<Orderdetail>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("orderdetails_pkey");
@@ -234,15 +257,9 @@ public partial class HalloDocDbContext : DbContext
         {
             entity.HasKey(e => e.Id).HasName("providerfiles_pkey");
 
-            entity.Property(e => e.Id).HasIdentityOptions(3L, null, null, null, null, null);
-
             entity.HasOne(d => d.Aspnetuser).WithMany(p => p.Physicianfiles)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("physicianfiles_aspnetuserid_fkey");
-
-            entity.HasOne(d => d.Physician).WithMany(p => p.Physicianfiles)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("physicianfiles_physicianid_fkey");
         });
 
         modelBuilder.Entity<Physicianlocation>(entity =>

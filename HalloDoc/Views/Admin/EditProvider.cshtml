@@ -10,19 +10,19 @@
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* International No. *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
-        <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* JS FILE *@
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     @* BOOTSTRAP ICON LINK *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
-        <link rel="stylesheet" href="~/css/5/Provider.css" />
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/5/Provider.css" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 }
 
 <div class="mx-auto">
@@ -41,8 +41,9 @@
         <form method="post" asp-action="EditProvider" asp-controller="Admin">
             <input hidden asp-for="CheckBoxList" id="check" />
             <input hidden asp-for="Aspnetuserid" />
-            <input hidden asp-for="Physicianid" id="Physicianid" value="@Model.Physicianid" />
+            <input hidden asp-for="Physicianid" id="Physicianid"/>
             <input hidden id="proivdercount" asp-for="providercount" />
+
             <div>
                 <h4 class="mb-4">Account Information</h4>
                 <input hidden id="input1" value="1" />
@@ -134,14 +135,34 @@
                         <label for="floatingEmail2">Synchronization Email Address</label>
                     </div>
                     <div class="w-100">
-                        @foreach (var x in @Model.Regions)
+                        @foreach (var x in Model.Regions)
                         {
-                            Guid Id = Guid.NewGuid();
+                            int z = 0;
 
-                            <input class="form-check-input me-2 dis2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
-                            <label class="form-check-label me-5" for="id-@Id">
-                                @x.Abbreviation
-                            </label>
+                            @foreach (var y in Model.List)
+                            {
+                                @if (@x.Regionid == @y)
+                                {
+                                    z = 1;
+                                    Guid Id = Guid.NewGuid();
+
+                                    <input class="form-check-input me-2 dis2" checked name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
+                                    <label class="form-check-label me-5" for="id-@Id">
+                                        @x.Abbreviation
+                                    </label>
+                                    break;
+                                }
+                            }
+
+                            @if (z == 0)
+                            {
+                                Guid Id1 = Guid.NewGuid();
+
+                                <input class="form-check-input me-2 dis2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id1">
+                                <label class="form-check-label me-5" for="id-@Id1">
+                                    @x.Abbreviation
+                                </label>
+                            }
                         }
                     </div>
                     <div class="d-flex justify-content-end my-4">
@@ -307,81 +328,212 @@
                 <div class="table-responsive" id="table">
                     <table class="table table-md w-50">
                         <tbody>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">Independent Contractor Agreement</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
+
+                            <tr>
+                                @if (@Model.IsAgreementDoc == true)
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" checked id="Isagreementdoc" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">Independent Contractor Agreement</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsAgreementDoc" type="file" name="Filename" id="File1" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-1" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal1">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(1)">View</span>
+                                        </div>
+                                    </td>
+                                }
+                                else
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" id="Isagreementdoc" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">Independent Contractor Agreement</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsAgreementDoc" type="file" name="Filename" id="File1" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-1" class="btn btnn position-relative overflow-hidden views">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(1)">View</span>
+                                        </div>
+                                    </td>
+                                }
                             </tr>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">Background Check</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
+
+                            <tr>
+                                @if (@Model.IsBackgroundCheck == true)
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" checked id="Isbackgrounddoc" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">Background Check</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsBackgroundCheck" type="file" name="Filename" id="File2" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(2)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-2" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal2">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(2)">View</span>
+                                        </div>
+                                    </td>
+                                }
+                                else
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" id="Isbackgrounddoc" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">Background Check</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsBackgroundCheck" type="file" name="Filename" id="File2" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(2)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-2" class="btn btnn position-relative overflow-hidden views">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(2)">View</span>
+                                        </div>
+                                    </td>
+                                }
                             </tr>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">HIPAA Compliance</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
+
+                            <tr>
+                                @if (@Model.IsHippa == true)
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" checked id="IsHippadoc" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">HIPPA Compliance</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsHippa" type="file" name="Filename" id="File3" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(3)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-3" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal3">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(3)">View</span>
+                                        </div>
+                                    </td>
+                                }
+                                else
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" id="IsHippadoc" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">HIPPA Compliance</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsHippa" type="file" name="Filename" id="File3" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(3)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-3" class="btn btnn position-relative overflow-hidden views">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(3)">View</span>
+                                        </div>
+                                    </td>
+                                }
                             </tr>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">Non-Disclosure Agreement</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
+
+                            <tr>
+                                @if (@Model.IsDisclosure == true)
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" checked id="Isnondisclosuredoc" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">Non Disclouser Aggrement</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsDisclosure" type="file" name="Filename" id="File4" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(4)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-4" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal4">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(4)">View</span>
+                                        </div>
+                                    </td>
+                                }
+                                else
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" id="Isnondisclosuredoc" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">Non Disclouser Aggrement</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsDisclosure" type="file" name="Filename" id="File4" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(4)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-4" class="btn btnn position-relative overflow-hidden views">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(4)">View</span>
+                                        </div>
+                                    </td>
+                                }
                             </tr>
-                            <tr class="align-middle">
-                                <td class="ps-4">
-                                    <input class="checkbox form-check-input" type="checkbox">
-                                </td>
-                                <td class="ps-4">License Document</td>
-                                <td class="text-center">
-                                    <button class="btn btnn fw-bold">
-                                        Upload
-                                    </button>
-                                    &nbsp;
-                                    <button class="btn btnn fw-bold hide">
-                                        View
-                                    </button>
-                                </td>
+
+                            <tr>
+                                @if (@Model.IsLicenseDoc == true)
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" checked id="IsLicense" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">License Document</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsLicenseDoc" type="file" name="Filename" id="File5" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(5)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-5" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal5">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(5)">View</span>
+                                        </div>
+                                    </td>
+                                }
+                                else 
+                                {
+                                    <th scope="row" class="bg-transparent">
+                                        <input type="checkbox" id="IsLicense" />
+                                    </th>
+                                    <td class="bg-transparent">
+                                        <p class="d-inline">License Document</p>
+                                    </td>
+                                    <td class="bg-transparent">
+                                        <div class="file btn btnn position-relative overflow-hidden">
+                                            <span class="d-xl-inline d-lg-inline">Upload</span>
+                                            <input asp-for="IsLicenseDoc" type="file" name="Filename" id="File5" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(5)" />
+                                        </div>
+                                        &nbsp;
+                                        <div id="view-5" class="btn btnn position-relative overflow-hidden views">
+                                            <span class="d-xl-inline d-lg-inline" onclick="view(5)">View</span>
+                                        </div>
+                                    </td>
+                                }
                             </tr>
+
                         </tbody>
                     </table>
                 </div>
@@ -397,31 +549,75 @@
                     Delete Account
                 </button>
             </div>
+
         </form>
     </main>
 </div>
 
+<div class="modal" id="exampleModal1" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body mx-auto" id="modelSrc1">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="exampleModal2" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body mx-auto" id="modelSrc2">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="exampleModal3" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body mx-auto" id="modelSrc3">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="exampleModal4" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body mx-auto" id="modelSrc4">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="exampleModal5" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body mx-auto" id="modelSrc5">
+            </div>
+        </div>
+    </div>
+</div>
+
 <script type="text/javascript">
 
-    $('document').ready(function () {
-        $('.hide').prop('hidden', true);
-
-        var str = $('#check').val();
-        console.log(str);
-
-        var List = str.split(", ");
-        console.log(List);
-
-        var check = $('#check').val();
-        $("input[name='check']").each(function () {
-
-        });
-    });
+    $('.views').prop('hidden', true);
 
     document.getElementById('upload1').addEventListener('click', function () {
         var fileInput = document.getElementById('inputGroupFile01');
         var Filename = fileInput.files[0];
-        var Physicianid = document.getElementById('Physicianid').innerText;
+        var Physicianid = $('#Physicianid').val();
 
         console.log(Physicianid);
         console.log("ghg");
@@ -448,7 +644,7 @@
     document.getElementById('upload2').addEventListener('click', function () {
         var fileInput = document.getElementById('inputGroupFile02');
         var Filename = fileInput.files[0];
-        var Physicianid = document.getElementById('Physicianid').innerText;
+        var Physicianid = $('#Physicianid').val();
 
         console.log(Physicianid);
         console.log("ghg");
@@ -568,6 +764,275 @@
         $('#proivdercount').val(4);
         $('#providerForm').submit();
     });
+
+    function checkbox(number) {
+
+        if (number == 1) {
+            var fileInput = document.getElementById('File1');
+            var Filename = fileInput.files[0];
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 1;
+
+            console.log(Physicianid);
+
+            var formData = new FormData();
+            formData.append('Filename', Filename);
+            formData.append('Physicianid', Physicianid);
+            formData.append('OnBoard', onBoard);
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    document.getElementById("Isagreementdoc").checked = true;
+                    document.getElementById("view-1").hidden = false;
+
+                    console.log('File uploaded successfully');
+                } else {
+                    console.error('Error occurred while uploading file');
+                }
+            };
+
+            xhr.send(formData);
+
+        }
+        else if (number == 2) {
+
+            var fileInput = document.getElementById('File2');
+            var Filename = fileInput.files[0];
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 2;
+
+            console.log(Physicianid);
+
+            var formData = new FormData();
+            formData.append('Filename', Filename);
+            formData.append('Physicianid', Physicianid);
+            formData.append('OnBoard', onBoard);
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    document.getElementById("Isbackgrounddoc").checked = true;
+                    document.getElementById("view-2").hidden = false;
+                    console.log('File uploaded successfully');
+                } else {
+                    console.error('Error occurred while uploading file');
+                }
+            };
+
+            xhr.send(formData);
+        }
+        else if (number == 3) {
+
+            var fileInput = document.getElementById('File3');
+            var Filename = fileInput.files[0];
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 3;
+
+            console.log(Physicianid);
+
+            var formData = new FormData();
+            formData.append('Filename', Filename);
+            formData.append('Physicianid', Physicianid);
+            formData.append('OnBoard', onBoard);
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    document.getElementById("IsHippadoc").checked = true;
+                    document.getElementById("view-3").hidden = false;
+                    console.log('File uploaded successfully');
+                } else {
+                    console.error('Error occurred while uploading file');
+                }
+            };
+
+            xhr.send(formData);
+        }
+        else if (number == 4) {
+            var fileInput = document.getElementById('File4');
+            var Filename = fileInput.files[0];
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 4;
+
+            console.log(Physicianid);
+
+            var formData = new FormData();
+            formData.append('Filename', Filename);
+            formData.append('Physicianid', Physicianid);
+            formData.append('OnBoard', onBoard);
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    document.getElementById("Isnondisclosuredoc").checked = true;
+                    document.getElementById("view-4").hidden = false;
+
+                    console.log('File uploaded successfully');
+                } else {
+                    console.error('Error occurred while uploading file');
+                }
+            };
+
+            xhr.send(formData);
+        }
+        else if (number == 5) {
+            var fileInput = document.getElementById('File5');
+            var Filename = fileInput.files[0];
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 5;
+
+            console.log(Physicianid);
+
+            var formData = new FormData();
+            formData.append('Filename', Filename);
+            formData.append('Physicianid', Physicianid);
+            formData.append('OnBoard', onBoard);
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    document.getElementById("IsLicense").checked = true;
+                    document.getElementById("view-5").hidden = false;
+
+                    console.log('File uploaded successfully');
+                } else {
+                    console.error('Error occurred while uploading file');
+                }
+            };
+
+            xhr.send(formData);
+
+        }
+    }
+
+    function view(number) {
+
+        if (number == 1) {
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 1;
+
+            $('#modelSrc1').empty();
+            console.log(Physicianid);
+
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/ViewDoc',
+                data: {
+                    Physicianid: Physicianid,
+                    onBoard: onBoard
+                },
+                success: function (data) {
+                    console.log(data);
+
+                    $('#modelSrc1').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc1').append("<h2>Hiii1</h2>");
+                },
+            });
+        }
+
+        else if (number == 2) {
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 2;
+
+            $('#modelSrc2').empty();
+            console.log(Physicianid);
+
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/ViewDoc',
+                data: {
+                    Physicianid: Physicianid,
+                    onBoard: onBoard
+                },
+                success: function (data) {
+                    console.log(data);
+
+                    $('#modelSrc2').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc2').append("<h2>Hiii2</h2>");
+                },
+            });
+        }
+
+        else if (number == 3) {
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 3;
+
+            $('#modelSrc3').empty();
+            console.log(Physicianid);
+
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/ViewDoc',
+                data: {
+                    Physicianid: Physicianid,
+                    onBoard: onBoard
+                },
+                success: function (data) {
+                    console.log(data);
+
+                    $('#modelSrc3').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc3').append("<h2>Hiii3</h2>");
+                },
+            });
+        }
+
+        else if (number == 4) {
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 4;
+
+            $('#modelSrc4').empty();
+            console.log(Physicianid);
+
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/ViewDoc',
+                data: {
+                    Physicianid: Physicianid,
+                    onBoard: onBoard
+                },
+                success: function (data) {
+                    console.log(data);
+
+                    $('#modelSrc4').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc4').append("<h2>Hiii4</h2>");
+                },
+            });
+        }
+
+        else if (number == 5) {
+            var Physicianid = document.getElementById('Physicianid').innerText;
+            var onBoard = 5;
+
+            $('#modelSrc5').empty();
+            console.log(Physicianid);
+
+            $.ajax({
+                type: 'POST',
+                url: '/Admin/ViewDoc',
+                data: {
+                    Physicianid: Physicianid,
+                    onBoard: onBoard
+                },
+                success: function (data) {
+                    console.log(data);
+
+                    $('#modelSrc5').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc5').append("<h2>Hiii5</h2>");
+                },
+            });
+        }
+    }
 
     const input = document.querySelector("#floatingInput111");
     const input1 = document.querySelector("#floatingInput1111");

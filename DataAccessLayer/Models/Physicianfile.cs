@@ -29,8 +29,4 @@ public partial class Physicianfile
     [ForeignKey("Aspnetuserid")]
     [InverseProperty("Physicianfiles")]
     public virtual Aspnetuser Aspnetuser { get; set; } = null!;
-
-    [ForeignKey("Physicianid")]
-    [InverseProperty("Physicianfiles")]
-    public virtual Physician Physician { get; set; } = null!;
 }

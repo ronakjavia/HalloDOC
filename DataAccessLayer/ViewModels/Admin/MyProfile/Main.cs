@@ -9,11 +9,13 @@ namespace DataAccessLayer.ViewModels.Admin.MyProfile
 {
     public class Main
     {
-        public List<Region> Regions { get; set; }
+        public List<Region?> Regions { get; set; }
 
-        public List<Role> Roles { get; set; }
+        public List<Role?> Roles { get; set; }
 
         public MyProfile Profile { get; set; }
+
+        public List<int?> List { get; set; } = null;
 
     }
 }

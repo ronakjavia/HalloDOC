@@ -25,7 +25,8 @@
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="wwwroot\Files\" />
-    <Folder Include="wwwroot\PhyFiles\" />
+    <Folder Include="wwwroot\Files\OnBoardingFile\" />
+    <Folder Include="wwwroot\Files\UplaodFiles\" />
+    <Folder Include="wwwroot\Files\PhyFiles\" />
   </ItemGroup>
 </Project>

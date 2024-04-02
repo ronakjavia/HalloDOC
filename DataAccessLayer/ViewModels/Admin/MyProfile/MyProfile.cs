@@ -30,6 +30,9 @@ namespace DataAccessLayer.ViewModels.Admin.MyProfile
         public string? Modifiedby { get; set; }
         public DateTime? Modifieddate { get; set; }
 
+
+
+        public string? CheckBoxList { get; set; }
         public int? profilecount { get; set; }
     }
 }

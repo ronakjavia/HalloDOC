@@ -46,12 +46,12 @@
                 <input hidden id="input1" value="1" />
                 <div class="row g-3">
                     <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mb-4">
-                        <input asp-for="UserName" type="text" class="form-control" id="floatingInput1"
+                        <input asp-for="UserName" type="text" required="" class="form-control" id="floatingInput1"
                                placeholder="User Name" />
                         <label for="floatingInput1">User Name</label>
                     </div>
                     <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mt-xl-3 mt-lg-3 mt-0">
-                        <input asp-for="Password" type="password" class="form-control" id="floatingPassword1"
+                        <input asp-for="Password" type="password" required="" class="form-control" id="floatingPassword1"
                                placeholder="password" />
                         <label for="floatingPassword1">Password</label>
                         <div id="pswd">
@@ -59,7 +59,7 @@
                         </div>
                     </div>
                     <div class="form-floating col-lg-4 col-md-8 col-sm-12 col-12 mt-xl-3 mt-lg-3 mt-0 mb-4">
-                        <select asp-for="Roleid" class="form-select dis1" id="floatingSelect1">
+                        <select asp-for="Roleid" required="" class="form-select dis1" id="floatingSelect1">
                             <option selected>Select any one Role</option>
                             @foreach (var x in Model.Roles)
                             {
@@ -120,22 +120,22 @@
                 <input hidden id="input3" value="3" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Address1" type="text" class="form-control dis3" id="floatingInput5"
+                        <input asp-for="Address1" type="text" required="" class="form-control dis3" id="floatingInput5"
                                placeholder="address1" />
                         <label for="floatingInput5">Address 1</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Address2" type="text" class="form-control dis3" id="floatingInput6"
+                        <input asp-for="Address2" type="text" required="" class="form-control dis3" id="floatingInput6"
                                placeholder="address2" />
                         <label for="floatingInput6">Address 2</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="City" type="text" class="form-control dis3" id="floatingInput7"
+                        <input asp-for="City" type="text" required="" class="form-control dis3" id="floatingInput7"
                                placeholder="city" />
                         <label for="floatingInput7">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="Regionid" class="form-select dis2" id="floatingSelect2">
+                        <select asp-for="Regionid" required="" class="form-select dis2" id="floatingSelect2">
                             <option value="0" selected>Select any one state</option>
                             @foreach (var m in Model.Regions)
                             {
@@ -145,12 +145,12 @@
                         <label for="floatingSelect2">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Zipcode" type="number" class="form-control dis3" id="floatingInput9"
+                        <input asp-for="Zipcode" type="number" required="" class="form-control dis3" id="floatingInput9"
                                placeholder="zipcode" />
                         <label for="floatingInput9">Zip Code</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
-                        <input asp-for="AltMobile" type="tel" class="form-control py-3 dis3" placeholder="0123-456-789"
+                        <input asp-for="AltMobile" type="tel" required="" class="form-control py-3 dis3" placeholder="0123-456-789"
                                id="floatingInput1111">
                         <label for="floatingInput1111">Phone Number</label>
                     </div>

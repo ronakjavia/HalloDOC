@@ -148,7 +148,7 @@ public partial class Physician
     public virtual Aspnetuser? ModifiedbyNavigation { get; set; }
 
     [InverseProperty("Physician")]
-    public virtual ICollection<Physicianfile> Physicianfiles { get; set; } = new List<Physicianfile>();
+    public virtual ICollection<Onboardingfile> Onboardingfiles { get; set; } = new List<Onboardingfile>();
 
     [InverseProperty("Physician")]
     public virtual ICollection<Physicianlocation> Physicianlocations { get; set; } = new List<Physicianlocation>();
