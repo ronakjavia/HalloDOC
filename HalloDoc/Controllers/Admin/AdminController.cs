@@ -179,7 +179,7 @@ public class AdminController : Controller
             var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
             var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
             var region = await db.Regions.Where(x => x.Regionid == admin.Regionid).FirstOrDefaultAsync();
-            List<int?> AdminList = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Adminid).ToListAsync();
+            List<int?> AdminList = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Regionid).ToListAsync();
 
             profile.Aspnetuserid = Convert.ToString(id);
             profile.UserName = aspnetuser.Username;
@@ -198,7 +198,7 @@ public class AdminController : Controller
             profile.Modifiedby = aspnetuser.Username;
             profile.Modifieddate = DateTime.Now;
             main.List = AdminList;
-            main.Profile=profile;
+            main.Profile = profile;
 
             return View(main);
         }
@@ -241,6 +241,20 @@ public class AdminController : Controller
 
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
+
+            List<int> List = mpf.Profile.CheckBoxList.Split(", ").Select(int.Parse).ToList();
+
+            foreach (int x in List)
+            {
+                var ar = new Adminregion()
+                {
+                    Regionid = x,
+                    Adminid = admin.Adminid,
+                };
+
+                db.Adminregions.Add(ar);
+                await db.SaveChangesAsync();
+            }
 
             return RedirectToAction("AdminDashboard");
         }
@@ -351,6 +365,8 @@ public class AdminController : Controller
             AdminNotes = phy.Adminnotes,
             Regions = db.Regions.ToList(),
             Roles = db.Roles.ToList(),
+            Status = phy.Status,
+            Roleid = phy.Roleid,
             List = List,
             IsAgreementDoc = phy.Isagreementdoc,
             IsBackgroundCheck = phy.Isbackgrounddoc,
