@@ -1,5 +1,6 @@
-@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
 @model DataAccessLayer.ViewModels.Admin.Provider.Providers;
+
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
 
 @{
     var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
@@ -20,6 +21,7 @@
     <link rel="stylesheet" href="~/css/5/Provider.css" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 }
+
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
         <h3 cLass="mt-3">Provider Information</h3>
@@ -60,11 +62,27 @@
                 <tbody>
                     @foreach (var x in Model.subProvider)
                     {
+                        int z = 0;
+
                         <tr class="align-middle text-center">
-                            <input hidden id="phyId" value="@x.Id" />
                             <td hidden>@x.Region</td>
                             <td>
-                                <input class="checkbox form-check-input" type="checkbox">
+
+                                @foreach (var y in Model.IsNoti)
+                                {
+                                    @if (@x.Id == @y)
+                                    {
+                                        z = 1;
+                                        <input class="checkbox form-check-input" name="noti" id="@x.Id" value="@x.Id" checked type="checkbox">
+                                        break;
+                                    }
+                                }
+
+                                @if (z == 0)
+                                {
+                                    <input class="checkbox form-check-input" name="noti" id="@x.Id" value="@x.Id" type="checkbox">
+                                }
+
                             </td>
                             <td class="ps-4">@x.Firstname</td>
                             <td class="ps-4">@x.RoleId</td>
@@ -147,17 +165,16 @@
 <script type="text/javascript">
 
     $('.checkbox').click(function () {
-        $('input:checkbox:checked').each(function () {
-            var id = $('#phyId').val();
-            console.log(id);
+        var checkBox = $(this).val();
 
-            $.ajax({
-                url: '/Admin/Providers',
-                type: 'POST',
-                data: {
-                    id: id
-                },
-            });
+        console.log(checkBox);
+
+        $.ajax({
+            url: '/Admin/Providers',
+            type: 'POST',
+            data: {
+                id: checkBox
+            },
         });
     });
 

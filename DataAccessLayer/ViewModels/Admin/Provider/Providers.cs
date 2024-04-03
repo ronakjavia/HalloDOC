@@ -12,6 +12,8 @@ namespace DataAccessLayer.ViewModels.Admin.Provider
 
         public List<int?> List { get; set; }
 
+        public List<int> IsNoti { get; set; }
+
         public IEnumerable<subProvider> subProvider { get; set; }
 
         public CreateProvider CProvider { get; set; }

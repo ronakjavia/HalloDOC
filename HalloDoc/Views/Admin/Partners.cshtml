@@ -1,3 +1,10 @@
+@model DataAccessLayer.ViewModels.Admin.Partners.PartnerMain;
+
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
 @{
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -11,4 +18,73 @@
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 }
 
- <h1>Partners</h1> 
+<div class="mx-auto">
+    <div class="d-flex justify-content-between mx-auto mt-4">
+        <h3 cLass="mt-3 mx-5">Vendor(s)</h3>
+    </div>
+
+    <main id="main-section" class="m-4 pb-4 px-5 mx-auto ">
+        <div class="d-flex justify-content-between my-3 mb-5">
+            <div class="d-flex">
+                <div class="d-flex normal-input rounded align-items-center ps-2 searchBar">
+                    <i class="bi bi-search mb-1"></i>
+                    <input type="text" class="form-control" id="myInput" placeholder="Search Patients">
+                </div>
+                <div class="d-flex normal-input rounded align-items-center ms-2 ps-2">
+                    <i class="bi bi-search mb-1"></i>
+                    <select class="form-select border-0" id="myRegion">
+                        <option value="0" selected>All</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <a href="@Url.Action("Business", "Admin")">
+                    <button type="button" class="btn btnn fw-bold mx-1">
+                        Add Business
+                    </button>
+                </a>
+            </div>
+        </div>
+        <div class="table-responsive mx-4 mb-4">
+            <table class="table table-lg">
+                <thead>
+                    <tr class="align-middle text-center">
+                        <td class="text-white ps-4" style="background-color: #646567;">Profession</td>
+                        <td class="text-white ps-4" style="background-color: #646567;">Business Name</td>
+                        <td class="text-white ps-4" style="background-color: #646567;">Email</td>
+                        <td class="text-white ps-4" style="background-color: #646567;">Fax Number</td>
+                        <td class="text-white ps-4" style="background-color: #646567;">Phone Number</td>
+                        <td class="text-white ps-4" style="background-color: #646567;">Business Contact</td>
+                        <td class="text-white ps-4" style="background-color: #646567;">Actions</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var x in Model.Partners)
+                    {
+                        int z = 0;
+
+                        <tr class="align-middle text-center">
+                            <td hidden>@x.Vendorid</td>
+                            <td class="ps-4">@x.Profession</td>
+                            <td class="ps-4">@x.BusinessName</td>
+                            <td class="ps-4">@x.Email</td>
+                            <td class="s-4">@x.FaxNum</td>
+                            <td class="ps-4">@x.PhoneNum</td>
+                            <td class="ps-4">@x.BusinessContact</td>
+                            <td class="ps-4">
+                                <a href="@Url.Action("EditProvider", "Admin" )">
+                                    <button type="submit" class="btn btnn mx-1">
+                                        Edit
+                                    </button>
+                                </a>
+                                <button type="button" class="btn btnn mx-1">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>

@@ -17,5 +17,6 @@ namespace DataAccessLayer.ViewModels.Admin.Provider
         public string? Firstname { get; set; }
 
         public string? Region { get; set; }
+
     }
 }

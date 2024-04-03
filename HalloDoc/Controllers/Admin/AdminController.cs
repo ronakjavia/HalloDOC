@@ -10,6 +10,7 @@ using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Admin.Access;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using DataAccessLayer.ViewModels.Admin.MyProfile;
+using DataAccessLayer.ViewModels.Admin.Partners;
 using DataAccessLayer.ViewModels.Admin.Provider;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -307,9 +308,12 @@ public class AdminController : Controller
                      Region = reg.Name,
                  };
 
+        List<int> IsNoti = db.Physiciannotifications.Where(x => x.Isnotificationstopped == true).Select(x => x.Physicianid).ToList();
+
         var provider = new Providers
         {
             subProvider = sp,
+            IsNoti = IsNoti,
             Regions = await db.Regions.ToListAsync()
         };
 
@@ -321,19 +325,30 @@ public class AdminController : Controller
     {
         var phyNoti = await db.Physiciannotifications.Where(x => x.Physicianid == id).FirstOrDefaultAsync();
 
+        var pNoti = new Physiciannotification();
+
         if (phyNoti == null)
         {
-            phyNoti.Physicianid = id;
+            pNoti.Physicianid = id;
+            pNoti.Isnotificationstopped = true;
+
+            db.Physiciannotifications.Add(pNoti);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("Provider", new { id = id });
+        }
+        else if (phyNoti.Isnotificationstopped == false)
+        {
             phyNoti.Isnotificationstopped = true;
 
-            db.Physiciannotifications.Add(phyNoti);
+            db.Physiciannotifications.Update(phyNoti);
             await db.SaveChangesAsync();
 
             return RedirectToAction("Provider", new { id = id });
         }
         else
         {
-            phyNoti.Isnotificationstopped = true;
+            phyNoti.Isnotificationstopped = false;
 
             db.Physiciannotifications.Update(phyNoti);
             await db.SaveChangesAsync();
@@ -573,7 +588,35 @@ public class AdminController : Controller
 
     public async Task<IActionResult> Partners()
     {
-        return View();
+        var prtn = from hp in db.Healthprofessionals
+                   join hpt in db.Healthprofessionaltypes
+                   on hp.Profession equals hpt.Healthprofessionalid
+                   select new Partners()
+                   {
+                       Vendorid = hp.Vendorid,
+                       Email = hp.Email,
+                       PhoneNum = hp.Phonenumber,
+                       BusinessContact = hp.Businesscontact,
+                       FaxNum = hp.Faxnumber,
+                       Profession = hpt.Professionname,
+                   };
+
+        var main = new PartnerMain();
+
+        main.Partners = prtn;
+
+        return View(main);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Business()
+    {
+        var main = new PartnerMain();
+
+        main.HealthProfessionType = db.Healthprofessionaltypes.ToList();
+        main.HealthProfession = db.Healthprofessionals.ToList();
+
+        return View(main);
     }
 
     public async Task<IActionResult> Access()
@@ -1076,7 +1119,7 @@ public class AdminController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Orders(int id)
+    public async Task<IActionResult> Orders()
     {
         var orders = new Orders();
 

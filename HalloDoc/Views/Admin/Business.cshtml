@@ -1,0 +1,165 @@
+﻿@model DataAccessLayer.ViewModels.Admin.Partners.PartnerMain;
+@{
+    ViewData["Title"] = "Create Busines Page";
+    Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
+
+    @* International No. *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
+}
+
+<div class="mx-auto">
+    <div class="d-flex justify-content-between mx-auto my-3 w-75">
+        <h3>Add Business</h3>
+        <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
+            <a asp-controller="Admin" asp-action="Partners">
+                <button class="btn fw-bold" id="back">
+                    <img width="15px" src="~/assets/back sign.png" alt="" />
+                    Back
+                </button>
+            </a>
+        </div>
+    </div>
+    <main id="main-section" class="m-4 p-4 mx-auto">
+        <form method="post" asp-action="Orders" asp-controller="Admin">
+            <div>
+                <div class="row g-3">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <select required class="form-select" id="profession">
+                            <option selected>Select any Profession</option>
+                            @foreach (var y in Model.HealthProfessionType)
+                            {
+                                <option value="@y.Professionname">@y.Professionname</option>
+                            }
+                        </select>
+                        <label for="profession">Select Profession</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <select asp-for="@Model.BusinVendorName" required class="form-select" id="vendor">
+                        </select>
+                        <label for="vendor">Business</label>
+                    </div>
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Businesscontact" type="tel" required class="form-control py-3"
+                               id="floatingInput111" placeholder="Business Contact" />
+                        <label for="floatingInput111">Business Contact</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Email" type="email" required class="form-control" id="floatingEmail"
+                               placeholder="email" />
+                        <label for="floatingEmail">Email</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Faxnumber" type="number" class="form-control" id="floatingInput12"
+                               placeholder="Fax-Number" />
+                        <label for="floatingInput12">Fax-Number</label>
+                    </div>
+                </div>
+                <div class="form-floating my-3">
+                    <textarea asp-for="Prescription" required class="form-control" placeholder="textarea"
+                              id="floatingTextarea" style="height: 100px;"></textarea>
+                    <label class="text-wrap" for="floatingTextarea">
+                        Prescription of Order details
+                    </label>
+                </div>
+                <div class="row">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <select asp-for="Noofrefill" required class="form-select" id="floatingSelect">
+                            <option value="0" selected>Select no. of Refills</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                        <label for="floatingSelect">Number of Refill</label>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn btn-info mx-1">
+                    Submit
+                </button>
+                <a asp-action="AdminDashboard" asp-controller="Admin">
+                    <button type="button" class="btn btn-info mx-1">
+                        Cancel
+                    </button>
+                </a>
+            </div>
+        </form>
+    </main>
+</div>
+
+<script type="text/javascript">
+
+    $("#profession").change(function () {
+        var ProfessionType = $(this).val();
+
+        $('#floatingInput111').val('');
+        $('#floatingEmail').val('');
+        $('#floatingInput12').val('');
+
+        $.ajax({
+            type: 'POST',
+            url: '/Admin/Orderss',
+            data: {
+                ProfessionType: ProfessionType,
+            },
+            success: function (vendors) {
+
+                $("#vendor").empty();
+                $("#vendor").append('<option value="0" selected>Select any Business</option>');
+
+                $.each(vendors, function (x) {
+                    $("#vendor").append('<option value=' + vendors[x] + '>' + vendors[x] + '</option>');
+                });
+            },
+        });
+    })
+
+    $('#vendor').change(function () {
+        var vendor = $(this).val();
+
+        $('#floatingInput111').val('');
+        $('#floatingEmail').val('');
+        $('#floatingInput12').val('');
+
+
+        $.ajax({
+            type: 'POST',
+            url: '/Admin/Orderss',
+            data: {
+                vendorName: vendor,
+            },
+            success: function (data) {
+                $('#floatingInput111').val(data.businesscontact);
+                $('#floatingEmail').val(data.email);
+                $('#floatingInput12').val(data.faxnumber);
+
+                $('#floatingInput111').attr('disabled')
+            }
+        });
+    });
+
+    const input = document.querySelector("#floatingInput111");
+    const input1 = document.querySelector("#floatingInput1111");
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+    window.intlTelInput(input1, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+</script>
