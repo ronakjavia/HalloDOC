@@ -1,4 +1,5 @@
-﻿@model DataAccessLayer.ViewModels.Admin.Access.CreateAccess;
+﻿@model DataAccessLayer.ViewModels.Admin.Access.Access;
+
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
 
 @{
@@ -37,19 +38,19 @@
 
     <main id="main-section" class="m-4 py-4 px-5 mx-auto">
         <form method="post">
-            <input hidden asp-for="CheckBoxList" id="check" />
+            <input hidden asp-for="@Model.CreateAccess.CheckBoxList" id="check" />
             <input hidden id="userid" value="@userID" />
             <div>
                 <h4 class="mb-4">Details</h4>
 
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Name" type="text" required="" class="form-control" id="floatingInput1"
+                        <input asp-for="@Model.CreateAccess.Name" type="text" required="" class="form-control" id="floatingInput1"
                                placeholder="RoleName" />
                         <label for="floatingInput1">Role Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="AccId" class="form-select" required="" id="floatingSelect2">
+                        <select asp-for="@Model.CreateAccess.AccId" class="form-select" required="" id="floatingSelect2">
                             <option value="0" selected>Select any one AccountType</option>
                             @foreach (var x in Model.accountType)
                             {

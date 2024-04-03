@@ -4,14 +4,7 @@ using Microsoft.AspNetCore.Http;
 namespace DataAccessLayer.ViewModels.Admin.Provider
 {
     public class CreateProvider
-    {
-        public List<Region?> Regions { get; set; }
-        public List<Physicianregion> PhyRegions { get; set; }
-        public List<Role?> Roles { get; set; }
-
-
-
-
+    {      
         public int Physicianid { get; set; }
         public string Aspnetuserid { get; set; }
         public string? UserName { get; set; }
@@ -53,7 +46,6 @@ namespace DataAccessLayer.ViewModels.Admin.Provider
 
 
         public string? CheckBoxList {  get; set; }
-        public List<int> List { get; set; }
         public int? providercount { get; set; }
     }
 }

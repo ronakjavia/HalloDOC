@@ -1,4 +1,3 @@
-@model List<DataAccessLayer.Models.Role>;
 @{
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -10,7 +9,7 @@
     <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/Access.css" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-        asp-append-version="true" />
+          asp-append-version="true" />
 }
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
@@ -34,25 +33,26 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var x in Model)
-                    { 
-                    <tr class="text-center align-middle">
-                        <td>
-                            @x.Name
-                        </td>
-                        <td>
-                            @x.Createddate</td>
-                        <td>
-                            <a>
-                                <button class="btn btnn">Edit</button>
-                            </a>
-                            &nbsp;
-                            &nbsp;
-                            <a @* href="@Url.Action("DeleteFile" , "Admin" , new{id = x.Requestid, fileName = x.Filename})"*@>
-                                <button class="btn btnn">Delete</button>
-                            </a>
-                        </td>
-                    </tr>
+                    @foreach (var x in Model.AccessList)
+                    {
+                        <tr class="text-center align-middle">
+                            <td>
+                                @x.Name
+                            </td>
+                            <td>
+                                @x.Createddate
+                            </td>
+                            <td>
+                                <a href="@Url.Action("EditAccess", "Admin", new{ id = @x.Roleid })">
+                                    <button class="btn btnn">Edit</button>
+                                </a>
+                                &nbsp;
+                                &nbsp;
+                                <a href="@Url.Action("DeleteAccess" , "Admin" , new{id = @x.Roleid})">
+                                    <button class="btn btnn">Delete</button>
+                                </a>
+                            </td>
+                        </tr>
                     }
                 </tbody>
             </table>

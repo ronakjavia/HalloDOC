@@ -1,4 +1,5 @@
-﻿@model DataAccessLayer.ViewModels.Admin.Provider.CreateProvider;
+﻿@model DataAccessLayer.ViewModels.Admin.Provider.Providers;
+
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
 
 @{
@@ -38,28 +39,28 @@
     </div>
     <main id="main-section" class="m-4 mb-5 p-4 mx-auto">
         <form method="post" asp-action="EditProvider" asp-controller="Admin">
-            <input hidden asp-for="CheckBoxList" id="check" />
-            <input hidden asp-for="Aspnetuserid" />
-            <input hidden asp-for="Physicianid" id="Physicianid"/>
-            <input hidden id="proivdercount" asp-for="providercount" />
+            <input hidden asp-for="@Model.CProvider.CheckBoxList" id="check" />
+            <input hidden asp-for="@Model.CProvider.Aspnetuserid" />
+            <input hidden asp-for="@Model.CProvider.Physicianid" id="Physicianid" value="@Model.CProvider.Physicianid" />
+            <input hidden id="proivdercount" asp-for="@Model.CProvider.providercount" />
 
             <div>
                 <h4 class="mb-4">Account Information</h4>
                 <input hidden id="input1" value="1" />
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
-                        <input asp-for="UserName" type="text" class="form-control dis1" id="floatingInput1" placeholder="User Name" />
+                        <input asp-for="@Model.CProvider.UserName" type="text" class="form-control dis1" id="floatingInput1" placeholder="User Name" />
                         <label for="floatingInput1">User Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-xl-3 mt-lg-3 mt-0">
-                        <input asp-for="Password" type="password" class="form-control dis1" id="floatingPassword" placeholder="password" />
+                        <input asp-for="@Model.CProvider.Password" type="password" class="form-control dis1" id="floatingPassword" placeholder="password" />
                         <label for="floatingPassword">Password</label>
                         <div id="pswd">
                             <i class="bi bi-eye-slash" id="togglePswd"></i>
                         </div>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0 mb-lg-0 mb-md-4">
-                        <select asp-for="Status" class="form-select dis1" id="floatingSelect">
+                        <select asp-for="@Model.CProvider.Status" class="form-select dis1" id="floatingSelect">
                             <option selected>Select any one Status</option>
                             <option value="1">Active</option>
                             <option value="2">Pending</option>
@@ -68,7 +69,7 @@
                         <label for="floatingSelect">Status</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0">
-                        <select asp-for="Roleid" class="form-select dis1" id="floatingSelect1">
+                        <select asp-for="@Model.CProvider.Roleid" class="form-select dis1" id="floatingSelect1">
                             <option value="0" selected>Select any one Role</option>
                             @foreach (var x in Model.Roles)
                             {
@@ -82,7 +83,7 @@
                             Edit
                         </button>
                         <button type="submit" class="btn btn-info mx-1 fw-bold btnGrp1" id="save1">
-                            Save Changes
+                            Save ChangesMicrosoft.AspNetCore.Mvc.Razor.RazorPage<TModel>.Model.get returned null.
                         </button>
                         <button type="button" class="btn btn-danger mx-1 fw-bold btnGrp1" id="cancel1">
                             Cancel
@@ -99,37 +100,37 @@
                 <input hidden id="input2" value="2" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Firstname" type="text" class="form-control dis2" id="floatingInput3"
+                        <input asp-for="@Model.CProvider.Firstname" type="text" class="form-control dis2" id="floatingInput3"
                                placeholder="FirstName" />
                         <label for="floatingInput3">First Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Lastname" type="text" class="form-control dis2" id="floatingInput4"
+                        <input asp-for="@Model.CProvider.Lastname" type="text" class="form-control dis2" id="floatingInput4"
                                placeholder="LastName" />
                         <label for="floatingInput4">Last Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" class="form-control dis2" id="floatingEmail1"
+                        <input asp-for="@Model.CProvider.Email" type="email" class="form-control dis2" id="floatingEmail1"
                                placeholder="email" />
                         <label for="floatingEmail1">Email</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Mobile" type="tel" class="form-control py-3 dis2" id="floatingInput111"
+                        <input asp-for="@Model.CProvider.Mobile" type="tel" class="form-control py-3 dis2" id="floatingInput111"
                                placeholder="1234-567-890">
                         <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="MedicalLicense" type="tel" class="form-control py-3 dis2" id="floatingInput11"
+                        <input asp-for="@Model.CProvider.MedicalLicense" type="tel" class="form-control py-3 dis2" id="floatingInput11"
                                placeholder="Medical Licence">
                         <label for="floatingInput11">Medical Licence #</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="NPInumber" type="tel" class="form-control py-3 dis2" id="floatingInput12"
+                        <input asp-for="@Model.CProvider.NPInumber" type="tel" class="form-control py-3 dis2" id="floatingInput12"
                                placeholder="NPI Number">
                         <label for="floatingInput12">NPI Number</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="SynEmail" type="email" class="form-control dis2" id="floatingEmail2"
+                        <input asp-for="@Model.CProvider.SynEmail" type="email" class="form-control dis2" id="floatingEmail2"
                                placeholder="Synchronization Email Address" />
                         <label for="floatingEmail2">Synchronization Email Address</label>
                     </div>
@@ -183,19 +184,19 @@
                 <input hidden id="input3" value="3" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Address1" type="text" class="form-control dis3" id="floatingInput5" placeholder="address1" />
+                        <input asp-for="@Model.CProvider.Address1" type="text" class="form-control dis3" id="floatingInput5" placeholder="address1" />
                         <label for="floatingInput5">Address 1</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Address2" type="text" class="form-control dis3" id="floatingInput6" placeholder="address2" />
+                        <input asp-for="@Model.CProvider.Address2" type="text" class="form-control dis3" id="floatingInput6" placeholder="address2" />
                         <label for="floatingInput6">Address 2</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="City" type="text" class="form-control dis3" id="floatingInput7" placeholder="city" />
+                        <input asp-for="@Model.CProvider.City" type="text" class="form-control dis3" id="floatingInput7" placeholder="city" />
                         <label for="floatingInput7">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="Regionid" class="form-select dis3" id="floatingSelect2">
+                        <select asp-for="@Model.CProvider.Regionid" class="form-select dis3" id="floatingSelect2">
                             <option value="0" selected>Select any one state</option>
                             @foreach (var m in Model.Regions)
                             {
@@ -205,11 +206,11 @@
                         <label for="floatingSelect2">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Zipcode" type="number" class="form-control dis3" id="floatingInput9" placeholder="zipcode" />
+                        <input asp-for="@Model.CProvider.Zipcode" type="number" class="form-control dis3" id="floatingInput9" placeholder="zipcode" />
                         <label for="floatingInput9">Zip Code</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="AltMobile" type="tel" class="form-control py-3 dis3" placeholder="0123-456-789"
+                        <input asp-for="@Model.CProvider.AltMobile" type="tel" class="form-control py-3 dis3" placeholder="0123-456-789"
                                id="floatingInput1111">
                         <label for="floatingInput1111">Phone Number</label>
                     </div>
@@ -232,18 +233,18 @@
                 <input hidden id="input4" value="4" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="BusinessName" type="text" class="form-control dis4" id="floatingInput10"
+                        <input asp-for="@Model.CProvider.BusinessName" type="text" class="form-control dis4" id="floatingInput10"
                                placeholder="Business Name" />
                         <label for="floatingInput10">Business Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="BusinessWebsite" type="email" class="form-control dis4" id="floatingEmail4"
+                        <input asp-for="@Model.CProvider.BusinessWebsite" type="email" class="form-control dis4" id="floatingEmail4"
                                placeholder="Business Website" />
                         <label for="floatingEmail4">Business Website</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <div class="input-group d-flex flex-row">
-                            <input asp-for="Filename" type="file" name="Filename" class="form-control dis4" id="inputGroupFile01" />
+                            <input asp-for="@Model.CProvider.Filename" type="file" name="Filename" class="form-control dis4" id="inputGroupFile01" />
                             <button id="upload1"
                                     class="border-1 rounded-1 fw-bold px-3 uploadBtn mx-auto input-group-text dis4"
                                     for="inputGroupFile01">
@@ -268,7 +269,7 @@
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <form method="post" enctype="multipart/form-data">
                             <div class="input-group d-flex flex-row">
-                                <input asp-for="Filename" name="Filename" type="file" class="form-control dis4" id="inputGroupFile02" />
+                                <input asp-for="@Model.CProvider.Filename" name="Filename" type="file" class="form-control dis4" id="inputGroupFile02" />
                                 <button id="upload2"
                                         class="border-1 rounded-1 fw-bold px-3 uploadBtn mx-auto input-group-text dis4"
                                         for="inputGroupFile02">
@@ -300,7 +301,7 @@
                     </div>
 
                     <div class="form-floating col-12">
-                        <textarea asp-for="AdminNotes" class="form-control dis4" placeholder="Leave a comment here" id="floatingTextarea2"
+                        <textarea asp-for="@Model.CProvider.AdminNotes" class="form-control dis4" placeholder="Leave a comment here" id="floatingTextarea2"
                                   style="height: 100px"></textarea>
                         <label for="floatingTextarea2">Admin Notes</label>
                     </div>
@@ -329,7 +330,7 @@
                         <tbody>
 
                             <tr>
-                                @if (@Model.IsAgreementDoc == true)
+                                @if (Model.CProvider.IsAgreementDoc == true)
                                 {
                                     <th scope="row" class="bg-transparent">
                                         <input type="checkbox" checked id="Isagreementdoc" />
@@ -340,7 +341,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsAgreementDoc" type="file" name="Filename" id="File1" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" />
+                                            <input asp-for="@Model.CProvider.IsAgreementDoc" type="file" name="Filename" id="File1" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-1" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal1">
@@ -348,7 +349,7 @@
                                         </div>
                                     </td>
                                 }
-                                else
+                                else 
                                 {
                                     <th scope="row" class="bg-transparent">
                                         <input type="checkbox" id="Isagreementdoc" />
@@ -359,7 +360,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsAgreementDoc" type="file" name="Filename" id="File1" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" />
+                                            <input asp-for="@Model.CProvider.IsAgreementDoc" type="file" name="Filename" id="File1" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-1" class="btn btnn position-relative overflow-hidden views">
@@ -370,7 +371,7 @@
                             </tr>
 
                             <tr>
-                                @if (@Model.IsBackgroundCheck == true)
+                                @if (@Model.CProvider.IsBackgroundCheck == true)
                                 {
                                     <th scope="row" class="bg-transparent">
                                         <input type="checkbox" checked id="Isbackgrounddoc" />
@@ -381,7 +382,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsBackgroundCheck" type="file" name="Filename" id="File2" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(2)" />
+                                            <input asp-for="@Model.CProvider.IsBackgroundCheck" type="file" name="Filename" id="File2" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(2)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-2" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal2">
@@ -400,7 +401,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsBackgroundCheck" type="file" name="Filename" id="File2" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(2)" />
+                                            <input asp-for="@Model.CProvider.IsBackgroundCheck" type="file" name="Filename" id="File2" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(2)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-2" class="btn btnn position-relative overflow-hidden views">
@@ -411,7 +412,7 @@
                             </tr>
 
                             <tr>
-                                @if (@Model.IsHippa == true)
+                                @if (@Model.CProvider.IsHippa == true)
                                 {
                                     <th scope="row" class="bg-transparent">
                                         <input type="checkbox" checked id="IsHippadoc" />
@@ -422,7 +423,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsHippa" type="file" name="Filename" id="File3" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(3)" />
+                                            <input asp-for="@Model.CProvider.IsHippa" type="file" name="Filename" id="File3" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(3)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-3" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal3">
@@ -441,7 +442,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsHippa" type="file" name="Filename" id="File3" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(3)" />
+                                            <input asp-for="@Model.CProvider.IsHippa" type="file" name="Filename" id="File3" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(3)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-3" class="btn btnn position-relative overflow-hidden views">
@@ -452,7 +453,7 @@
                             </tr>
 
                             <tr>
-                                @if (@Model.IsDisclosure == true)
+                                @if (@Model.CProvider.IsDisclosure == true)
                                 {
                                     <th scope="row" class="bg-transparent">
                                         <input type="checkbox" checked id="Isnondisclosuredoc" />
@@ -463,7 +464,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsDisclosure" type="file" name="Filename" id="File4" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(4)" />
+                                            <input asp-for="@Model.CProvider.IsDisclosure" type="file" name="Filename" id="File4" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(4)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-4" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal4">
@@ -482,7 +483,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsDisclosure" type="file" name="Filename" id="File4" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(4)" />
+                                            <input asp-for="@Model.CProvider.IsDisclosure" type="file" name="Filename" id="File4" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(4)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-4" class="btn btnn position-relative overflow-hidden views">
@@ -493,7 +494,7 @@
                             </tr>
 
                             <tr>
-                                @if (@Model.IsLicenseDoc == true)
+                                @if (@Model.CProvider.IsLicenseDoc == true)
                                 {
                                     <th scope="row" class="bg-transparent">
                                         <input type="checkbox" checked id="IsLicense" />
@@ -504,7 +505,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsLicenseDoc" type="file" name="Filename" id="File5" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(5)" />
+                                            <input asp-for="@Model.CProvider.IsLicenseDoc" type="file" name="Filename" id="File5" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(5)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-5" class="btn btnn position-relative overflow-hidden" data-bs-toggle="modal" data-bs-target="#exampleModal5">
@@ -523,7 +524,7 @@
                                     <td class="bg-transparent">
                                         <div class="file btn btnn position-relative overflow-hidden">
                                             <span class="d-xl-inline d-lg-inline">Upload</span>
-                                            <input asp-for="IsLicenseDoc" type="file" name="Filename" id="File5" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(5)" />
+                                            <input asp-for="@Model.CProvider.IsLicenseDoc" type="file" name="Filename" id="File5" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(5)" />
                                         </div>
                                         &nbsp;
                                         <div id="view-5" class="btn btnn position-relative overflow-hidden views">
@@ -541,7 +542,7 @@
             <hr class="pb-1 border-0 " style="background-color: #7c7c7c; opacity: 1" />
 
             <div class="d-flex justify-content-end my-4">
-                <button type="submit" class="btn btnn mx-1 fw-bold">
+                <button type="submit" class="btn btnn mx-1 fw-bold" >
                     Save
                 </button>
                 <button type="button" class="btn btn-danger mx-1 fw-bold">
@@ -769,7 +770,7 @@
         if (number == 1) {
             var fileInput = document.getElementById('File1');
             var Filename = fileInput.files[0];
-            var Physicianid = document.getElementById('Physicianid').innerText;
+            var Physicianid = document.getElementById('Physicianid').value;
             var onBoard = 1;
 
             console.log(Physicianid);
@@ -800,7 +801,7 @@
 
             var fileInput = document.getElementById('File2');
             var Filename = fileInput.files[0];
-            var Physicianid = document.getElementById('Physicianid').innerText;
+            var Physicianid = document.getElementById('Physicianid').value;
             var onBoard = 2;
 
             console.log(Physicianid);
@@ -829,7 +830,7 @@
 
             var fileInput = document.getElementById('File3');
             var Filename = fileInput.files[0];
-            var Physicianid = document.getElementById('Physicianid').innerText;
+            var Physicianid = document.getElementById('Physicianid').value;
             var onBoard = 3;
 
             console.log(Physicianid);
@@ -857,7 +858,7 @@
         else if (number == 4) {
             var fileInput = document.getElementById('File4');
             var Filename = fileInput.files[0];
-            var Physicianid = document.getElementById('Physicianid').innerText;
+            var Physicianid = document.getElementById('Physicianid').value;
             var onBoard = 4;
 
             console.log(Physicianid);
@@ -886,7 +887,7 @@
         else if (number == 5) {
             var fileInput = document.getElementById('File5');
             var Filename = fileInput.files[0];
-            var Physicianid = document.getElementById('Physicianid').innerText;
+            var Physicianid = document.getElementById('Physicianid').value;
             var onBoard = 5;
 
             console.log(Physicianid);

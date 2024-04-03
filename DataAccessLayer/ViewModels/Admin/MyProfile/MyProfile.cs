@@ -6,7 +6,7 @@ namespace DataAccessLayer.ViewModels.Admin.MyProfile
     {
         public string Aspnetuserid { get; set; }
 
-
+        public int Adminid { get; set; }
         public string? UserName { get; set; }
         public string? Password { get; set; }
         public short? Status { get; set; }

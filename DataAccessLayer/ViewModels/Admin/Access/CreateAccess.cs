@@ -9,14 +9,15 @@ namespace DataAccessLayer.ViewModels.Admin.Access
 {
     public class CreateAccess
     {
-        public string? CheckBoxList { get; set; }
+        public int Roleid { get; set; }
 
         public string? Name { get; set; }
 
         public short AccId { get; set; }
 
-        public List<Accounttype> accountType {  get; set; }
+        public string? CheckBoxList { get; set; }
 
-        public List<Menu> menu {  get; set; }
+        public string Username { get; set; }
+
     }
 }

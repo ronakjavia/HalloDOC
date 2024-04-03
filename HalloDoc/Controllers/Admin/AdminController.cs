@@ -1,5 +1,6 @@
 ﻿using System.Data;
 using System.Diagnostics;
+using System.Net;
 using System.Net.NetworkInformation;
 using System.Xml.Linq;
 using DataAccessLayer.DataContext;
@@ -181,6 +182,7 @@ public class AdminController : Controller
             var region = await db.Regions.Where(x => x.Regionid == admin.Regionid).FirstOrDefaultAsync();
             List<int?> AdminList = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Regionid).ToListAsync();
 
+            profile.Adminid = admin.Adminid;
             profile.Aspnetuserid = Convert.ToString(id);
             profile.UserName = aspnetuser.Username;
             profile.Firstname = admin.Firstname;
@@ -228,7 +230,7 @@ public class AdminController : Controller
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
-            return RedirectToAction("AdminDashboard");
+            return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
         else if (mpf.Profile.profilecount == 2)
         {
@@ -244,6 +246,9 @@ public class AdminController : Controller
 
             List<int> List = mpf.Profile.CheckBoxList.Split(", ").Select(int.Parse).ToList();
 
+            db.Adminregions.RemoveRange(db.Adminregions.Where(z => z.Adminid == mpf.Profile.Adminid));
+            await db.SaveChangesAsync();
+
             foreach (int x in List)
             {
                 var ar = new Adminregion()
@@ -256,7 +261,7 @@ public class AdminController : Controller
                 await db.SaveChangesAsync();
             }
 
-            return RedirectToAction("AdminDashboard");
+            return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
         else if (mpf.Profile.profilecount == 3)
         {
@@ -271,7 +276,7 @@ public class AdminController : Controller
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
-            return RedirectToAction("AdminDashboard");
+            return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
         else if (mpf.Profile.profilecount == 4)
         {
@@ -282,7 +287,7 @@ public class AdminController : Controller
             db.Aspnetusers.Update(aspnetuser);
             await db.SaveChangesAsync();
 
-            return RedirectToAction("AdminDashboard");
+            return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
 
         return View();
@@ -341,90 +346,95 @@ public class AdminController : Controller
     public async Task<IActionResult> EditProvider(int id)
     {
         var phy = await db.Physicians.Where(x => x.Physicianid == id).FirstOrDefaultAsync();
-        List<int> List = await db.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
+        List<int?> List = await db.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
         var asp = await db.Aspnetusers.Where(x => x.Id == phy.Aspnetuserid).FirstOrDefaultAsync();
-        var cp = new CreateProvider
-        {
-            Aspnetuserid = Convert.ToString(id),
-            Physicianid = phy.Physicianid,
-            UserName = asp.Username,
-            Firstname = phy.Firstname,
-            Lastname = phy.Lastname,
-            Email = phy.Email,
-            Mobile = phy.Mobile,
-            MedicalLicense = phy.Medicallicense,
-            NPInumber = phy.Npinumber,
-            SynEmail = phy.Syncemailaddress,
-            Address1 = phy.Address1,
-            Address2 = phy.Address2,
-            City = phy.City,
-            Zipcode = phy.Zip,
-            AltMobile = phy.Altphone,
-            BusinessName = phy.Businessname,
-            BusinessWebsite = phy.Businesswebsite,
-            AdminNotes = phy.Adminnotes,
-            Regions = db.Regions.ToList(),
-            Roles = db.Roles.ToList(),
-            Status = phy.Status,
-            Roleid = phy.Roleid,
-            List = List,
-            IsAgreementDoc = phy.Isagreementdoc,
-            IsBackgroundCheck = phy.Isbackgrounddoc,
-            IsDisclosure = phy.Isnondisclosuredoc,
-            IsHippa = phy.Iscredentialdoc,
-            IsLicenseDoc = phy.Islicensedoc,
-        };
+        var pro = new Providers();
+        var cp = new CreateProvider();
 
-        return View(cp);
+        cp.Aspnetuserid = Convert.ToString(id);
+        cp.Physicianid = phy.Physicianid;
+        cp.UserName = asp.Username;
+        cp.Firstname = phy.Firstname;
+        cp.Lastname = phy.Lastname;
+        cp.Email = phy.Email;
+        cp.Mobile = phy.Mobile;
+        cp.MedicalLicense = phy.Medicallicense;
+        cp.NPInumber = phy.Npinumber;
+        cp.SynEmail = phy.Syncemailaddress;
+        cp.Address1 = phy.Address1;
+        cp.Address2 = phy.Address2;
+        cp.City = phy.City;
+        cp.Zipcode = phy.Zip;
+        cp.AltMobile = phy.Altphone;
+        cp.BusinessName = phy.Businessname;
+        cp.BusinessWebsite = phy.Businesswebsite;
+        cp.AdminNotes = phy.Adminnotes;
+        pro.Regions = db.Regions.ToList();
+        pro.Roles = db.Roles.ToList();
+        pro.List = List;
+        cp.Status = phy.Status;
+        cp.Roleid = phy.Roleid;
+        cp.IsAgreementDoc = phy.Isagreementdoc;
+        cp.IsBackgroundCheck = phy.Isbackgrounddoc;
+        cp.IsDisclosure = phy.Isnondisclosuredoc;
+        cp.IsHippa = phy.Iscredentialdoc;
+        cp.IsLicenseDoc = phy.Islicensedoc;
+        pro.CProvider = cp;
+
+        return View(pro);
     }
 
     [HttpPost]
-    public async Task<IActionResult> EditProvider(CreateProvider data)
+    public async Task<IActionResult> EditProvider(Providers data)
     {
-        if (data.providercount == 1)
+        if (data.CProvider.providercount == 1)
         {
-            var asp = await db.Aspnetusers.Where(x => x.Id == data.Aspnetuserid).SingleOrDefaultAsync();
+            var asp = await db.Aspnetusers.Where(x => x.Id == data.CProvider.Aspnetuserid).SingleOrDefaultAsync();
 
-            asp.Username = data.UserName;
-            asp.Passwordhash = data.Password;
+            asp.Username = data.CProvider.UserName;
+            asp.Passwordhash = data.CProvider.Password;
             asp.Modifieddate = DateTime.Now;
-            asp.Email = data.Email;
+            asp.Email = data.CProvider.Email;
 
             db.Aspnetusers.Update(asp);
             await db.SaveChangesAsync();
 
-            var cp = await db.Physicians.Where(x => x.Physicianid == data.Physicianid).SingleOrDefaultAsync();
+            var cp = await db.Physicians.Where(x => x.Physicianid == data.CProvider.Physicianid).SingleOrDefaultAsync();
 
-            cp.Roleid = data.Roleid;
-            cp.Status = data.Status;
+            cp.Roleid = data.CProvider.Roleid;
+            cp.Status = data.CProvider.Status;
 
             db.Physicians.Update(cp);
             await db.SaveChangesAsync();
 
-            return View();
+            return RedirectToAction("EditProvider", new { id = data.CProvider.Physicianid });
 
         }
-        else if (data.providercount == 2)
+        else if (data.CProvider.providercount == 2)
         {
-            var cp = await db.Physicians.Where(x => x.Physicianid == data.Physicianid).SingleOrDefaultAsync();
+            var cp = await db.Physicians.Where(x => x.Physicianid == data.CProvider.Physicianid).SingleOrDefaultAsync();
 
-            cp.Firstname = data.Firstname;
-            cp.Lastname = data.Lastname;
-            cp.Email = data.Email;
-            cp.Syncemailaddress = data.SynEmail;
-            cp.Mobile = data.Mobile;
-            cp.Medicallicense = data.MedicalLicense;
-            cp.Npinumber = data.NPInumber;
-            cp.Modifiedby = data.Aspnetuserid;
+            cp.Firstname = data.CProvider.Firstname;
+            cp.Lastname = data.CProvider.Lastname;
+            cp.Email = data.CProvider.Email;
+            cp.Syncemailaddress = data.CProvider.SynEmail;
+            cp.Mobile = data.CProvider.Mobile;
+            cp.Medicallicense = data.CProvider.MedicalLicense;
+            cp.Npinumber = data.CProvider.NPInumber;
+            cp.Modifiedby = data.CProvider.Aspnetuserid;
             cp.Modifieddate = DateTime.Now;
 
             db.Physicians.Update(cp);
             await db.SaveChangesAsync();
 
-            List<int> List = data.CheckBoxList.Split(", ").Select(int.Parse).ToList();
+            List<int> List = data.CProvider.CheckBoxList.Split(", ").Select(int.Parse).ToList();
+
+            db.Physicianregions.RemoveRange(db.Physicianregions.Where(z => z.Physicianid == data.CProvider.Physicianid));
+            await db.SaveChangesAsync();
 
             foreach (int x in List)
             {
+
                 var ar = new Physicianregion()
                 {
                     Regionid = x,
@@ -433,43 +443,44 @@ public class AdminController : Controller
 
                 db.Physicianregions.Add(ar);
                 await db.SaveChangesAsync();
+
             }
 
-            return View();
+            return RedirectToAction("EditProvider", new { id = data.CProvider.Physicianid });
         }
 
-        else if (data.providercount == 3)
+        else if (data.CProvider.providercount == 3)
         {
             var phyCount = await db.Physicians.CountAsync();
             var cp = new Physician();
 
-            cp.Address1 = data.Address1;
-            cp.Address2 = data.Address2;
-            cp.City = data.City;
-            cp.Zip = data.Zipcode;
-            cp.Createdby = data.Aspnetuserid;
+            cp.Address1 = data.CProvider.Address1;
+            cp.Address2 = data.CProvider.Address2;
+            cp.City = data.CProvider.City;
+            cp.Zip = data.CProvider.Zipcode;
+            cp.Createdby = data.CProvider.Aspnetuserid;
             cp.Createddate = DateTime.Now;
-            cp.Regionid = data.Regionid;
+            cp.Regionid = data.CProvider.Regionid;
 
             db.Physicians.Update(cp);
             await db.SaveChangesAsync();
 
-            return View();
+            return RedirectToAction("EditProvider", new { id = data.CProvider.Physicianid });
         }
 
-        else if (data.providercount == 4)
+        else if (data.CProvider.providercount == 4)
         {
             var phyCount = await db.Physicians.CountAsync();
             var cp = new Physician();
 
-            cp.Businessname = data.BusinessName;
-            cp.Businesswebsite = data.BusinessWebsite;
-            cp.Adminnotes = data.AdminNotes;
+            cp.Businessname = data.CProvider.BusinessName;
+            cp.Businesswebsite = data.CProvider.BusinessWebsite;
+            cp.Adminnotes = data.CProvider.AdminNotes;
 
             db.Physicians.Update(cp);
             await db.SaveChangesAsync();
 
-            return View();
+            return RedirectToAction("EditProvider", new { id = data.CProvider.Physicianid });
         }
         else
         {
@@ -480,14 +491,16 @@ public class AdminController : Controller
     public async Task<IActionResult> CreateProvider(int aspid)
     {
         var phy = await db.Physicians.CountAsync();
-        var create = new CreateProvider();
+        var cp = new CreateProvider();
+        var pro = new Providers();
 
-        create.Physicianid = phy + 1;
-        create.Aspnetuserid = Convert.ToString(aspid);
-        create.Regions = await db.Regions.ToListAsync();
-        create.Roles = await db.Roles.ToListAsync();
+        cp.Physicianid = phy + 1;
+        cp.Aspnetuserid = Convert.ToString(aspid);
+        pro.Regions = await db.Regions.ToListAsync();
+        pro.Roles = await db.Roles.ToListAsync();
+        pro.CProvider = cp;
 
-        return View(create);
+        return View(pro);
     }
 
     [HttpPost]
@@ -565,18 +578,34 @@ public class AdminController : Controller
 
     public async Task<IActionResult> Access()
     {
-        var role = db.Roles.ToList();
-        return View(role);
+        var ea = from role in db.Roles
+                 select new AccessList
+                 {
+                     Roleid = role.Roleid,
+                     Name = role.Name,
+                     AccId = role.Accounttype,
+                     Createddate = role.Createddate,
+                 };
+
+
+        var access = new Access()
+        {
+            AccessList = ea,
+            Roles = db.Roles.ToList(),
+            accountType = db.Accounttypes.ToList(),
+        };
+
+        return View(access);
     }
 
     public async Task<IActionResult> CreateAccess()
     {
-        var ca = new CreateAccess();
+        var access = new Access();
 
-        ca.accountType = await db.Accounttypes.ToListAsync();
-        ca.menu = await db.Menus.ToListAsync();
+        access.accountType = await db.Accounttypes.ToListAsync();
+        access.menu = await db.Menus.ToListAsync();
 
-        return View(ca);
+        return View(access);
     }
 
     public async Task<IActionResult> CreateAccessList(int accountType)
@@ -591,14 +620,13 @@ public class AdminController : Controller
     {
         var aspuserid = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(userid)).FirstOrDefaultAsync();
 
-        var role = new Role()
-        {
-            Name = name,
-            Accounttype = accId,
-            Createddate = DateTime.Now,
-            Isdeleted = false,
-            Createdby = aspuserid.Username,
-        };
+        var role = new Role();
+
+        role.Name = name;
+        role.Accounttype = accId;
+        role.Createddate = DateTime.Now;
+        role.Isdeleted = false;
+        role.Createdby = aspuserid.Username;
 
         db.Roles.Add(role);
         await db.SaveChangesAsync();
@@ -619,14 +647,80 @@ public class AdminController : Controller
 
         return RedirectToAction("Access");
     }
+
+    [HttpGet]
+    public async Task<IActionResult> EditAccess(int id)
+    {
+        var role = await db.Roles.Where(x => x.Roleid == id).FirstOrDefaultAsync();
+        List<int?> roleList = await db.Rolemenus.Where(x => x.Roleid == id).Select(y => y.Menuid).ToListAsync();
+        var access = new Access();
+        var ca = new CreateAccess();
+
+        access.accountType = db.Accounttypes.ToList();
+        access.menu = db.Menus.ToList();
+        ca.Roleid = role.Roleid;
+        ca.Name = role.Name;
+        ca.AccId = role.Accounttype;
+        access.CreateAccess = ca;
+        access.List = roleList;
+
+        return View(access);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> EditAccess(Access acc)
+    {
+        var role = await db.Roles.Where(x => x.Roleid == acc.CreateAccess.Roleid).SingleOrDefaultAsync();
+
+        role.Name = acc.CreateAccess.Name;
+        role.Modifiedby = acc.CreateAccess.Username;
+        role.Modifieddate = DateTime.Now;
+        role.Accounttype = acc.CreateAccess.AccId;
+        role.Isdeleted = false;
+
+        db.Roles.Update(role);
+        await db.SaveChangesAsync();
+
+
+        List<int> List = acc.CreateAccess.CheckBoxList.Split(", ").Select(int.Parse).ToList();
+
+        db.Rolemenus.RemoveRange(db.Rolemenus.Where(z => z.Roleid == acc.CreateAccess.Roleid));
+        await db.SaveChangesAsync();
+
+        foreach (int x in List)
+        {
+            var ar = new Rolemenu()
+            {
+                Menuid = x,
+                Roleid = acc.CreateAccess.Roleid
+            };
+
+            db.Rolemenus.Add(ar);
+            await db.SaveChangesAsync();
+        }
+
+        return RedirectToAction("EditAccess", new { id = acc.CreateAccess.Roleid });
+    }
+
+    public async Task<IActionResult> DeleteAccess(int id)
+    {
+        db.Rolemenus.RemoveRange(db.Rolemenus.Where(z => z.Roleid == id));
+        await db.SaveChangesAsync();
+
+        db.Roles.RemoveRange(db.Roles.Where(z => z.Roleid == id));
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("Access");
+    }
+
     public async Task<IActionResult> AdminAccount()
     {
-        var admin = new AdminAccount();
+        var access = new Access();
 
-        admin.Regions = await db.Regions.ToListAsync();
-        admin.Roles = await db.Roles.ToListAsync();
+        access.Regions = await db.Regions.ToListAsync();
+        access.Roles = await db.Roles.ToListAsync();
 
-        return View(admin);
+        return View(access);
     }
 
     [HttpPost]
@@ -663,6 +757,20 @@ public class AdminController : Controller
 
         db.Admins.Add(admin);
         await db.SaveChangesAsync();
+
+        List<int> List = data.CheckBoxList.Split(", ").Select(int.Parse).ToList();
+
+        foreach (int x in List)
+        {
+            var ar = new Adminregion()
+            {
+                Regionid = x,
+                Adminid = admin.Adminid,
+            };
+
+            db.Adminregions.Add(ar);
+            await db.SaveChangesAsync();
+        }
 
         return RedirectToAction("AdminDashboard");
     }

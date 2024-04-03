@@ -9,10 +9,6 @@ namespace DataAccessLayer.ViewModels.Admin.Access
 {
     public class AdminAccount
     {
-        public List<Region> Regions { get; set; }
-        public List<Role> Roles { get; set; }
-
-
 
         public string Aspnetuserid { get; set; }
         public string? UserName { get; set; }
@@ -33,5 +29,9 @@ namespace DataAccessLayer.ViewModels.Admin.Access
         public DateTime? Createddate { get; set; }
         public string? Modifiedby { get; set; }
         public DateTime? Modifieddate { get; set; }
+
+
+
+        public string? CheckBoxList { get; set; }
     }
 }
