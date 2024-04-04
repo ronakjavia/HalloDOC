@@ -1,0 +1,117 @@
+﻿@model IEnumerable<DataAccessLayer.ViewModels.Admin.Records.PatientHistory>;
+
+@{
+    ViewData["Title"] = "Patient History Page";
+    Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/5/Records.css" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
+}
+<div class="mx-auto">
+    <div class="d-flex justify-content-between mx-auto my-3 w-100">
+        <h3 class="ms-4">Patient History</h3>
+    </div>
+    <main id="main-section" class="m-4 p-4 mx-auto">
+        <div class="d-flex row g-3">
+            <div class="form-floating col-lg-3 col-md-6 col-sm-12 col-12">
+                <input type="text" class="form-control" id="fname"
+                       placeholder="FirstName" />
+                <label for="fname">First Name</label>
+            </div>
+            <div class="form-floating col-lg-3 col-md-6 col-sm-12 col-12">
+                <input type="text" class="form-control" id="lname"
+                       placeholder="LastName" />
+                <label for="lname">Last Name</label>
+            </div>
+            <div class="form-floating col-lg-3 col-md-6 col-sm-12 col-12">
+                <input type="email" class="form-control" id="Email"
+                       placeholder="Email" />
+                <label for="Email">Email</label>
+            </div>
+            <div class="form-floating num col-lg-3 col-md-6 col-sm-12 col-12">
+                <input type="tel" class="form-control py-3" id="number"
+                       placeholder="Phone Number">
+                <label for="number">Phone Number</label>
+            </div>
+        </div>
+        <div class="table-responsive my-4">
+            <table class="table table-md">
+                <thead>
+                    <tr class="text-center align-middle">
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">First Name</th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Last Name</th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Email</th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone Number</th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Address</th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var x in Model)
+                    {
+                        <tr class="text-center align-middle">
+                            <td>
+                                @x.Firstname
+                            </td>
+                            <td>
+                                @x.Lastname
+                            </td>
+                            <td>
+                                @x.Email
+                            </td>
+                            <td>
+                                @x.PhoneNumber
+                            </td>
+                            <td>
+                                Address
+                            </td>
+                            <td class="ps-4">
+                                <a href="@Url.Action("PatientRecords", "Admin", new{ id = x.Requestid })">
+                                    <button class="btn btnn" type="button">
+                                        Explore
+                                    </button>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script type="text/javascript">
+    $("#fname").on("keyup", function () {
+        var value = $(this).val().toLowerCase();
+        $("tbody tr").filter(function () {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+        });
+    });
+    
+    $("#lname").on("keyup", function () {
+        var value = $(this).val().toLowerCase();
+        $("tbody tr").filter(function () {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+        });
+    });
+    
+    $("#Email").on("keyup", function () {
+        var value = $(this).val().toLowerCase();
+        $("tbody tr").filter(function () {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+        });
+    });
+
+    $("#number").on("keyup", function () {
+        var value = $(this).val().toLowerCase();
+        $("tbody tr").filter(function () {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+        });
+    });
+</script>

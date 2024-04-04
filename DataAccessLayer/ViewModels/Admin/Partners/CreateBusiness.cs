@@ -11,17 +11,19 @@ namespace DataAccessLayer.ViewModels.Admin.Partners
     {
         public int? Vendorid { get; set; }
 
-        public string VendorName { get; set; }
+        public string BusinessName { get; set; }
 
         public int? Requestid { get; set; }
+
+        public int? Profession { get; set; }
 
         public string? Faxnumber { get; set; }
 
         public string? Email { get; set; }
 
-        public string? Businesscontact { get; set; }
+        public string? PhoneNumber{ get; set; }
 
-        public string? Prescription { get; set; }
+        public string? Businesscontact { get; set; }
 
         public int? Noofrefill { get; set; }
 
@@ -32,6 +34,14 @@ namespace DataAccessLayer.ViewModels.Admin.Partners
         public string? Modifiedby { get; set; }
 
         public DateTime? Modifieddate { get; set; }
+
+        public string? Street { get; set; }
+
+        public string? City { get; set; }
+
+        public string? Region { get; set; }
+
+        public string? Zipcode { get; set; }
 
     }
 }

@@ -12,6 +12,7 @@ using DataAccessLayer.ViewModels.Admin.Actions;
 using DataAccessLayer.ViewModels.Admin.MyProfile;
 using DataAccessLayer.ViewModels.Admin.Partners;
 using DataAccessLayer.ViewModels.Admin.Provider;
+using DataAccessLayer.ViewModels.Admin.Records;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -591,9 +592,11 @@ public class AdminController : Controller
         var prtn = from hp in db.Healthprofessionals
                    join hpt in db.Healthprofessionaltypes
                    on hp.Profession equals hpt.Healthprofessionalid
+                   where hp.Isdeleted != true
                    select new Partners()
                    {
                        Vendorid = hp.Vendorid,
+                       BusinessName = hp.Vendorname,
                        Email = hp.Email,
                        PhoneNum = hp.Phonenumber,
                        BusinessContact = hp.Businesscontact,
@@ -604,6 +607,7 @@ public class AdminController : Controller
         var main = new PartnerMain();
 
         main.Partners = prtn;
+        main.HealthProfessionType = db.Healthprofessionaltypes.ToList();
 
         return View(main);
     }
@@ -613,10 +617,102 @@ public class AdminController : Controller
     {
         var main = new PartnerMain();
 
-        main.HealthProfessionType = db.Healthprofessionaltypes.ToList();
-        main.HealthProfession = db.Healthprofessionals.ToList();
+        main.Region = await db.Regions.ToListAsync();
+        main.HealthProfessionType = await db.Healthprofessionaltypes.ToListAsync();
 
         return View(main);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Business(PartnerMain pm)
+    {
+        if (!ModelState.IsValid)
+        {
+            var hp = new Healthprofessional();
+            var hpCount = await db.Healthprofessionals.CountAsync();
+
+            hp.Vendorid = hpCount + 1;
+            hp.Vendorname = pm.CreateBusiness.BusinessName;
+            hp.Profession = pm.CreateBusiness.Profession;
+            hp.Email = pm.CreateBusiness.Email;
+            hp.Createddate = DateTime.Now;
+            hp.Faxnumber = pm.CreateBusiness.Faxnumber;
+            hp.Phonenumber = pm.CreateBusiness.PhoneNumber;
+            hp.Businesscontact = pm.CreateBusiness.Businesscontact;
+            hp.Address = pm.CreateBusiness.Street + ", " + pm.CreateBusiness.City + " - " + pm.CreateBusiness.Zipcode + pm.CreateBusiness.Region;
+            hp.City = pm.CreateBusiness.City;
+            hp.State = pm.CreateBusiness.Region;
+            hp.Zip = pm.CreateBusiness.Zipcode;
+
+
+            db.Healthprofessionals.Add(hp);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("Partners");
+        }
+        else
+        {
+            return BadRequest("Not Valid State");
+        }
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditBusiness(int id)
+    {
+        var hp = await db.Healthprofessionals.Where(x => x.Vendorid == id).SingleOrDefaultAsync();
+        var pm = new PartnerMain();
+        var cb = new CreateBusiness();
+
+        cb.Vendorid = id;
+        cb.BusinessName = hp.Vendorname;
+        cb.PhoneNumber = hp.Phonenumber;
+        cb.Email = hp.Email;
+        cb.Faxnumber = hp.Faxnumber;
+        cb.Businesscontact = hp.Businesscontact;
+        cb.Profession = hp.Profession;
+        cb.Street = hp.Address.Split(", ")[0];
+        cb.City = hp.City;
+        cb.Region = hp.State;
+        cb.Zipcode = hp.Zip;
+        pm.CreateBusiness = cb;
+        pm.HealthProfessionType = db.Healthprofessionaltypes.ToList();
+        pm.Region = db.Regions.ToList();
+
+        return View(pm);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> EditBusiness(PartnerMain pm)
+    {
+        var hp = await db.Healthprofessionals.Where(x => x.Vendorid == pm.CreateBusiness.Vendorid).SingleOrDefaultAsync();
+
+        hp.Vendorname = pm.CreateBusiness.BusinessName;
+        hp.Profession = pm.CreateBusiness.Profession;
+        hp.Email = pm.CreateBusiness.Email;
+        hp.Phonenumber = pm.CreateBusiness.PhoneNumber;
+        hp.Faxnumber = pm.CreateBusiness.Faxnumber;
+        hp.Businesscontact = pm.CreateBusiness.Businesscontact;
+        hp.Address = pm.CreateBusiness.Street + ", " + pm.CreateBusiness.City + " - " + pm.CreateBusiness.Zipcode + ", " + pm.CreateBusiness.Region;
+        hp.City = pm.CreateBusiness.City;
+        hp.State = pm.CreateBusiness.Region;
+        hp.Zip = pm.CreateBusiness.Zipcode;
+
+        db.Healthprofessionals.Update(hp);
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("EditBusiness", new { id = pm.CreateBusiness.Vendorid });
+    }
+
+    public async Task<IActionResult> DeleteBusiness(int id)
+    {
+        var hp = await db.Healthprofessionals.Where(x => x.Vendorid == id).SingleOrDefaultAsync();
+
+        hp.Isdeleted = true;
+
+        db.Healthprofessionals.Update(hp);
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("Partners");
     }
 
     public async Task<IActionResult> Access()
@@ -818,7 +914,100 @@ public class AdminController : Controller
         return RedirectToAction("AdminDashboard");
     }
 
-    public async Task<IActionResult> Records()
+    public async Task<IActionResult> SearchRecords()
+    {
+        var data = from req in db.Requests
+                   join reqcli in db.Requestclients
+                   on req.Requestid equals reqcli.Requestid
+                   join s in db.Statuses
+                   on req.Status equals s.Id
+                   join phy in db.Physicians
+                   on req.Physicianid equals phy.Physicianid
+                   into phyName
+                   from z in phyName.DefaultIfEmpty()
+                   join reqNote in db.Requestnotes
+                   on req.Requestid equals reqNote.Requestid
+                   into notes
+                   from x in notes.DefaultIfEmpty()
+                   select new SearchRecords
+                   {
+                       Requestid = req.Requestid,
+                       PatientName = reqcli.Firstname + reqcli.Lastname,
+                       DateOfService = req.Createddate,
+                       Email = req.Email,
+                       PhoneNumber = reqcli.Phonenumber,
+                       Address = reqcli.Street + ", " + reqcli.City + ", " + reqcli.State,
+                       ZipCode = reqcli.Zipcode,
+                       RequestStatus = s.Name,
+                       PhysicianName = z.Firstname,
+                       PhysicianNote = x.Physiciannotes,
+                       AdminNote = x.Adminnotes,
+                       PatientNote = reqcli.Notes,
+
+                   };
+
+        var rec = new Records()
+        {
+            Status = db.Statuses.OrderBy(x => x.Id).ToList(),
+            Requesttype = db.Requesttypes.OrderBy(x => x.Requesttypeid).ToList(),
+            SearchRecord = data,
+        };
+
+        return View(rec);
+    }
+
+    public async Task<IActionResult> EmailLogs()
+    {
+        return View();
+    }
+
+    public async Task<IActionResult> SMSLogs()
+    {
+        return View();
+    }
+
+    public async Task<IActionResult> PatientHistory()
+    {
+        var req = from r in db.Requests
+                  select new PatientHistory
+                  {
+                      Requestid = r.Requestid,
+                      Firstname = r.Firstname,
+                      Lastname = r.Lastname,
+                      Email = r.Email,
+                      PhoneNumber = r.Phonenumber,
+                  };
+
+        return View(req);
+    }
+
+    public async Task<IActionResult> PatientRecords()
+    {
+        var req = from r in db.Requests
+                  join s in db.Statuses
+                  on r.Status equals s.Id
+                  join reqtype in db.Requesttypes
+                  on r.Requesttypeid equals reqtype.Requesttypeid
+                  join p in db.Physicians
+                  on r.Physicianid equals p.Physicianid
+                  into phyId
+                  from x in phyId.DefaultIfEmpty()
+                  select new PatientRecords
+                  {
+                      Requestid = r.Requestid,
+                      Requesttype = reqtype.Name,
+                      Confirmationnumber = r.Confirmationnumber,
+                      Createddate = r.Createddate,
+                      Email = r.Email,
+                      Firstname = r.Firstname,
+                      Physician = x.Firstname,
+                      Status = s.Name,
+                  };
+
+        return View(req);
+    }
+
+    public async Task<IActionResult> BlockedHistory()
     {
         return View();
     }

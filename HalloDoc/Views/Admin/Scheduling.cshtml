@@ -30,9 +30,17 @@
         <h3 class="fw-bold">Scheduling</h3>
         <div class="d-flex justify-content-end">
             <a asp-controller="Admin" asp-action="AdminDashboard">
-                <button class="btn btnn fw-bold" id="back">
-                    <img width="15px" src="~/assets/back sign.png" alt="" />
-                    Back
+                <button class="btn btnn fw-bold mx-auto">
+                    <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z">
+                            </path>
+                        </g>
+                    </svg>
+                    <span class="me-2">Back</span>
                 </button>
             </a>
         </div>
@@ -45,7 +53,7 @@
                     <option value="0" selected>All</option>
                     @* @foreach (var m in Model.Regions)
                     {
-                        <option value="@m.Name">@m.Name</option>
+                    <option value="@m.Name">@m.Name</option>
                     } *@
                 </select>
             </div>
@@ -69,7 +77,6 @@
         </div>
         <h4>Monday, Dec 4, 2023</h4>
         <div>
-                
         </div>
     </main>
 </div>

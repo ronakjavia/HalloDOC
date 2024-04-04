@@ -1,0 +1,18 @@
+﻿using DataAccessLayer.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataAccessLayer.ViewModels.Admin.Records
+{
+    public class Records
+    {
+        public List<Status> Status { get; set; }
+
+        public List<Requesttype> Requesttype { get; set; }
+
+        public IEnumerable<SearchRecords> SearchRecord { get; set; }
+    }
+}

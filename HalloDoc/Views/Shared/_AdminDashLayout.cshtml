@@ -134,13 +134,33 @@
                             <li>
                                 <a class="dropdown-item" href="@Url.Action("AdminAccount", "Admin")">Admin Account</a>
                             </li>
+                            <li>
+                                <a class="dropdown-item">User Access</a>
+                            </li>
+                        </ul>
+                    </span><span class="dropdown provider" id="records">
+                        <a class="btn fs-6" role="button" data-bs-toggle="dropdown">
+                            Records
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("SearchRecords", "Admin")">Search Records</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("EmailLogs", "Admin")">Email Logs</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("SMSLogs", "Admin")">SMS Logs</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("PatientHistory", "Admin")">Patient Records</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="@Url.Action("BlockedHistory", "Admin")">Blocked History</a>
+                            </li>
                         </ul>
                     </span>
-                    <a class="text-decoration-none" asp-action="Records" asp-controller="Admin">
-                        <button class="btn fs-6 navBtn" style="font-family: Roboto" id="records" type="button">
-                            Records
-                        </button>
-                    </a>
                 </div>
             </div>
         </nav>

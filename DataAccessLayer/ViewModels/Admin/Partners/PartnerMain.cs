@@ -11,7 +11,9 @@ namespace DataAccessLayer.ViewModels.Admin.Partners
     {
         public IEnumerable<Partners> Partners { get; set; }
 
-        public List<Healthprofessional>? HealthProfession { get; set; }
+        public CreateBusiness CreateBusiness { get; set; }
+
+        public List<Region>? Region { get; set; }
 
         public List<Healthprofessionaltype> HealthProfessionType { get; set; }
     }

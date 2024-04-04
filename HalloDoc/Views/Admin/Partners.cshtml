@@ -32,14 +32,21 @@
                 </div>
                 <div class="d-flex normal-input rounded align-items-center ms-2 ps-2">
                     <i class="bi bi-search mb-1"></i>
-                    <select class="form-select border-0" id="myRegion">
+                    <select class="form-select border-0" id="myProfession">
                         <option value="0" selected>All</option>
+                        @foreach (var x in Model.HealthProfessionType)
+                        {
+                            <option value="@x.Professionname">@x.Professionname</option>
+                        }
                     </select>
                 </div>
             </div>
             <div>
                 <a href="@Url.Action("Business", "Admin")">
                     <button type="button" class="btn btnn fw-bold mx-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18px" height="18px" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2" />
+                        </svg>
                         Add Business
                     </button>
                 </a>
@@ -68,18 +75,20 @@
                             <td class="ps-4">@x.Profession</td>
                             <td class="ps-4">@x.BusinessName</td>
                             <td class="ps-4">@x.Email</td>
-                            <td class="s-4">@x.FaxNum</td>
+                            <td class="ps-4">@x.FaxNum</td>
                             <td class="ps-4">@x.PhoneNum</td>
                             <td class="ps-4">@x.BusinessContact</td>
                             <td class="ps-4">
-                                <a href="@Url.Action("EditProvider", "Admin" )">
+                                <a href="@Url.Action("EditBusiness", "Admin", new{ id = x.Vendorid })">
                                     <button type="submit" class="btn btnn mx-1">
                                         Edit
                                     </button>
                                 </a>
-                                <button type="button" class="btn btnn mx-1">
-                                    Delete
-                                </button>
+                                <a href="@Url.Action("DeleteBusiness", "Admin", new{ id = x.Vendorid})">
+                                    <button type="button" class="btn btnn mx-1">
+                                        Delete
+                                    </button>
+                                </a>
                             </td>
                         </tr>
                     }
@@ -88,3 +97,30 @@
         </div>
     </main>
 </div>
+
+<script type="text/javascript">
+    $("#myInput").on("keyup", function () {
+        var value = $(this).val().toLowerCase();
+        $("tbody tr").filter(function () {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+        });
+    });
+
+    $("#myProfession").change(function () {
+        var value = $(this).val().toLowerCase();
+
+        $("tbody tr").each(function () {
+            if (value != 0) {
+                if ($(this).text().toLowerCase().indexOf(value) > -1) {
+                    $(this).show();
+                }
+                else {
+                    $(this).hide();
+                }
+            }
+            else {
+                $(this).show();
+            }
+        });
+    });
+</script>
