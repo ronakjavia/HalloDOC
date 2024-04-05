@@ -70,16 +70,16 @@
                         Shift for Review
                     </button>
                 </a>
-                <a @* href="@Url.Action("CreateProvider", "Admin", new{aspid = userID})" *@>
-                    <button type="button" class="btn btnn fw-bold mx-1">
-                        Add New Shift
-                    </button>
-                </a>
+                <button type="button" class="btn btnn fw-bold mx-1" data-bs-toggle="modal"
+                        data-bs-target="#shift">
+                    Add New Shift
+                </button>
             </div>
         </div>
 
         <div class="d-flex justify-content-between">
             <h5 class="ms-2" id="date"></h5>
+            <input hidden id="inpDate" />
             <div>
                 <span>
                     <svg xmlns="http://www.w3.org/2000/svg" width="55px" height="30px" fill="#ffa9f7"
@@ -129,7 +129,87 @@
     </main>
 </div>
 
+@* MODAL START - Assign Case *@
+<div class="modal" id="shift" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Create Shift</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="row mt-1">
+                        <div class="form-floating">
+                            <select class="form-select mt-3" required id="assignselect1" placeholder="Region">
+                                <option value="0" selected>Select any one Region</option>
+                                @foreach (var m in Model.Regions)
+                                {
+                                    <option value="@m.Name">@m.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <select class="form-select" required id="assignselect2" placeholder="Physician">
+                                <option value="0" selected>Select any one Physician</option>
+                                @foreach (var z in Model.Physicians)
+                                {
+                                    <option value="@z.Physicianid">@z.Firstname</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <input type="date" required class="form-control" id="floatingInput3"
+                                   placeholder="ShiftDate">
+                            <label for="floatingInput3">Shift Date</label>
+                        </div>
+                        <div class="form-floating mt-3 col-lg-6 col-md-12 col-12">
+                            <input type="time" required class="form-control" id="floatingInput4"
+                                   placeholder="ShiftDate">
+                            <label for="floatingInput4">Start</label>
+                        </div>
+                        <div class="form-floating mt-3 col-lg-6 col-md-12 col-12">
+                            <input type="time" required class="form-control" id="floatingInput5"
+                                   placeholder="ShiftDate">
+                            <label for="floatingInput5">End</label>
+                        </div>
+                        <div class="form-check form-switch mt-3 ms-3">
+                            <label class="form-check-label" for="flexSwitchCheckDefault">Repeat</label>
+                            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                        </div>
+                        <div class="form-floating mt-3">
+                            <select class="form-select" required id="assignselect2" placeholder="Physician">
+                                <option value="0" selected>Select any one Physician</option>
+
+                                <option value="1-Times">1-Times</option>
+                                <option value="2-Times">2-Times</option>
+                                <option value="3-Times">3-Times</option>
+                                <option value="4-Times">4-Times</option>
+                                <option value="5-Times">5-Times</option>
+
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="model-footer">
+                <div class="text-end mb-4 me-5 mt-4">
+                    <button type="submit" class="btn btnn AssignSubmit">
+                        Save
+                    </button>
+                    &nbsp;
+                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* MODAL END *@
+
 <script type="text/javascript">
+
     $(document).ready(function () {
         $("#day").click();
 
@@ -141,12 +221,13 @@
 
         var cdate = day + ", " + mm + " " + dd + ", " + yy;
         $('#date').html(cdate);
+        $('#inpDate').val(cdate);
 
         $('.dayl').click(function () {
-            var cdl = $('#date').html();
+            var cdl = $('#inpDate').val();;
 
             var todayl = new Date(cdl);
-            todayl.setDate(todayl.getDate()-1);
+            todayl.setDate(todayl.getDate() - 1);
 
             var dayl = todayl.toLocaleDateString('default', { weekday: 'long' });
             var ddl = todayl.getDate();
@@ -155,14 +236,14 @@
 
             var cdatel = dayl + ", " + mml + " " + ddl + ", " + yyl;
             $('#date').html(cdatel);
+            $('#inpDate').val(cdatel);
         });
 
-
         $('.dayr').click(function () {
-            var cdr = $('#date').html();
+            var cdr = $('#inpDate').val();;
 
             var todayr = new Date(cdr);
-            todayr.setDate(todayr.getDate()+1);
+            todayr.setDate(todayr.getDate() + 1);
 
             var dayr = todayr.toLocaleDateString('default', { weekday: 'long' });
             var ddr = todayr.getDate();
@@ -171,6 +252,7 @@
 
             var cdater = dayr + ", " + mmr + " " + ddr + ", " + yyr;
             $('#date').html(cdater);
+            $('#inpDate').val(cdater);
         });
     });
 
@@ -185,9 +267,10 @@
 
         var cdate = day + ", " + mm + " " + dd + ", " + yy;
         $('#date').html(cdate);
+        $('#inpDate').val(cdate);
 
         $('.dayl').click(function () {
-            var cdl = $('#date').html();
+            var cdl = $('#inpDate').val();;
 
             var todayl = new Date(cdl);
             todayl.setDate(todayl.getDate());
@@ -199,11 +282,12 @@
 
             var cdatel = dayl + ", " + mml + " " + ddl + ", " + yyl;
             $('#date').html(cdatel);
+            $('#inpDate').val(cdatel);
         });
 
 
         $('.dayr').click(function () {
-            var cdr = $('#date').html();
+            var cdr = $('#inpDate').val();;
 
             var todayr = new Date(cdr);
             todayr.setDate(todayr.getDate());
@@ -215,6 +299,7 @@
 
             var cdater = dayr + ", " + mmr + " " + ddr + ", " + yyr;
             $('#date').html(cdater);
+            $('#inpDate').val(cdater);
         });
 
         $(this).removeClass('btnn');
@@ -228,8 +313,6 @@
 
     $("#week").click(function () {
         $("#loadPartials").load('/Admin/Week');
-
-        $('#date').empty();
 
         var cdate = new Date();
         var day = cdate.getDate();
@@ -250,58 +333,82 @@
             var week = fm + " " + fd + " - " + lm + " " + ld + ", " + fy;
 
             $('#date').html(week);
+            $('#inpDate').val(week);
         }
         else {
             var week = fm + " " + fd + " - " + lm + " " + ld + ", " + fy + "-" + ly;
 
             $('#date').html(week);
+            $('#inpDate').val(week);
         }
 
-        // $('.weekl').click(function () {
-        //     var cd = $('#date').html();
-        //     console.log(cd);
+        $('.weekl').click(function () {
+            console.log($('#inpDate').val());
 
-        //     var today = new Date(cd);
-        //     today.setDate(today.getDate() - 1);
+            var weekDivl = $('#date').html();
+            var dateDivl = weekDivl.split("-")[1];
 
-        //     var day = today.toLocaleDateString('default', { weekday: 'long' });
-        //     var dd = today.getDate();
-        //     var mm = today.toLocaleDateString('default', { month: 'long' });
-        //     var yy = today.getFullYear();
 
-        //     var cdate = day + ", " + mm + " " + dd + ", " + yy;
-        //     $('#date').html(cdate);
-        // });
+            var dayl = new Date(dateDivl);
+            var dayDatel = dayl.getDate();
+
+            var fDatel = new Date(dayl.setDate(dayl.getDate()));
+            var lDatel = new Date(dayl.setDate(dayl.getDate() + 6));
+
+            var fml = fDatel.toLocaleDateString('default', { month: 'long' });
+            var lml = lDatel.toLocaleDateString('default', { month: 'long' });
+
+            var fdl = fDatel.getDate();
+            var ldl = lDatel.getDate();
+
+            var fyl = fDatel.getFullYear();
+            var lyl = lDatel.getFullYear();
+
+            if (fyl == lyl) {
+                var weekl = fml + " " + fdl + " - " + lml + " " + ldl + ", " + fyl;
+
+                $('#date').html(weekl);
+                $('#inpDate').val(weekl);
+            }
+            else {
+                var weekl = fml + " " + fdl + " - " + lml + " " + ldl + ", " + fyl + "-" + lyl;
+
+                $('#inpDate').val(weekl);
+                $('#date').html(weekl);
+            }
+        });
 
         $('.weekr').click(function () {
-            var cd = $('#date').html();
-            console.log(cd);
+            var weekDivr = $('#inpDate').val();
+            var dateDivr = weekDivr.split("-")[1];
 
-            // var cweek = new Date(cd);
+            var dayr = new Date(dateDivr);
+            var dayDater = dayr.getDate();
 
-            // var day = cweek.getDate();
-            // var fDate = new Date(cweek.setDate(cweek.getDate() + 2));
-            // var lDate = new Date(cdate.setDate(cweek.getDate() + 11 - day));
+            var fDater = new Date(dayr.setDate(dayr.getDate()));
+            var lDater = new Date(dayr.setDate(dayr.getDate() + 6));
 
-            // var fm = fDate.toLocaleDateString('default', { month: 'long' });
-            // var lm = lDate.toLocaleDateString('default', { month: 'long' });
+            var fmr = fDater.toLocaleDateString('default', { month: 'long' });
+            var lmr = lDater.toLocaleDateString('default', { month: 'long' });
 
-            // var fd = fDate.getDate();
-            // var ld = lDate.getDate();
+            var fdr = fDater.getDate();
+            var ldr = lDater.getDate();
 
-            // var fy = fDate.getFullYear();
-            // var ly = lDate.getFullYear();
+            var fyr = fDater.getFullYear();
+            var lyr = lDater.getFullYear();
 
-            // if (fy == ly) {
-            //     var week = fm + " " + fd + " - " + lm + " " + ld + ", " + fy;
+            if (fyr == lyr) {
+                var weekr = fmr + " " + fdr + " - " + lmr + " " + ldr + ", " + fyr;
 
-            //     $('#date').html(week);
-            // }
-            // else {
-            //     var week = fm + " " + fd + " - " + lm + " " + ld + ", " + fy + "-" + ly;
+                $('#date').html(weekr);
+                $('#inpDate').val(weekr);
+            }
+            else {
+                var weekr = fmr + " " + fdr + " - " + lmr + " " + ldr + ", " + fyr + "-" + lyr;
 
-            //     $('#date').html(week);
-            // }
+                $('#inpDate').val(weekr);
+                $('#date').html(weekr);
+            }
         });
 
         $(this).removeClass('btnn');
@@ -324,33 +431,36 @@
         var month = mm + " " + yy;
 
         $('#date').html(month);
+        $('#inpDate').val(month);
 
         $('.monthl').click(function () {
-            var cd = $('#date').html();
+            var cdl = $('#inpDate').val();
 
-            var today = new Date(cd);
-            today.setMonth(today.getMonth());
+            var todayl = new Date(cdl);
+            todayl.setMonth(todayl.getMonth());
 
-            var mm = today.toLocaleDateString('default', { month: 'long' });
-            var yy = today.getFullYear();
+            var mml = todayl.toLocaleDateString('default', { month: 'long' });
+            var yyl = todayl.getFullYear();
 
-            var cdate = mm + ", " + yy;
+            var cdatel = mml + ", " + yyl;
 
-            $('#date').html(cdate);
+            $('#date').html(cdatel);
+            $('#inpDate').val(cdatel);
         });
 
         $('.monthr').click(function () {
-            var cd = $('#date').html();
+            var cdr = $('#inpDate').val();
 
-            var today = new Date(cd);
-            today.setMonth(today.getMonth() + 1);
+            var todayr = new Date(cdr);
+            todayr.setMonth(todayr.getMonth() + 1);
 
-            var mm = today.toLocaleDateString('default', { month: 'long' });
-            var yy = today.getFullYear();
+            var mmr = todayr.toLocaleDateString('default', { month: 'long' });
+            var yyr = todayr.getFullYear();
 
-            var cdate = mm + ", " + yy;
+            var cdater = mmr + ", " + yyr;
 
-            $('#date').html(cdate);
+            $('#date').html(cdater);
+            $('#inpDate').val(cdater);
         });
 
         $(this).addClass('btns');

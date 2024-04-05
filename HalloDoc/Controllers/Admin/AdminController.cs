@@ -581,7 +581,8 @@ public class AdminController : Controller
     {
         var sch = new Scheduling()
         {
-            Regions = await db.Regions.ToListAsync()
+            Regions = await db.Regions.ToListAsync(),
+            Physicians = await db.Physicians.ToListAsync()
         };
 
         return View(sch);
