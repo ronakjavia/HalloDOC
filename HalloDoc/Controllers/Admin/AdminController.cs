@@ -13,9 +13,9 @@ using DataAccessLayer.ViewModels.Admin.MyProfile;
 using DataAccessLayer.ViewModels.Admin.Partners;
 using DataAccessLayer.ViewModels.Admin.Provider;
 using DataAccessLayer.ViewModels.Admin.Records;
+using DataAccessLayer.ViewModels.Admin.Scheduling;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace HalloDoc.Controllers;
@@ -579,7 +579,37 @@ public class AdminController : Controller
 
     public async Task<IActionResult> Scheduling()
     {
-        return View();
+        var sch = new Scheduling()
+        {
+            Regions = await db.Regions.ToListAsync()
+        };
+
+        return View(sch);
+    }
+
+    public async Task<IActionResult> Day()
+    {
+        var sch = new Scheduling()
+        {
+            Physicians = await db.Physicians.ToListAsync()
+        };
+
+        return PartialView("/Views/Admin/_Day.cshtml",sch);
+    } 
+    
+    public async Task<IActionResult> Week()
+    {
+        var sch = new Scheduling()
+        {
+            Physicians = await db.Physicians.ToListAsync()
+        };
+
+        return PartialView("/Views/Admin/_Week.cshtml",sch);
+    }
+    
+    public async Task<IActionResult> Month()
+    {
+        return PartialView("/Views/Admin/_Month.cshtml");
     }
 
     public async Task<IActionResult> ProviderLocation()

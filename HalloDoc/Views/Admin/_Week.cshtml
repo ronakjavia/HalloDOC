@@ -1,0 +1,41 @@
+﻿<div class="table-responsive mt-5 mb-3">
+    <table class="table table-bordered table-md">
+        <thead>
+            <tr class="align-middle text-center">
+                <th class="fs-6 fw-normal bg-secondary text-white">STAFF</th>
+                <th class="fs-6 fw-normal bg-secondary text-white">SUN - DATE</th>
+                <th class="fs-6 fw-normal bg-secondary text-white">MON - DATE</th>
+                <th class="fs-6 fw-normal bg-secondary text-white">TUE - DATE</th>
+                <th class="fs-6 fw-normal bg-secondary text-white">WED - DATE</th>
+                <th class="fs-6 fw-normal bg-secondary text-white">THR - DATE</th>
+                <th class="fs-6 fw-normal bg-secondary text-white">FRI - DATE</th>
+                <th class="fs-6 fw-normal bg-secondary text-white">SAT - DATE</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="align-middle text-center">
+                <td class="fs-6 fw-normal">Coverage</td>
+                <td class="fs-6 fw-normal" style="background-color: #ff8bf4"></td>
+                <td class="fs-6 fw-normal" style="background-color: #ff8bf4"></td>
+                <td class="fs-6 fw-normal" style="background-color: #ff8bf4"></td>
+                <td class="fs-6 fw-normal" style="background-color: #ff8bf4"></td>
+                <td class="fs-6 fw-normal" style="background-color: #ff8bf4"></td>
+                <td class="fs-6 fw-normal" style="background-color: #ff8bf4"></td>
+                <td class="fs-6 fw-normal" style="background-color: #ff8bf4"></td>
+            </tr>
+            @foreach (var x in Model.Physicians)
+            {
+                <tr class="align-middle">
+                    <td class="ps-5">@x.Firstname</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

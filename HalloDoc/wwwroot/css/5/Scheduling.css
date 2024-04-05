@@ -36,6 +36,13 @@ main {
     background-color: #00bafa;
 }
 
+.btns,.btns:hover {
+    color: #ffffff;
+    font-weight: bold;
+    background-color: #00bafa;
+    border: 2px solid #00bafa;
+}
+
 .navBtn:hover, #provider, #dashboard:hover {
     color: #00bafa;
     font-weight: bold;
