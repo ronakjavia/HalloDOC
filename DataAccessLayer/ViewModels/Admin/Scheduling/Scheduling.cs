@@ -12,5 +12,8 @@ namespace DataAccessLayer.ViewModels.Admin.Scheduling
         public List<Physician> Physicians { get; set; }
 
         public List<Region> Regions { get; set; }
+
+        public CreateShift CreateShift { get; set; }
+
     }
 }

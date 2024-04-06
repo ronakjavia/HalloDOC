@@ -127,7 +127,7 @@
                             <ul class="dropdown-menu">
                                 <li>
                                     <a class="text-decoration-none"
-                                        href="@Url.Action("ViewCase" , "Admin" , new{ id = x.Requestid })">
+                                        href="@Url.Action("ViewCase" , "AdminActions" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-search pe-2"></i>
                                             View Case
@@ -136,7 +136,7 @@
                                 </li>
                                 <li>
                                     <a class="text-decoration-none"
-                                        href="@Url.Action("ViewUploads" , "Admin" , new{ id = x.Requestid, name = x.Firstname })">
+                                        href="@Url.Action("ViewUploads" , "AdminActions" , new{ id = x.Requestid, name = x.Firstname })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-file-earmark-arrow-up pe-2"></i>
                                             View Uploads
@@ -145,7 +145,7 @@
                                 </li>
                                 <li>
                                     <a class="text-decoration-none"
-                                        href="@Url.Action("ViewNotes" , "Admin" , new{ id = x.Requestid })">
+                                        href="@Url.Action("ViewNotes" , "AdminActions" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-journal-text pe-2"></i>
                                             View Notes
@@ -154,7 +154,7 @@
                                 </li>
                                 <li>
                                     <a class="text-decoration-none"
-                                        href="@Url.Action("Orders" , "Admin" , new{ id = x.Requestid })">
+                                        href="@Url.Action("Orders" , "AdminActions" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-file-earmark-check pe-2"></i>
                                             Orders
@@ -163,7 +163,7 @@
                                 </li>
                                 <li>
                                     <a class="text-decoration-none"
-                                        href="@Url.Action("CloseCase" , "Admin" , new{ id = x.Requestid })">
+                                        href="@Url.Action("CloseCase" , "AdminActions" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-x-circle pe-2"></i>
                                             Close Case
@@ -184,7 +184,7 @@
                                     </button>
                                 </li>
                                 <li>
-                                    <a class="text-decoration-none" href="@Url.Action("EncounterCase", "Admin", new{ id = x.Requestid })">
+                                    <a class="text-decoration-none" href="@Url.Action("EncounterCase", "AdminActions", new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-file-earmark-text pe-2"></i>
                                             Encounter
@@ -299,7 +299,7 @@
 
             $.ajax({
                 type: 'POST',
-                url: '/Admin/ClearCase',
+                url: '/AdminActions/ClearCase',
                 data: {
                     id: id,
                 },

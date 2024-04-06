@@ -36,7 +36,7 @@
         </div>
     </div>
     <main class="my-4 mx-auto w-75">
-        <form method="post" asp-action="ViewNotes" asp-controller="Admin">
+        <form method="post" asp-action="ViewNotes" asp-controller="AdminActions">
 
             <div class="row gx-5 mb-3">
                 <div class="col-lg-6 col-md-12 col-sm-12 col-12">
@@ -184,11 +184,9 @@
                         id="floatingTextarea2" style="height: 100px"></textarea>
                     <label for="floatingTextarea2">Admin Notes</label>
                 </div>
-                <a asp-action="AdminDashboard" asp-controller="Admin">
                     <button type="submit" class="btn btn-info mx-1 mb-3 float-end fw-bold">
                         Save Changes
                     </button>
-                </a>
             </div>
         </form>
     </main>

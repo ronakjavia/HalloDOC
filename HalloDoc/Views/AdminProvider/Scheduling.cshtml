@@ -11,19 +11,19 @@
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* International No. *@
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
-    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+        <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* JS FILE *@
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     @* BOOTSTRAP ICON LINK *@
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/5/Scheduling.css" />
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/5/Scheduling.css" />
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 }
 
 <div class="mx-auto">
@@ -60,12 +60,12 @@
             </div>
 
             <div>
-                <a @* href="@Url.Action("CreateProvider", "Admin", new{aspid = userID})" *@>
+                <a @* href="@Url.Action("CreateProvider", "AdminProvider", new{aspid = userID})" *@>
                     <button type="button" class="btn btnn fw-bold mx-1">
                         Providers On Call
                     </button>
                 </a>
-                <a @*href="@Url.Action("CreateProvider", "Admin", new{aspid = userID})" *@>
+                <a @*href="@Url.Action("CreateProvider", "AdminProvider", new{aspid = userID})" *@>
                     <button type="button" class="btn btnn fw-bold mx-1">
                         Shift for Review
                     </button>
@@ -115,9 +115,9 @@
                 </button>
             </div>
             <div>
-                <button class="btn btnn mx-1" id="day">Day</button>
-                <button class="btn btnn mx-1" id="week">Week</button>
-                <button class="btn btnn mx-1" id="month">Month</button>
+                <button class="btn btnn mx-1" id="Day">Day</button>
+                <button class="btn btnn mx-1" id="Week">Week</button>
+                <button class="btn btnn mx-1" id="Month">Month</button>
             </div>
         </div>
 
@@ -138,7 +138,7 @@
                 <div class="row d-flex justify-content-center">
                     <div class="row mt-1">
                         <div class="form-floating">
-                            <select class="form-select mt-3" required id="assignselect1" placeholder="Region">
+                            <select asp-for="@Model.CreateShift.RegionId" class="form-select mt-3" required id="assignselect1" placeholder="Region">
                                 <option value="0" selected>Select any one Region</option>
                                 @foreach (var m in Model.Regions)
                                 {
@@ -147,7 +147,7 @@
                             </select>
                         </div>
                         <div class="form-floating mt-3">
-                            <select class="form-select" required id="assignselect2" placeholder="Physician">
+                            <select asp-for="@Model.CreateShift.Physicianid" class="form-select" required id="assignselect2" placeholder="Physician">
                                 <option value="0" selected>Select any one Physician</option>
                                 @foreach (var z in Model.Physicians)
                                 {
@@ -156,26 +156,51 @@
                             </select>
                         </div>
                         <div class="form-floating mt-3">
-                            <input type="date" required class="form-control" id="floatingInput3"
+                            <input asp-for="@Model.CreateShift.ShiftDate" type="date" required class="form-control" id="floatingInput3"
                                    placeholder="ShiftDate">
                             <label for="floatingInput3">Shift Date</label>
                         </div>
                         <div class="form-floating mt-3 col-lg-6 col-md-12 col-12">
-                            <input type="time" required class="form-control" id="floatingInput4"
+                            <input asp-for="@Model.CreateShift.StartTime" type="time" required class="form-control" id="floatingInput4"
                                    placeholder="ShiftDate">
                             <label for="floatingInput4">Start</label>
                         </div>
                         <div class="form-floating mt-3 col-lg-6 col-md-12 col-12">
-                            <input type="time" required class="form-control" id="floatingInput5"
+                            <input asp-for="@Model.CreateShift.EndTime" type="time" required class="form-control" id="floatingInput5"
                                    placeholder="ShiftDate">
                             <label for="floatingInput5">End</label>
                         </div>
                         <div class="form-check form-switch mt-3 ms-3">
-                            <label class="form-check-label" for="flexSwitchCheckDefault">Repeat</label>
+                            <label asp-for="@Model.CreateShift.IsRepeat" class="form-check-label" for="flexSwitchCheckDefault">Repeat</label>
                             <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
                         </div>
+                        <div>
+                            <span style="font-size: 13px; color: #7c7c7c">Repeat</span>
+                            <div>
+                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Sunday" id="Sun">
+                                <label class="form-check-label me-5 my-1" for="Sun">Every Sunday</label>
+
+                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Monday" id="Mon">
+                                <label class="form-check-label me-5 my-1" for="Mon">Every Monday</label>
+
+                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Tuesday" id="Tue">
+                                <label class="form-check-label me-5 my-1" for="Tue">Every Tuesday</label>
+                                
+                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Wednesday" id="Wed">
+                                <label class="form-check-label me-5 my-1" for="Wed">Every Wednesday</label>
+
+                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Thrusday" id="Thr">
+                                <label class="form-check-label me-5 my-1" for="THr">Every Thrusday</label>
+
+                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Friday" id="Fri">
+                                <label class="form-check-label me-5 my-1" for="Fri">Every Friday</label>
+
+                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Saturday" id="Sat">
+                                <label class="form-check-label me-5 my-1" for="Sat">Every Saturday</label>
+                            </div>
+                        </div>
                         <div class="form-floating mt-3">
-                            <select class="form-select" required id="assignselect2" placeholder="Physician">
+                            <select asp-for="@Model.CreateShift.RepeatUpto" class="form-select" required id="assignselect2" placeholder="Physician">
                                 <option value="0" selected>Select any one Physician</option>
 
                                 <option value="1-Times">1-Times</option>
@@ -191,7 +216,7 @@
             </div>
             <div class="model-footer">
                 <div class="text-end mb-4 me-5 mt-4">
-                    <button type="submit" class="btn btnn AssignSubmit">
+                    <button type="submit" class="btn btnn" id="CShift">
                         Save
                     </button>
                     &nbsp;
@@ -209,7 +234,7 @@
 
     $(document).ready(function () {
         $('#WEEK').prop('hidden', true);
-        $("#day").click();
+        $("#Day").click();
 
         var date = new Date();
         var day = date.toLocaleDateString('default', { weekday: 'long' });
@@ -254,8 +279,8 @@
         });
     });
 
-    $("#day").click(function () {
-        $("#loadPartials").load('/Admin/Day');
+    $("#Day").click(function () {
+        $("#loadPartials").load('/AdminProvider/Day');
 
         var date = new Date();
         var day = date.toLocaleDateString('default', { weekday: 'long' });
@@ -283,7 +308,6 @@
             $('#inpDate').val(cdatel);
         });
 
-
         $('.dayr').click(function () {
             var cdr = $('#inpDate').val();;
 
@@ -302,15 +326,15 @@
 
         $(this).removeClass('btnn');
         $(this).addClass('btns');
-        $('#week').removeClass('btns');
-        $('#week').addClass('btnn');
-        $('#month').removeClass('btns');
-        $('#month').addClass('btnn');
+        $('#Week').removeClass('btns');
+        $('#Week').addClass('btnn');
+        $('#Month').removeClass('btns');
+        $('#Month').addClass('btnn');
 
     });
 
-    $("#week").click(function () {
-        $("#loadPartials").load('/Admin/Week');
+    $("#Week").click(function () {
+        $("#loadPartials").load('/AdminProvider/Week');
 
         $('#date').prop('hidden', true);
         $('#WEEK').prop('hidden', false);
@@ -333,6 +357,7 @@
         var fy = fDate.getFullYear();
         var ly = lDate.getFullYear();
 
+
         if (fy == ly) {
             var week = fm + " " + fd + " - " + lm + " " + ld + ", " + fy;
 
@@ -345,6 +370,20 @@
             $('#WEEK').html(week);
             $('#inpDate').val(week);
         }
+
+        var date2 = new Date(cdate.setDate(cdate.getDate() + (1 - day)));
+        var date3 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
+        var date4 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
+        var date5 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
+        var date6 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
+
+        $('#sun').html(fd);
+        var day2 = date2.getDate();
+        var day3 = date3.getDate();
+        var day4 = date4.getDate();
+        var day5 = date5.getDate();
+        var day6 = date6.getDate();
+        var day7 = ld;
 
         $('.weekl').click(function () {
             console.log($('#WEEK').html());
@@ -418,16 +457,15 @@
 
         $(this).removeClass('btnn');
         $(this).addClass('btns');
-        $('#day').removeClass('btns');
-        $('#day').addClass('btnn');
-        $('#month').removeClass('btns');
-        $('#month').addClass('btnn');
+        $('#Day').removeClass('btns');
+        $('#Day').addClass('btnn');
+        $('#Month').removeClass('btns');
+        $('#Month').addClass('btnn');
     });
 
-    $("#month").click(function () {
-        $("#loadPartials").load('/Admin/Month');
+    $("#Month").click(function () {
+        $("#loadPartials").load('/AdminProvider/Month');
 
-        console.log($('#inpDate').val());
         $('#date').empty();
 
         var date = new Date();
@@ -472,10 +510,14 @@
         });
 
         $(this).addClass('btns');
-        $('#week').removeClass('btns');
-        $('#week').addClass('btnn');
-        $('#day').removeClass('btns');
-        $('#day').addClass('btnn');
+        $('#Week').removeClass('btns');
+        $('#Week').addClass('btnn');
+        $('#Day').removeClass('btns');
+        $('#Day').addClass('btnn');
+    });
+
+    $('#CShift').click(function () {
+        console.log("hiii");
     });
 
 </script>

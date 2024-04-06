@@ -140,7 +140,7 @@
                             <ul class="dropdown-menu">
                                 <li>
                                     <a class="text-decoration-none"
-                                       href="@Url.Action("ViewCase" , "Admin" , new{ id = x.Requestid })">
+                                       href="@Url.Action("ViewCase" , "AdminActions" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-search pe-2"></i>
                                             View Case
@@ -149,7 +149,7 @@
                                 </li>
                                 <li>
                                     <a class="text-decoration-none"
-                                       href="@Url.Action("ViewUploads" , "Admin" , new{ id = x.Requestid, name = x.Firstname })">
+                                       href="@Url.Action("ViewUploads" , "AdminActions" , new{ id = x.Requestid, name = x.Firstname })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-file-earmark-arrow-up pe-2"></i>
                                             View Uploads
@@ -158,7 +158,7 @@
                                 </li>
                                 <li>
                                     <a class="text-decoration-none"
-                                       href="@Url.Action("ViewNotes" , "Admin" , new{ id = x.Requestid })">
+                                       href="@Url.Action("ViewNotes" , "AdminActions" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-journal-text pe-2"></i>
                                             View Notes
@@ -405,7 +405,7 @@
             if (select1 != 0 && select2 != 0) {
                 $.ajax({
                     type: 'POST',
-                    url: '/Admin/TransferCase',
+                    url: '/AdminActions/TransferCase',
                     data: {
                         id: id,
                         text: textarea,
@@ -432,7 +432,7 @@
 
             $.ajax({
                 type: 'POST',
-                url: '/Admin/ClearCase',
+                url: '/AdminActions/ClearCase',
                 data: {
                     id: id,
                 },

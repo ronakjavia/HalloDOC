@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer.Models;
+using DataAccessLayer.ViewModels.Admin.Scheduling;
 
 namespace DataAccessLayer.ViewModels.Admin.Provider
 {

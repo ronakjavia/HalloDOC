@@ -30,7 +30,7 @@
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
         <h3 class="fw-bold">Create Provider Account</h3>
         <div class="d-flex justify-content-end">
-            <a asp-controller="Admin" asp-action="Provider">
+            <a asp-controller="AdminProvider" asp-action="Provider">
                 <button class="btn btnn fw-bold mx-auto">
                     <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                          xmlns="http://www.w3.org/2000/svg">
@@ -47,7 +47,7 @@
         </div>
     </div>
     <main id="main-section" class="m-6 mb-5 p-4 px-5 mx-auto">
-        <form method="post" id="providerform" asp-action="CreateProvider" asp-controller="Admin">
+        <form method="post" id="providerform" asp-action="CreateProvider" asp-controller="AdminProvider">
             <input hidden asp-for="@Model.CProvider.CheckBoxList" id="check" />
             <input hidden asp-for="@Model.CProvider.Aspnetuserid" value="@userID" />
             <span hidden id="Physicianid">@Model.CProvider.Physicianid</span>
@@ -375,7 +375,7 @@
         formData.append('Physicianid', Physicianid);
 
         var xhr = new XMLHttpRequest();
-        xhr.open('POST', '/Admin/PhysicianUpload', true);
+        xhr.open('POST', '/AdminProvider/PhysicianUpload', true);
 
         xhr.onload = function () {
             if (xhr.status === 200) {
@@ -405,7 +405,7 @@
             formData.append('OnBoard', onBoard);
 
             var xhr = new XMLHttpRequest();
-            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+            xhr.open('POST', '/AdminProvider/OnBoardingUpload', true);
 
             xhr.onload = function () {
                 if (xhr.status === 200) {
@@ -436,7 +436,7 @@
             formData.append('OnBoard', onBoard);
 
             var xhr = new XMLHttpRequest();
-            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+            xhr.open('POST', '/AdminProvider/OnBoardingUpload', true);
 
             xhr.onload = function () {
                 if (xhr.status === 200) {
@@ -465,7 +465,7 @@
             formData.append('OnBoard', onBoard);
 
             var xhr = new XMLHttpRequest();
-            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+            xhr.open('POST', '/AdminProvider/OnBoardingUpload', true);
 
             xhr.onload = function () {
                 if (xhr.status === 200) {
@@ -493,7 +493,7 @@
             formData.append('OnBoard', onBoard);
 
             var xhr = new XMLHttpRequest();
-            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+            xhr.open('POST', '/AdminProvider/OnBoardingUpload', true);
 
             xhr.onload = function () {
                 if (xhr.status === 200) {
@@ -522,7 +522,7 @@
             formData.append('OnBoard', onBoard);
 
             var xhr = new XMLHttpRequest();
-            xhr.open('POST', '/Admin/OnBoardingUpload', true);
+            xhr.open('POST', '/AdminProvider/OnBoardingUpload', true);
 
             xhr.onload = function () {
                 if (xhr.status === 200) {
@@ -551,7 +551,7 @@
 
             $.ajax({
                 type: 'POST',
-                url: '/Admin/ViewDoc',
+                url: '/AdminProvider/ViewDoc',
                 data: {
                     Physicianid: Physicianid,
                     onBoard: onBoard
@@ -573,7 +573,7 @@
 
             $.ajax({
                 type: 'POST',
-                url: '/Admin/ViewDoc',
+                url: '/AdminProvider/ViewDoc',
                 data: {
                     Physicianid: Physicianid,
                     onBoard: onBoard
@@ -595,7 +595,7 @@
 
             $.ajax({
                 type: 'POST',
-                url: '/Admin/ViewDoc',
+                url: '/AdminProvider/ViewDoc',
                 data: {
                     Physicianid: Physicianid,
                     onBoard: onBoard
@@ -617,7 +617,7 @@
 
             $.ajax({
                 type: 'POST',
-                url: '/Admin/ViewDoc',
+                url: '/AdminProvider/ViewDoc',
                 data: {
                     Physicianid: Physicianid,
                     onBoard: onBoard
@@ -639,7 +639,7 @@
 
             $.ajax({
                 type: 'POST',
-                url: '/Admin/ViewDoc',
+                url: '/AdminProvider/ViewDoc',
                 data: {
                     Physicianid: Physicianid,
                     onBoard: onBoard

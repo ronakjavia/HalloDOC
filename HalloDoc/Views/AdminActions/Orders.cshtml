@@ -42,7 +42,7 @@
         </div>
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
-        <form method="post" asp-action="Orders" asp-controller="Admin">
+        <form method="post" asp-action="Orders" asp-controller="AdminActions">
             <div>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
@@ -122,7 +122,7 @@
 
         $.ajax({
             type: 'POST',
-            url: '/Admin/Orderss',
+            url: '/AdminActions/Orderss',
             data: {
                 ProfessionType: ProfessionType,
             },
@@ -148,7 +148,7 @@
 
         $.ajax({
             type: 'POST',
-            url: '/Admin/Orderss',
+            url: '/AdminActions/Orderss',
             data: {
                 vendorName: vendor,
             },

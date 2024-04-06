@@ -17,7 +17,7 @@
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
         <div class="d-flex justify-content-end">
-            <a asp-controller="Admin" asp-action="CreateAccess">
+            <a asp-controller="AdminAccess" asp-action="CreateAccess">
                 <button class="btn fw-bold btnn">
                     Create Access
                 </button>
@@ -43,12 +43,12 @@
                                 @x.Createddate
                             </td>
                             <td>
-                                <a href="@Url.Action("EditAccess", "Admin", new{ id = @x.Roleid })">
+                                <a href="@Url.Action("EditAccess", "AdminAccess", new{ id = @x.Roleid })">
                                     <button class="btn btnn">Edit</button>
                                 </a>
                                 &nbsp;
                                 &nbsp;
-                                <a href="@Url.Action("DeleteAccess" , "Admin" , new{id = @x.Roleid})">
+                                <a href="@Url.Action("DeleteAccess" , "AdminAccess" , new{id = @x.Roleid})">
                                     <button class="btn btnn">Delete</button>
                                 </a>
                             </td>

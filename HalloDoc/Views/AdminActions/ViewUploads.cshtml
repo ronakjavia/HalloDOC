@@ -45,7 +45,7 @@
             </div>
 
 
-            <form method="post" asp-action="AdminUpload" asp-controller="Admin" enctype="multipart/form-data">
+            <form method="post" asp-action="AdminUpload" asp-controller="AdminActions" enctype="multipart/form-data">
                 <div class="input-group d-flex flex-row mb-5">
                     <input type="hidden" name="Requestid" value="@ViewBag.ID" />
                     <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
@@ -114,7 +114,7 @@
                                 <td class="align-middle text-center">@x.Createddate</td>
                                 <td class="">
                                     <a class="download-button"
-                                       href="@Url.Action("DownloadFile" , "Admin" , new{filename = x.Filename})">
+                                       href="@Url.Action("DownloadFile" , "AdminActions" , new{filename = x.Filename})">
                                         <button class="btn btnn">
                                             <i class="bi bi-cloud-download"></i>
                                         </button>
@@ -122,7 +122,7 @@
                                     &nbsp;
                                     &nbsp;
                                     <a class="delete-button"
-                                       href="@Url.Action("DeleteFile" , "Admin" , new{id = x.Requestid, fileName = x.Filename})">
+                                       href="@Url.Action("DeleteFile" , "AdminActions" , new{id = x.Requestid, fileName = x.Filename})">
                                         <button class="btn btnn fw-bold">
                                             <i class="bi bi-trash"></i>
                                         </button>

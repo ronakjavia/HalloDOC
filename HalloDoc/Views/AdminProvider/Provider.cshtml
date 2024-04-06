@@ -40,7 +40,7 @@
                 </select>
             </div>
             <div>
-                <a href="@Url.Action("CreateProvider", "Admin", new{aspid = userID})">
+                <a href="@Url.Action("CreateProvider", "AdminProvider", new{aspid = userID})">
                     <button type="button" class="btn btn-info text-white fw-bold mx-1">
                         Create Provider Account
                     </button>
@@ -92,7 +92,7 @@
                                 <button type="button" class="btn btnn mx-1" data-bs-target="#Contact" data-bs-toggle="modal">
                                     Contact
                                 </button>
-                                <a href="@Url.Action("EditProvider" , "Admin" , new{id = x.Id} )">
+                                <a href="@Url.Action("EditProvider" , "AdminProvider" , new{id = x.Id} )">
                                     <button type="submit" class="btn btnn mx-1">
                                         Edit
                                     </button>

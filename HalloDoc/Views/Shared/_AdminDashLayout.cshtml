@@ -86,7 +86,7 @@
                             Dashboard
                         </button>
                     </a>
-                    <a class="text-decoration-none" asp-action="ProviderLocation" asp-controller="Admin">
+                    <a class="text-decoration-none" asp-action="ProviderLocation" asp-controller="AdminProviderLocation">
                         <button class="btn fs-6 navBtn" style="font-family: Roboto" id="providerLoc" type="button">
                             Provider Location
                         </button>
@@ -103,19 +103,19 @@
 
                         <ul class="dropdown-menu">
                             <li>
-                                <a class="dropdown-item" href="@Url.Action("Provider", "Admin", new{id = userID})">
+                                <a class="dropdown-item" href="@Url.Action("Provider", "AdminProvider", new{id = userID})">
                                     Provider
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="@Url.Action("Scheduling", "Admin", new{id = userID})">Scheduling</a>
+                                <a class="dropdown-item" href="@Url.Action("Scheduling", "AdminProvider", new{id = userID})">Scheduling</a>
                             </li>
                             <li>
                                 <a class="dropdown-item">Invoicing</a>
                             </li>
                         </ul>
                     </span>
-                    <a class="text-decoration-none" href="@Url.Action("Partners", "Admin", new{id = userID })">
+                    <a class="text-decoration-none" href="@Url.Action("Partners", "AdminPartner", new{id = userID })">
                         <button class="btn fs-6 navBtn" style="font-family: Roboto" id="partners" type="button">
                             Partners
                         </button>
@@ -127,12 +127,12 @@
 
                         <ul class="dropdown-menu">
                             <li>
-                                <a class="dropdown-item" href="@Url.Action("Access", "Admin")">
+                                <a class="dropdown-item" href="@Url.Action("Access", "AdminAccess")">
                                     Access
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="@Url.Action("AdminAccount", "Admin")">Admin Account</a>
+                                <a class="dropdown-item" href="@Url.Action("AdminAccount", "AdminAccess")">Admin Account</a>
                             </li>
                             <li>
                                 <a class="dropdown-item">User Access</a>
@@ -145,19 +145,19 @@
 
                         <ul class="dropdown-menu">
                             <li>
-                                <a class="dropdown-item" href="@Url.Action("SearchRecords", "Admin")">Search Records</a>
+                                <a class="dropdown-item" href="@Url.Action("SearchRecords", "AdminRecord")">Search Records</a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="@Url.Action("EmailLogs", "Admin")">Email Logs</a>
+                                <a class="dropdown-item" href="@Url.Action("EmailLogs", "AdminRecord")">Email Logs</a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="@Url.Action("SMSLogs", "Admin")">SMS Logs</a>
+                                <a class="dropdown-item" href="@Url.Action("SMSLogs", "AdminRecord")">SMS Logs</a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="@Url.Action("PatientHistory", "Admin")">Patient Records</a>
+                                <a class="dropdown-item" href="@Url.Action("PatientHistory", "AdminRecord")">Patient Records</a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="@Url.Action("BlockedHistory", "Admin")">Blocked History</a>
+                                <a class="dropdown-item" href="@Url.Action("BlockedHistory", "AdminRecord")">Blocked History</a>
                             </li>
                         </ul>
                     </span>

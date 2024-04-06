@@ -62,7 +62,7 @@
         </div>
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
-        <form method="post" asp-action="ViewCase" asp-controller="Admin">
+        <form method="post" asp-action="ViewCase" asp-controller="AdminActions">
             <div>
                 <h4 class="mb-3 mt-2">Patient Information</h4>
                 <h6>Confirmation Number</h6>
@@ -152,7 +152,7 @@
                         Assign
                     </button>
                 }
-                <a asp-controller="Admin" asp-action="ViewNotes">
+                <a asp-controller="AdminActions" asp-action="ViewNotes">
                     <button type="button" class="btn btn-info mx-1">
                         View Notes
                     </button>
@@ -292,7 +292,7 @@
 
         $.ajax({
             type: 'POST',
-            url: '/Admin/CancelCase',
+            url: '/AdminActions/CancelCase',
             data: {
                 id: id,
                 text: textarea,
@@ -322,7 +322,7 @@
 
         $.ajax({
             type: 'POST',
-            url: '/Admin/AssignCase',
+            url: '/AdminActions/AssignCase',
             data: {
                 id: id,
                 text: textarea,

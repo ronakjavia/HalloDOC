@@ -1,6 +1,6 @@
 ﻿@model DataAccessLayer.ViewModels.Admin.Partners.PartnerMain;
 @{
-    ViewData["Title"] = "Create Busines Page";
+    ViewData["Title"] = "Edit Busines Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* International No. *@
@@ -24,7 +24,7 @@
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
         <h3>Add Business</h3>
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-            <a asp-controller="Admin" asp-action="Partners">
+            <a asp-controller="AdminPartner" asp-action="Partners">
                 <button class="btn btnn fw-bold mx-auto">
                     <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                          xmlns="http://www.w3.org/2000/svg">
@@ -41,15 +41,16 @@
         </div>
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
-        <form method="post" asp-action="Business" asp-controller="Admin">
+        <form method="post" asp-action="EditBusiness" asp-controller="AdminPartner">
+            <input hidden asp-for="@Model.CreateBusiness.Vendorid" />
             <div>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.CreateBusiness.BusinessName" type="text" required class="form-control" id="vendor" placeholder="Business Name" />
+                        <input asp-for="@Model.CreateBusiness.BusinessName" type="text" class="form-control" id="vendor" placeholder="Business Name" />
                         <label for="vendor">Business Name</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="@Model.CreateBusiness.Profession" required class="form-select" id="profession">
+                        <select asp-for="@Model.CreateBusiness.Profession" class="form-select" id="profession">
                             <option value="0" selected>Select any Profession</option>
                             @foreach (var y in Model.HealthProfessionType)
                             {
@@ -59,37 +60,37 @@
                         <label for="profession">Select Profession</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.CreateBusiness.Faxnumber" type="number" required class="form-control" id="floatingInput12"
+                        <input asp-for="@Model.CreateBusiness.Faxnumber" type="number" class="form-control" id="floatingInput12"
                                placeholder="Fax-Number" />
                         <label for="floatingInput12">Fax-Number</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.CreateBusiness.PhoneNumber" type="tel" required class="form-control py-3"
+                        <input asp-for="@Model.CreateBusiness.PhoneNumber" type="tel" class="form-control py-3"
                                id="floatingInput1111" placeholder="Phone Number" />
                         <label for="floatingInput1111">Phone Number</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.CreateBusiness.Email" type="email" required class="form-control" id="floatingEmail"
+                        <input asp-for="@Model.CreateBusiness.Email" type="email" class="form-control" id="floatingEmail"
                                placeholder="email" />
                         <label for="floatingEmail">Email</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.CreateBusiness.Businesscontact" type="tel" required class="form-control py-3"
+                        <input asp-for="@Model.CreateBusiness.Businesscontact" type="tel" class="form-control py-3"
                                id="floatingInput111" placeholder="Business Contact" />
                         <label for="floatingInput111">Business Contact</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.CreateBusiness.Street" type="text" required class="form-control" id="floatingInput13"
+                        <input asp-for="@Model.CreateBusiness.Street" type="text" class="form-control" id="floatingInput13"
                                placeholder="Street" />
                         <label for="floatingInput13">Street</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.CreateBusiness.City" type="text" required class="form-control" id="floatingInput14"
+                        <input asp-for="@Model.CreateBusiness.City" type="text" class="form-control" id="floatingInput14"
                                placeholder="City" />
                         <label for="floatingInput14">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="@Model.CreateBusiness.Region" required class="form-select dis2" id="floatingSelect2">
+                        <select asp-for="@Model.CreateBusiness.Region" class="form-select dis2" id="floatingSelect2">
                             <option value="0" selected>Select any one state</option>
                             @foreach (var m in Model.Region)
                             {
@@ -99,19 +100,21 @@
                         <label for="floatingSelect2">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.CreateBusiness.Zipcode" type="number" required class="form-control" id="floatingInput16"
+                        <input asp-for="@Model.CreateBusiness.Zipcode" type="number" class="form-control" id="floatingInput16"
                                placeholder="ZipCode" />
                         <label for="floatingInput15">Zip Code</label>
                     </div>
                 </div>
             </div>
             <div class="d-flex justify-content-end mt-3">
-                <button type="submit" class="btn btnn fw-bold mx-1">
+                <button type="submit" class="btn btn-info fw-bold mx-1">
                     Submit
                 </button>
-                <button type="button" class="btn btnn fw-bold mx-1" id="cancel">
-                    Cancel
-                </button>
+                <a asp-action="Partners" asp-controller="AdminPartner">
+                    <button type="button" class="btn btn-info fw-bold mx-1">
+                        Cancel
+                    </button>
+                </a>
             </div>
         </form>
     </main>
@@ -128,10 +131,4 @@
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
     });
 
-    $('#cancel').click(function () {
-        console.log("hi");
-        $('input').val(null);
-        $('#profession').val(0);
-        $('#floatingSelect2').val(0);
-    });
 </script>

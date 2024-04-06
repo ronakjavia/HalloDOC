@@ -29,4 +29,10 @@
     <Folder Include="wwwroot\Files\UplaodFiles\" />
     <Folder Include="wwwroot\Files\PhyFiles\" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Update="Views\AdminProvider\_Day.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
 </Project>
