@@ -362,7 +362,7 @@ public class AdminController : Controller
     public async Task<IActionResult> EditProvider(int id)
     {
         var phy = await db.Physicians.Where(x => x.Physicianid == id).FirstOrDefaultAsync();
-        List<int?> List = await db.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
+        List<int> List = await db.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
         var asp = await db.Aspnetusers.Where(x => x.Id == phy.Aspnetuserid).FirstOrDefaultAsync();
         var pro = new Providers();
         var cp = new CreateProvider();
