@@ -6,7 +6,7 @@
                 <th class="fs-6 fw-normal bg-secondary text-white">SUN - <span id="sun"></span></th>
                 <th class="fs-6 fw-normal bg-secondary text-white">MON - <span id="mon"></span></th>
                 <th class="fs-6 fw-normal bg-secondary text-white">TUE - <span id="tue"></span></th>
-                <th class="fs-6 fw-normal bg-secondary text-white">WED - <span id="wed"></span></th>
+                <th class="fs-6 fw-normal bg-secondary text-white">WED - <span id="wed">ddd</span></th>
                 <th class="fs-6 fw-normal bg-secondary text-white">THR - <span id="thr"></span></th>
                 <th class="fs-6 fw-normal bg-secondary text-white">FRI - <span id="fri"></span></th>
                 <th class="fs-6 fw-normal bg-secondary text-white">SAT - <span id="sat"></span></th>
@@ -39,3 +39,83 @@
         </tbody>
     </table>
 </div>
+
+<script>
+    var cdate = new Date();
+    var day = cdate.getDate();
+
+if(cdate.getDay() == 0){
+var fDate = new Date(cdate.setDate(cdate.getDate()));
+    var date2 = new Date(cdate.setDate(cdate.getDate() + 1));
+    var date3 = new Date(cdate.setDate(cdate.getDate() + 1));
+    var date4 = new Date(cdate.setDate(cdate.getDate() + 1));
+    var date5 = new Date(cdate.setDate(cdate.getDate() + 1));
+    var date6 = new Date(cdate.setDate(cdate.getDate() + 1));
+    var lDate = new Date(cdate.setDate(cdate.getDate() + 1));
+}
+else{
+    var fDate = new Date(cdate.setDate(cdate.getDate() - day));
+    var date2 = new Date(cdate.setDate(cdate.getDate() + (1 - day)));
+    var date3 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
+    var date4 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
+    var date5 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
+    var date6 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
+    var lDate = new Date(cdate.setDate(cdate.getDate() + (12 - day)));
+}
+    $('#sun').html(fDate.getDate());
+    $('#mon').html(date2.getDate());
+    $('#tue').html(date3.getDate());
+    $('#wed').html(date4.getDate());
+    $('#thr').html(date5.getDate());
+    $('#fri').html(date6.getDate());
+    $('#sat').html(lDate.getDate());
+
+    $('.weekl').click(function () {
+        var weekDivl = $('#WEEK').html();
+        var dateDivl = weekDivl.split("-")[1];
+
+        var dayl = new Date(dateDivl);
+        var dayDatel = dayl.getDate();
+
+        var fDatel = new Date(dayl.setDate(dayl.getDate() - 6));
+        var date2 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var date3 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var date4 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var date5 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var date6 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var lDatel = new Date(dayl.setDate(dayl.getDate() + 1));
+        
+        $('#sun').html(fDatel.getDate());
+        $('#mon').html(date2.getDate());
+        $('#tue').html(date3.getDate());
+        $('#wed').html(date4.getDate());
+        $('#thr').html(date5.getDate());
+        $('#fri').html(date6.getDate());
+        $('#sat').html(lDatel.getDate());
+    });
+    
+    $('.weekr').click(function () {
+        var weekDivl = $('#WEEK').html();
+        var dateDivl = weekDivl.split("-")[1];
+
+        var dayl = new Date(dateDivl);
+        var dayDatel = dayl.getDate();
+
+        var fDatel = new Date(dayl.setDate(dayl.getDate() - 6));
+        var date2 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var date3 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var date4 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var date5 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var date6 = new Date(dayl.setDate(dayl.getDate() + 1));
+        var lDatel = new Date(dayl.setDate(dayl.getDate() + 1));
+        
+        $('#sun').html(fDatel.getDate());
+        $('#mon').html(date2.getDate());
+        $('#tue').html(date3.getDate());
+        $('#wed').html(date4.getDate());
+        $('#thr').html(date5.getDate());
+        $('#fri').html(date6.getDate());
+        $('#sat').html(lDatel.getDate());
+    });
+
+</script>

@@ -282,6 +282,9 @@
     $("#Day").click(function () {
         $("#loadPartials").load('/AdminProvider/Day');
 
+        $('#WEEK').prop('hidden', true);
+        $('#date').prop('hidden', false);
+
         var date = new Date();
         var day = date.toLocaleDateString('default', { weekday: 'long' });
         var dd = date.getDate();
@@ -322,6 +325,7 @@
             var cdater = dayr + ", " + mmr + " " + ddr + ", " + yyr;
             $('#date').html(cdater);
             $('#inpDate').val(cdater);
+
         });
 
         $(this).removeClass('btnn');
@@ -345,8 +349,14 @@
         var cdate = new Date();
         var day = cdate.getDate();
 
-        var fDate = new Date(cdate.setDate(cdate.getDate() - day));
-        var lDate = new Date(cdate.setDate(cdate.getDate() + (12 - day)));
+        if(cdate.getDay() != 0){  
+            var fDate = new Date(cdate.setDate(cdate.getDate() - day));
+            var lDate = new Date(cdate.setDate(cdate.getDate() + 12 - day));
+        }
+        else{
+            var fDate = new Date(cdate.setDate(cdate.getDate()));
+            var lDate = new Date(cdate.setDate(cdate.getDate() + 13 - day));
+        }
 
         var fm = fDate.toLocaleDateString('default', { month: 'long' });
         var lm = lDate.toLocaleDateString('default', { month: 'long' });
@@ -371,23 +381,7 @@
             $('#inpDate').val(week);
         }
 
-        var date2 = new Date(cdate.setDate(cdate.getDate() + (1 - day)));
-        var date3 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
-        var date4 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
-        var date5 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
-        var date6 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
-
-        $('#sun').html(fd);
-        var day2 = date2.getDate();
-        var day3 = date3.getDate();
-        var day4 = date4.getDate();
-        var day5 = date5.getDate();
-        var day6 = date6.getDate();
-        var day7 = ld;
-
         $('.weekl').click(function () {
-            console.log($('#WEEK').html());
-
             var weekDivl = $('#WEEK').html();
             var dateDivl = weekDivl.split("-")[1];
 
@@ -466,6 +460,9 @@
     $("#Month").click(function () {
         $("#loadPartials").load('/AdminProvider/Month');
 
+        $('#WEEK').prop('hidden', true);
+        $('#date').prop('hidden', false);
+
         $('#date').empty();
 
         var date = new Date();
@@ -493,8 +490,6 @@
         });
 
         $('.monthr').click(function () {
-            console.log($('#inpDate').val());
-
             var cdr = $('#inpDate').val();
 
             var todayr = new Date(cdr);
