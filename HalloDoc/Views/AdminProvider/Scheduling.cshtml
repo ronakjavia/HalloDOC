@@ -11,19 +11,19 @@
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* International No. *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
-        <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* JS FILE *@
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     @* BOOTSTRAP ICON LINK *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
-        <link rel="stylesheet" href="~/css/5/Scheduling.css" />
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/5/Scheduling.css" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 }
 
 <div class="mx-auto">
@@ -134,97 +134,102 @@
                 <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Create Shift</h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
-                <div class="row d-flex justify-content-center">
-                    <div class="row mt-1">
-                        <div class="form-floating">
-                            <select asp-for="@Model.CreateShift.RegionId" class="form-select mt-3" required id="assignselect1" placeholder="Region">
-                                <option value="0" selected>Select any one Region</option>
-                                @foreach (var m in Model.Regions)
-                                {
-                                    <option value="@m.Name">@m.Name</option>
-                                }
-                            </select>
-                        </div>
-                        <div class="form-floating mt-3">
-                            <select asp-for="@Model.CreateShift.Physicianid" class="form-select" required id="assignselect2" placeholder="Physician">
-                                <option value="0" selected>Select any one Physician</option>
-                                @foreach (var z in Model.Physicians)
-                                {
-                                    <option value="@z.Physicianid">@z.Firstname</option>
-                                }
-                            </select>
-                        </div>
-                        <div class="form-floating mt-3">
-                            <input asp-for="@Model.CreateShift.ShiftDate" type="date" required class="form-control" id="floatingInput3"
-                                   placeholder="ShiftDate">
-                            <label for="floatingInput3">Shift Date</label>
-                        </div>
-                        <div class="form-floating mt-3 col-lg-6 col-md-12 col-12">
-                            <input asp-for="@Model.CreateShift.StartTime" type="time" required class="form-control" id="floatingInput4"
-                                   placeholder="ShiftDate">
-                            <label for="floatingInput4">Start</label>
-                        </div>
-                        <div class="form-floating mt-3 col-lg-6 col-md-12 col-12">
-                            <input asp-for="@Model.CreateShift.EndTime" type="time" required class="form-control" id="floatingInput5"
-                                   placeholder="ShiftDate">
-                            <label for="floatingInput5">End</label>
-                        </div>
-                        <div class="form-check form-switch mt-3 ms-3">
-                            <label asp-for="@Model.CreateShift.IsRepeat" class="form-check-label" for="flexSwitchCheckDefault">Repeat</label>
-                            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
-                        </div>
-                        <div>
-                            <span style="font-size: 13px; color: #7c7c7c">Repeat</span>
-                            <div>
-                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Sunday" id="Sun">
-                                <label class="form-check-label me-5 my-1" for="Sun">Every Sunday</label>
-
-                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Monday" id="Mon">
-                                <label class="form-check-label me-5 my-1" for="Mon">Every Monday</label>
-
-                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Tuesday" id="Tue">
-                                <label class="form-check-label me-5 my-1" for="Tue">Every Tuesday</label>
-                                
-                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Wednesday" id="Wed">
-                                <label class="form-check-label me-5 my-1" for="Wed">Every Wednesday</label>
-
-                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Thrusday" id="Thr">
-                                <label class="form-check-label me-5 my-1" for="THr">Every Thrusday</label>
-
-                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Friday" id="Fri">
-                                <label class="form-check-label me-5 my-1" for="Fri">Every Friday</label>
-
-                                <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Saturday" id="Sat">
-                                <label class="form-check-label me-5 my-1" for="Sat">Every Saturday</label>
+            <form method="post" id="shiftForm" asp-action="CreateShift" asp-controller="AdminProvider">
+                <input hidden id="check" asp-for="@Model.CreateShift.Weekdays"/>
+                <input hidden id="createdBy" asp-for="@Model.CreateShift.CreatedBy"/>
+                <div class="modal-body">
+                    <div class="row d-flex justify-content-center">
+                        <div class="row mt-1">
+                            <div class="form-floating">
+                                <select asp-for="@Model.CreateShift.RegionId" class="form-select mt-3" required id="assignselect1" placeholder="Region">
+                                    <option value="0" selected>Select any one Region</option>
+                                    @foreach (var m in Model.Regions)
+                                    {
+                                        <option value="@m.Regionid">@m.Name</option>
+                                    }
+                                </select>
                             </div>
-                        </div>
-                        <div class="form-floating mt-3">
-                            <select asp-for="@Model.CreateShift.RepeatUpto" class="form-select" required id="assignselect2" placeholder="Physician">
-                                <option value="0" selected>Select any one Physician</option>
+                            <div class="form-floating mt-3">
+                                <select asp-for="@Model.CreateShift.Physicianid" class="form-select" required id="assignselect2" placeholder="Physician">
+                                    <option value="0" selected>Select any one Physician</option>
+                                    @foreach (var z in Model.Physicians)
+                                    {
+                                        <option value="@z.Physicianid">@z.Firstname</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="form-floating mt-3">
+                                <input asp-for="@Model.CreateShift.ShiftDate" type="date" required class="form-control" id="floatingInput3"
+                                       placeholder="ShiftDate">
+                                <label for="floatingInput3">Shift Date</label>
+                            </div>
+                            <div class="form-floating mt-3 col-lg-6 col-md-12 col-12">
+                                <input asp-for="@Model.CreateShift.StartTime" type="time" required class="form-control" id="floatingInput4"
+                                       placeholder="ShiftDate">
+                                <label for="floatingInput4">Start</label>
+                            </div>
+                            <div class="form-floating mt-3 col-lg-6 col-md-12 col-12">
+                                <input asp-for="@Model.CreateShift.EndTime" type="time" required class="form-control" id="floatingInput5"
+                                       placeholder="ShiftDate">
+                                <label for="floatingInput5">End</label>
+                            </div>
+                            <div class="form-check form-switch mt-3 ms-3">
+                                <label asp-for="@Model.CreateShift.IsRepeat" class="form-check-label" for="flexSwitchCheckDefault">Repeat</label>
+                                <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                            </div>
+                            <div>
+                                <span style="font-size: 13px; color: #7c7c7c">Repeat</span>
+                                <div>
+                                    <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Sunday" id="Sun">
+                                    <label class="form-check-label me-5 my-1" for="Sun">Every Sunday</label>
 
-                                <option value="1-Times">1-Times</option>
-                                <option value="2-Times">2-Times</option>
-                                <option value="3-Times">3-Times</option>
-                                <option value="4-Times">4-Times</option>
-                                <option value="5-Times">5-Times</option>
+                                    <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Monday" id="Mon">
+                                    <label class="form-check-label me-5 my-1" for="Mon">Every Monday</label>
 
-                            </select>
+                                    <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Tuesday" id="Tue">
+                                    <label class="form-check-label me-5 my-1" for="Tue">Every Tuesday</label>
+
+                                    <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Wednesday" id="Wed">
+                                    <label class="form-check-label me-5 my-1" for="Wed">Every Wednesday</label>
+
+                                    <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Thrusday" id="Thr">
+                                    <label class="form-check-label me-5 my-1" for="Thr">Every Thrusday</label>
+
+                                    <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Friday" id="Fri">
+                                    <label class="form-check-label me-5 my-1" for="Fri">Every Friday</label>
+
+                                    <input class="form-check-input me-2 my-1 mt-2" name="check" type="checkbox" value="Every Saturday" id="Sat">
+                                    <label class="form-check-label me-5 my-1" for="Sat">Every Saturday</label>
+                                </div>
+                            </div>
+                            <div class="form-floating mt-3">
+                                <select asp-for="@Model.CreateShift.RepeatUpto" class="form-select" required id="assignselect2" placeholder="Physician">
+                                    <option value="0" selected>Select any one Physician</option>
+
+                                    <option value="1-Times">1-Times</option>
+                                    <option value="2-Times">2-Times</option>
+                                    <option value="3-Times">3-Times</option>
+                                    <option value="4-Times">4-Times</option>
+                                    <option value="5-Times">5-Times</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="model-footer">
-                <div class="text-end mb-4 me-5 mt-4">
-                    <button type="submit" class="btn btnn" id="CShift">
-                        Save
-                    </button>
-                    &nbsp;
-                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
-                        Cancel
-                    </button>
+
+                <div class="model-footer">
+                    <div class="text-end mb-4 me-5 mt-4">
+                        <button type="submit" class="btn btnn" id="CShift">
+                            Save
+                        </button>
+                        &nbsp;
+                        <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                            Cancel
+                        </button>
+                    </div>
                 </div>
-            </div>
+
+            </form>
         </div>
     </div>
 </div>
@@ -349,11 +354,11 @@
         var cdate = new Date();
         var day = cdate.getDate();
 
-        if(cdate.getDay() != 0){  
+        if (cdate.getDay() != 0) {
             var fDate = new Date(cdate.setDate(cdate.getDate() - day));
             var lDate = new Date(cdate.setDate(cdate.getDate() + 12 - day));
         }
-        else{
+        else {
             var fDate = new Date(cdate.setDate(cdate.getDate()));
             var lDate = new Date(cdate.setDate(cdate.getDate() + 13 - day));
         }
@@ -512,7 +517,20 @@
     });
 
     $('#CShift').click(function () {
-        console.log("hiii");
+        var createdBy = @userID;
+        var checkBox = $('#check').val();
+
+        $("input[name='check']:checked").each(function () {
+            checkBox += $(this).val() + ', ';
+        });
+
+        checkBox = checkBox.slice(0, -2);
+        $('#check').val(checkBox);
+        $('#createdBy').val(createdBy);
+
+        console.log(createdBy);
+
+        $('#shiftForm').onsubmit();
     });
 
 </script>

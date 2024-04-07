@@ -336,6 +336,48 @@ namespace HalloDoc.Controllers.Admin
             return PartialView("/Views/AdminProvider/_Month.cshtml");
         }
 
+        [HttpPost]
+        public async Task<IActionResult> CreateShift(Scheduling sch)
+        {
+            var asp = await db.Aspnetusers.Where(x => x.Id == sch.CreateShift.CreatedBy).SingleOrDefaultAsync();
+            var shift = new Shift()
+            {
+                Physicianid = sch.CreateShift.Physicianid,
+                Startdate = sch.CreateShift.ShiftDate,
+                Isrepeat = sch.CreateShift.IsRepeat,
+                Repeatupto = sch.CreateShift.RepeatUpto,
+                Weekdays = sch.CreateShift.Weekdays,
+                Createddate = DateTime.Now,
+                Createdby = asp.Username,
+            };
+
+            db.Shifts.Add(shift);
+            await db.SaveChangesAsync();
+
+            //var shiftDetail = new Shiftdetail()
+            //{
+            //    Shiftid = shift.Shiftid,
+            //    Shiftdate = sch.CreateShift.ShiftDate,
+            //    Regionid = sch.CreateShift.RegionId,
+            //    Starttime = sch.CreateShift.StartTime,
+            //    Endtime = sch.CreateShift.EndTime,
+            //};
+
+            //db.Shiftdetails.Add(Shiftdetail);
+            //await db.SaveChangesAsync();
+
+            //var shiftReg = new Shiftdetailregion()
+            //{
+            //    Shiftdetailid = 1,
+            //    Regionid = sch.CreateShift.RegionId,
+            //};
+
+            //db.Shiftdetailregions.Add(shiftReg);
+            //await db.SaveChangesAsync();
+
+            return RedirectToAction("Scheduling");
+        }
+
         public async Task<IActionResult> PhysicianUpload(IFormFile Filename, int Physicianid)
         {
             if (Filename != null && Filename.Length > 0)

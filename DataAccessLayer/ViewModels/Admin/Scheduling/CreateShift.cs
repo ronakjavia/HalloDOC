@@ -8,13 +8,13 @@ namespace DataAccessLayer.ViewModels.Admin.Scheduling
 {
     public class CreateShift
     {
-        public int? Shiftid { get; set; }
+        public int Shiftid { get; set; }
 
-        public int? Physicianid { get; set; }
+        public int Physicianid { get; set; }
 
         public int RegionId { get; set; }
 
-        public DateTime ShiftDate { get; set; }
+        public DateOnly ShiftDate { get; set; }
 
         public TimeOnly StartTime { get; set; }
         
