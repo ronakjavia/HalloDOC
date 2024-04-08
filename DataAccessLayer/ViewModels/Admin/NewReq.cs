@@ -17,11 +17,19 @@ namespace DataAccessLayer.ViewModels.Admin
 
         public string Notes { get; set; }
 
+        public string Fullname { get; set; }
+        
         public string Firstname { get; set; }
+
+        public string Lastname { get; set; }
 
         public string? Phonenumber { get; set; }
 
+        public string DOB { get; set; }
+
         public string? Address { get; set; }
+
+        public string Email { get; set; }
 
 
         // Request Table

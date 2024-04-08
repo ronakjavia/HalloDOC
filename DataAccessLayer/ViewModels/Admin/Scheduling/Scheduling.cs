@@ -15,5 +15,7 @@ namespace DataAccessLayer.ViewModels.Admin.Scheduling
 
         public CreateShift CreateShift { get; set; }
 
+        public IEnumerable<Day> Day { get; set; }
+
     }
 }

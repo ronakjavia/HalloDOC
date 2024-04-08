@@ -46,7 +46,11 @@ public class AdminController : Controller
                        {
                            Requestclientid = ReqClient.Requestclientid,
                            Requestid = Req.Requestid,
-                           Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                           Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
+                           Firstname = ReqClient.Firstname,
+                           Lastname = ReqClient.Lastname,
+                           DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
+                           Email = ReqClient.Email,
                            Requestor = Req.Firstname + Req.Lastname,
                            RequesterDate = Req.Createddate,
                            Phonenumber = ReqClient.Phonenumber,
@@ -64,7 +68,11 @@ public class AdminController : Controller
                            select new PendingReq()
                            {
                                Requestid = Req.Requestid,
-                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                               Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
+                               Firstname = ReqClient.Firstname,
+                               Lastname = ReqClient.Lastname,
+                               DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
+                               Email = ReqClient.Email,
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
@@ -83,7 +91,11 @@ public class AdminController : Controller
                           select new ActiveReq()
                           {
                               Requestid = Req.Requestid,
-                              Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                              Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
+                              Firstname = ReqClient.Firstname,
+                              Lastname = ReqClient.Lastname,
+                              DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
+                              Email = ReqClient.Email,
                               Requestor = Req.Firstname + Req.Lastname,
                               RequesterDate = Req.Createddate,
                               Phonenumber = ReqClient.Phonenumber,
@@ -102,7 +114,11 @@ public class AdminController : Controller
                             select new ConcludeReq()
                             {
                                 Requestid = Req.Requestid,
-                                Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                                Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
+                                Firstname = ReqClient.Firstname,
+                                Lastname = ReqClient.Lastname,
+                                DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
+                                Email = ReqClient.Email,
                                 Requestor = Req.Firstname + Req.Lastname,
                                 RequesterDate = Req.Createddate,
                                 Phonenumber = ReqClient.Phonenumber,
@@ -121,12 +137,17 @@ public class AdminController : Controller
                            select new ToCloseReq()
                            {
                                Requestid = Req.Requestid,
-                               Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                               Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
+                               Firstname = ReqClient.Firstname,
+                               Lastname = ReqClient.Lastname,
+                               DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
+                               Email = ReqClient.Email,
                                Requestor = Req.Firstname + Req.Lastname,
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
                                Notes = ReqClient.Notes,
+                               State = ReqClient.State,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId = Req.Requesttypeid,
                                PhysicianId = phy.Physicianid,
@@ -140,7 +161,11 @@ public class AdminController : Controller
                           select new UnPaidReq()
                           {
                               Requestid = Req.Requestid,
-                              Firstname = ReqClient.Firstname + ReqClient.Lastname,
+                              Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
+                              Firstname = ReqClient.Firstname,
+                              Lastname = ReqClient.Lastname,
+                              DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
+                              Email = ReqClient.Email,
                               Requestor = Req.Firstname + Req.Lastname,
                               RequesterDate = Req.Createddate,
                               Phonenumber = ReqClient.Phonenumber,

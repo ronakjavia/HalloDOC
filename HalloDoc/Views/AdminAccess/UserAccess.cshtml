@@ -1,0 +1,85 @@
+﻿@model DataAccessLayer.ViewModels.Admin.Access.Access;
+
+@{
+    ViewData["Title"] = "Dashboard Page";
+    Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/5/Access.css" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
+}
+<div class="mx-auto">
+    <div class="d-flex justify-content-between mx-auto my-3 w-75">
+        <h3>User Access</h3>
+    </div>
+    <main id="main-section" class="m-4 p-4 mx-auto">
+        <div class="d-flex normal-input rounded align-items-center ms-2 ps-2" style="width:fit-content">
+            <i class="bi bi-search mb-1"></i>
+            <select class="form-select border-0" id="myRegion">
+                <option value="0" selected>All</option>
+                @foreach (var x in Model.Roles)
+                {
+                    <option value="@x.Name">@x.Name</option>
+                }
+            </select>
+        </div>
+        <div class="table-responsive my-4">
+            <table class="table table-md">
+                <thead>
+                    <tr class="text-center align-middle">
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Account Type <i class="bi bi-arrow-up ms-1"></i></th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Account POC</th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone</th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Status</th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Open Requests</th>
+                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var x in Model.UserAccess)
+                    {
+                        <tr class="text-center align-middle">
+                            <td>
+                                @x.AccountType
+                            </td>
+                            <td>
+                                @x.AccountPOC
+                            </td>
+                            <td>@x.PhoneNumber</td>
+                            <td>@x.Status</td>
+                            <td>@x.OpenReq</td>
+                            <td>
+                                <a href="@Url.Action("EditUserAccess", "AdminAccess", new{ id = @x.AdminId})">
+                                    <button class="btn btnn">Edit</button>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<script type="text/javascript">
+    $("#myRegion").change(function () {
+        var value = $(this).val().toLowerCase();
+
+        $("tbody tr").each(function () {
+            if (value != 0) {
+                if ($(this).text().toLowerCase().indexOf(value) > -1) {
+                    $(this).show();
+                }
+                else {
+                    $(this).hide();
+                }
+            }
+            $(this).show();
+        });
+    });
+</script>

@@ -135,8 +135,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form method="post" id="shiftForm" asp-action="CreateShift" asp-controller="AdminProvider">
-                <input hidden id="check" asp-for="@Model.CreateShift.Weekdays"/>
-                <input hidden id="createdBy" asp-for="@Model.CreateShift.CreatedBy"/>
+                <input hidden id="check" asp-for="@Model.CreateShift.Weekdays" />
+                <input hidden id="createdBy" asp-for="@Model.CreateShift.CreatedBy" value="@userID" />
                 <div class="modal-body">
                     <div class="row d-flex justify-content-center">
                         <div class="row mt-1">
@@ -203,15 +203,15 @@
                                 </div>
                             </div>
                             <div class="form-floating mt-3">
-                                <select asp-for="@Model.CreateShift.RepeatUpto" class="form-select" required id="assignselect2" placeholder="Physician">
-                                    <option value="0" selected>Select any one Physician</option>
-
-                                    <option value="1-Times">1-Times</option>
-                                    <option value="2-Times">2-Times</option>
-                                    <option value="3-Times">3-Times</option>
-                                    <option value="4-Times">4-Times</option>
-                                    <option value="5-Times">5-Times</option>
+                                <select asp-for="@Model.CreateShift.RepeatUpto" class="form-select" required id="assignselect2" placeholder="Repeat End">
+                                    <option value="0" selected>Repeat End</option>
+                                    <option value="1">1-Times</option>
+                                    <option value="2">2-Times</option>
+                                    <option value="3">3-Times</option>
+                                    <option value="4">4-Times</option>
+                                    <option value="5">5-Times</option>
                                 </select>
+                                <label for="assignselect2">Repeat End</label>
                             </div>
                         </div>
                     </div>
@@ -354,14 +354,8 @@
         var cdate = new Date();
         var day = cdate.getDate();
 
-        if (cdate.getDay() != 0) {
-            var fDate = new Date(cdate.setDate(cdate.getDate() - day));
-            var lDate = new Date(cdate.setDate(cdate.getDate() + 12 - day));
-        }
-        else {
-            var fDate = new Date(cdate.setDate(cdate.getDate()));
-            var lDate = new Date(cdate.setDate(cdate.getDate() + 13 - day));
-        }
+        var fDate = new Date(cdate.setDate(cdate.getDate() - day));
+        var lDate = new Date(cdate.setDate(cdate.getDate() + 14 - day));
 
         var fm = fDate.toLocaleDateString('default', { month: 'long' });
         var lm = lDate.toLocaleDateString('default', { month: 'long' });
@@ -529,6 +523,7 @@
         $('#createdBy').val(createdBy);
 
         console.log(createdBy);
+        console.log($('#check').val(checkBox));
 
         $('#shiftForm').onsubmit();
     });

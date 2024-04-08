@@ -109,10 +109,7 @@
                             </li>
                             <li>
                                 <a class="dropdown-item" href="@Url.Action("Scheduling", "AdminProvider", new{id = userID})">Scheduling</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item">Invoicing</a>
-                            </li>
+                            </li> 
                         </ul>
                     </span>
                     <a class="text-decoration-none" href="@Url.Action("Partners", "AdminPartner", new{id = userID })">
@@ -135,7 +132,7 @@
                                 <a class="dropdown-item" href="@Url.Action("AdminAccount", "AdminAccess")">Admin Account</a>
                             </li>
                             <li>
-                                <a class="dropdown-item">User Access</a>
+                                <a class="dropdown-item" href="@Url.Action("UserAccess", "AdminAccess")">User Access</a>
                             </li>
                         </ul>
                     </span><span class="dropdown provider" id="records">

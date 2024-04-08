@@ -13,7 +13,7 @@ namespace DataAccessLayer.ViewModels.Admin.Scheduling
         public int Physicianid { get; set; }
 
         public int RegionId { get; set; }
-
+                
         public DateOnly ShiftDate { get; set; }
 
         public TimeOnly StartTime { get; set; }

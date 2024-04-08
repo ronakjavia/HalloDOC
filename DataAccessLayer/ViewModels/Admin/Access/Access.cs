@@ -21,8 +21,12 @@ namespace DataAccessLayer.ViewModels.Admin.Access
 
         public AdminAccount AdminAccount { get; set; }
 
+        public EditAdminAccount EditAdminAccount { get; set; }
+
         public CreateAccess CreateAccess { get; set; }
         
         public IEnumerable<AccessList> AccessList { get; set; }
+
+        public IEnumerable<UserAccess> UserAccess { get; set; }
     }
 }

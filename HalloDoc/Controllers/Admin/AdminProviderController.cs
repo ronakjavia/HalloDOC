@@ -313,8 +313,18 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> Day()
         {
+            var day = from sft in db.Shifts
+                      join sftDtl in db.Shiftdetails
+                      on sft.Shiftid equals sftDtl.Shiftid
+                      select new Day()
+                      {
+                          date = sft.Startdate.Day,
+                          hr = sftDtl.Starttime.Hour,
+                      };
+
             var sch = new Scheduling()
             {
+                Day = day,
                 Physicians = await db.Physicians.ToListAsync()
             };
 
@@ -354,26 +364,29 @@ namespace HalloDoc.Controllers.Admin
             db.Shifts.Add(shift);
             await db.SaveChangesAsync();
 
-            //var shiftDetail = new Shiftdetail()
-            //{
-            //    Shiftid = shift.Shiftid,
-            //    Shiftdate = sch.CreateShift.ShiftDate,
-            //    Regionid = sch.CreateShift.RegionId,
-            //    Starttime = sch.CreateShift.StartTime,
-            //    Endtime = sch.CreateShift.EndTime,
-            //};
+            var shiftDetail = new Shiftdetail()
+            {
+                Shiftid = shift.Shiftid,
+                Shiftdate = sch.CreateShift.ShiftDate,
+                Regionid = sch.CreateShift.RegionId,
+                Starttime = sch.CreateShift.StartTime,
+                Endtime = sch.CreateShift.EndTime,
+                Isdeleted = false,
+                Status = 2,
+            };
 
-            //db.Shiftdetails.Add(Shiftdetail);
-            //await db.SaveChangesAsync();
+            db.Shiftdetails.Add(shiftDetail);
+            await db.SaveChangesAsync();
 
-            //var shiftReg = new Shiftdetailregion()
-            //{
-            //    Shiftdetailid = 1,
-            //    Regionid = sch.CreateShift.RegionId,
-            //};
+            var shiftReg = new Shiftdetailregion()
+            {
+                Shiftdetailid = shiftDetail.Shiftdetailid,
+                Regionid = sch.CreateShift.RegionId,
+                Isdeleted = false
+            };
 
-            //db.Shiftdetailregions.Add(shiftReg);
-            //await db.SaveChangesAsync();
+            db.Shiftdetailregions.Add(shiftReg);
+            await db.SaveChangesAsync();
 
             return RedirectToAction("Scheduling");
         }
@@ -394,7 +407,6 @@ namespace HalloDoc.Controllers.Admin
                     {
                         Filename.CopyTo(fileStream);
                     }
-
 
                     var phyFile = new Physicianfile()
                     {

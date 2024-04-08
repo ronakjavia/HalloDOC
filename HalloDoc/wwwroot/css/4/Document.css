@@ -87,14 +87,14 @@ footer {
 
 }
 
-    /*Admin Navbar*/
+/*Admin Navbar*/
 
-    .navBtn:hover {
-        color: #00bafa;
-        border-bottom: 2px solid #00bafa;
-        border-radius: 0%;
-    }
+.navBtn:hover {
+    color: #00bafa;
+    border-bottom: 2px solid #00bafa;
+    border-radius: 0%;
+}
 
-    .navBtn {
-        border: none;
-    }
+.navBtn {
+    border: none;
+}

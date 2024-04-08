@@ -1,181 +1,183 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
 * {
-  padding: 0;
-  margin: 0;
-  outline: 0;
+    padding: 0;
+    margin: 0;
+    outline: 0;
 }
 
 body {
-  font-family: 'Roboto';
-  overflow-x: hidden;
-  width: 100vw;
+    font-family: 'Roboto';
+    overflow-x: hidden;
+    width: 100vw;
 }
 
 header {
-  height: 135px;
-  width: fit-content;
+    height: 135px;
+    width: fit-content;
 }
 
 .navBtn:hover,
 #dashboard {
-  color: #00bafa;
-  font-weight: bold;
-  border-bottom: 2px solid #00bafa;
-  border-radius: 0%;
+    color: #00bafa;
+    font-weight: bold;
+    border-bottom: 2px solid #00bafa;
+    border-radius: 0%;
 }
+
 .navBtn {
-  border: none;
-  color: #707070;
+    border: none;
+    color: #707070;
 }
 
 #btnn:active {
-  color: #00bafa;
-  border: none;
-  border-bottom: 2px solid #00bafa;
+    color: #00bafa;
+    border: none;
+    border-bottom: 2px solid #00bafa;
 }
+
 #btnn {
-  color: #000000;
-  border: none;
-  border-bottom: none;
+    color: #000000;
+    border: none;
+    border-bottom: none;
 }
 
 #navbar {
-  width: 100vw;
+    width: 100vw;
 }
 
 .btnn {
-  color: #00bafa;
-  font-weight: bold;
-  background-color: #ffffff;
-  border: 2px solid #00bafa;
+    color: #00bafa;
+    font-weight: bold;
+    background-color: #ffffff;
+    border: 2px solid #00bafa;
 }
 
-.btnn:hover {
-  color: #ffffff;
-  background-color: #00bafa;
-}
+    .btnn:hover {
+        color: #ffffff;
+        background-color: #00bafa;
+    }
 /*Dashboard CSS*/
 
 .status-tab div {
-  border-radius: 8px;
+    border-radius: 8px;
 }
 
 .status-new {
-  background-color: #e9eaef;
-  color: #203f9a;
-  border: 1px solid #203f9a;
+    background-color: #e9eaef;
+    color: #203f9a;
+    border: 1px solid #203f9a;
 }
 
 .status-pending {
-  background-color: #e5f2f8;
-  color: #00adef;
-  border: 1px solid #00adef;
+    background-color: #e5f2f8;
+    color: #00adef;
+    border: 1px solid #00adef;
 }
 
 .status-active {
-  background-color: #e9f0e8;
-  color: #228c20;
-  border: 1px solid #228c20;
+    background-color: #e9f0e8;
+    color: #228c20;
+    border: 1px solid #228c20;
 }
 
 .status-conclude {
-  background-color: #f7e6ee;
-  color: #da0f82;
-  border: 1px solid #da0f82;
+    background-color: #f7e6ee;
+    color: #da0f82;
+    border: 1px solid #da0f82;
 }
 
 .status-to-close {
-  background-color: #e5eef5;
-  color: #0370d7;
-  border: 1px solid #0370d7;
+    background-color: #e5eef5;
+    color: #0370d7;
+    border: 1px solid #0370d7;
 }
 
 .status-unpaid {
-  background-color: #efeef4;
-  color: #9966cd;
-  border: 1px solid #9966cd;
+    background-color: #efeef4;
+    color: #9966cd;
+    border: 1px solid #9966cd;
 }
 
 .active .status-new {
-  background-color: #203f9a;
-  color: white;
-  border: 1px solid #203f9a;
+    background-color: #203f9a;
+    color: white;
+    border: 1px solid #203f9a;
 }
 
 .active .status-pending {
-  background-color: #00adef;
-  color: white;
-  border: 1px solid #00adef;
+    background-color: #00adef;
+    color: white;
+    border: 1px solid #00adef;
 }
 
 .active .status-active {
-  background-color: #228c20;
-  color: white;
-  border: 1px solid #228c20;
+    background-color: #228c20;
+    color: white;
+    border: 1px solid #228c20;
 }
 
 .active .status-conclude {
-  background-color: #da0f82;
-  color: white;
-  border: 1px solid #da0f82;
+    background-color: #da0f82;
+    color: white;
+    border: 1px solid #da0f82;
 }
 
 .active .status-to-close {
-  background-color: #0370d7;
-  color: white;
-  border: 1px solid #0370d7;
+    background-color: #0370d7;
+    color: white;
+    border: 1px solid #0370d7;
 }
 
 .active .status-unpaid {
-  background-color: #9966cd;
-  color: white;
-  border: 1px solid #9966cd;
+    background-color: #9966cd;
+    color: white;
+    border: 1px solid #9966cd;
 }
 
 .admin-dashboard input {
-  box-shadow: none;
-  border-width: 0px;
+    box-shadow: none;
+    border-width: 0px;
 }
 
-.admin-dashboard input:focus {
-  box-shadow: none;
-}
+    .admin-dashboard input:focus {
+        box-shadow: none;
+    }
 
 .admin-dashboard select:focus {
-  box-shadow: none;
+    box-shadow: none;
 }
 
 .normal-input {
-  border: 1px solid grey;
+    border: 1px solid grey;
 }
 
 .filter-options {
-  height: 30px;
-  border-width: 0px;
+    height: 30px;
+    border-width: 0px;
 }
 
-.filter-options:hover {
-  background-color: #e3e3e3;
-}
+    .filter-options:hover {
+        background-color: #e3e3e3;
+    }
 
 .active-filter {
-  border: 1px solid grey;
+    border: 1px solid grey;
 }
 
 #requests,
 #btns {
-  align-items: center;
+    align-items: center;
 }
 
 #requests,
 #btns {
-  margin: 0px 25px;
+    margin: 0px 25px;
 }
 
 .form-floating > select:focus,
 .form-floating > textarea:focus {
-  border: 1px solid #00adef;
+    border: 1px solid #00adef;
 }
 
 /*END*/
@@ -183,126 +185,144 @@ header {
 /* New CSS */
 
 .provider a {
-  color: #707070;
+    color: #707070;
 }
 
-.provider a:hover {
-  color: #00bafa;
-  font-weight: bold;
-  border-bottom: 2px solid #00bafa;
-  border-radius: 0%;
-}
+    .provider a:hover {
+        color: #00bafa;
+        font-weight: bold;
+        border-bottom: 2px solid #00bafa;
+        border-radius: 0%;
+    }
 
 .provider ul li a {
-  margin: 5px 0px;
-  color: #707070;
-  background-color: #fff;
-}
-.provider ul li a:hover {
-  color: #00bafa;
-  background-color: #d0f3ff;
-  border: none;
+    margin: 5px 0px;
+    color: #707070;
+    background-color: #fff;
 }
 
+    .provider ul li a:hover {
+        color: #00bafa;
+        background-color: #d0f3ff;
+        border: none;
+    }
+
 ul li {
-  background-color: #989898;
+    background-color: #989898;
 }
 
 td > button {
-  border: 2px solid #ffffff;
-  color: #202020;
-  background-color: transparent;
-  border-radius: 3px;
+    border: 2px solid #ffffff;
+    color: #202020;
+    background-color: transparent;
+    border-radius: 3px;
 }
+
 #phone {
-  width: fit-content;
+    width: fit-content;
 }
 
 #exclamation {
-  color: #f7ac01;
-  font-size: 70px;
+    color: #f7ac01;
+    font-size: 70px;
 }
 
 .num > * {
-  width: 100%;
-  z-index: 5;
+    width: 100%;
+    z-index: 5;
 }
 
 .nums {
-  border: 2px solid #ffffff;
-  color: #ffffff;
+    border: 2px solid #ffffff;
+    color: #ffffff;
 }
 
-.nums:hover {
-  border: 2px solid rgb(0, 0, 0, 0.6);
-  color: #ffffff;
-  background-color: rgb(0, 0, 0, 0.5);
-}
+    .nums:hover {
+        border: 2px solid rgb(0, 0, 0, 0.6);
+        color: #ffffff;
+        background-color: rgb(0, 0, 0, 0.5);
+    }
 
 .encounterBtn {
-  border: 0.15em solid #00bafa;
-  color: #00bafa;
+    border: 0.15em solid #00bafa;
+    color: #00bafa;
 }
 
-.encounterBtn:hover {
-  color: #ffffff;
-  background-color: #00bafa;
+    .encounterBtn:hover {
+        color: #ffffff;
+        background-color: #00bafa;
+    }
+
+#sm {
+    display: none;
 }
 
 footer {
-  height: 33px;
-  background-color: #111111;
-  position: fixed;
-  width: 100vw;
-  padding-right: 15px;
-  bottom: 0;
-  right: 0;
-  z-index: 10;
+    height: 33px;
+    background-color: #111111;
+    position: fixed;
+    width: 100vw;
+    padding-right: 15px;
+    bottom: 0;
+    right: 0;
+    z-index: 10;
 }
 
 .foot {
-  font-size: 13px;
+    font-size: 13px;
 }
 
 #terms {
-  border-right: 1px solid #aaaaaa;
-  height: 20px;
+    border-right: 1px solid #aaaaaa;
+    height: 20px;
 }
+
 
 @media only screen and (max-width: 900px) {
-  #requests,
-  #btns {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-  }
+    #requests,
+    #btns {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+    }
 
-  #requests > div {
-    margin: 10px 0px;
-  }
+        #requests > div {
+            margin: 10px 0px;
+        }
 }
+
 @media only screen and (max-width: 660px) {
-  #buttons button span {
-    display: none;
-  }
+    #buttons button span {
+        display: none;
+    }
 
-  .searchBar {
-    width: 100%;
-  }
+    .searchBar {
+        width: 100%;
+    }
 
-  .filter-options {
-    height: fit-content;
-    width: 100%;
-    font-size: 10px;
-  }
+    html > * {
+        width: 100%;
+    }
 
-  html > * {
-    width: 100%;
-  }
+    .filter-options {
+        display: block;
+        height: fit-content;
+        width: 100%;
+        font-size: 10px;
+    }
+
+    #lg {
+        display: none;
+    }
+    
+    #sm {
+        display: block;
+    }
 }
 
 @media only screen and (max-width: 500px) {
-  .logo {
-    display: none;
-  }
+    .logo {
+        display: none;
+    }
+
 }

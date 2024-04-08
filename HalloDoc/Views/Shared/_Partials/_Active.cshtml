@@ -7,7 +7,7 @@
 }
 
 
-<div class="table-responsive mx-4 mb-5">
+<div class="table-responsive mx-4 mb-5" id="lg">
     <table class="table table-lg status" id="Data3">
         <thead>
             <tr class="align-middle">
@@ -49,8 +49,8 @@
                 }
 
                 <tr>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Firstname</td>
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">01/01/2001</td>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Fullname</td>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.DOB</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Requestor</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.PhysicianName</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.RequesterDate</td>
@@ -98,39 +98,39 @@
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Address</td>
                     <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Notes</td>
                     @* <td class="text-white ps-3 align-middle" style="background-color: @background; ">
-                        <button class="p-1 btn nums">
-                            <svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
-                                xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="-10 0 80 80"
-                                enable-background="new 0 0 64 64" xml:space="preserve" fill="white">
-                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                                <g id="SVGRepo_iconCarrier">
-                                    <g>
-                                        <path fill="white"
-                                            d="M62.242,47.758l0.014-0.014c-5.847-4.753-12.84-8.137-20.491-9.722C44.374,35.479,46,31.932,46,28 c1.657,0,3-1.343,3-3v-2c0-0.886-0.391-1.673-1-2.222V12c0-6.627-5.373-12-12-12h-8c-6.627,0-12,5.373-12,12v8.778 c-0.609,0.549-1,1.336-1,2.222v2c0,1.657,1.343,3,3,3c0,3.932,1.626,7.479,4.236,10.022c-7.652,1.586-14.646,4.969-20.492,9.722 l0.014,0.014C0.672,48.844,0,50.344,0,52v8c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4v-8C64,50.344,63.328,48.844,62.242,47.758z M20,28v-1c0-0.553-0.447-1-1-1h-1c-0.553,0-1-0.447-1-1v-2c0-0.553,0.447-1,1-1h1c0.553,0,1-0.447,1-1v-1v-1c0-2.209,1.791-4,4-4 c2.088,0,3.926-1.068,5-2.687C30.074,13.932,31.912,15,34,15h6c2.209,0,4,1.791,4,4v1v1c0,0.553,0.447,1,1,1h1c0.553,0,1,0.447,1,1 v2c0,0.553-0.447,1-1,1h-1c-0.553,0-1,0.447-1,1v1c0,6.627-5.373,12-12,12S20,34.627,20,28z M24.285,39.678 C26.498,41.143,29.147,42,32,42s5.502-0.857,7.715-2.322c1.66,0.281,3.297,0.63,4.892,1.084C41.355,43.983,36.911,46,31.973,46 c-4.932,0-9.371-2.011-12.621-5.226C20.96,40.315,22.61,39.961,24.285,39.678z">
-                                        </path>
-                                        <path fill="white"
-                                            d="M24.537,21.862c0.475,0.255,1.073,0.068,1.345-0.396C25.91,21.419,26.18,21,26.998,21 c0.808,0,1.096,0.436,1.111,0.458C28.287,21.803,28.637,22,28.999,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C29.592,19.969,28.651,19,26.998,19c-1.691,0-2.618,0.983-2.9,1.564 C23.864,21.047,24.063,21.609,24.537,21.862z">
-                                        </path>
-                                        <path fill="white"
-                                            d="M34.539,21.862c0.475,0.255,1.073,0.068,1.345-0.396C35.912,21.419,36.182,21,37,21 c0.808,0,1.096,0.436,1.111,0.458C38.289,21.803,38.639,22,39.001,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C39.594,19.969,38.653,19,37,19c-1.691,0-2.618,0.983-2.9,1.564 C33.866,21.047,34.065,21.609,34.539,21.862z">
-                                        </path>
-                                    </g>
-                                </g>
-                            </svg>
-                            <span class="px-1 text-white">Provider</span>
-                        </button>
-                    </td> *@
-                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">
+                <button class="p-1 btn nums">
+                <svg version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="-10 0 80 80"
+                enable-background="new 0 0 64 64" xml:space="preserve" fill="white">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                <g id="SVGRepo_iconCarrier">
+                <g>
+                <path fill="white"
+                d="M62.242,47.758l0.014-0.014c-5.847-4.753-12.84-8.137-20.491-9.722C44.374,35.479,46,31.932,46,28 c1.657,0,3-1.343,3-3v-2c0-0.886-0.391-1.673-1-2.222V12c0-6.627-5.373-12-12-12h-8c-6.627,0-12,5.373-12,12v8.778 c-0.609,0.549-1,1.336-1,2.222v2c0,1.657,1.343,3,3,3c0,3.932,1.626,7.479,4.236,10.022c-7.652,1.586-14.646,4.969-20.492,9.722 l0.014,0.014C0.672,48.844,0,50.344,0,52v8c0,2.211,1.789,4,4,4h56c2.211,0,4-1.789,4-4v-8C64,50.344,63.328,48.844,62.242,47.758z M20,28v-1c0-0.553-0.447-1-1-1h-1c-0.553,0-1-0.447-1-1v-2c0-0.553,0.447-1,1-1h1c0.553,0,1-0.447,1-1v-1v-1c0-2.209,1.791-4,4-4 c2.088,0,3.926-1.068,5-2.687C30.074,13.932,31.912,15,34,15h6c2.209,0,4,1.791,4,4v1v1c0,0.553,0.447,1,1,1h1c0.553,0,1,0.447,1,1 v2c0,0.553-0.447,1-1,1h-1c-0.553,0-1,0.447-1,1v1c0,6.627-5.373,12-12,12S20,34.627,20,28z M24.285,39.678 C26.498,41.143,29.147,42,32,42s5.502-0.857,7.715-2.322c1.66,0.281,3.297,0.63,4.892,1.084C41.355,43.983,36.911,46,31.973,46 c-4.932,0-9.371-2.011-12.621-5.226C20.96,40.315,22.61,39.961,24.285,39.678z">
+                </path>
+                <path fill="white"
+                d="M24.537,21.862c0.475,0.255,1.073,0.068,1.345-0.396C25.91,21.419,26.18,21,26.998,21 c0.808,0,1.096,0.436,1.111,0.458C28.287,21.803,28.637,22,28.999,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C29.592,19.969,28.651,19,26.998,19c-1.691,0-2.618,0.983-2.9,1.564 C23.864,21.047,24.063,21.609,24.537,21.862z">
+                </path>
+                <path fill="white"
+                d="M34.539,21.862c0.475,0.255,1.073,0.068,1.345-0.396C35.912,21.419,36.182,21,37,21 c0.808,0,1.096,0.436,1.111,0.458C38.289,21.803,38.639,22,39.001,22c0.154,0,0.311-0.035,0.457-0.111 c0.491-0.253,0.684-0.856,0.431-1.347C39.594,19.969,38.653,19,37,19c-1.691,0-2.618,0.983-2.9,1.564 C33.866,21.047,34.065,21.609,34.539,21.862z">
+                </path>
+                </g>
+                </g>
+                </svg>
+                <span class="px-1 text-white">Provider</span>
+                </button>
+                </td> *@
+                    <td class="text-white ps-3 align-middle" style="background-color: @background;">
                         <div class="dropdown p-1">
                             <button class="btn nums text-white dropdown" type="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">
+                                    aria-expanded="false">
                                 Actions
                             </button>
                             <ul class="dropdown-menu">
                                 <li>
                                     <a class="text-decoration-none"
-                                        href="@Url.Action("ViewCase" , "AdminActions" , new{ id = x.Requestid })">
+                                       href="@Url.Action("ViewCase" , "AdminActions" , new{ id = x.Requestid })">
                                         <button class="dropdown-item px-4" type="button">
                                             <i class="bi bi-search pe-2"></i>
                                             View Case
@@ -165,10 +165,10 @@
                                     </a>
                                 </li>
                                 <li>
-                                        <button class="dropdown-item px-4" type="button">
-                                            <i class="bi bi-file-earmark-text pe-2"></i>
-                                            Docters Note
-                                        </button>
+                                    <button class="dropdown-item px-4" type="button">
+                                        <i class="bi bi-file-earmark-text pe-2"></i>
+                                        Docters Note
+                                    </button>
                                 </li>
                                 <li>
                                     <a class="text-decoration-none" href="@Url.Action("EncounterCase", "AdminActions", new{ id = x.Requestid })">
@@ -188,6 +188,127 @@
     </table>
 </div>
 
+<div id="sm">
+    @foreach (var x in Model.Active)
+    {
+        var background = "";
+        Guid Id = Guid.NewGuid();
+
+        @switch (@x.RequestTypeId)
+        {
+            case 1:
+                background = "#5fbc61";
+                break;
+
+            case 2:
+                background = "#ed9124";
+                break;
+
+            case 3:
+                background = "#e26277";
+                break;
+
+            case 4:
+                background = "#007fc6";
+                break;
+        }
+
+        <div class="text-start">
+            <span class="d-inline-flex w-100 border-0" style="background-color: #d5f6fd">
+                <button class="btn py-3 px-4 navbar-toggler w-100" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#Id-@x.Requestid" aria-expanded="false" aria-controls="Id-@x.Requestid">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="text-dark fw-bold">@x.Firstname, @x.Lastname</h5>
+                        <p>
+                            @if (@x.RequestTypeId == 1)
+                            {
+                                <span>Patient</span>
+                            }
+                            else if (@x.RequestTypeId == 2)
+                            {
+                                <span>Family/Friend</span>
+                            }
+                            else if (@x.RequestTypeId == 3)
+                            {
+                                <span>Concierge</span>
+                            }
+                            else if (@x.RequestTypeId == 4)
+                            {
+                                <span>Business</span>
+                            }
+                            <svg class="me-1" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle fill="@background" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
+                            </svg>
+                        </p>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <h6 class="text-dark fw-bold">@x.Address</h6>
+                        <input type="button" class="btn btnn px-3 py-1 rounded-5" style="font-size: 13px" value="Map Location" />
+                    </div>
+                </button>
+            </span>
+
+            <hr class="pt-1 border-0 " style="background-color: #7c7c7c; opacity: 0.3" />
+
+            <span class="collapse navbar-collapse border-0" id="Id-@x.Requestid">
+                <div class="card card-body" style="background-color: #d5f6fd">
+                    <a class="ms-auto me-3 my-2" href="@Url.Action("ViewCase" , "AdminActions" , new{ id = x.Requestid })"
+                       style=" width: fit-content;">
+                        <input class="rounded-5 px-3 py-1" type="button" value="View Case"
+                               style="color: #7b50d0; border: 2px solid #7b50d0; font-size: 13px;" />
+                    </a>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-calendar4" style="font-size: 15px"></i></span>
+                        Date of Birth: <span class="text-dark fw-bold">@x.DOB</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-envelope-open" style="font-size: 15px"></i></span>
+                        Email: <span class="text-dark fw-bold">@x.Email</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-telephone-fill" style="font-size: 15px"></i></span>
+                        Patient: <span class="text-dark fw-bold">@x.Phonenumber</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-journal-text" style="font-size: 15px"></i></span>
+                        Transfer Notes: <span class="text-dark fw-bold">@x.Notes</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-person-plus-fill" style="font-size: 15px"></i></span>
+                        Physician: <span class="text-dark fw-bold">@x.PhysicianName</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-person" style="font-size: 15px"></i></span>
+                        Date of Service: <span class="text-dark fw-bold">@x.RequesterDate</span>
+                    </div>
+                    <div class="row gx-2 mx-auto">
+                        <a href="@Url.Action("ViewNotes" , "AdminActions" , new{ id = x.Requestid })" class="mt-3 mx-auto text-end col-sm-6 col-12 w-50">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="View Notes"
+                                   style="background-color: #00a10d; border: 2px solid #00a10d; font-size: 13px;" />
+                        </a>
+                        <a href="@Url.Action("ViewUploads" , "AdminActions" , new{ id = x.Requestid, name = x.Firstname })" class="mt-3 mx-auto col-sm-6 col-12 w-50">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="View Upload"
+                                   style="background-color: #00a10d; border: 2px solid #00a10d; font-size: 13px;" />
+                        </a>
+                        <a href="@Url.Action("EncounterCase", "AdminActions", new{ id = x.Requestid })" class="mt-3 mx-auto text-end col-sm-6 col-12 w-50">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="Encounter"
+                                   style="background-color: #00a10d; border: 2px solid #00a10d; font-size: 13px;" />
+                        </a>
+                        <a href="@Url.Action("Orders", "AdminActions", new { id = x.Requestid })" class="mt-3 mx-auto col-sm-6 col-12 w-50">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="Orders"
+                                   style="background-color: #ee9125; border: 2px solid #ee9125; font-size: 13px;" />
+                        </a>
+                        <span class="mt-3 text-center">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="Email"
+                                   style="background-color: #00a10d; border: 2px solid #00a10d; font-size: 13px;" />
+                        </span>
+                    </div>
+                </div>
+            </span>
+
+        </div>
+    }
+</div>
 
 <script type="text/javascript">
 

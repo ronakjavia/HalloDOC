@@ -17,7 +17,6 @@ namespace HalloDoc.Controllers.Admin
             this.db = db;
         }
 
-
         public async Task<IActionResult> Access()
         {
             var ea = from role in db.Roles
@@ -217,6 +216,111 @@ namespace HalloDoc.Controllers.Admin
             return RedirectToAction("AdminDashboard");
         }
 
+        public async Task<IActionResult> UserAccess()
+        {
+            var ua = from adm in db.Admins
+                     join rl in db.Roles
+                     on adm.Roleid equals rl.Roleid
+                     join st in db.Statuses
+                     on adm.Status equals Convert.ToInt16(st.Id)
+                     join acctype in db.Accounttypes
+                     on rl.Accounttype equals Convert.ToInt16(acctype.Id)
+                     select new UserAccess()
+                     {
+                         AdminId = adm.Adminid,
+                         AccountType = acctype.Accounttype1,
+                         AccountPOC = adm.Firstname + " " + adm.Lastname,
+                         PhoneNumber = adm.Mobile,
+                         Status = st.Name,
+                     };
 
+            var acc = new Access()
+            {
+                UserAccess = ua,
+                Roles = db.Roles.ToList(),
+            };
+
+            return View(acc);
+        }
+
+        public async Task<IActionResult> EditUserAccess(int id)
+        {
+            var admin = await db.Admins.Where(x => x.Adminid == id).SingleOrDefaultAsync();
+            var asp = await db.Aspnetusers.Where(x => x.Id == admin.Aspnetuserid).SingleOrDefaultAsync();
+            var data = new EditAdminAccount();
+
+            data.UserName = asp.Username;
+            data.Adminid = id;
+            data.Firstname = admin.Firstname;
+            data.Lastname = admin.Lastname;
+            data.Email = admin.Email;
+            data.Roleid = admin.Roleid;
+            data.Mobile = admin.Mobile;
+            data.Address1 = admin.Address1;
+            data.Address2 = admin.Address2;
+            data.City = admin.City;
+            data.Zipcode = admin.Zip;
+            data.Regionid = admin.Regionid;
+
+            List<int?> List = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Regionid).ToListAsync();
+
+            var acc = new Access()
+            {
+                EditAdminAccount = data,
+                Roles = db.Roles.ToList(),
+                Regions = db.Regions.ToList(),
+                List = List,
+            };
+
+            return View(acc);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditUserAccess(Access data)
+        {
+            var admin = await db.Admins.Where(x => x.Adminid == data.EditAdminAccount.Adminid).SingleOrDefaultAsync();
+            var asp = await db.Aspnetusers.Where(x => x.Id == data.EditAdminAccount.Aspnetuserid).SingleOrDefaultAsync();
+
+            asp.Username = data.EditAdminAccount.UserName;
+            asp.Modifieddate = DateTime.Now;
+            asp.Email = data.EditAdminAccount.Email;
+
+            db.Aspnetusers.Update(asp);
+            await db.SaveChangesAsync();
+
+            admin.Roleid = data.EditAdminAccount.Roleid;
+            admin.Firstname = data.EditAdminAccount.Firstname;
+            admin.Lastname = data.EditAdminAccount.Lastname;
+            admin.Email = data.EditAdminAccount.Email;
+            admin.Mobile = data.EditAdminAccount.Mobile;
+            admin.Address1 = data.EditAdminAccount.Address1;
+            admin.Address2 = data.EditAdminAccount.Address2;
+            admin.City = data.EditAdminAccount.City;
+            admin.Zip = data.EditAdminAccount.Zipcode;
+            admin.Modifieddate = DateTime.Now;
+            admin.Regionid = data.EditAdminAccount.Regionid;
+
+            db.Admins.Update(admin);
+            await db.SaveChangesAsync();
+
+            List<int> List = data.EditAdminAccount.CheckBoxList.Split(", ").Select(int.Parse).ToList();
+
+            db.Adminregions.RemoveRange(db.Adminregions.Where(z => z.Adminid == data.EditAdminAccount.Adminid));
+            await db.SaveChangesAsync();
+
+            foreach (int x in List)
+            {
+                var ar = new Adminregion()
+                {
+                    Regionid = x,
+                    Adminid = admin.Adminid,
+                };
+
+                db.Adminregions.Update(ar);
+                await db.SaveChangesAsync();
+            }
+
+            return RedirectToAction("UserAccess");
+        }
     }
 }

@@ -44,24 +44,14 @@
     var cdate = new Date();
     var day = cdate.getDate();
 
-if(cdate.getDay() == 0){
-var fDate = new Date(cdate.setDate(cdate.getDate()));
+    var fDate = new Date(cdate.setDate(cdate.getDate()));
     var date2 = new Date(cdate.setDate(cdate.getDate() + 1));
     var date3 = new Date(cdate.setDate(cdate.getDate() + 1));
     var date4 = new Date(cdate.setDate(cdate.getDate() + 1));
     var date5 = new Date(cdate.setDate(cdate.getDate() + 1));
     var date6 = new Date(cdate.setDate(cdate.getDate() + 1));
     var lDate = new Date(cdate.setDate(cdate.getDate() + 1));
-}
-else{
-    var fDate = new Date(cdate.setDate(cdate.getDate() - day));
-    var date2 = new Date(cdate.setDate(cdate.getDate() + (1 - day)));
-    var date3 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
-    var date4 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
-    var date5 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
-    var date6 = new Date(cdate.setDate(cdate.getDate() + (7 - day)));
-    var lDate = new Date(cdate.setDate(cdate.getDate() + (12 - day)));
-}
+
     $('#sun').html(fDate.getDate());
     $('#mon').html(date2.getDate());
     $('#tue').html(date3.getDate());
@@ -84,7 +74,7 @@ else{
         var date5 = new Date(dayl.setDate(dayl.getDate() + 1));
         var date6 = new Date(dayl.setDate(dayl.getDate() + 1));
         var lDatel = new Date(dayl.setDate(dayl.getDate() + 1));
-        
+
         $('#sun').html(fDatel.getDate());
         $('#mon').html(date2.getDate());
         $('#tue').html(date3.getDate());
@@ -93,7 +83,7 @@ else{
         $('#fri').html(date6.getDate());
         $('#sat').html(lDatel.getDate());
     });
-    
+
     $('.weekr').click(function () {
         var weekDivl = $('#WEEK').html();
         var dateDivl = weekDivl.split("-")[1];
@@ -108,7 +98,7 @@ else{
         var date5 = new Date(dayl.setDate(dayl.getDate() + 1));
         var date6 = new Date(dayl.setDate(dayl.getDate() + 1));
         var lDatel = new Date(dayl.setDate(dayl.getDate() + 1));
-        
+
         $('#sun').html(fDatel.getDate());
         $('#mon').html(date2.getDate());
         $('#tue').html(date3.getDate());
