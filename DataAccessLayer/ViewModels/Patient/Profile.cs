@@ -19,7 +19,7 @@ namespace DataAccessLayer.ViewModels.Patient
         
         public string? Phonenumber { get; set; }
 
-        public DateOnly BirthDate { get; set; }
+        public DateTime BirthDate { get; set; }
 
         public string? Street { get; set; }
         

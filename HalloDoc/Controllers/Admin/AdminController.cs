@@ -25,9 +25,12 @@ public class AdminController : Controller
 {
     private readonly HalloDocDbContext db;
 
-    public AdminController(HalloDocDbContext db)
+    private readonly EmailConfiguration ec;
+
+    public AdminController(HalloDocDbContext db, EmailConfiguration ec)
     {
         this.db = db;
+        this.ec = ec;
     }
 
     public async Task<IActionResult> AdminDashboard()
@@ -366,6 +369,29 @@ public class AdminController : Controller
 
     }
 
+    [HttpPost]
+    public async Task<IActionResult> SendLink(CombineReq cr)
+    {
+        var req = await db.Requests.Where(x => x.Firstname == cr.SendLink.Firstname).FirstOrDefaultAsync();
+
+        var emailLog = new Emaillog(){
+            Emailtemplate = "Mail for Submitting Request",
+            Subjectname = "Hiii, " + cr.SendLink.Firstname + " " +cr.SendLink.Lastname,
+            Emailid = cr.SendLink.Email,
+            Confirmationnumber = cr.SendLink.Phonenumber,
+            Requestid = req.Requestid,
+            Createdate = DateTime.Now,
+            Sentdate = DateTime.Now,
+            Isemailsent = true,
+        };
+        db.Emaillogs.Add(emailLog);
+
+        ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "SendLink", "Send Mail to Patient for Submitting Request");
+
+        await db.SaveChangesAsync();
+
+        return RedirectToAction("AdminDashboard");
+    }
     public IActionResult Logout()
     {
         HttpContext.Session.Clear();

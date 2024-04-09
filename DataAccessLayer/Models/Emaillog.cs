@@ -14,7 +14,7 @@ public partial class Emaillog
     public int Emaillogid { get; set; }
 
     [Column("emailtemplate")]
-    [StringLength(1)]
+    [StringLength(200)]
     public string Emailtemplate { get; set; } = null!;
 
     [Column("subjectname")]

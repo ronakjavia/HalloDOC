@@ -16,7 +16,6 @@ namespace DataAccessLayer.ViewModels
         public string UserName { get; set; }
         public string Password { get; set; }
 
-        #region SendMail
         public Boolean SendMail(String To, String Subject, String Body)
         {
             ServicePointManager.ServerCertificateValidationCallback =
@@ -30,19 +29,6 @@ namespace DataAccessLayer.ViewModels
             message.Body = Body;
             message.IsBodyHtml = true;
 
-            //if ("C:\\Users\\pca176\\Documents\\AdminHalloDoc\\AdminHalloDoc\\wwwroot\\Upload\\60\\htmltable (41)-20240228061436.xls" != null)
-            //{
-            //    message.Attachments.Add(new Attachment("C:\\Users\\pca176\\Documents\\AdminHalloDoc\\AdminHalloDoc\\wwwroot\\Upload\\60\\htmltable (41)-20240228061436.xls"));
-            //}
-            //if (Attachments != null)
-            //{
-            //    foreach (IFormFile attachment in Attachments)
-            //    {
-            //        string fileName = Path.GetFileName(attachment.FileName);
-            //        message.Attachments.Add(new Attachment(attachment.OpenReadStream(), fileName));
-            //    }
-            //}
-
             using (var smtpClient = new SmtpClient(SmtpServer))
             {
                 smtpClient.Port = Port;
@@ -53,6 +39,5 @@ namespace DataAccessLayer.ViewModels
             }
             return true;
         }
-        #endregion
     }
 }

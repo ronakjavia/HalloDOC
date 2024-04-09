@@ -23,6 +23,8 @@ namespace DataAccessLayer.ViewModels.Admin
 
         public IEnumerable<UnPaidReq> UnPaid { get; set; }
 
+        public SendLink SendLink { get; set; }
+
 
     }
 }

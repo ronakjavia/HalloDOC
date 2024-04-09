@@ -6,7 +6,6 @@ using DataAccessLayer.ViewModels;
 using DataAccessLayer.Models.CV;
 using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.ViewModels.Patient;
-using System.Linq;
 
 namespace HalloDoc.Controllers.Patient;
 
@@ -75,7 +74,6 @@ public class DashboardController : Controller
                         Firstname = r.Firstname,
                         Lastname = r.Lastname,
                         Email = r.Email,
-                        BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
                         Phonenumber = r.Mobile,
                         Street = r.Street,
                         City = r.City,
@@ -109,9 +107,9 @@ public class DashboardController : Controller
         Requestclient.Address = viewuser.Street + viewuser.City + viewuser.Zipcode + viewuser.State;
         Requestclient.Email = viewuser.Email;
         Requestclient.Firstname = viewuser.Firstname;
-        Requestclient.Intdate = viewuser.BirthDate.Day;
-        Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
-        Requestclient.Intyear = viewuser.BirthDate.Year;
+        //Requestclient.Intdate = viewuser.BirthDate.Day;
+        //Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
+        //Requestclient.Intyear = viewuser.BirthDate.Year;
 
         db.Requestclients.Add(Requestclient);
         await db.SaveChangesAsync();
@@ -141,7 +139,7 @@ public class DashboardController : Controller
                                 Lastname = r.Lastname,
                                 Phonenumber = r.Mobile,
                                 Email = r.Email,
-                                BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
+                                //BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
                             })
                             .FirstOrDefaultAsync();
         return View(SomeOneElse);
@@ -170,9 +168,9 @@ public class DashboardController : Controller
         Requestclient.Address = viewuser.Street;
         Requestclient.Email = viewuser.Email;
         Requestclient.Firstname = viewuser.Firstname;
-        Requestclient.Intdate = viewuser.BirthDate.Day;
-        Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
-        Requestclient.Intyear = viewuser.BirthDate.Year;
+        //Requestclient.Intdate = viewuser.BirthDate.Day;
+        //Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
+        //Requestclient.Intyear = viewuser.BirthDate.Year;
 
         db.Requestclients.Add(Requestclient);
         await db.SaveChangesAsync();
@@ -203,7 +201,6 @@ public class DashboardController : Controller
                                 Lastname = r.Lastname,
                                 Phonenumber = r.Mobile,
                                 Email = r.Email,
-                                BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
                                 Street = r.Street,
                                 State = r.State,
                                 City = r.City,
@@ -229,9 +226,9 @@ public class DashboardController : Controller
         x.Zipcode = viewuser.Zipcode;
         x.Createddate = DateTime.Now;
         x.Status = 2;
-        x.Intdate = viewuser.BirthDate.Day;
-        x.Strmonth = viewuser.BirthDate.Month.ToString();
-        x.Intyear = viewuser.BirthDate.Year;
+        //x.Intdate = viewuser.BirthDate.Day;
+        //x.Strmonth = viewuser.BirthDate.Month.ToString();
+        //x.Intyear = viewuser.BirthDate.Year;
 
         db.Users.Update(x);
         await db.SaveChangesAsync();

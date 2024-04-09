@@ -21,6 +21,8 @@ namespace DataAccessLayer.ViewModels.Patient
 
         public DateOnly BirthDate { get; set; }
 
+        public DateTime BOD { get; set; }
+
         public string Email { get; set; }
 
         public string Phonenumber { get; set; }
