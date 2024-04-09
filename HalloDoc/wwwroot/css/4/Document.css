@@ -74,6 +74,16 @@ footer {
     }
 }
 
+@media only screen and (max-width:622px) {
+    #main-section2 {
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 0px 10px 3px;
+        margin: auto;
+        padding 0.5rem .5rem;
+        height: fit-content;
+        margin-bottom: 30px;
+        border-radius: 15px;
+    }
+}
 @media only screen and (max-width:500px) {
     #main-section2 {
         margin: auto;

@@ -3529,6 +3529,9 @@ textarea.form-control.is-invalid {
   /* color: var(--bs-btn-active-color);
   background-color: var(--bs-btn-active-bg);
   border-color: var(--bs-btn-active-border-color); */
+
+  color: #ffffff;
+  background-color: #00bafa;
 }
 
 .btn-check:checked + .btn:focus-visible,

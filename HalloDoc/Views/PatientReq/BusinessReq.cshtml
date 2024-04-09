@@ -22,9 +22,17 @@
 
 <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
     <a asp-controller="PatientReq" asp-action="SubmitReqScreen">
-        <button class="btn fw-bold" id="back">
-            <img width="15px" src="~/assets/back sign.png" alt="" />
-            Back
+        <button class="btn btnn fw-bold mx-auto">
+            <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
+                 xmlns="http://www.w3.org/2000/svg">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                <g id="SVGRepo_iconCarrier">
+                    <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z">
+                    </path>
+                </g>
+            </svg>
+            <span class="me-2">Back</span>
         </button>
     </a>
 </div>
@@ -70,15 +78,15 @@
             </div>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="FirstName" type="text" required="" class="form-control" id="floatingInput10" placeholder="FirstName">
+                    <input asp-for="FirstName" type="text" required class="form-control" id="floatingInput10" placeholder="FirstName">
                     <label  for="floatingInput10">First Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="LastName" type="text" required="" class="form-control" id="floatingInput11" placeholder="LastName">
+                    <input asp-for="LastName" type="text" required class="form-control" id="floatingInput11" placeholder="LastName">
                     <label for="floatingInput11">Last Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="BirthDate" type="date" required="" class="form-control" id="floatingInput12" placeholder="LastName">
+                    <input asp-for="BirthDate" type="date" required class="form-control" id="floatingInput12" placeholder="LastName">
                     <label for="floatingInput12">Date of Birth</label>
                 </div>
             </div>
@@ -88,11 +96,11 @@
             <h3 class="mb-4">Patient Contact Information</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Email" type="email" required="" class="form-control" id="floatingEmail" placeholder="email">
+                    <input asp-for="Email" type="email" required class="form-control" id="floatingEmail" placeholder="email">
                     <label for="floatingEmail">Email</label>
                 </div>
-                <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="PhoneNumber" type="tel" required="" class="form-control py-3 " id="floatingInput111">
+                <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                    <input asp-for="PhoneNumber" type="tel" required class="form-control py-3 " id="floatingInput1111">
                 </div>
             </div>
         </div>
@@ -101,19 +109,19 @@
             <h3 class="mb-4">Patient Location</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Street" type="text" required="" class="form-control" id="floatingInput5" placeholder="Street">
+                    <input asp-for="Street" type="text" required class="form-control" id="floatingInput5" placeholder="Street">
                     <label  for="floatingInput5">Street</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="City" type="text" required="" class="form-control" id="floatingInput6" placeholder="City">
+                    <input asp-for="City" type="text" required class="form-control" id="floatingInput6" placeholder="City">
                     <label for="floatingInput6">City</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="State" type="text" required="" class="form-control" id="floatingInput7" placeholder="State">
+                    <input asp-for="State" type="text" required class="form-control" id="floatingInput7" placeholder="State">
                     <label asp-for="State" for="floatingInput7">State</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="ZipCode" type="number" required="" class="form-control"
+                    <input asp-for="ZipCode" type="number" required class="form-control"
                         id="floatingInput8" placeholder="Zip Code">
                     <label for="floatingInput8">Zip Code</label>
                 </div>
@@ -125,10 +133,10 @@
         </div>
 
         <div class="d-flex justify-content-end">
-            <button type="submit" class="btn btn-white btnn mx-1">
+            <button type="submit" class="btn btn-white fw-bold btnn mx-1">
                 Submit
             </button>
-            <button type="submit" class="btn btn-white btnn mx-1">
+            <button type="submit" class="btn btn-white fw-bold btnn mx-1">
                 Cancel
             </button>
         </div>
@@ -139,10 +147,13 @@
 <script>
   const input = document.querySelector("#floatingInput111");
   const input1 = document.querySelector("#floatingInput1111");
+
   window.intlTelInput(input, {
     utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
   });
+  
   window.intlTelInput(input1, {
     utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
   });
+
 </script>

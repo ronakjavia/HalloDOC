@@ -64,6 +64,9 @@ public class AdminController : Controller
         var Pendingquery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                            join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
+                           join reqStsLog in db.Requeststatuslogs on Req.Requestid equals reqStsLog.Requestid
+                           into notes
+                           from x in notes.DefaultIfEmpty()
                            where Req.Status == 2
                            select new PendingReq()
                            {
@@ -77,7 +80,7 @@ public class AdminController : Controller
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                               Notes = ReqClient.Notes,
+                               Notes = x.Notes,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId = Req.Requesttypeid,
                                PhysicianId = phy.Physicianid,
@@ -87,6 +90,9 @@ public class AdminController : Controller
         var Activequery = from ReqClient in db.Requestclients
                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                           join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
+                          join reqStsLog in db.Requeststatuslogs on Req.Requestid equals reqStsLog.Requestid
+                          into notes
+                          from x in notes.DefaultIfEmpty()
                           where Req.Status == 3
                           select new ActiveReq()
                           {
@@ -100,7 +106,7 @@ public class AdminController : Controller
                               RequesterDate = Req.Createddate,
                               Phonenumber = ReqClient.Phonenumber,
                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                              Notes = ReqClient.Notes,
+                              Notes = x.Notes,
                               MobileRequestor = Req.Phonenumber,
                               RequestTypeId = Req.Requesttypeid,
                               PhysicianId = phy.Physicianid,
@@ -123,7 +129,6 @@ public class AdminController : Controller
                                 RequesterDate = Req.Createddate,
                                 Phonenumber = ReqClient.Phonenumber,
                                 Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                                Notes = ReqClient.Notes,
                                 MobileRequestor = Req.Phonenumber,
                                 RequestTypeId = Req.Requesttypeid,
                                 PhysicianId = phy.Physicianid,
@@ -133,6 +138,9 @@ public class AdminController : Controller
         var ToClosequery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                            join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
+                           join reqStsLog in db.Requeststatuslogs on Req.Requestid equals reqStsLog.Requestid
+                           into notes
+                           from x in notes.DefaultIfEmpty()
                            where Req.Status == 5
                            select new ToCloseReq()
                            {
@@ -146,7 +154,7 @@ public class AdminController : Controller
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                               Notes = ReqClient.Notes,
+                               Notes = x.Notes,
                                State = ReqClient.State,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId = Req.Requesttypeid,

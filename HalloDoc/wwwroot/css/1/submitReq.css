@@ -16,7 +16,7 @@ header {
 }
 
 #dark {
-  border: 1px solid #00bafa;
+  border: 2px solid #00bafa;
   border-radius: 4px;
   margin-right: 20px;
   width: auto;
@@ -31,13 +31,19 @@ section {
   width: 20vw;
 }
 
-#back {
-  color: #00bafa;
-  border: 0.1em solid #00bafa;
+.btnn{
+    color: #00bafa;
+    background-color: #ffffff;
+    border: 2px solid #00bafa;
 }
 
+.btnn:hover{
+    color: #ffffff;
+    background-color: #00bafa;
+    border: 2px solid #00bafa;
+}
 
-.btnn {
+.btns {
   text-align: left;
   width: 25vw;
   font-size: 1.5vw;

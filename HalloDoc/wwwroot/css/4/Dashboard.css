@@ -78,10 +78,6 @@ h2>* {
     background-color: #00bafa;
 }
 
-.me:focus, #continue:focus, #cancel:focus{
-    color: #ffffff;
-    background-color: #00bafa;
-}
 
 #tab1, #tab2:hover{
     color: #00bafa;
@@ -166,6 +162,21 @@ footer {
 }
 
 @media only screen and (max-width:622px) {
+    main {
+        margin: 3rem 0rem;
+        padding: 0rem;
+        border-radius: 0%;
+        width: 96vw;
+    }
+
+    #main-section {
+        padding: 20px 10px;
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 0px 10px 3px;
+        margin: -1.5rem;
+        margin-bottom: 30px;
+        border-radius: 15px;
+    }
+
     #head {
         width: 90vw;
     }

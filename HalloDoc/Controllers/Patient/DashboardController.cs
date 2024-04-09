@@ -5,11 +5,8 @@ using DataAccessLayer.DataContext;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.Models.CV;
 using Microsoft.EntityFrameworkCore;
-using System.IO.Compression;
-using System;
-using Microsoft.Extensions.Hosting;
 using DataAccessLayer.ViewModels.Patient;
-using Microsoft.Build.Experimental.ProjectCache;
+using System.Linq;
 
 namespace HalloDoc.Controllers.Patient;
 
@@ -35,29 +32,35 @@ public class DashboardController : Controller
                         .Select(r => new Dashboard
                         {
                             Requestid = r.Requestid,
-                            Createddate = r.Createddate,
+                            Createddate = Convert.ToString(r.Createddate),
                             Status = r.Status,
                             FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid),
                         })
                         .ToListAsync();
+
+
         return View(result);
     }
 
     [HttpGet]
     public async Task<IActionResult> Document(int id)
     {
-        List<Dashboard> result = await db.Requestwisefiles
-                         .Where(r => r.Requestid == id)
-                         .OrderByDescending(x => x.Createddate)
-                         .Select(r => new Dashboard
-                         {
-                             Requestid = r.Requestid,
-                             Createddate = r.Createddate,
-                             Filename = r.Filename,
-                         })
-                         .ToListAsync();
+        var result = from req in db.Requests
+                     join reqFile in db.Requestwisefiles
+                     on req.Requestid equals reqFile.Requestid
+                     where reqFile.Requestid == id
+                     orderby reqFile.Createddate
+                     select new Dashboard
+                     {
+                         Requestid = reqFile.Requestid,
+                         Firstname = req.Firstname,
+                         Createddate = Convert.ToString(reqFile.Createddate),
+                         Filename = reqFile.Filename,
+                     };
+        var Req = await db.Requests.Where(x => x.Requestid == id).Select(x => x.Firstname).SingleOrDefaultAsync();
 
         ViewBag.id = id;
+        ViewBag.Name = Req;
 
         return View(result);
     }
@@ -72,6 +75,7 @@ public class DashboardController : Controller
                         Firstname = r.Firstname,
                         Lastname = r.Lastname,
                         Email = r.Email,
+                        BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
                         Phonenumber = r.Mobile,
                         Street = r.Street,
                         City = r.City,
@@ -105,6 +109,9 @@ public class DashboardController : Controller
         Requestclient.Address = viewuser.Street + viewuser.City + viewuser.Zipcode + viewuser.State;
         Requestclient.Email = viewuser.Email;
         Requestclient.Firstname = viewuser.Firstname;
+        Requestclient.Intdate = viewuser.BirthDate.Day;
+        Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
+        Requestclient.Intyear = viewuser.BirthDate.Year;
 
         db.Requestclients.Add(Requestclient);
         await db.SaveChangesAsync();
@@ -134,6 +141,7 @@ public class DashboardController : Controller
                                 Lastname = r.Lastname,
                                 Phonenumber = r.Mobile,
                                 Email = r.Email,
+                                BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
                             })
                             .FirstOrDefaultAsync();
         return View(SomeOneElse);
@@ -162,6 +170,9 @@ public class DashboardController : Controller
         Requestclient.Address = viewuser.Street;
         Requestclient.Email = viewuser.Email;
         Requestclient.Firstname = viewuser.Firstname;
+        Requestclient.Intdate = viewuser.BirthDate.Day;
+        Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
+        Requestclient.Intyear = viewuser.BirthDate.Year;
 
         db.Requestclients.Add(Requestclient);
         await db.SaveChangesAsync();
@@ -192,6 +203,7 @@ public class DashboardController : Controller
                                 Lastname = r.Lastname,
                                 Phonenumber = r.Mobile,
                                 Email = r.Email,
+                                BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
                                 Street = r.Street,
                                 State = r.State,
                                 City = r.City,
@@ -217,8 +229,11 @@ public class DashboardController : Controller
         x.Zipcode = viewuser.Zipcode;
         x.Createddate = DateTime.Now;
         x.Status = 2;
+        x.Intdate = viewuser.BirthDate.Day;
+        x.Strmonth = viewuser.BirthDate.Month.ToString();
+        x.Intyear = viewuser.BirthDate.Year;
 
-        db.Update(x);
+        db.Users.Update(x);
         await db.SaveChangesAsync();
 
         return RedirectToAction("Dashboard");

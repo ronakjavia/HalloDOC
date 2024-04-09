@@ -19,11 +19,17 @@ section {
   font-weight: 500;
 }
 
-#btn2 {
+.btnn {
   font-size: 15px;
-  font-weight: bold;
   color: #00bafa;
+  background-color: transparent;
   border: none;
+}
+
+.btnn:hover {
+    color: #00bafa;
+    border-radius: 0%;
+    border-bottom: 1px solid #00bafa;
 }
 
 #dark {

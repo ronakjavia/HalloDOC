@@ -25,7 +25,7 @@
     <h2 class="text-dark">Reset Your Account</h2>
     <div class="w-50 mt-5 mx-auto">
         <div class="form-floating mb-3">
-            <input asp-for="Email" type="email" class="form-control" required="" id="floatingInput" placeholder="email" />
+            <input asp-for="Email" type="email" class="form-control" required id="floatingInput" placeholder="email" />
             <label for="floatingInput">Email</label>
             <div id="username">
                 <i class="bi bi-person-circle"></i>
@@ -38,7 +38,7 @@
                 Reset Password
             </button>
             <a asp-area="" asp-controller="Login" asp-action="LoginPage">
-                <button type="button" id="btn2" class="btn o mt-2">
+                <button type="button" id="btn2" class="btn mt-2">
                     <img width="15px" src="~/assets/back sign.png" alt="">
                     Back To Login
                 </button>

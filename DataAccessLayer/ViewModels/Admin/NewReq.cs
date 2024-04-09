@@ -46,5 +46,6 @@ namespace DataAccessLayer.ViewModels.Admin
 
         // CaseTag Table
         public string? Name { get; set; }
+
     }
 }

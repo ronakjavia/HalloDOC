@@ -124,6 +124,7 @@ namespace HalloDoc.Controllers.Admin
         {
             var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
             var ReqClientId = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+            var PhyName = await db.Physicians.Where(x => x.Physicianid == phy).Select(x => x.Firstname).SingleOrDefaultAsync();
 
             var ReqNote = new Requestnote();
             var statusLog = new Requeststatuslog();
@@ -141,7 +142,7 @@ namespace HalloDoc.Controllers.Admin
                 statusLog.Requestid = id;
                 statusLog.Status = 2;
                 statusLog.Createddate = DateTime.Now;
-                statusLog.Notes = "Admin assign to provider at " + statusLog.Createddate;
+                statusLog.Notes = "Admin assign to " + PhyName + " on " + statusLog.Createddate.Date + "at" + statusLog.Createddate.TimeOfDay;
 
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
@@ -174,7 +175,7 @@ namespace HalloDoc.Controllers.Admin
         public async Task<IActionResult> CancelCase(int id, string text, string select)
         {
             var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
-
+            var Phy = await db.Physicians.Where(x => x.Physicianid == ReqID.Physicianid).Select(x => x.Firstname).SingleOrDefaultAsync();
             var ReqClientId = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
             var statusLog = new Requeststatuslog();
@@ -190,7 +191,7 @@ namespace HalloDoc.Controllers.Admin
                 statusLog.Requestid = id;
                 statusLog.Status = 5;
                 statusLog.Createddate = DateTime.Now;
-                statusLog.Notes = "Admin transferred to provider at " + statusLog.Createddate;
+                statusLog.Notes = "Admin transferred to" + Phy + " on " + statusLog.Createddate.Date + "at" + statusLog.Createddate.TimeOfDay;
 
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
@@ -346,7 +347,7 @@ namespace HalloDoc.Controllers.Admin
                 statusLog.Requestid = id;
                 statusLog.Status = 2;
                 statusLog.Createddate = DateTime.Now;
-                statusLog.Notes = "Admin transferred to provider" + select2 + " at " + statusLog.Createddate;
+                statusLog.Notes = "Admin transferred to " + select2 + " on " + statusLog.Createddate.Date + "at" + statusLog.Createddate.TimeOfDay;
 
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
@@ -375,7 +376,7 @@ namespace HalloDoc.Controllers.Admin
                 statusLog.Requestid = id;
                 statusLog.Status = 5;
                 statusLog.Createddate = DateTime.Now;
-                statusLog.Notes = "Admin clear case at " + statusLog.Createddate;
+                statusLog.Notes = "Admin clear case on " + statusLog.Createddate + "at" + statusLog.Createddate.TimeOfDay;
 
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
