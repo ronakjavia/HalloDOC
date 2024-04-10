@@ -7,7 +7,9 @@
 }
 
 body {
-  font-family: "Roboto";
+    font-family: "Roboto";
+    width: 100%;
+    height: 100%;
 }
 
 header {
@@ -16,6 +18,12 @@ header {
 
 #navbar {
   width: 100vw;
+}
+
+#marker {
+    background-size: cover;
+    width: 50px;
+    height: 70px;
 }
 
 .btnn{

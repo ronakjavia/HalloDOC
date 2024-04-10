@@ -219,6 +219,10 @@
 
     $('#clear').click(function () {
         $('input').val(null);
+
+        $("tbody tr").each(function () {
+            $(this).show();
+        });
     });
 
 </script>

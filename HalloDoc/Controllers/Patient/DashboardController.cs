@@ -236,10 +236,17 @@ public class DashboardController : Controller
         return RedirectToAction("Dashboard");
     }
 
+
     public IActionResult Logout()
     {
         HttpContext.Session.Clear();
         return RedirectToAction("LoginPage", "Login");
+    }
+
+    [HttpGet]
+    public IActionResult Map()
+    {
+        return View();
     }
 
     [HttpPost]

@@ -1,6 +1,9 @@
 ﻿using DataAccessLayer.DataContext;
+using DataAccessLayer.Models;
+using DataAccessLayer.ViewModels.Admin.Actions;
 using DataAccessLayer.ViewModels.Admin.Records;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers.Admin
 {
@@ -28,6 +31,7 @@ namespace HalloDoc.Controllers.Admin
                        on req.Requestid equals reqNote.Requestid
                        into notes
                        from x in notes.DefaultIfEmpty()
+                       where req.Isdeleted != true
                        select new SearchRecords
                        {
                            Requestid = req.Requestid,
@@ -54,10 +58,47 @@ namespace HalloDoc.Controllers.Admin
 
             return View(rec);
         }
+        
+        public async Task<IActionResult> DeleteRecord(int id)
+        {
+            var Req = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+            Req.Isdeleted = true;
+
+            db.Requests.Update(Req);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("SearchRecords");
+        }
 
         public async Task<IActionResult> EmailLogs()
         {
-            return View();
+            var EL = from el in db.Emaillogs
+                     join req in db.Requests on el.Requestid equals req.Requestid
+                     into reqName from x in reqName.DefaultIfEmpty()
+                     join phy in db.Physicians on el.Physicianid equals phy.Physicianid
+                     into phyName from y in phyName.DefaultIfEmpty()
+                     join adm in db.Admins on el.Adminid equals adm.Adminid
+                     into admName from z in admName.DefaultIfEmpty()
+                     select new EmailLogs
+                     {
+                         Recipient = x.Firstname,
+                         Email = el.Emailid,
+                         ConfirmationNumber = el.Confirmationnumber,
+                         CreatedDate = el.Createdate,
+                         SentDate = el.Sentdate,
+                         Action = el.Action,
+                         SentTry = el.Senttries,
+                         RoleName = el.Roleid,
+                         Sent = el.Isemailsent,
+                     };
+
+            var rec = new Records()
+            {
+                EmailLogs = EL,
+                Roles = await db.Roles.ToListAsync(),
+            };
+
+            return View(rec);
         }
 
         public async Task<IActionResult> SMSLogs()
@@ -111,5 +152,30 @@ namespace HalloDoc.Controllers.Admin
             return View();
         }
 
+        [HttpGet]
+        public async Task<IActionResult> AdminViewCase(int id)
+        {
+            var Req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+            ViewBag.ReqStatus = Req.Status;
+            ViewBag.ReqTypeId = Req.Requesttypeid;
+
+            var ReqClient = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+            var viewCase = new ViewCase();
+
+            viewCase.Physicians = db.Physicians.ToList();
+            viewCase.Regions = db.Regions.ToList();
+            viewCase.CaseTags = db.Casetags.ToList();
+            viewCase.Requestid = id;
+            viewCase.Requestclientid = ReqClient.Requestclientid;
+            viewCase.Notes = ReqClient.Notes;
+            viewCase.Firstname = ReqClient.Firstname;
+            viewCase.Lastname = ReqClient.Lastname;
+            viewCase.Email = ReqClient.Email;
+            viewCase.Phonenumber = ReqClient.Phonenumber;
+            viewCase.Address = ReqClient.Street + ReqClient.City + " - " + ReqClient.Zipcode;
+            viewCase.Region = ReqClient.State;
+
+            return View(viewCase);
+        }
     }
 }

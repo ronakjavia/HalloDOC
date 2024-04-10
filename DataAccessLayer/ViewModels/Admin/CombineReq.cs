@@ -25,6 +25,5 @@ namespace DataAccessLayer.ViewModels.Admin
 
         public SendLink SendLink { get; set; }
 
-
     }
 }

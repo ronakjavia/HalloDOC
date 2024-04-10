@@ -4,15 +4,13 @@
     ViewData["Title"] = "Profile Page";
     Layout = "~/Views/Shared/_DashLayout.cshtml";
 
-     @* International No. *@
+    @* International No. *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* LOCAL JS FILE *@
     <script src="~/js/numValidation.js" asp-append-version="true"></script>
-
     <script src="~/js/Map.js" asp-append-version="true"></script>
-
 
     @* BOOTSTRAP ICON LINK *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
@@ -22,8 +20,11 @@
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/4/Profile.css" asp-append-version="true" />
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-          asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+
+    @* MAP API *@
+    <link rel="stylesheet" type="text/css" href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps.css" />
+    <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.js"></script>
 }
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-5 mt-5">
@@ -109,18 +110,17 @@
                         <label for="floatingInput7">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Zipcode" type="number" pattern="[0-9]{3}-[0-9]{3}" 
+                        <input asp-for="Zipcode" type="number" pattern="[0-9]{3}-[0-9]{3}"
                                class="form-control dis" id="floatingInput8" placeholder="Zip Code" />
                         <label for="floatingInput8">Zip Code</label>
                     </div>
 
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <button type="button" class="btn btnn px-3 dis mt-auto" onclick="getLocation()">
-                            <i class="bi bi-geo-alt"></i> Map
-                        </button>
-                        <p id="map"></p>
-                        <input asp-for="latitude" id="latitude" type="hidden" />
-                        <input asp-for="longitude" id="longitude" type="hidden" />
+                        <a href="@Url.Action("Map", "Dashboard")">
+                            <button type="button" class="btn btnn px-3 dis mt-auto">
+                                <i class="bi bi-geo-alt"></i> Map
+                            </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -148,16 +148,17 @@
         editBtn.style.display = "none";
         $(".submitBtn").prop("hidden", false);
     })
-</script>
+
+    const input = document.querySelector("#floatingInput111");
+    const input1 = document.querySelector("#floatingInput1111");
+
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+    window.intlTelInput(input1, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
 
 
-<script>
-  const input = document.querySelector("#floatingInput111");
-  const input1 = document.querySelector("#floatingInput1111");
-  window.intlTelInput(input, {
-    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
-  });
-  window.intlTelInput(input1, {
-    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
-  });
 </script>

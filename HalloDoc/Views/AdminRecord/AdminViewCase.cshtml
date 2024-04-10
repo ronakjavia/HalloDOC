@@ -1,0 +1,360 @@
+﻿@model DataAccessLayer.ViewModels.Admin.Actions.ViewCase;
+@{
+    ViewData["Title"] = "ViewCase Page";
+    Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
+
+    @* International No. *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+
+    @* LOCAL JS FILE *@
+    <script src="~/js/numValidation.js" asp-append-version="true"></script>
+
+    @* BOOTSTRAP ICON LINK *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
+}
+
+<div class="mx-auto">
+    <div class="d-flex justify-content-between mx-auto my-3 w-75">
+        <h3>
+            New Request
+            @if (@ViewBag.ReqTypeId == 1)
+            {
+                <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white" style="background-color: #5fbc61;">Patient</span>
+            }
+            else if (@ViewBag.ReqTypeId == 2)
+            {
+                <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white"
+                      style="background-color: #ed9124;">Family/Friend</span>
+            }
+            else if (@ViewBag.ReqTypeId == 3)
+            {
+                <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white" style="background-color: #e26277;">Concierge</span>
+            }
+            else
+            {
+                <span class="py-1 px-3 mx-2 rounded-5 fs-6 text-white" style="background-color: #007fc6;">Business</span>
+            }
+        </h3>
+        <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
+            <a asp-controller="AdminRecord" asp-action="PatientHistory">
+                <button class="btn fw-bold mx-auto" id="back">
+                    <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z">
+                            </path>
+                        </g>
+                    </svg>
+                    <span class="me-2">Back</span>
+                </button>
+            </a>
+        </div>
+    </div>
+    <main id="main-section" class="m-4 p-4 mx-auto">
+        <form method="post" asp-action="AdminViewCase" asp-controller="AdminActions">
+            <div>
+                <h4 class="mb-3 mt-2">Patient Information</h4>
+                <h6>Confirmation Number</h6>
+                <h4 class="text-info mb-3">@Model.Requestid</h4>
+                <div class="form-floating mb-4">
+                    <textarea asp-for="Notes" class="form-control" disabled placeholder="textarea"
+                              id="floatingTextarea"></textarea>
+                    <label class="text-wrap" for="floatingTextarea">
+                        Enter Brief Details of Symptons
+                    </label>
+                </div>
+                <div class="row g-3">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Firstname" type="text" class="form-control" disabled
+                               id="floatingInput1" placeholder="FirstName" />
+                        <label for="floatingInput1">First Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Lastname" type="text" class="form-control" disabled
+                               id="floatingInput2" placeholder="LastName" />
+                        <label for="floatingInput2">Last Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="BirthDate" type="date" class="form-control" disabled
+                               id="floatingInput2" placeholder="DateOfBirth" />
+                        <label for="floatingInput2">Date of Birth</label>
+                    </div>
+                    <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Phonenumber" type="tel" class="form-control py-3" disabled
+                               id="floatingInput111">
+                        <label for="floatingInput111">Phone Number</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Email" type="email" class="form-control" disabled id="floatingEmail"
+                               placeholder="email" />
+                        <label for="floatingEmail">Email</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-4">
+                        @* @if (@ViewBag.ReqStatus != 1)
+                        {
+                            <button type="button" id="edit" class="btn btn-white btnn mx-1">
+                                Edit
+                            </button>
+                            <button type="submit" class="btn btn-white btnn mx-1 submitBtn">
+                                Update
+                            </button>
+                        }
+                        &nbsp; *@
+                        <button type="submit" class="btn btn-info px-3">
+                            <i class="bi bi-telephone-fill" disabled></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h4 class="mt-4 mb-3">Location Information</h4>
+                <div class="row g-3">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Region" type="text" class="form-control" disabled
+                               id="floatingInput5" placeholder="Region" />
+                        <label for="floatingInput5">Region</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Address" type="text" class="form-control" disabled
+                               id="floatingInput6" placeholder="City" />
+                        <label for="floatingInput6">Business Name / Addreess</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="RoomSite" type="text" class="form-control" disabled id="floatingInput9"
+                               placeholder="Room # / Suite (Optional)" />
+                        <label for="floatingInput9">Room # / Suite (Optional)</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-4">
+                        <button type="button" class="btn btnn px-3" disabled onclick="getLocation()">
+                            <i class="bi bi-geo-alt"></i> Map
+                        </button>
+                        <p id="map"></p>
+                        <input asp-for="latitude" id="latitude" type="hidden" />
+                        <input asp-for="longitude" id="longitude" type="hidden" />
+                    </div>
+                </div>
+            </div>
+            @* <div class="d-flex justify-content-end">
+                @if (@ViewBag.ReqStatus == 1)
+                {
+                    <button type="button" class="btn btn-info mx-1" data-bs-target="#assigned" data-bs-toggle="modal">
+                        Assign
+                    </button>
+                }
+                <a asp-controller="AdminActions" asp-action="ViewNotes">
+                    <button type="button" class="btn btn-info mx-1">
+                        View Notes
+                    </button>
+                </a>
+                <button type="button" class="btn btn-danger mx-1" data-bs-toggle="modal" data-bs-target="#cancelled">
+                    Cancel
+                </button>
+            </div> *@
+        </form>
+    </main>
+</div>
+
+@* MODAL START - Assign Case*@
+@* <div class="modal" id="assigned" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Assign Request</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-3">
+                        <p>To assign this request, search and select another Physician.</p>
+                        <div class="form-floating">
+                            <select class="form-select mt-3 AssignSelect1">
+                                <option value="0" selected>Select any one Region</option>
+                                @foreach (var x in Model.Regions)
+                                {
+                                    <option value="@x.Name">@x.Name</option>
+                                }
+
+                            </select>
+                            <label for="floatingSelect">Narrow Search by Region</label>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <select class="form-select AssignSelect2">
+                                <option selected>Select any one Physician</option>
+                                @foreach (var z in Model.Physicians)
+                                {
+                                    <option value="@z.Physicianid">@z.Firstname</option>
+                                }
+                            </select>
+                            <label for="floatingSelect">Select Physician</label>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <textarea class="form-control AssignText"
+                                      style="height: 100px; border: 1px solid #cfcfcf"></textarea>
+                            <label for="floatingTextarea2">Description</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="model-footer">
+                <div class="text-end mb-4 me-5 mt-4">
+                    <button type="submit" class="btn btnn Assignsubmit">
+                        Submit
+                    </button>
+                    &nbsp;
+                    &nbsp;
+                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> *@
+@* MODAL END *@
+
+@* MODAL START - Cancel Case *@
+@* <div class="modal" id="cancelled" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-info">
+                <h1 class="modal-title fs-5 text-white" id="staticBackdropLabel">
+                    Confirm Cancellation
+                </h1>
+                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row d-flex justify-content-center">
+                    <div class="col-12 mt-2">
+                        <div class="mb-4">
+                            <h5>
+                                Patient Name : <span class="text-info fs-4"> Firstname </span>
+                            </h5>
+                        </div>
+                        <div class="form-floating">
+                            <select class="form-select SelectId" id="select">
+                                <option value="0" selected>Select any one option</option>
+                                @foreach (var y in Model.CaseTags)
+                                {
+                                    <option value="@y.Name">@y.Name</option>
+                                }
+                            </select>
+                            <label for="floatingSelect">Reasons for Cancellation</label>
+                        </div>
+                        <div class="form-floating mt-3">
+                            <textarea class="form-control TextId" id="text"
+                                      style="height: 100px; border: 1px solid #cfcfcf"></textarea>
+                            <label for="text">Provide Additional Notes</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="model-footer">
+                <div class="text-end mb-4 me-5 mt-4">
+                    <button type="submit" id="confirm" class="btn btnn ConfirmId">
+                        Confirm
+                    </button>
+                    &nbsp;
+                    &nbsp;
+                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> *@
+@* MODAL END *@
+
+
+<script>
+
+    // // Cancel Case
+    // $('.ConfirmId').click(function () {
+
+    //     var id = @Model.Requestid;
+    //     var textarea = $('.TextId').val();
+    //     var select = $('.SelectId').val();
+
+    //     console.log(id);
+    //     console.log(textarea);
+    //     console.log(select);
+
+    //     $.ajax({
+    //         type: 'POST',
+    //         url: '/AdminActions/CancelCase',
+    //         data: {
+    //             id: id,
+    //             text: textarea,
+    //             select: select,
+    //         },
+    //         success: function (data) {
+    //             alert("Cancelled");
+    //             location.reload();
+    //         }
+    //     });
+
+    //     $('.btn-close').click();
+    // });
+
+    // // Assign Case
+    // $('.Assignsubmit').click(function () {
+
+    //     var id = @Model.Requestid;
+    //     var textarea = $('.AssignText').val();
+    //     var select1 = $('.AssignSelect1').val();
+    //     var select2 = $('.AssignSelect2').val();
+
+    //     console.log(id);
+    //     console.log(textarea);
+    //     console.log(select1);
+    //     console.log(select2);
+
+    //     $.ajax({
+    //         type: 'POST',
+    //         url: '/AdminActions/AssignCase',
+    //         data: {
+    //             id: id,
+    //             text: textarea,
+    //             region: select1,
+    //             phy: select2,
+    //         },
+    //         success: function (data) {
+    //             alert("Assigned");
+    //             location.reload();
+    //         }
+    //     });
+
+    //     $('.btn-close').click();
+    // });
+
+    // // Edit & Updated Btns
+    // $(".dis").prop("disabled", true);
+    // $(".submitBtn").prop("hidden", true);
+
+    // const editBtn = document.getElementById("edit");
+
+    // if (editBtn) {
+    //     editBtn.addEventListener('click', function () {
+    //         $(".dis").prop('disabled', false);
+    //         editBtn.style.display = "none";
+    //         $(".submitBtn").prop("hidden", false);
+    //     })
+    // }
+
+    const input = document.querySelector("#floatingInput111");
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+</script>

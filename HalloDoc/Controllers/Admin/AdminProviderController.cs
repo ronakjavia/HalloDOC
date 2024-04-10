@@ -1,6 +1,5 @@
 ﻿using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
-using DataAccessLayer.Models.CV;
 using DataAccessLayer.ViewModels.Admin.Provider;
 using DataAccessLayer.ViewModels.Admin.Scheduling;
 using Microsoft.AspNetCore.Mvc;
@@ -24,6 +23,7 @@ namespace HalloDoc.Controllers.Admin
             var sp = from phy in db.Physicians
                      join reg in db.Regions
                      on phy.Regionid equals reg.Regionid
+                     where phy.Isdeleted != true
                      select new subProvider()
                      {
                          Id = phy.Physicianid,
@@ -231,29 +231,13 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> DeletePhysician(int id)
         {
-            db.Physiciannotifications.RemoveRange(await db.Physiciannotifications.Where(x => x.Physicianid == id).SingleOrDefaultAsync());
-            db.Physicianregions.RemoveRange(await db.Physicianregions.Where(x => x.Physicianid == id).ToListAsync());
-            db.Onboardingfiles.RemoveRange(await db.Onboardingfiles.Where(x => x.Physicianid == id).ToListAsync());
-            db.Physicianfiles.RemoveRange(await db.Physicianfiles.Where(x => x.Physicianid == id).ToListAsync());
-            db.Physicians.RemoveRange(await db.Physicians.Where(x => x.Physicianid == id).ToListAsync());
-
-            var reqwiseFile = from re in db.Requestwisefiles
-                              where re.Physicianid == id
-                              select new Requestwisefile
-                              {
-                                  Physicianid = null,
-                              };
-
-            db.Requestwisefiles.UpdateRange(reqwiseFile);
-
-            var req = from r in db.Requests
-                      where r.Physicianid == id
-                      select new Request
+            var phy = from r in db.Physicians
+                      select new Physician
                       {
-                          Physicianid = null,
+                          Isdeleted = true,
                       };
 
-            db.Requests.UpdateRange(req);
+            db.Physicians.UpdateRange(phy);
             await db.SaveChangesAsync();
 
             return RedirectToAction("Provider");

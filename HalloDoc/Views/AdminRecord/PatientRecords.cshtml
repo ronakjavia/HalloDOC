@@ -52,59 +52,54 @@
                 <tbody>
                     @foreach (var x in Model)
                     {
-                    <tr class="text-center align-middle">
-                        <td>
-                            @x.Firstname/@x.Requesttype
-                        </td>
-                        <td>
-                            @x.Createddate
-                        </td>
-                        <td>
-                            @x.Confirmationnumber
-                        </td>
-                        <td>
-                            @x.Physician
-                        </td>
-                        <td>
-                            Concluded Date
-                        </td>
-                        <td>
-                            @x.Status
-                        </td>
-                        <td>
-                            <button class="btn btnn">
-                                View
-                            </button>
-                        </td>
-                        <td class="ps-4">
-                            <div class="dropdown p-1">
-                                <button class="btn btnn dropdown" type="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                    Actions
+                        <tr class="text-center align-middle">
+                            <td>
+                                @x.Firstname/@x.Requesttype
+                            </td>
+                            <td>
+                                @x.Createddate
+                            </td>
+                            <td>
+                                @x.Confirmationnumber
+                            </td>
+                            <td>
+                                @x.Physician
+                            </td>
+                            <td>
+                                Concluded Date
+                            </td>
+                            <td>
+                                @x.Status
+                            </td>
+                            <td>
+                                <button class="btn btnn">
+                                    View
                                 </button>
-                                <ul class="dropdown-menu py-2">
-                                    <li>
-                                        <a class="text-decoration-none"
-                                           href="@Url.Action("ViewCase" , "Admin")">
+                            </td>
+                            <td class="ps-4">
+                                <div class="dropdown p-1">
+                                    <button class="btn btnn dropdown" type="button" data-bs-toggle="dropdown"
+                                            aria-expanded="false">
+                                        Actions
+                                    </button>
+                                    <ul class="dropdown-menu py-2">
+                                        <li>
+                                            <a class="text-decoration-none"
+                                               href="@Url.Action("AdminViewCase" , "AdminRecord", new{id = @x.Requestid})">
+                                                <button class="dropdown-item px-4" type="button">
+                                                    View Case
+                                                </button>
+                                            </a>
+                                        </li>
+                                        <li>
                                             <button class="dropdown-item px-4" type="button">
-                                                View Case
+                                                [x] Documents
                                             </button>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <button class="dropdown-item px-4" type="button">
-                                            Chat
-                                        </button>
-                                    </li>
-                                    <li>
-                                        <button class="dropdown-item px-4" type="button">
-                                            [x] Documents
-                                        </button>
-                                    </li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
                     }
                 </tbody>
             </table>

@@ -11,8 +11,12 @@ namespace DataAccessLayer.ViewModels.Admin.Records
     {
         public List<Status> Status { get; set; }
 
+        public List<Role> Roles { get; set; }
+
         public List<Requesttype> Requesttype { get; set; }
 
         public IEnumerable<SearchRecords> SearchRecord { get; set; }
+
+        public IEnumerable<EmailLogs> EmailLogs { get; set; }
     }
 }

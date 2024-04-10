@@ -1,3 +1,4 @@
+
 @{
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -9,6 +10,46 @@
     <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/ProviderLocation.css" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+
+    @* MAP API *@
+    <link rel="stylesheet" type="text/css" href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps.css" />
+    <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.js"></script>
 }
 
- <h1>Provider Location</h1> 
+
+<div id="map" style="width: 100vw; height: 79vh;"></div>
+
+<script>
+
+    var Coordinates = [73, 23];
+
+
+    var map = tt.map({
+        container: 'map',
+        key: 'Oti4DSZra8iiHuOOHdll10o5nRrk6qUR',
+        center: Coordinates,
+        zoom: 15
+    });
+
+    var element = document.createElement('div');
+    element.id = 'marker';
+
+    var marker = new tt.Marker({ element: element }).setLngLat(Coordinates).addTo(map);
+
+    var popupOffsets = {
+        top: [0, 0],
+        bottom: [0, -70],
+        'bottom-right': [0, -70],
+        'bottom-left': [0, -70],
+        left: [25, -35],
+        right: [-25, -35]
+    }
+
+    var customPopup = '<p style="display:inline">' +
+        '<div style="width:100%; height:100%; padding-top:10px"><span style="font:14px Roboto">Hello Guys</span></br>' +
+        '</div></p>';
+
+    var popup = new tt.Popup({ offset: popupOffsets }).setHTML(customPopup);
+    marker.setPopup(popup).togglePopup();
+
+</script>

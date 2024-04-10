@@ -1,0 +1,67 @@
+﻿@model DataAccessLayer.ViewModels.Patient.Profile;
+@{
+    ViewData["Title"] = "Map Page";
+    Layout = "~/Views/Shared/_DashLayout.cshtml";
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/5/ProviderLocation.css" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+
+    @* MAP API *@
+    <link rel="stylesheet" type="text/css" href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps.css" />
+    <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.js"></script>
+}
+
+<div id="map" style="width: 100vw; height: 79vh;"></div>
+
+<script>
+    $(document).ready(function () {
+
+        navigator.geolocation.getCurrentPosition(showPosition, err);
+
+        function showPosition(pos) {
+            var lat = pos.coords.latitude;
+            var lng = pos.coords.longitude;
+
+            var Coordinates = [lat, lng];
+
+            console.log(Coordinates);
+
+            var map = tt.map({
+                container: 'map',
+                key: 'Oti4DSZra8iiHuOOHdll10o5nRrk6qUR',
+                center: Coordinates,
+                zoom: 15
+            });
+
+            var element = document.createElement('div');
+            element.id = 'marker';
+
+            var marker = new tt.Marker({ element: element }).setLngLat(Coordinates).addTo(map);
+            var popupOffsets = {
+                top: [0, 0],
+                bottom: [0, -70],
+                'bottom-right': [0, -70],
+                'bottom-left': [0, -70],
+                left: [25, -35],
+                right: [-25, -35]
+            }
+
+            var customPopup = '<p style="display:inline">' +
+                '<div style="width:100%; height:100%; padding-top:10px"><span style="font:14px Roboto">Speedy&#39s pizza</span></br>' +
+                '<div style="font:9px Roboto"><span style="color:grey">In 30 minutes at your place!</span><div><br/>' +
+                '<span style="font:10px Roboto">100 Century Center Ct 210, San Jose, CA 95112<br/>USA</span></br>' +
+                '</div></p>';
+
+            var popup = new tt.Popup({ offset: popupOffsets }).setHTML(customPopup);
+            marker.setPopup(popup).togglePopup();
+        }
+
+        function err(e){
+            alert("Could not Find Location");
+            window.location.href("/Dashboard/Profile");
+        }
+    });
+
+</script> 

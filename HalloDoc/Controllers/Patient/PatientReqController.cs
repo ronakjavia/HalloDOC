@@ -12,13 +12,15 @@ namespace HalloDoc.Controllers.Patient;
 
 public class PatientReqController : Controller
 {
-    private readonly IWebHostEnvironment _webHost;
+    private readonly IWebHostEnvironment webHost;
     private readonly HalloDocDbContext db;
+    private readonly EmailConfiguration ec;
 
-    public PatientReqController(HalloDocDbContext _db, IWebHostEnvironment webHost)
+    public PatientReqController(HalloDocDbContext db, IWebHostEnvironment webHost, EmailConfiguration ec)
     {
-        db = _db;
-        _webHost = webHost;
+        this.db = db;
+        this.webHost = webHost;
+        this.ec = ec;
     }
 
     public IActionResult SubmitReqScreen()
@@ -45,6 +47,18 @@ public class PatientReqController : Controller
     {
         var Req = new Request();
         var userCount = await db.Users.CountAsync();
+
+        Req.Requesttypeid = 1;
+        Req.Firstname = viewuser.Firstname;
+        Req.Lastname = viewuser.Lastname;
+        Req.Email = viewuser.Email;
+        Req.Phonenumber = viewuser.Phonenumber;
+        Req.Isurgentemailsent = true;
+        Req.Createddate = DateTime.Now;
+        Req.Status = 3;
+
+        db.Requests.Add(Req);
+        await db.SaveChangesAsync();
 
         if (viewuser.PassWord != null)
         {
@@ -76,23 +90,29 @@ public class PatientReqController : Controller
 
             db.Users.Add(user);
             await db.SaveChangesAsync();
+
+            var emailLog = new Emaillog()
+            {
+                Emailtemplate = "HalloDOC Registration",
+                Subjectname = "Your HalloDOC Account have been Created",
+                Emailid = viewuser.Email,
+                Confirmationnumber = viewuser.Phonenumber,
+                Requestid = Req.Requestid,
+                Createdate = DateTime.Now,
+                Sentdate = DateTime.Now,
+                Isemailsent = true,
+            };
+            db.Emaillogs.Add(emailLog);
+            
+            ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "Your HalloDOC Account have been Created", "You have Successfully Created your HalloDOC Account");
+
+            await db.SaveChangesAsync();
         }
         else
         {
             Req.Userid = viewuser.Userid;
         }
 
-        Req.Requesttypeid = 1;
-        Req.Firstname = viewuser.Firstname;
-        Req.Lastname = viewuser.Lastname;
-        Req.Email = viewuser.Email;
-        Req.Phonenumber = viewuser.Phonenumber;
-        Req.Isurgentemailsent = true;
-        Req.Createddate = DateTime.Now;
-        Req.Status = 3;
-
-        db.Requests.Add(Req);
-        await db.SaveChangesAsync();
 
         var ReqClient = new Requestclient()
         {
