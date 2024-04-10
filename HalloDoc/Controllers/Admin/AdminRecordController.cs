@@ -58,7 +58,7 @@ namespace HalloDoc.Controllers.Admin
 
             return View(rec);
         }
-        
+
         public async Task<IActionResult> DeleteRecord(int id)
         {
             var Req = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
@@ -74,11 +74,14 @@ namespace HalloDoc.Controllers.Admin
         {
             var EL = from el in db.Emaillogs
                      join req in db.Requests on el.Requestid equals req.Requestid
-                     into reqName from x in reqName.DefaultIfEmpty()
+                     into reqName
+                     from x in reqName.DefaultIfEmpty()
                      join phy in db.Physicians on el.Physicianid equals phy.Physicianid
-                     into phyName from y in phyName.DefaultIfEmpty()
+                     into phyName
+                     from y in phyName.DefaultIfEmpty()
                      join adm in db.Admins on el.Adminid equals adm.Adminid
-                     into admName from z in admName.DefaultIfEmpty()
+                     into admName
+                     from z in admName.DefaultIfEmpty()
                      select new EmailLogs
                      {
                          Recipient = x.Firstname,
@@ -147,9 +150,40 @@ namespace HalloDoc.Controllers.Admin
             return View(req);
         }
 
-        public async Task<IActionResult> BlockedHistory()
+        public async Task<IActionResult> BlockHistory()
         {
-            return View();
+            var req = from r in db.Requests
+                      join rc in db.Requestclients
+                      on r.Requestid equals rc.Requestid
+                      where r.Status == 7
+                      select new BlockHistory
+                      {
+                          RequestId = r.Requestid,
+                          PatientName = rc.Firstname + " " + rc.Lastname,
+                          CreatedDate = r.Createddate,
+                          Email = rc.Email,
+                          PhoneNumber = rc.Phonenumber,
+                          Notes = rc.Notes,
+                      };
+
+            var rec = new Records()
+            {
+                BlockHistory = req,
+            };
+
+            return View(rec);
+        }
+
+        public async Task<IActionResult> UnBlock(int id)
+        {
+            var req = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+            req.Status = 1;
+
+            db.Requests.Update(req);
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("BlockHistory");
         }
 
         [HttpGet]

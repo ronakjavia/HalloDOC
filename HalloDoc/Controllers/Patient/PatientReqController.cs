@@ -91,28 +91,11 @@ public class PatientReqController : Controller
             db.Users.Add(user);
             await db.SaveChangesAsync();
 
-            var emailLog = new Emaillog()
-            {
-                Emailtemplate = "HalloDOC Registration",
-                Subjectname = "Your HalloDOC Account have been Created",
-                Emailid = viewuser.Email,
-                Confirmationnumber = viewuser.Phonenumber,
-                Requestid = Req.Requestid,
-                Createdate = DateTime.Now,
-                Sentdate = DateTime.Now,
-                Isemailsent = true,
-            };
-            db.Emaillogs.Add(emailLog);
-            
-            ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "Your HalloDOC Account have been Created", "You have Successfully Created your HalloDOC Account");
-
-            await db.SaveChangesAsync();
         }
         else
         {
             Req.Userid = viewuser.Userid;
         }
-
 
         var ReqClient = new Requestclient()
         {
@@ -209,6 +192,23 @@ public class PatientReqController : Controller
         db.Requestwisefiles.Add(data3);
         await db.SaveChangesAsync();
 
+        var emailLog = new Emaillog()
+        {
+            Emailtemplate = "HalloDOC Request",
+            Subjectname = "Your HalloDOC Request have been Created",
+            Emailid = viewuser.Email,
+            Confirmationnumber = viewuser.Phonenumber,
+            Requestid = Req.Requestid,
+            Createdate = DateTime.Now,
+            Sentdate = DateTime.Now,
+            Isemailsent = true,
+        };
+        db.Emaillogs.Add(emailLog);
+
+        ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "Your HalloDOC Request have been Created", "You have Successfully Created your HalloDOC Request");
+
+        await db.SaveChangesAsync();
+
         return RedirectToAction("SubmitReqScreen", "PatientReq");
     }
 
@@ -275,7 +275,22 @@ public class PatientReqController : Controller
                 Conciergeid = Con.Conciergeid,
             };
 
+            var emailLog = new Emaillog()
+            {
+                Emailtemplate = "HalloDOC Request",
+                Subjectname = "Your HalloDOC Request have been Created",
+                Emailid = viewuser.Email,
+                Confirmationnumber = viewuser.PhoneNumber,
+                Requestid = Req.Requestid,
+                Createdate = DateTime.Now,
+                Sentdate = DateTime.Now,
+                Isemailsent = true,
+            };
+            db.Emaillogs.Add(emailLog);
 
+            ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "Your HalloDOC Request have been Created", "You have Successfully Created your HalloDOC Request");
+
+            await db.SaveChangesAsync();
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
         else
@@ -342,6 +357,23 @@ public class PatientReqController : Controller
             };
 
             db.Requestclients.Add(ReqClient);
+            await db.SaveChangesAsync();
+
+            var emailLog = new Emaillog()
+            {
+                Emailtemplate = "HalloDOC Request",
+                Subjectname = "Your HalloDOC Request have been Created",
+                Emailid = viewuser.Email,
+                Confirmationnumber = viewuser.PhoneNumber,
+                Requestid = Req.Requestid,
+                Createdate = DateTime.Now,
+                Sentdate = DateTime.Now,
+                Isemailsent = true,
+            };
+            db.Emaillogs.Add(emailLog);
+
+            ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "Your HalloDOC Request have been Created", "You have Successfully Created your HalloDOC Request");
+
             await db.SaveChangesAsync();
 
             return RedirectToAction("SubmitReqScreen", "PatientReq");

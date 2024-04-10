@@ -116,7 +116,7 @@
                         {
                             Guid Id = Guid.NewGuid();
 
-                            <input class="form-check-input me-2 check" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
+                            <input class="form-check-input me-2 check dis" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
                             <label class="form-check-label me-5" for="id-@Id">
                                 @x.Abbreviation
                             </label>
@@ -209,7 +209,7 @@
     });
 
     $('#cancel2').click(function () {
-        $(".dis2").prop("disabled", true);
+        $(".dis").prop("disabled", true);
         $(".btnGrp2").prop("hidden", true);
         $('#edit2').attr('hidden', false);
     });

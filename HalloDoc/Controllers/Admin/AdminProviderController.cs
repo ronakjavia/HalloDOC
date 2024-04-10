@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
+using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin.Provider;
 using DataAccessLayer.ViewModels.Admin.Scheduling;
 using Microsoft.AspNetCore.Mvc;
@@ -12,10 +13,12 @@ namespace HalloDoc.Controllers.Admin
     public class AdminProviderController : Controller
     {
         private readonly HalloDocDbContext db;
+        private readonly EmailConfiguration ec;
 
-        public AdminProviderController(HalloDocDbContext db)
+        public AdminProviderController(HalloDocDbContext db, EmailConfiguration ec)
         {
             this.db = db;
+            this.ec = ec;
         }
 
         public async Task<IActionResult> Provider()
@@ -81,6 +84,31 @@ namespace HalloDoc.Controllers.Admin
                 return RedirectToAction("Provider", new { id = id });
             }
 
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ContactProvider(string msg, int id)
+        {
+            var phy = await db.Physicians.Where(x => x.Physicianid == id).SingleOrDefaultAsync();
+
+            var emailLog = new Emaillog()
+            {
+                Emailtemplate = "Contact Provider",
+                Subjectname = msg,
+                Emailid = phy.Email,
+                Confirmationnumber = phy.Mobile,
+                Physicianid = id,
+                Createdate = DateTime.Now,
+                Sentdate = DateTime.Now,
+                Isemailsent = true,
+            };
+            db.Emaillogs.Add(emailLog);
+
+            ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "Contact Provider", "Send Mail to Provider");
+
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("Provider");
         }
 
         public async Task<IActionResult> EditProvider(int id)

@@ -18,5 +18,8 @@ namespace DataAccessLayer.ViewModels.Admin.Records
         public IEnumerable<SearchRecords> SearchRecord { get; set; }
 
         public IEnumerable<EmailLogs> EmailLogs { get; set; }
+
+        public IEnumerable<BlockHistory> BlockHistory { get; set; }
+
     }
 }
