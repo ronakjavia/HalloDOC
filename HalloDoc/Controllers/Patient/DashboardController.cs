@@ -6,6 +6,7 @@ using DataAccessLayer.ViewModels;
 using DataAccessLayer.Models.CV;
 using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.ViewModels.Patient;
+using Newtonsoft.Json;
 
 namespace HalloDoc.Controllers.Patient;
 
@@ -21,6 +22,7 @@ public class DashboardController : Controller
         _logger = logger;
         this.db = db;
     }
+
 
     [HttpGet]
     public async Task<IActionResult> Dashboard()
@@ -125,6 +127,7 @@ public class DashboardController : Controller
         db.Requestwisefiles.Add(requestwisefile);
         await db.SaveChangesAsync();
 
+        TempData["Me"] = "Information Submitted Successfully";
         return RedirectToAction("Dashboard");
     }
 
@@ -186,6 +189,7 @@ public class DashboardController : Controller
         db.Requestwisefiles.Add(requestwisefile);
         await db.SaveChangesAsync();
 
+        TempData["SomeOneElse"] = "Information Submitted Successfully";
         return RedirectToAction("Dashboard");
     }
 
@@ -233,20 +237,17 @@ public class DashboardController : Controller
         db.Users.Update(x);
         await db.SaveChangesAsync();
 
-        return RedirectToAction("Dashboard");
+        TempData["Profile"] = "Profile Updated SUccessfully";
+        return RedirectToAction("Profile");
     }
 
 
     public IActionResult Logout()
     {
+        TempData["LogoutSuccess"] = "Logout Successfully";
+
         HttpContext.Session.Clear();
         return RedirectToAction("LoginPage", "Login");
-    }
-
-    [HttpGet]
-    public IActionResult Map()
-    {
-        return View();
     }
 
     [HttpPost]
@@ -257,7 +258,7 @@ public class DashboardController : Controller
         if (Filename != null && Filename.Length > 0)
         {
             var fileName = Path.GetFileName(Filename.FileName);
-            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", fileName);
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "UploadFiles", fileName);
 
             using (var fileStream = new FileStream(filePath, FileMode.Create))
             {
@@ -273,15 +274,15 @@ public class DashboardController : Controller
 
             db.Requestwisefiles.Add(data2);
             db.SaveChanges();
-
         }
-        return RedirectToAction("Dashboard");
 
+        TempData["FileUpload"] = "File Upload Successfully";
+        return RedirectToAction("Document", new { id = Requestid });
     }
 
     public IActionResult DownloadFile(string filename)
     {
-        var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
+        var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "UploadFiles", filename);
         return PhysicalFile(path, "application/jpg", filename);
     }
 

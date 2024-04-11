@@ -26,7 +26,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="wwwroot\Files\OnBoardingFile\" />
-    <Folder Include="wwwroot\Files\UplaodFiles\" />
+    <Folder Include="wwwroot\Files\UploadFiles\" />
     <Folder Include="wwwroot\Files\PhyFiles\" />
   </ItemGroup>
   <ItemGroup>

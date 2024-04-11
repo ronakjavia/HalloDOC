@@ -1,18 +1,22 @@
 ﻿using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
+using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Metadata.Ecma335;
 
 namespace HalloDoc.Controllers.Admin
 {
     public class AdminActionsController : Controller
     {
         private readonly HalloDocDbContext db;
+        private readonly EmailConfiguration ec;
 
-        public AdminActionsController(HalloDocDbContext db)
+        public AdminActionsController(HalloDocDbContext db, EmailConfiguration ec)
         {
             this.db = db;
+            this.ec = ec;
         }
 
         [HttpGet]
@@ -250,9 +254,35 @@ namespace HalloDoc.Controllers.Admin
             return View(data);
         }
 
+        [HttpPost]
+        public async Task<IActionResult> sendMail(int id, string[] FileName)
+        {
+            var req = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+            var emailLog = new Emaillog()
+            {
+                Emailtemplate = "Document(s) Mail",
+                Subjectname = "Hiii, " + req.Firstname + " " + req.Lastname,
+                Emailid = req.Email,
+                Confirmationnumber = req.Phonenumber,
+                Requestid = req.Requestid,
+                Createdate = DateTime.Now,
+                Sentdate = DateTime.Now,
+                Isemailsent = true,
+            };
+
+            db.Emaillogs.Add(emailLog);
+
+            ec.SendDocMail("tatva.dotnet.ronakjavia@outlook.com", "SendMail", "Mail for Document(s)", FileName);
+
+            await db.SaveChangesAsync();
+
+            return RedirectToAction("ViewUploads", new { id = id });
+        }
+
         public async Task<IActionResult> DeleteFile(int id, string fileName)
         {
-            var filePath = "wwwroot/Files/" + fileName;
+            var filePath = "wwwroot/Files/UploadFiles/" + fileName;
 
             try
             {
@@ -510,7 +540,7 @@ namespace HalloDoc.Controllers.Admin
             if (Filename != null && Filename.Length > 0)
             {
                 var file = await db.Requestwisefiles.Where(x => x.Requestid == Requestid
-                            && x.Filename == Filename.FileName).FirstOrDefaultAsync();
+                            && x.Filename == Filename.FileName).SingleOrDefaultAsync();
 
                 var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
                 var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "UploadFiles", fileName);
@@ -527,6 +557,7 @@ namespace HalloDoc.Controllers.Admin
                         Requestid = Requestid,
                         Filename = Filename.FileName,
                         Createddate = DateTime.Now,
+                        Isdeleted = false,
                     };
 
                     db.Requestwisefiles.Add(ReqFile);
@@ -537,13 +568,15 @@ namespace HalloDoc.Controllers.Admin
                     var ReqFile = new Requestwisefile()
                     {
                         Createddate = DateTime.Now,
-                        Requestid = Requestid,
-                        Filename = fileName + "-Updated",
                         Isdeleted = false,
                     };
 
-                    db.Requestwisefiles.Add(ReqFile);
+                    db.Requestwisefiles.Update(ReqFile);
                     await db.SaveChangesAsync();
+                }
+                else if(file.Isdeleted != true)
+                {
+                    return BadRequest("Already Existed");
                 }
             }
             return RedirectToAction("ViewUploads", new { id = Requestid });

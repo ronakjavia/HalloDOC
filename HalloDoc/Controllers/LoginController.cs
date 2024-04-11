@@ -39,19 +39,19 @@ public class LoginController : Controller
 
             if (username == "admin-rj")
             {
-                TempData["success"] = "Login Successfully";
+                TempData["LoginSuccess"] = "Login Successfully";
                 return RedirectToAction("AdminDashboard", "Admin");
             }
             else
             {
-                TempData["success"] = "Login Successfully";
+                TempData["LoginSuccess"] = "Login Successfully";
                 return RedirectToAction("Dashboard", "Dashboard");
             }
         }
 
         else
         {
-            TempData["error"] = "Login Failed";
+            TempData["LoginError"] = "Login Failed";
             return View();
         }
 
@@ -66,15 +66,18 @@ public class LoginController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ForgetPswd(Aspnetuser viewuser)
     {
-        var user = await db.Aspnetusers.Where(x => x.Email == viewuser.Email).FirstOrDefaultAsync();
+        var user = await db.Aspnetusers.Where(x => x.Email == viewuser.Email).SingleOrDefaultAsync();
 
-        if (user != null)
+        if(user == null)
         {
-            return RedirectToAction("LoginPage");
+            TempData["ResetFailed"] = "Please Enter Valid Email";
+            return RedirectToAction("ForgetPswd");
         }
         else
         {
             _emailConfiguration.SendMail("tatva.dotnet.ronakjavia@outlook.com", "sub", "body");
+
+            TempData["ForgetEmailSend"] = "Email Send Successfully";
             return RedirectToAction("Index", "Home");
         }
 

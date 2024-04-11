@@ -394,6 +394,8 @@ public class AdminController : Controller
     }
     public IActionResult Logout()
     {
+        TempData["LogoutSuccess"] = "Logout Successfully";
+
         HttpContext.Session.Clear();
         return RedirectToAction("LoginPage", "Login");
     }

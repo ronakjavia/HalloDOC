@@ -22,8 +22,10 @@
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/4/SomeOneElse.css" asp-append-version="true" />
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-          asp-append-version="true" />
+    
+    @* TOASTR FILE *@
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+
 }
 <div class="mx-auto">
     <div class="d-flex justify-content-between mx-5 mt-5">
@@ -117,12 +119,12 @@
                         <label for="floatingInput9">Room # / Suite (Optional)</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <button type="button" class="btn btn-outline-info dis" onclick="getLocation()">
-                            <i class="bi bi-geo-alt"></i> Map
-                        </button>
-                        <p id="map"></p>
-                        <input asp-for="latitude" id="latitude" type="hidden" />
-                        <input asp-for="longitude" id="longitude" type="hidden" />
+                        <a href="http://maps.google.com/?q={@Model.Street},{@Model.City},{@Model.State},{@Model.Zipcode}"
+                           target="_blank">
+                            <button type="button" class="btn px-3 dis mt-auto">
+                                <i class="bi bi-geo-alt"></i> Map
+                            </button>
+                        </a>
                     </div>
                 </div>
             </div>

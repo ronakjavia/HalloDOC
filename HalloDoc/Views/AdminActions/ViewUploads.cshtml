@@ -3,16 +3,16 @@
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* BOOTSTRAP ICON LINK *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
 
     @* JS FILE *@
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 }
 <main class=" mx-auto">
     <div class="mx-5">
@@ -106,10 +106,10 @@
                         {
                             <tr class="text-start align-middle">
                                 <td>
-                                    <input class="checkbox form-check-input" type="checkbox">
+                                    <input class="checkbox form-check-input" value="@x.Requestwisefileid" type="checkbox">
                                 </td>
                                 <td>
-                                    <span class="align-middle text-start fileName">@x.Filename</span>
+                                    <span class="align-middle text-start fileName" id="@x.Requestwisefileid">@x.Filename</span>
                                 </td>
                                 <td class="text-center">@x.Createddate</td>
                                 <td>
@@ -192,11 +192,37 @@
     }
 
     function sendMail() {
-        var check = document.querySelectorAll('.form-check-input').checked;
         var fileName = document.querySelectorAll('.fileName');
+        var FileName = [];
+        var id = @ViewBag.ID;
 
-        console.log(check);
-        console.log(fileName);
+        $('.checkbox:checked').each(function () {
+
+            var check = $(this).attr('value');
+
+            $('.fileName').each(function () {
+
+                var file = $(this).attr('id');
+                if (file == check) {
+                    FileName.push($(this).html());
+                }
+            });
+        });
+
+        console.log(FileName);
+
+        $.ajax({
+            type: 'POST',
+            url: '/AdminActions/sendMail',
+            data: {
+                id: id,
+                FileName: FileName,
+            },
+            success: function () {
+                console.log("success");
+                $('.checkbox').prop('checked', false);
+            }
+        });
     }
 
 </script>

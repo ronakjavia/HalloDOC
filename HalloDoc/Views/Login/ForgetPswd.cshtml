@@ -1,4 +1,5 @@
 @model Aspnetuser;
+
 @{
     ViewData["Title"] = "Forget Pswd Page";
     Layout = "~/Views/Shared/_LoginLayout.cshtml";
@@ -17,7 +18,10 @@
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/1/forgetPswd.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/HalloDoc.styles.css" asp-append-version="true" />
+    
+    @* TOASTR FILE *@
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+
 }
 
 
@@ -25,6 +29,7 @@
     <h2 class="text-dark">Reset Your Account</h2>
     <div class="w-50 mt-5 mx-auto">
         <div class="form-floating mb-3">
+            <input hidden asp-for="Id" value=""/>
             <input asp-for="Email" type="email" class="form-control" required id="floatingInput" placeholder="email" />
             <label for="floatingInput">Email</label>
             <div id="username">

@@ -13,13 +13,13 @@
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/1/patientLogin.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/HalloDoc.styles.css" asp-append-version="true" />
 
     @* BOOTSTRAP JS FILE *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
 
     @* LOCAL JS FILE *@
     <script src="~/js/darkMode.js" asp-append-version="true"></script>
+
 </head>
 
 <body>
@@ -41,7 +41,9 @@
                     </div>
                 </a>
 
+                <partial name="_Toastr"/>
                 @RenderBody()
+
             </main>
             <div id="terms-policy" class="mb-sm-3">
                 <a class="text-decoration-none" id="terms">

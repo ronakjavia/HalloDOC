@@ -21,11 +21,7 @@
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/4/Dashboard.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/HalloDoc.styles.css" asp-append-version="true" />
-
-    @* TOASTR FILE *@
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
-
+    
     @* BOOTSTRAP JS FILE *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
 
@@ -91,7 +87,7 @@
         </div>
     </header>
 
-    @* <partial name="_Toastr"/> *@
+    <partial name="_Toastr"/>
     @RenderBody()
 
     <footer>
@@ -108,12 +104,6 @@
             </a>
         </div>
     </footer>
-
-    @* @RenderSectionAsync("InternationalNum", false)
-    @RenderSectionAsync("PopUp", false)
-    @RenderSectionAsync("Checkbox", false)
-    @RenderSectionAsync("Script", false)
-    @RenderSectionAsync("Map", false) *@
 
 </body>
 

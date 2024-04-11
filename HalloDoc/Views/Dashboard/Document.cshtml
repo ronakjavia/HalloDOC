@@ -12,8 +12,12 @@
     <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
 
     @* JS FILE *@
-    <script src="~/js/Checkbox.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    @* TOASTR FILE *@
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.1/js/toastr.js"></script>
+
 }
 
 <main class=" mx-auto">
@@ -120,3 +124,43 @@
         </div>
     </div>
 </main>
+
+<script type="text/javascript">
+
+    $('#select_all').on('click', function () {
+        if (this.checked) {
+            $('.checkbox').each(function () {
+                this.checked = true;
+            });
+        } else {
+            $('.checkbox').each(function () {
+                this.checked = false;
+            });
+        }
+    });
+
+    $('.checkbox').on('click', function () {
+        if ($('.checkbox:checked').length == $('.checkbox').length) {
+            $('#select_all').prop('checked', true);
+        } else {
+            $('#select_all').prop('checked', false);
+        }
+    });
+
+    function dow() {
+        $('tbody tr').each(function () {
+            if ($(this).find('.form-check-input').prop('checked')) {
+                var downloadLink = $(this).find('.document-button').attr('href');
+
+                var hiddenLink = document.createElement('a');
+                hiddenLink.href = downloadLink;
+                hiddenLink.target = '_blank';
+                hiddenLink.download = '';
+                document.body.appendChild(hiddenLink);
+                hiddenLink.click();
+                document.body.removeChild(hiddenLink);
+            }
+        });
+    }
+
+</script>

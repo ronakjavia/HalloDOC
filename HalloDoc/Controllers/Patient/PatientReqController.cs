@@ -128,6 +128,7 @@ public class PatientReqController : Controller
         db.Requestwisefiles.Add(data2);
         await db.SaveChangesAsync();
 
+        TempData["SuccessReq"] = "Successfully Created Patient Request";
         return RedirectToAction("SubmitReqScreen", "PatientReq");
     }
 
@@ -209,6 +210,7 @@ public class PatientReqController : Controller
 
         await db.SaveChangesAsync();
 
+        TempData["SuccessReq"] = "Successfully Created Family/Friend Request";
         return RedirectToAction("SubmitReqScreen", "PatientReq");
     }
 
@@ -291,10 +293,13 @@ public class PatientReqController : Controller
             ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "Your HalloDOC Request have been Created", "You have Successfully Created your HalloDOC Request");
 
             await db.SaveChangesAsync();
+
+            TempData["SuccessReq"] = "Successfully Created Concierge Request";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
         else
         {
+            TempData["FailedReq"] = "Failed Created Concierge Request";
             return View();
         }
     }
@@ -376,10 +381,12 @@ public class PatientReqController : Controller
 
             await db.SaveChangesAsync();
 
+            TempData["SuccessReq"] = "Successfully Created Business Request";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
         else
         {
+            TempData["FailedReq"] = "Failed Created Business Request";
             return View();
         }
     }
