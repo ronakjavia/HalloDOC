@@ -1,19 +1,10 @@
 ﻿using System.Data;
 using System.Diagnostics;
-using System.Net;
-using System.Net.NetworkInformation;
-using System.Xml.Linq;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin;
-using DataAccessLayer.ViewModels.Admin.Access;
-using DataAccessLayer.ViewModels.Admin.Actions;
 using DataAccessLayer.ViewModels.Admin.MyProfile;
-using DataAccessLayer.ViewModels.Admin.Partners;
-using DataAccessLayer.ViewModels.Admin.Provider;
-using DataAccessLayer.ViewModels.Admin.Records;
-using DataAccessLayer.ViewModels.Admin.Scheduling;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

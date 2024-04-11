@@ -63,6 +63,7 @@ namespace HalloDoc.Controllers.Admin
                 db.Physiciannotifications.Add(pNoti);
                 await db.SaveChangesAsync();
 
+                TempData["Provider"] = "Notification Stopped Successfully";
                 return RedirectToAction("Provider", new { id = id });
             }
             else if (phyNoti.Isnotificationstopped == false)
@@ -72,6 +73,7 @@ namespace HalloDoc.Controllers.Admin
                 db.Physiciannotifications.Update(phyNoti);
                 await db.SaveChangesAsync();
 
+                TempData["Provider"] = "Notification Started Successfully";
                 return RedirectToAction("Provider", new { id = id });
             }
             else
@@ -81,6 +83,7 @@ namespace HalloDoc.Controllers.Admin
                 db.Physiciannotifications.Update(phyNoti);
                 await db.SaveChangesAsync();
 
+                TempData["Provider"] = "Notification Stopped Successfully";
                 return RedirectToAction("Provider", new { id = id });
             }
 

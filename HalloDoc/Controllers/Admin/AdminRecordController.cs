@@ -148,6 +148,7 @@ namespace HalloDoc.Controllers.Admin
                           Firstname = r.Firstname,
                           Physician = x.Firstname,
                           Status = s.Name,
+                          FileCount = db.Requestwisefiles.Count(f => f.Requestid == r.Requestid && f.Isdeleted != true),
                       };
 
             return View(req);
@@ -212,6 +213,23 @@ namespace HalloDoc.Controllers.Admin
             viewCase.Region = ReqClient.State;
 
             return View(viewCase);
+        }
+
+        public async Task<IActionResult> AdminViewUpload(int id)
+        {
+            Requestclient reqCli = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+            List<Requestwisefile> reqFile = await db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToListAsync();
+
+            ViewUpload data = new ViewUpload()
+            {
+                Firstname = reqCli.Firstname + " " + reqCli.Lastname,
+                Requestid = reqCli.Requestid,
+                requestwisefiles = reqFile,
+            };
+
+            ViewBag.ID = id;
+
+            return View(data);
         }
     }
 }

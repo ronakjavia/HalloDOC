@@ -35,7 +35,7 @@ public class DashboardController : Controller
                             Requestid = r.Requestid,
                             Createddate = Convert.ToString(r.Createddate),
                             Status = r.Status,
-                            FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid),
+                            FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid && f.Isdeleted == false),
                         })
                         .ToListAsync();
 

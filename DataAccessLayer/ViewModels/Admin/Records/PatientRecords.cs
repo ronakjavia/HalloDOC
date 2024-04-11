@@ -29,5 +29,7 @@ namespace DataAccessLayer.ViewModels.Admin.Records
         public string? Confirmationnumber { get; set; }
         
         public DateTime Createddate { get; set; }
+
+        public int FileCount { get; set; }
     }
 }

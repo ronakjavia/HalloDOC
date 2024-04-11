@@ -1,0 +1,125 @@
+#back, .btnss {
+    color: #00bafa;
+    border: 0.15em solid #00bafa;
+}
+#back:hover, .btnss:hover {
+    color: #ffffff;
+    border: 0.15em solid #00bafa;
+    background-color: #00bafa;
+}
+
+.navBtn:hover,
+#dashboard:hover,
+#records {
+  color: #00bafa;
+  font-weight: bold;
+  border-bottom: 2px solid #00bafa;
+  border-radius: 0%;
+}
+
+.navBtn, #dashboard{
+    color: #707070;
+    font-weight: normal;
+    border: none;
+}
+
+main{
+    width: 99vw;
+}
+
+#main-section2 {
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 0px 10px 3px;
+    margin: auto;
+    height: fit-content;
+    margin-bottom: 30px;
+    border-radius: 15px;
+}
+
+.btnn {
+    border: 0.15em solid #00bafa;
+    color: #00bafa;
+}
+
+.btnn:hover {
+    color: #ffffff;
+    background-color: #00bafa;
+}
+
+.uploadBtn{
+    color: #ffffff;
+    background-color: #00bafa;
+    border: 2px solid #00bafa;
+}
+.uploadBtn:hover{
+    background-color: #16acdf;
+    color: #ffffff;
+    border: 2px solid #16acdf;
+}
+
+footer {
+    height: 36px;
+    background-color: #111111;
+    position: fixed;
+    width: 100vw;
+    bottom: 0;
+    right: 0;
+  }
+
+.foot {
+    font-size: 14px;
+}
+
+#terms {
+    border-right: 1px solid #aaaaaa;
+    height: 20px;
+}
+
+@media only screen and (max-width:767px) {
+    #nav-tabContent {
+        margin: 3rem;
+        padding: 0rem;
+    }
+
+    #main-section2 {
+        padding: 0.5rem 1.5rem;
+    }
+
+    #table{
+        display: block;
+    }
+}
+
+@media only screen and (max-width:622px) {
+    #main-section2 {
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 0px 10px 3px;
+        margin: auto;
+        padding 0.5rem .5rem;
+        height: fit-content;
+        margin-bottom: 30px;
+        border-radius: 15px;
+    }
+}
+@media only screen and (max-width:500px) {
+    #main-section2 {
+        margin: auto;
+        height: fit-content;
+        margin-bottom: 15px;
+    }
+    #downAll{
+        display: flex;
+        flex-direction: column;
+    }
+
+}
+
+/*Admin Navbar*/
+
+.navBtn:hover {
+    color: #00bafa;
+    border-bottom: 2px solid #00bafa;
+    border-radius: 0%;
+}
+
+.navBtn {
+    border: none;
+}

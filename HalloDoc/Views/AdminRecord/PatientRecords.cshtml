@@ -92,9 +92,13 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <button class="dropdown-item px-4" type="button">
-                                                [x] Documents
-                                            </button>
+                                            <a class="text-decoration-none"
+                                               href="@Url.Action("AdminViewUpload" , "AdminRecord", new{id = @x.Requestid})">
+                                                <button class="dropdown-item px-4" type="button">
+                                                    <button class="dropdown-item px-4" type="button">
+                                                        [@x.FileCount] Documents
+                                                    </button>
+                                            </a>
                                         </li>
                                     </ul>
                                 </div>
