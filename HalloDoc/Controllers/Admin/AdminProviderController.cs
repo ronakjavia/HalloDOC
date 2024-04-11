@@ -108,6 +108,7 @@ namespace HalloDoc.Controllers.Admin
 
             await db.SaveChangesAsync();
 
+            TempData["MailSend"] = "Mail Send Successfully";
             return RedirectToAction("Provider");
         }
 
@@ -175,9 +176,11 @@ namespace HalloDoc.Controllers.Admin
                 db.Physicians.Update(cp);
                 await db.SaveChangesAsync();
 
+                TempData["EditProvider"] = "Provider Data Edited Successfully";
                 return RedirectToAction("EditProvider", new { id = data.CProvider.Physicianid });
 
             }
+
             else if (data.CProvider.providercount == 2)
             {
                 var cp = await db.Physicians.Where(x => x.Physicianid == data.CProvider.Physicianid).SingleOrDefaultAsync();
@@ -214,6 +217,7 @@ namespace HalloDoc.Controllers.Admin
 
                 }
 
+                TempData["EditProvider"] = "Provider Data Edited Successfully";
                 return RedirectToAction("EditProvider", new { id = data.CProvider.Physicianid });
             }
 
@@ -233,6 +237,7 @@ namespace HalloDoc.Controllers.Admin
                 db.Physicians.Update(cp);
                 await db.SaveChangesAsync();
 
+                TempData["EditProvider"] = "Provider Data Edited Successfully";
                 return RedirectToAction("EditProvider", new { id = data.CProvider.Physicianid });
             }
 
@@ -248,8 +253,10 @@ namespace HalloDoc.Controllers.Admin
                 db.Physicians.Update(cp);
                 await db.SaveChangesAsync();
 
+                TempData["EditProvider"] = "Provider Data Edited Successfully";
                 return RedirectToAction("EditProvider", new { id = data.CProvider.Physicianid });
             }
+
             else
             {
                 return View();
@@ -268,6 +275,7 @@ namespace HalloDoc.Controllers.Admin
             db.Physicians.UpdateRange(phy);
             await db.SaveChangesAsync();
 
+            TempData["DeleteProvider"] = "Provider Deleted Successfully";
             return RedirectToAction("Provider");
         }
 
@@ -341,6 +349,7 @@ namespace HalloDoc.Controllers.Admin
                 await db.SaveChangesAsync();
             }
 
+            TempData["CreateProvider"] = "Provider Created Successfully";
             return RedirectToAction("Provider");
         }
 
@@ -432,6 +441,7 @@ namespace HalloDoc.Controllers.Admin
             db.Shiftdetailregions.Add(shiftReg);
             await db.SaveChangesAsync();
 
+            TempData["CreateShift"] = "Shift Created Successfully";
             return RedirectToAction("Scheduling");
         }
 
@@ -464,8 +474,11 @@ namespace HalloDoc.Controllers.Admin
                     await db.SaveChangesAsync();
                 }
 
+                TempData["FileUpload"] = "File Upload Successfully";
                 return Ok();
             }
+
+            TempData["FileUploadFailed"] = "File Uploading Failed";
             return BadRequest("Failed");
         }
 
@@ -543,8 +556,11 @@ namespace HalloDoc.Controllers.Admin
                     await db.SaveChangesAsync();
                 }
 
+                TempData["FileUpload"] = "File Upload Successfully";
                 return Ok();
             }
+
+            TempData["FileUploadFailed"] = "File Uploading Failed";
             return BadRequest("Failed");
         }
 

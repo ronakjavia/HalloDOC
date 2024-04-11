@@ -78,10 +78,12 @@ namespace HalloDoc.Controllers.Admin
                 db.Healthprofessionals.Add(hp);
                 await db.SaveChangesAsync();
 
+                TempData["Business"] = "New Business Data Added Successfully";
                 return RedirectToAction("Partners");
             }
             else
             {
+                TempData["BusinessFailed"] = "Adding New Business Failed";
                 return BadRequest("Not Valid State");
             }
         }
@@ -130,6 +132,7 @@ namespace HalloDoc.Controllers.Admin
             db.Healthprofessionals.Update(hp);
             await db.SaveChangesAsync();
 
+            TempData["EditBusiness"] = "Business Data Edited Successfully";
             return RedirectToAction("EditBusiness", new { id = pm.CreateBusiness.Vendorid });
         }
 
@@ -142,6 +145,7 @@ namespace HalloDoc.Controllers.Admin
             db.Healthprofessionals.Update(hp);
             await db.SaveChangesAsync();
 
+            TempData["DeleteBusiness"] = "Business Data Deleted Successfully";
             return RedirectToAction("Partners");
         }
     }

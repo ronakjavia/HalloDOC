@@ -169,12 +169,12 @@ namespace HalloDoc.Controllers.Admin
                 db.Requestnotes.Add(ReqNote);
                 await db.SaveChangesAsync();
 
-                TempData["AssignCase"] = "Assign Case Added Successfully";
+                TempData["AssignCase"] = "Case Assign Successfully";
                 return RedirectToAction("AdminDashboard");
             }
             else
             {
-                TempData["AssignCaseFailed"] = "Adding Assign Case Failed";
+                TempData["AssignCaseFailed"] = "Case Assigning Failed";
                 return RedirectToAction("AdminDashboard");
             }
         }
@@ -368,10 +368,10 @@ namespace HalloDoc.Controllers.Admin
             db.Orderdetails.Add(y);
             await db.SaveChangesAsync();
 
+            TempData["Order"] = "Order Data Added Successfully";
             return RedirectToAction("AdminDashboard");
-
-
         }
+
         [HttpPost]
         public async Task<IActionResult> TransferCase(int id, string text, string select1, string select2)
         {
@@ -391,10 +391,12 @@ namespace HalloDoc.Controllers.Admin
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
 
+                TempData["Transfer"] = "Transfer Case Data Added Successfully";
                 return RedirectToAction("AdminDashboard");
             }
             else
             {
+                TempData["TransferFailed"] = "Transfer Case Data Adding Failed";
                 return RedirectToAction("AdminDashboard");
             }
         }
@@ -420,10 +422,12 @@ namespace HalloDoc.Controllers.Admin
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
 
+                TempData["ClearCase"] = "Clear Case Data Added Successfully";
                 return RedirectToAction("AdminDashboard");
             }
             else
             {
+                TempData["ClearCaseFailed"] = "Clear Case Data Adding Failed";
                 return RedirectToAction("AdminDashboard");
             }
         }
@@ -490,6 +494,7 @@ namespace HalloDoc.Controllers.Admin
             db.Encounterformdetails.Add(encounter);
             await db.SaveChangesAsync();
 
+            TempData["Encounter"] = "Encounter Case Data Added Successfully";
             return RedirectToAction("AdminDashboard");
         }
 
@@ -523,6 +528,7 @@ namespace HalloDoc.Controllers.Admin
             db.Requestclients.Update(reqcli);
             await db.SaveChangesAsync();
 
+            TempData["CloseCase"] = "Close Case Updated Successfully";
             return RedirectToAction("CloseCase", new { id = id });
         }
 
@@ -539,6 +545,7 @@ namespace HalloDoc.Controllers.Admin
                 await db.SaveChangesAsync();
             }
 
+            TempData["CloseTheCase"] = "Case Closed Successfully";
             return RedirectToAction("CloseCase", new { id = id });
         }
 
@@ -588,6 +595,8 @@ namespace HalloDoc.Controllers.Admin
                     return BadRequest("Already Existed");
                 }
             }
+            
+            TempData["FileUpload"] = "File Upload Successfully";
             return RedirectToAction("ViewUploads", new { id = Requestid });
 
         }
