@@ -189,7 +189,6 @@ namespace HalloDoc.Controllers.Admin
             return RedirectToAction("BlockHistory");
         }
 
-        [HttpGet]
         public async Task<IActionResult> AdminViewCase(int id)
         {
             var Req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
