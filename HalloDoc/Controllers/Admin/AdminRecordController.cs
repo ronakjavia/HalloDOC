@@ -82,6 +82,9 @@ namespace HalloDoc.Controllers.Admin
                      join adm in db.Admins on el.Adminid equals adm.Adminid
                      into admName
                      from z in admName.DefaultIfEmpty()
+                     join rl in db.Roles on el.Adminid equals rl.Roleid
+                     into rls
+                     from w in rls.DefaultIfEmpty()
                      select new EmailLogs
                      {
                          Recipient = x.Firstname,
@@ -91,7 +94,7 @@ namespace HalloDoc.Controllers.Admin
                          SentDate = el.Sentdate,
                          Action = el.Action,
                          SentTry = el.Senttries,
-                         RoleName = el.Roleid,
+                         RoleName = w.Name,
                          Sent = el.Isemailsent,
                      };
 

@@ -35,16 +35,16 @@ public class AdminController : Controller
 
     public async Task<IActionResult> AdminDashboard()
     {
-        ViewBag.New = await db.Requests.Where(x => x.Status == 1).CountAsync();
-        ViewBag.Pending = await db.Requests.Where(x => x.Status == 2).CountAsync();
-        ViewBag.Active = await db.Requests.Where(x => x.Status == 3).CountAsync();
-        ViewBag.Conclude = await db.Requests.Where(x => x.Status == 4).CountAsync();
-        ViewBag.ToClose = await db.Requests.Where(x => x.Status == 5).CountAsync();
-        ViewBag.UnPaid = await db.Requests.Where(x => x.Status == 6).CountAsync();
+        ViewBag.New = await db.Requests.Where(x => x.Status == 1 && x.Isdeleted != true).CountAsync();
+        ViewBag.Pending = await db.Requests.Where(x => x.Status == 2 && x.Isdeleted != true).CountAsync();
+        ViewBag.Active = await db.Requests.Where(x => x.Status == 3 && x.Isdeleted != true).CountAsync();
+        ViewBag.Conclude = await db.Requests.Where(x => x.Status == 4 && x.Isdeleted != true).CountAsync();
+        ViewBag.ToClose = await db.Requests.Where(x => x.Status == 5 && x.Isdeleted != true).CountAsync();
+        ViewBag.UnPaid = await db.Requests.Where(x => x.Status == 6 && x.Isdeleted != true).CountAsync();
 
         var Newquery = from ReqClient in db.Requestclients
                        join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                       where Req.Status == 1
+                       where Req.Status == 1 && Req.Isdeleted != true
                        select new NewReq()
                        {
                            Requestclientid = ReqClient.Requestclientid,
@@ -67,10 +67,7 @@ public class AdminController : Controller
         var Pendingquery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                            join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                           join reqStsLog in db.Requeststatuslogs on Req.Requestid equals reqStsLog.Requestid
-                           into notes
-                           from x in notes.DefaultIfEmpty()
-                           where Req.Status == 2
+                           where Req.Status == 2 && Req.Isdeleted != true
                            select new PendingReq()
                            {
                                Requestid = Req.Requestid,
@@ -83,7 +80,7 @@ public class AdminController : Controller
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                               Notes = x.Notes,
+                               Notes = ReqClient.Notes,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId = Req.Requesttypeid,
                                PhysicianId = phy.Physicianid,
@@ -93,10 +90,7 @@ public class AdminController : Controller
         var Activequery = from ReqClient in db.Requestclients
                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                           join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                          join reqStsLog in db.Requeststatuslogs on Req.Requestid equals reqStsLog.Requestid
-                          into notes
-                          from x in notes.DefaultIfEmpty()
-                          where Req.Status == 3
+                          where Req.Status == 3 && Req.Isdeleted != true
                           select new ActiveReq()
                           {
                               Requestid = Req.Requestid,
@@ -109,7 +103,7 @@ public class AdminController : Controller
                               RequesterDate = Req.Createddate,
                               Phonenumber = ReqClient.Phonenumber,
                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                              Notes = x.Notes,
+                              Notes = ReqClient.Notes,
                               MobileRequestor = Req.Phonenumber,
                               RequestTypeId = Req.Requesttypeid,
                               PhysicianId = phy.Physicianid,
@@ -119,7 +113,7 @@ public class AdminController : Controller
         var Concludequery = from ReqClient in db.Requestclients
                             join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                             join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                            where Req.Status == 4
+                            where Req.Status == 4 && Req.Isdeleted != true
                             select new ConcludeReq()
                             {
                                 Requestid = Req.Requestid,
@@ -141,10 +135,7 @@ public class AdminController : Controller
         var ToClosequery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                            join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                           join reqStsLog in db.Requeststatuslogs on Req.Requestid equals reqStsLog.Requestid
-                           into notes
-                           from x in notes.DefaultIfEmpty()
-                           where Req.Status == 5
+                           where Req.Status == 5 && Req.Isdeleted != true
                            select new ToCloseReq()
                            {
                                Requestid = Req.Requestid,
@@ -157,7 +148,7 @@ public class AdminController : Controller
                                RequesterDate = Req.Createddate,
                                Phonenumber = ReqClient.Phonenumber,
                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                               Notes = x.Notes,
+                               Notes = ReqClient.Notes,
                                State = ReqClient.State,
                                MobileRequestor = Req.Phonenumber,
                                RequestTypeId = Req.Requesttypeid,
@@ -168,7 +159,7 @@ public class AdminController : Controller
         var UnPaidquery = from ReqClient in db.Requestclients
                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                           join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                          where Req.Status == 6
+                          where Req.Status == 6 && Req.Isdeleted != true
                           select new UnPaidReq()
                           {
                               Requestid = Req.Requestid,
@@ -268,6 +259,7 @@ public class AdminController : Controller
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
+            TempData["MyProfile"] = "MyProfile Updated Successfully";
             return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
         else if (mpf.Profile.profilecount == 2)
@@ -299,6 +291,7 @@ public class AdminController : Controller
                 await db.SaveChangesAsync();
             }
 
+            TempData["MyProfile"] = "MyProfile Updated Successfully";
             return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
         else if (mpf.Profile.profilecount == 3)
@@ -314,6 +307,7 @@ public class AdminController : Controller
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
+            TempData["MyProfile"] = "MyProfile Updated Successfully";
             return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
         else if (mpf.Profile.profilecount == 4)
@@ -325,6 +319,7 @@ public class AdminController : Controller
             db.Aspnetusers.Update(aspnetuser);
             await db.SaveChangesAsync();
 
+            TempData["MyProfile"] = "MyProfile Updated Successfully";
             return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
 
@@ -365,8 +360,8 @@ public class AdminController : Controller
         db.Requestclients.Add(ReqClient);
         await db.SaveChangesAsync();
 
+        TempData["CreateReq"] = "Request Created Successfully";
         return RedirectToAction("AdminDashboard");
-
     }
 
     [HttpPost]
@@ -390,6 +385,7 @@ public class AdminController : Controller
 
         await db.SaveChangesAsync();
 
+        TempData["SendLink"] = "Mail Send to Patient for Submitting Request";
         return RedirectToAction("AdminDashboard");
     }
     public IActionResult Logout()

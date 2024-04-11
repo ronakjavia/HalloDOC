@@ -48,7 +48,7 @@ public partial class Emaillog
     public DateTime Createdate { get; set; }
 
     [Column("sentdate", TypeName = "timestamp without time zone")]
-    public DateTime? Sentdate { get; set; }
+    public DateTime Sentdate { get; set; }
 
     [Column("isemailsent")]
     public bool? Isemailsent { get; set; }

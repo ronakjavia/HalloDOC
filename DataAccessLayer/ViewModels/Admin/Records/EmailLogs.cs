@@ -10,7 +10,7 @@ namespace DataAccessLayer.ViewModels.Admin.Records
     {
         public string Recipient { get; set; }
 
-        public int? RoleName { get; set; }
+        public string? RoleName { get; set; }
 
         public int? Action { get; set; }
 

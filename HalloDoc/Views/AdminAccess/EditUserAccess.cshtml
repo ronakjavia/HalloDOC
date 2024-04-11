@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-    <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/Access.css" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
           asp-append-version="true" />
@@ -47,9 +47,9 @@
         </div>
     </div>
     <main id="main-section" class="m-6 mb-5 p-4 px-5 mx-auto">
-        <form method="post" id="myForm">
+        <form method="post" id="myForm" asp-action="EditUserAccess" asp-controller="AdminAccess" enctype="multipart/form-data">
             <input hidden asp-for="@Model.EditAdminAccount.CheckBoxList" id="check" />
-            <input hidden asp-for="@Model.EditAdminAccount.Adminid"/>
+            <input hidden asp-for="@Model.EditAdminAccount.Adminid" />
             <div class="mt-4">
                 <h4 class="mb-4">Account Information</h4>
                 <input hidden id="input1" value="1" />
@@ -107,45 +107,65 @@
                         <label for="floatingEmail2">Confirm Email</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.AdminAccount.Mobile" type="tel" class="form-control py-3 dis"
+                        <input asp-for="@Model.EditAdminAccount.Mobile" type="tel" class="form-control py-3 dis"
                                id="floatingInput111" placeholder="1234-567-890">
                         <label for="floatingInput111">Phone Number</label>
                     </div>
                     <div class="w-100">
                         @foreach (var x in @Model.Regions)
                         {
-                            Guid Id = Guid.NewGuid();
+                            int z = 0;
 
-                            <input class="form-check-input me-2 check dis" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
-                            <label class="form-check-label me-5" for="id-@Id">
-                                @x.Abbreviation
-                            </label>
+                            @foreach (var y in Model.List)
+                            {
+                                @if (@x.Regionid == @y)
+                                {
+                                    z = 1;
+                                    Guid ID = Guid.NewGuid();
+
+                                    <input class="form-check-input me-2 check dis" checked name="check" type="checkbox" value="@x.Regionid" id="id-@ID">
+                                    <label class="form-check-label me-5" for="id-@ID">
+                                        @x.Abbreviation
+                                    </label>
+                                    break;
+                                }
+                            }
+
+                            @if (z == 0)
+                            {
+                                Guid Id1 = Guid.NewGuid();
+
+                                <input class="form-check-input me-2 check dis" name="check" type="checkbox" value="@x.Regionid" id="id-@Id1">
+                                <label class="form-check-label me-5" for="id-@Id1">
+                                    @x.Abbreviation
+                                </label>
+                            }
                         }
                     </div>
                 </div>
             </div>
 
-            <div class="mt-4">
+            <div class="mt-5">
                 <h4 class="mb-4">Mailing & Billing Information</h4>
                 <input hidden id="input3" value="3" />
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.AdminAccount.Address1" type="text" class="form-control dis" id="floatingInput5"
+                        <input asp-for="@Model.EditAdminAccount.Address1" type="text" class="form-control dis" id="floatingInput5"
                                placeholder="address1" />
                         <label for="floatingInput5">Address 1</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.AdminAccount.Address2" type="text" class="form-control dis" id="floatingInput6"
+                        <input asp-for="@Model.EditAdminAccount.Address2" type="text" class="form-control dis" id="floatingInput6"
                                placeholder="address2" />
                         <label for="floatingInput6">Address 2</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.AdminAccount.City" type="text" class="form-control dis" id="floatingInput7"
+                        <input asp-for="@Model.EditAdminAccount.City" type="text" class="form-control dis" id="floatingInput7"
                                placeholder="city" />
                         <label for="floatingInput7">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="@Model.AdminAccount.Regionid" class="form-select dis" id="floatingSelect2">
+                        <select asp-for="@Model.EditAdminAccount.Regionid" class="form-select dis" id="floatingSelect2">
                             <option value="0" selected>Select any one state</option>
                             @foreach (var m in Model.Regions)
                             {
@@ -155,12 +175,12 @@
                         <label for="floatingSelect2">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.AdminAccount.Zipcode" type="number" class="form-control dis" id="floatingInput9"
+                        <input asp-for="@Model.EditAdminAccount.Zipcode" type="number" class="form-control dis" id="floatingInput9"
                                placeholder="zipcode" />
                         <label for="floatingInput9">Zip Code</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
-                        <input asp-for="@Model.AdminAccount.AltMobile" type="tel" class="form-control py-3 dis" placeholder="0123-456-789"
+                        <input asp-for="@Model.EditAdminAccount.AltMobile" type="tel" class="form-control py-3 dis" placeholder="0123-456-789"
                                id="floatingInput1111">
                         <label for="floatingInput1111">Phone Number</label>
                     </div>

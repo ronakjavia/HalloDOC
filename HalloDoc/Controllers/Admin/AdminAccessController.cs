@@ -86,6 +86,7 @@ namespace HalloDoc.Controllers.Admin
                 await db.SaveChangesAsync();
             }
 
+            TempData["CreateAccess"] = "Access Created Successfully";
             return RedirectToAction("Access");
         }
 
@@ -140,6 +141,7 @@ namespace HalloDoc.Controllers.Admin
                 await db.SaveChangesAsync();
             }
 
+            TempData["EditAccess"] = "Access Edited Successfully";
             return RedirectToAction("EditAccess", new { id = acc.CreateAccess.Roleid });
         }
 
@@ -151,6 +153,7 @@ namespace HalloDoc.Controllers.Admin
             db.Roles.RemoveRange(db.Roles.Where(z => z.Roleid == id));
             await db.SaveChangesAsync();
 
+            TempData["DeleteAccess"] = "Access Deleted Successfully";
             return RedirectToAction("Access");
         }
 
@@ -213,6 +216,7 @@ namespace HalloDoc.Controllers.Admin
                 await db.SaveChangesAsync();
             }
 
+            TempData["CreateAdminAccount"] = "Admin Account Created Successfully";
             return RedirectToAction("AdminDashboard");
         }
 
@@ -303,23 +307,27 @@ namespace HalloDoc.Controllers.Admin
             db.Admins.Update(admin);
             await db.SaveChangesAsync();
 
-            List<int> List = data.EditAdminAccount.CheckBoxList.Split(", ").Select(int.Parse).ToList();
-
-            db.Adminregions.RemoveRange(db.Adminregions.Where(z => z.Adminid == data.EditAdminAccount.Adminid));
-            await db.SaveChangesAsync();
-
-            foreach (int x in List)
+            if (data.EditAdminAccount.CheckBoxList != null)
             {
-                var ar = new Adminregion()
-                {
-                    Regionid = x,
-                    Adminid = admin.Adminid,
-                };
+                List<int> List = data.EditAdminAccount.CheckBoxList.Split(", ").Select(int.Parse).ToList();
 
-                db.Adminregions.Update(ar);
+                db.Adminregions.RemoveRange(db.Adminregions.Where(z => z.Adminid == data.EditAdminAccount.Adminid));
                 await db.SaveChangesAsync();
+
+                foreach (int x in List)
+                {
+                    var ar = new Adminregion()
+                    {
+                        Regionid = x,
+                        Adminid = admin.Adminid,
+                    };
+
+                    db.Adminregions.Update(ar);
+                    await db.SaveChangesAsync();
+                }
             }
 
+            TempData["EditUserAccess"] = "User Access Edited Successfully";
             return RedirectToAction("UserAccess");
         }
     }

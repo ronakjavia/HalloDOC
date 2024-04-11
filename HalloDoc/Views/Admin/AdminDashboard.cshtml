@@ -8,7 +8,6 @@
     <script src="https://cdn.jsdelivr.net/gh/linways/table-to-excel@v1.0.4/dist/tableToExcel.js"></script>
 
     @* LOCAL JS FILE *@
-    <script src="~/js/numValidation.js" asp-append-version="true"></script>
     <script src="~/lib/jquery/dist/jquery.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
@@ -24,9 +23,7 @@
 }
 
 <div class="px-4">
-
     <div class="row mt-3 mx-3 nav  " id="nav-tab" role="tablist">
-
         <div class="mt-2 col-xxl col-xl col-lg col-md-4 col-sm-6 col-6 d-flex flex-column status-tab active align-items-center"
              id="nav-new-tab" data-bs-toggle="tab" data-bs-target="#nav-new" type="button" role="tab"
              aria-controls="nav-new" aria-selected="true" id="status-new-tab">
@@ -378,29 +375,29 @@ c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625l2.4477539-2.4477539L39.202331
             </button>
 
             <button class="filter-options px-2 py-1 rounded d-md-flex text-sm-center text-start ms-2">
-                <svg class="me-1" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <svg class="me-1 my-auto" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle fill="#5fbc61" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
                 </svg>
-                <span style="font-size: 12px">Patient</span>
+                <span class="my-auto" style="font-size: 12px">Patient</span>
             </button>
 
             <button class="filter-options px-2 py-1 rounded d-md-flex text-sm-center text-start ms-2">
-                <svg class="me-1" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <svg class="me-1 my-auto" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle fill="#ed9124" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
                 </svg>
-                <span style="font-size: 12px">Family/Friend</span>
+                <span class="my-auto" style="font-size: 12px">Family/Friend</span>
             </button>
             <button class="filter-options px-2 py-1 rounded d-md-flex text-sm-center text-start ms-2">
-                <svg class="me-1" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <svg class="me-1 my-auto" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle fill="#e26277" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
                 </svg>
-                <span style="font-size: 12px">Concierge</span>
+                <span class="my-auto" style="font-size: 12px">Concierge</span>
             </button>
             <button class="filter-options px-2 py-1 rounded d-md-flex text-sm-center text-start ms-2">
-                <svg class="me-1" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <svg class="me-1 my-auto" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle fill="#007fc6" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
                 </svg>
-                <span style="font-size: 12px">Business</span>
+                <span class="my-auto" style="font-size: 12px">Business</span>
             </button>
 
         </div>
@@ -445,7 +442,6 @@ c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625l2.4477539-2.4477539L39.202331
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-
                 <p>To all unscheduled Physicians: We are short on coverage and needs additional support On Call to respond to Requests.</p>
             </div>
             <div class="model-footer">
@@ -461,7 +457,6 @@ c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625l2.4477539-2.4477539L39.202331
             </div>
         </div>
     </div>
-</div>
 </div>
 @* MODAL END *@
 
@@ -481,21 +476,21 @@ c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625l2.4477539-2.4477539L39.202331
                     <div class="row d-flex justify-content-center">
                         <div class="col-12 mt-3">
                             <div class="form-floating mb-3">
-                                <input asp-for="@Model.SendLink.Firstname" type="text" required="" class="form-control" id="floatingInput1"
+                                <input asp-for="@Model.SendLink.Firstname" type="text" required class="form-control" id="floatingInput1"
                                        placeholder="FirstName" />
                                 <label for="floatingInput1">First Name</label>
                             </div>
                             <div class="form-floating mb-3">
-                                <input asp-for="@Model.SendLink.Lastname" type="text" required="" class="form-control" id="floatingInput2"
+                                <input asp-for="@Model.SendLink.Lastname" type="text" required class="form-control" id="floatingInput2"
                                        placeholder="LastName" />
                                 <label for="floatingInput2">Last Name</label>
                             </div>
                             <div class="form-floating num mb-3">
-                                <input asp-for="@Model.SendLink.Phonenumber" type="tel" required="" class="form-control py-3" id="floatingInput111">
-                                <label for="floatingInput111">Phone Number</label>
+                                <input asp-for="@Model.SendLink.Phonenumber" type="tel" required class="form-control" id="floatingInput11" placeholder="PhoneNumber">
+                                <label for="floatingInput11">Phone Number</label>
                             </div>
                             <div class="form-floating mb-3">
-                                <input asp-for="@Model.SendLink.Email" type="email" required="" class="form-control " id="floatingEmail"
+                                <input asp-for="@Model.SendLink.Email" type="email" required class="form-control " id="floatingEmail"
                                        placeholder="email" />
                                 <label for="floatingEmail">Email</label>
                             </div>

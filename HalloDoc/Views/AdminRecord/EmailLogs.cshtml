@@ -65,8 +65,8 @@
                 <label for="floatingInput4">Sent Date</label>
             </div>
             <div class="ms-auto" style="width: fit-content">
-                <button class="btn btnn" id="clear">Clear</button>
-                <button class="btn btnn">Search</button>
+                <button class="btn btnn" id="Clear">Clear</button>
+                <button class="btn btnn" id="Search">Search</button>
             </div>
         </div>
         <div class="table-responsive my-4">
@@ -151,11 +151,12 @@
         });
     });
 
-    $('#clear').click(function () {
+
+    $('#Clear').click(function () {
         $('input').val(null);
 
         $("tbody tr").each(function () {
-            $(this).show();            
+            $(this).show();
         });
     });
 
