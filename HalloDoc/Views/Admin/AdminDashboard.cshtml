@@ -429,8 +429,8 @@ c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625l2.4477539-2.4477539L39.202331
             @Html.Partial("/Views/Shared/_Partials/_Unpaid.cshtml")
         </div>
     </div>
-    <button class="btn btnn mx-1" id="Day">Day</button>
-    <div id="loadPartials"></div>
+
+    
 </div>
 
 @* MODAL START - DTY Support*@
@@ -521,10 +521,6 @@ c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625l2.4477539-2.4477539L39.202331
 @* MODAL END *@
 
 <script>
-
-    $("#Day").click(function () {
-        $("#loadPartials").load('/Admin/New');
-    });
 
     $(".status-tab").click(function () {
         $(this).addClass("active");

@@ -3,8 +3,10 @@ using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin.Provider;
 using DataAccessLayer.ViewModels.Admin.Scheduling;
+using GoogleMaps.LocationServices;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 
 namespace HalloDoc.Controllers.Admin
 {
@@ -201,23 +203,25 @@ namespace HalloDoc.Controllers.Admin
                 db.Physicians.Update(cp);
                 await db.SaveChangesAsync();
 
-                List<int> List = data.CProvider.CheckBoxList.Split(", ").Select(int.Parse).ToList();
-
-                db.Physicianregions.RemoveRange(db.Physicianregions.Where(z => z.Physicianid == data.CProvider.Physicianid));
-                await db.SaveChangesAsync();
-
-                foreach (int x in List)
+                if (data.CProvider.CheckBoxList != null)
                 {
+                    List<int> List = data.CProvider.CheckBoxList.Split(", ").Select(int.Parse).ToList();
 
-                    var ar = new Physicianregion()
-                    {
-                        Regionid = x,
-                        Physicianid = cp.Physicianid
-                    };
-
-                    db.Physicianregions.Add(ar);
+                    db.Physicianregions.RemoveRange(db.Physicianregions.Where(z => z.Physicianid == data.CProvider.Physicianid));
                     await db.SaveChangesAsync();
 
+                    foreach (int x in List)
+                    {
+
+                        var ar = new Physicianregion()
+                        {
+                            Regionid = x,
+                            Physicianid = cp.Physicianid
+                        };
+
+                        db.Physicianregions.Add(ar);
+                        await db.SaveChangesAsync();
+                    }
                 }
 
                 TempData["EditProvider"] = "Provider Data Edited Successfully";
@@ -228,7 +232,12 @@ namespace HalloDoc.Controllers.Admin
             {
                 var phyCount = await db.Physicians.CountAsync();
                 var cp = new Physician();
+                var Phy = await db.Physicians.Where(x => x.Physicianid == data.CProvider.Physicianid).SingleOrDefaultAsync();
 
+                cp.Firstname = Phy.Firstname;
+                cp.Email = Phy.Email;
+                cp.Businessname = Phy.Businessname;
+                cp.Businesswebsite = Phy.Businesswebsite;
                 cp.Address1 = data.CProvider.Address1;
                 cp.Address2 = data.CProvider.Address2;
                 cp.City = data.CProvider.City;
@@ -239,6 +248,7 @@ namespace HalloDoc.Controllers.Admin
 
                 db.Physicians.Update(cp);
                 await db.SaveChangesAsync();
+
 
                 TempData["EditProvider"] = "Provider Data Edited Successfully";
                 return RedirectToAction("EditProvider", new { id = data.CProvider.Physicianid });
@@ -298,62 +308,73 @@ namespace HalloDoc.Controllers.Admin
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateProvider(CreateProvider data)
+        public async Task<IActionResult> CreateProvider(Providers data)
         {
-            var aspCount = await db.Aspnetusers.CountAsync();
-            var asp = new Aspnetuser();
-
-            asp.Id = Convert.ToString(aspCount + 1);
-            asp.Username = data.UserName;
-            asp.Passwordhash = data.Password;
-            asp.Createddate = DateTime.Now;
-            asp.Email = data.Email;
-
-            db.Aspnetusers.Add(asp);
-            await db.SaveChangesAsync();
-
-            var phyCount = await db.Physicians.CountAsync();
-            var cp = new Physician();
-
-            cp.Physicianid = phyCount + 1;
-            cp.Aspnetuserid = data.Aspnetuserid;
-            cp.Roleid = data.Roleid;
-            cp.Firstname = data.Firstname;
-            cp.Lastname = data.Lastname;
-            cp.Email = data.Email;
-            cp.Mobile = data.Mobile;
-            cp.Medicallicense = data.MedicalLicense;
-            cp.Npinumber = data.NPInumber;
-            cp.Address1 = data.Address1;
-            cp.Address2 = data.Address2;
-            cp.City = data.City;
-            cp.Zip = data.Zipcode;
-            cp.Createdby = data.Aspnetuserid;
-            cp.Createddate = DateTime.Now;
-            cp.Regionid = data.Regionid;
-            cp.Businessname = data.BusinessName;
-            cp.Businesswebsite = data.BusinessWebsite;
-            cp.Adminnotes = data.AdminNotes;
-
-            db.Physicians.Add(cp);
-            await db.SaveChangesAsync();
-
-            List<int> List = data.CheckBoxList.Split(", ").Select(int.Parse).ToList();
-
-            foreach (int x in List)
+            if (data.CProvider.UserName != null)
             {
-                var ar = new Physicianregion()
-                {
-                    Regionid = x,
-                    Physicianid = cp.Physicianid
-                };
+                // Aspnetuser
+                var aspCount = await db.Aspnetusers.CountAsync();
+                var asp = new Aspnetuser();
 
-                db.Physicianregions.Add(ar);
+                asp.Id = Convert.ToString(aspCount + 1);
+                asp.Username = data.CProvider.UserName;
+                asp.Passwordhash = data.CProvider.Password;
+                asp.Createddate = DateTime.Now;
+                asp.Email = data.CProvider.Email;
+
+                db.Aspnetusers.Add(asp);
                 await db.SaveChangesAsync();
-            }
 
-            TempData["CreateProvider"] = "Provider Created Successfully";
-            return RedirectToAction("Provider");
+                // Physician
+                var phyCount = await db.Physicians.CountAsync();
+                var cp = new Physician();
+
+                cp.Physicianid = phyCount + 1;
+                cp.Aspnetuserid = data.CProvider.Aspnetuserid;
+                cp.Roleid = data.CProvider.Roleid;
+                cp.Firstname = data.CProvider.Firstname;
+                cp.Lastname = data.CProvider.Lastname;
+                cp.Email = data.CProvider.Email;
+                cp.Mobile = data.CProvider.Mobile;
+                cp.Medicallicense = data.CProvider.MedicalLicense;
+                cp.Npinumber = data.CProvider.NPInumber;
+                cp.Address1 = data.CProvider.Address1;
+                cp.Address2 = data.CProvider.Address2;
+                cp.City = data.CProvider.City;
+                cp.Zip = data.CProvider.Zipcode;
+                cp.Createdby = data.CProvider.Aspnetuserid;
+                cp.Createddate = DateTime.Now;
+                cp.Regionid = data.CProvider.Regionid;
+                cp.Businessname = data.CProvider.BusinessName;
+                cp.Businesswebsite = data.CProvider.BusinessWebsite;
+                cp.Adminnotes = data.CProvider.AdminNotes;
+
+                db.Physicians.Add(cp);
+                await db.SaveChangesAsync();
+
+                // Physician Region
+                List<int> List = data.CProvider.CheckBoxList.Split(", ").Select(int.Parse).ToList();
+
+                foreach (int x in List)
+                {
+                    var ar = new Physicianregion()
+                    {
+                        Regionid = x,
+                        Physicianid = cp.Physicianid
+                    };
+
+                    db.Physicianregions.Add(ar);
+                    await db.SaveChangesAsync();
+                }
+
+                TempData["CreateProvider"] = "Provider Created Successfully";
+                return RedirectToAction("Provider");
+            }
+            else
+            {
+                TempData["CreateProviderFailed"] = "Failed to Create Provider";
+                return RedirectToAction("CreateProvider", new { aspid = data.CProvider.Aspnetuserid });
+            }
         }
 
         public async Task<IActionResult> Scheduling()

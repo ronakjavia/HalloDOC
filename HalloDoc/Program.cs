@@ -1,3 +1,5 @@
+using BusinessAccessLayer.Respository;
+using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.ViewModels;
 using Microsoft.EntityFrameworkCore;
@@ -8,27 +10,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<HalloDocDbContext>(Options => Options.UseNpgsql(builder.Configuration.GetConnectionString("dbcs")));
+builder.Services.AddScoped<IAdminRepository, AdminRepository>();
+//builder.Services.AddScoped<IActionsRepository, ActionsRepository>();
 
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddSession();
 
-//builder.Services.AddAuthentication(options =>
-//{
-//    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-//    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-//}).AddJwtBearer(options =>
-//{
-//    options.TokenValidationParameters = new TokenValidationParameters
-//    {
-//        ValidateIssuerSigningKey = true,
-//        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT:SecretKey"])),
-//        ValidateAudience = false,
-//        ValidAudience = builder.Configuration["JWT:Audience"],
-//        ValidateIssuer = false,
-//        ValidIssuer = builder.Configuration["JWT:Issuer"],
-//    };
-//});
 
 var emailConfig = builder.Configuration
                     .GetSection("EmailConfiguration")

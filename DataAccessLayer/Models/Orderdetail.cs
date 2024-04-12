@@ -43,4 +43,5 @@ public partial class Orderdetail
     [Column("createdby")]
     [StringLength(100)]
     public string? Createdby { get; set; }
+    public List<string> Vendors { get; set; }
 }

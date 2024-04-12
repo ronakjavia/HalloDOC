@@ -1,3 +1,4 @@
+@model DataAccessLayer.ViewModels.Admin.ProviderLocation;
 @{
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -15,23 +16,28 @@
     <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.js"></script>
 }
 
+<input id="Lat" hidden value="@Model.Latitude" />
+<input id="Lng" hidden value="@Model.Longitude" />
+<input id="Nme" hidden value="@Model.PhysicianName" />
+
 <div id="map" style="width: 100vw; height: 79vh;"></div>
 
 <script>
 
-    var Coordinates = [72.571365, 23.022505];
+    var LatList = $('#Lat').val().split(", ");
+    var LngList = $('#Lng').val().split(", ");
+    var NmeList = $('#Nme').val().split(", ");
+
+    console.log(LatList);
+    console.log(LngList);
+    console.log(NmeList);
 
     var map = tt.map({
         container: 'map',
         key: 'Oti4DSZra8iiHuOOHdll10o5nRrk6qUR',
-        center: Coordinates,
-        zoom: 15
+        center: ['72.571365', '23.022505'],
+        zoom: 5
     });
-
-    var element = document.createElement('div');
-    element.id = 'marker';
-
-    var marker = new tt.Marker({ element: element }).setLngLat(Coordinates).addTo(map);
 
     var popupOffsets = {
         top: [0, 0],
@@ -42,11 +48,16 @@
         right: [-25, -35]
     }
 
-    var customPopup = '<p style="display:inline">' +
-        '<div style="width:100%; height:100%; padding-top:10px"><span style="font:14px Roboto">Hello Guys</span></br>' +
-        '</div></p>';
+    for (var i = 0; i < LatList.length; i++) {
 
-    var popup = new tt.Popup({ offset: popupOffsets }).setHTML(customPopup);
-    marker.setPopup(popup).togglePopup();
+        var Coordinates = [LngList[i], LatList[i]];
+        console.log(Coordinates);
+
+        var marker = new tt.Marker().setLngLat(Coordinates).addTo(map);
+
+        var popup = new tt.Popup({ offset: popupOffsets }).setHTML
+            ('<span style="font:14px Bold Roboto">' + NmeList[i] + '</span>');
+        marker.setPopup(popup).togglePopup();
+    }
 
 </script>

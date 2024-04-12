@@ -1,6 +1,7 @@
 ﻿using System.Data;
 using System.Diagnostics;
 using System.Drawing.Printing;
+using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
@@ -17,238 +18,25 @@ namespace HalloDoc.Controllers;
 [CheckAccess("admin-rj")]
 public class AdminController : Controller
 {
-    private readonly HalloDocDbContext db;
+    private readonly IAdminRepository _adminRepository;
+    private readonly HalloDocDbContext _halloDocDbContext;
 
-    private readonly EmailConfiguration ec;
-
-    public AdminController(HalloDocDbContext db, EmailConfiguration ec)
+    public AdminController(IAdminRepository adminRepository, HalloDocDbContext halloDocDbContext)
     {
-        this.db = db;
-        this.ec = ec;
+        _adminRepository = adminRepository;
+        _halloDocDbContext = halloDocDbContext;
     }
 
-    public async Task<IActionResult> AdminDashboard(int page = 1, int pageSize = 3)
+    public async Task<CombineReq> AdminDashboard()
     {
-        ViewBag.New = await db.Requests.Where(x => x.Status == 1 && x.Isdeleted != true).CountAsync();
-        ViewBag.Pending = await db.Requests.Where(x => x.Status == 2 && x.Isdeleted != true).CountAsync();
-        ViewBag.Active = await db.Requests.Where(x => x.Status == 3 && x.Isdeleted != true).CountAsync();
-        ViewBag.Conclude = await db.Requests.Where(x => x.Status == 4 && x.Isdeleted != true).CountAsync();
-        ViewBag.ToClose = await db.Requests.Where(x => x.Status == 5 && x.Isdeleted != true).CountAsync();
-        ViewBag.UnPaid = await db.Requests.Where(x => x.Status == 6 && x.Isdeleted != true).CountAsync();
-
-        var Newquery = from ReqClient in db.Requestclients
-                       join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                       where Req.Status == 1 && Req.Isdeleted != true
-                       select new NewReq()
-                       {
-                           Requestclientid = ReqClient.Requestclientid,
-                           Requestid = Req.Requestid,
-                           Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
-                           Firstname = ReqClient.Firstname,
-                           Lastname = ReqClient.Lastname,
-                           DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
-                           Email = ReqClient.Email,
-                           Requestor = Req.Firstname + Req.Lastname,
-                           RequesterDate = Req.Createddate,
-                           Phonenumber = ReqClient.Phonenumber,
-                           Status = Req.Status,
-                           Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                           Notes = ReqClient.Notes,
-                           MobileRequestor = Req.Phonenumber,
-                           RequestTypeId = Req.Requesttypeid,
-                       };
-
-        var Pendingquery = from ReqClient in db.Requestclients
-                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                           join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                           where Req.Status == 2 && Req.Isdeleted != true
-                           select new PendingReq()
-                           {
-                               Requestid = Req.Requestid,
-                               Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
-                               Firstname = ReqClient.Firstname,
-                               Lastname = ReqClient.Lastname,
-                               DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
-                               Email = ReqClient.Email,
-                               Requestor = Req.Firstname + Req.Lastname,
-                               RequesterDate = Req.Createddate,
-                               Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                               Notes = ReqClient.Notes,
-                               MobileRequestor = Req.Phonenumber,
-                               RequestTypeId = Req.Requesttypeid,
-                               PhysicianId = phy.Physicianid,
-                               PhysicianName = phy.Firstname,
-                           };
-
-        var Activequery = from ReqClient in db.Requestclients
-                          join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                          join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                          where Req.Status == 3 && Req.Isdeleted != true
-                          select new ActiveReq()
-                          {
-                              Requestid = Req.Requestid,
-                              Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
-                              Firstname = ReqClient.Firstname,
-                              Lastname = ReqClient.Lastname,
-                              DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
-                              Email = ReqClient.Email,
-                              Requestor = Req.Firstname + Req.Lastname,
-                              RequesterDate = Req.Createddate,
-                              Phonenumber = ReqClient.Phonenumber,
-                              Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                              Notes = ReqClient.Notes,
-                              MobileRequestor = Req.Phonenumber,
-                              RequestTypeId = Req.Requesttypeid,
-                              PhysicianId = phy.Physicianid,
-                              PhysicianName = phy.Firstname,
-                          };
-
-        var Concludequery = from ReqClient in db.Requestclients
-                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                            join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                            where Req.Status == 4 && Req.Isdeleted != true
-                            select new ConcludeReq()
-                            {
-                                Requestid = Req.Requestid,
-                                Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
-                                Firstname = ReqClient.Firstname,
-                                Lastname = ReqClient.Lastname,
-                                DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
-                                Email = ReqClient.Email,
-                                Requestor = Req.Firstname + Req.Lastname,
-                                RequesterDate = Req.Createddate,
-                                Phonenumber = ReqClient.Phonenumber,
-                                Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                                MobileRequestor = Req.Phonenumber,
-                                RequestTypeId = Req.Requesttypeid,
-                                PhysicianId = phy.Physicianid,
-                                PhysicianName = phy.Firstname,
-                            };
-
-        var ToClosequery = from ReqClient in db.Requestclients
-                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                           join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                           where Req.Status == 5 && Req.Isdeleted != true
-                           select new ToCloseReq()
-                           {
-                               Requestid = Req.Requestid,
-                               Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
-                               Firstname = ReqClient.Firstname,
-                               Lastname = ReqClient.Lastname,
-                               DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
-                               Email = ReqClient.Email,
-                               Requestor = Req.Firstname + Req.Lastname,
-                               RequesterDate = Req.Createddate,
-                               Phonenumber = ReqClient.Phonenumber,
-                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                               Notes = ReqClient.Notes,
-                               State = ReqClient.State,
-                               MobileRequestor = Req.Phonenumber,
-                               RequestTypeId = Req.Requesttypeid,
-                               PhysicianId = phy.Physicianid,
-                               PhysicianName = phy.Firstname,
-                           };
-
-        var UnPaidquery = from ReqClient in db.Requestclients
-                          join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                          join phy in db.Physicians on Req.Physicianid equals phy.Physicianid
-                          where Req.Status == 6 && Req.Isdeleted != true
-                          select new UnPaidReq()
-                          {
-                              Requestid = Req.Requestid,
-                              Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
-                              Firstname = ReqClient.Firstname,
-                              Lastname = ReqClient.Lastname,
-                              DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
-                              Email = ReqClient.Email,
-                              Requestor = Req.Firstname + Req.Lastname,
-                              RequesterDate = Req.Createddate,
-                              Phonenumber = ReqClient.Phonenumber,
-                              Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                              Notes = ReqClient.Notes,
-                              MobileRequestor = Req.Phonenumber,
-                              RequestTypeId = Req.Requesttypeid,
-                              PhysicianId = phy.Physicianid,
-                              PhysicianName = phy.Firstname,
-                          };
-
-        var combineReqs = new CombineReq();
-
-        // Pagination for NewReq
-        var model1 = Newquery;
-        var totalCount1 = model1.Count();
-        var totalPages1 = (int)Math.Ceiling((double)totalCount1 / pageSize);
-        var items1 = model1.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages1;
-
-        // Pagination for PendingReq
-        var model2 = Pendingquery;
-        var totalCount2 = model2.Count();
-        var totalPages2 = (int)Math.Ceiling((double)totalCount2 / pageSize);
-        var items2 = model2.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages2;
-
-        // Pagination for ActiveReq
-        var model3 = Activequery;
-        var totalCount3 = model3.Count();
-        var totalPages3 = (int)Math.Ceiling((double)totalCount3 / pageSize);
-        var items3 = model3.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages3;
-
-        // Pagination for PendingReq
-        var model4 = Concludequery;
-        var totalCount4 = model4.Count();
-        var totalPages4 = (int)Math.Ceiling((double)totalCount4 / pageSize);
-        var items4 = model4.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages4;
-
-        // Pagination for ToCloseReq
-        var model5 = ToClosequery;
-        var totalCount5 = model5.Count();
-        var totalPages5 = (int)Math.Ceiling((double)totalCount5 / pageSize);
-        var items5 = model5.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages5;
-
-        // Pagination for UnpaidReq
-        var model6 = UnPaidquery;
-        var totalCount6 = model6.Count();
-        var totalPages6 = (int)Math.Ceiling((double)totalCount6 / pageSize);
-        var items6 = model6.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages6;
-
-
-        combineReqs.CaseTags = await db.Casetags.ToListAsync();
-        combineReqs.Physicians = await db.Physicians.ToListAsync();
-        combineReqs.Regions = await db.Regions.ToListAsync();
-        combineReqs.New = items1;
-        combineReqs.Pending = items2;
-        combineReqs.Active = items3;
-        combineReqs.Conclude = items4;
-        combineReqs.ToClose = items5;
-        combineReqs.UnPaid = items6;
-        
-        //combineReqs.New = Newquery;
-        //combineReqs.Pending = Pendingquery;
-        //combineReqs.Active = Activequery;
-        //combineReqs.Conclude = Concludequery;
-        //combineReqs.ToClose = ToClosequery;
-        //combineReqs.UnPaid = UnPaidquery;
-
-
-        return View(combineReqs);
+        ViewBag.New = await _halloDocDbContext.Requests.Where(x => x.Status == 1 && x.Isdeleted != true).CountAsync();
+        ViewBag.Pending = await _halloDocDbContext.Requests.Where(x => x.Status == 2 && x.Isdeleted != true).CountAsync();
+        ViewBag.Active = await _halloDocDbContext.Requests.Where(x => x.Status == 3 && x.Isdeleted != true).CountAsync();
+        ViewBag.Conclude = await _halloDocDbContext.Requests.Where(x => x.Status == 4 && x.Isdeleted != true).CountAsync();
+        ViewBag.ToClose = await _halloDocDbContext.Requests.Where(x => x.Status == 5 && x.Isdeleted != true).CountAsync();
+        ViewBag.UnPaid = await _halloDocDbContext.Requests.Where(x => x.Status == 6 && x.Isdeleted != true).CountAsync();
+            
+        return View(CombineReq);
     }
 
     [HttpGet]
@@ -698,7 +486,7 @@ public class AdminController : Controller
         combineReqs.Regions = await db.Regions.ToListAsync();
         combineReqs.New = Newquery;
 
-        return PartialView("/Views/Shared/_Partials/_New", combineReqs);
+        return PartialView("/Views/Admin/_New.cshtml", combineReqs);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

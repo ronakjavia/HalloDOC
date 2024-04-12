@@ -109,9 +109,9 @@ public class DashboardController : Controller
         Requestclient.Address = viewuser.Street + viewuser.City + viewuser.Zipcode + viewuser.State;
         Requestclient.Email = viewuser.Email;
         Requestclient.Firstname = viewuser.Firstname;
-        //Requestclient.Intdate = viewuser.BirthDate.Day;
-        //Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
-        //Requestclient.Intyear = viewuser.BirthDate.Year;
+        Requestclient.Intdate = viewuser.BirthDate.Day;
+        Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
+        Requestclient.Intyear = viewuser.BirthDate.Year;
 
         db.Requestclients.Add(Requestclient);
         await db.SaveChangesAsync();
@@ -237,7 +237,7 @@ public class DashboardController : Controller
         db.Users.Update(x);
         await db.SaveChangesAsync();
 
-        TempData["Profile"] = "Profile Updated SUccessfully";
+        TempData["Profile"] = "Profile Updated Successfully";
         return RedirectToAction("Profile");
     }
 

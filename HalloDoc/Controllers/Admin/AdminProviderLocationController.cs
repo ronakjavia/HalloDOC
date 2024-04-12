@@ -18,7 +18,17 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> ProviderLocation()
         {
-            return View();
+            List<decimal?> LatList = await db.Physicianlocations.Select(x => x.Latitude).ToListAsync();
+            List<decimal?> LngList = await db.Physicianlocations.Select(x => x.Longtitude).ToListAsync();
+            List<string?> PhyName = await db.Physicianlocations.Select(x => x.Physicianname).ToListAsync();
+
+            var pl = new ProviderLocation()
+            {
+                Latitude = string.Join(", ", LatList),
+                Longitude = string.Join(", ", LngList),
+                PhysicianName = string.Join(", ", PhyName),
+            };
+            return View(pl);
         }
 
     }

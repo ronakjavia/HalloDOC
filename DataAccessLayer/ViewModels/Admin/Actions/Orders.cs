@@ -32,5 +32,7 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
         public List<Healthprofessional>? HealthProfession { get; set; }
 
         public List<Healthprofessionaltype> HealthProfessionType { get; set; }
+
+        public List<string> Vendors { get; set; }
     }
 }
