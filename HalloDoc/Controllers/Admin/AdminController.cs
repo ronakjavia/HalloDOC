@@ -27,7 +27,7 @@ public class AdminController : Controller
         _halloDocDbContext = halloDocDbContext;
     }
 
-    public async Task<CombineReq> AdminDashboard()
+    public async Task<IActionResult> AdminDashboard()
     {
         ViewBag.New = await _halloDocDbContext.Requests.Where(x => x.Status == 1 && x.Isdeleted != true).CountAsync();
         ViewBag.Pending = await _halloDocDbContext.Requests.Where(x => x.Status == 2 && x.Isdeleted != true).CountAsync();
@@ -35,139 +35,30 @@ public class AdminController : Controller
         ViewBag.Conclude = await _halloDocDbContext.Requests.Where(x => x.Status == 4 && x.Isdeleted != true).CountAsync();
         ViewBag.ToClose = await _halloDocDbContext.Requests.Where(x => x.Status == 5 && x.Isdeleted != true).CountAsync();
         ViewBag.UnPaid = await _halloDocDbContext.Requests.Where(x => x.Status == 6 && x.Isdeleted != true).CountAsync();
-            
-        return View(CombineReq);
+
+        CombineReq combineReq = await _adminRepository.AdminDashboard();
+
+        return View(combineReq);
     }
 
     [HttpGet]
     public async Task<IActionResult> MyProfile(int id)
     {
-        var main = new Main();
-        var profile = new MyProfile();
-
-        main.Regions = await db.Regions.ToListAsync();
-        main.Roles = await db.Roles.ToListAsync();
-
-        if (id != null)
-        {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
-            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
-            var region = await db.Regions.Where(x => x.Regionid == admin.Regionid).FirstOrDefaultAsync();
-            List<int?> AdminList = await db.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Regionid).ToListAsync();
-
-            profile.Adminid = admin.Adminid;
-            profile.Aspnetuserid = Convert.ToString(id);
-            profile.UserName = aspnetuser.Username;
-            profile.Firstname = admin.Firstname;
-            profile.Lastname = admin.Lastname;
-            profile.Email = admin.Email;
-            profile.Mobile = admin.Mobile;
-            profile.Address1 = admin.Address1;
-            profile.Address2 = admin.Address2;
-            profile.City = admin.City;
-            profile.Zipcode = admin.Zip;
-            profile.Regionid = admin.Regionid;
-            profile.AltMobile = admin.Altphone;
-            profile.Roleid = admin.Roleid;
-            profile.Status = admin.Status;
-            profile.Modifiedby = aspnetuser.Username;
-            profile.Modifieddate = DateTime.Now;
-            main.List = AdminList;
-            main.Profile = profile;
-
-            return View(main);
-        }
-        else
-        {
-            return View();
-        }
+        return View();
     }
 
     [HttpPost]
     public async Task<IActionResult> MyProfile(Main mpf)
     {
-        if (mpf.Profile.profilecount == 1)
+        if (await _adminRepository.MyProfile(mpf))
         {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
-            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
-
-            aspnetuser.Username = mpf.Profile.UserName;
-
-            db.Aspnetusers.Update(aspnetuser);
-            await db.SaveChangesAsync();
-
-            admin.Aspnetuserid = mpf.Profile.Aspnetuserid;
-            admin.Roleid = mpf.Profile.Roleid;
-            admin.Status = mpf.Profile.Status;
-
-            db.Admins.Update(admin);
-            await db.SaveChangesAsync();
-
             TempData["MyProfile"] = "MyProfile Updated Successfully";
             return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
-        else if (mpf.Profile.profilecount == 2)
+        else
         {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
-
-            admin.Firstname = mpf.Profile.Firstname;
-            admin.Lastname = mpf.Profile.Lastname;
-            admin.Email = mpf.Profile.Email;
-            admin.Mobile = mpf.Profile.Mobile;
-
-            db.Admins.Update(admin);
-            await db.SaveChangesAsync();
-
-            List<int> List = mpf.Profile.CheckBoxList.Split(", ").Select(int.Parse).ToList();
-
-            db.Adminregions.RemoveRange(db.Adminregions.Where(z => z.Adminid == mpf.Profile.Adminid));
-            await db.SaveChangesAsync();
-
-            foreach (int x in List)
-            {
-                var ar = new Adminregion()
-                {
-                    Regionid = x,
-                    Adminid = admin.Adminid,
-                };
-
-                db.Adminregions.Add(ar);
-                await db.SaveChangesAsync();
-            }
-
-            TempData["MyProfile"] = "MyProfile Updated Successfully";
-            return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
+            return View();
         }
-        else if (mpf.Profile.profilecount == 3)
-        {
-            var admin = await db.Admins.Where(x => x.Aspnetuserid == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
-
-            admin.Address1 = mpf.Profile.Address1;
-            admin.Address2 = mpf.Profile.Address2;
-            admin.City = mpf.Profile.City;
-            admin.Zip = mpf.Profile.Zipcode;
-            admin.Altphone = mpf.Profile.AltMobile;
-
-            db.Admins.Update(admin);
-            await db.SaveChangesAsync();
-
-            TempData["MyProfile"] = "MyProfile Updated Successfully";
-            return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
-        }
-        else if (mpf.Profile.profilecount == 4)
-        {
-            var aspnetuser = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(mpf.Profile.Aspnetuserid)).FirstOrDefaultAsync();
-
-            aspnetuser.Passwordhash = mpf.Profile.Password;
-
-            db.Aspnetusers.Update(aspnetuser);
-            await db.SaveChangesAsync();
-
-            TempData["MyProfile"] = "MyProfile Updated Successfully";
-            return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
-        }
-
-        return View();
     }
 
     public async Task<IActionResult> CreateReq()
@@ -178,60 +69,29 @@ public class AdminController : Controller
     [HttpPost]
     public async Task<IActionResult> CreateReq(CreateReq data)
     {
-        var Req = new Request();
-
-        Req.Requesttypeid = 1;
-        Req.Status = 1;
-        Req.Firstname = data.Firstname;
-        Req.Lastname = data.Lastname;
-        Req.Email = data.Email;
-        Req.Phonenumber = data.Phonenumber;
-        Req.Isurgentemailsent = true;
-        Req.Createddate = DateTime.Now;
-
-        db.Requests.Add(Req);
-        await db.SaveChangesAsync();
-
-        var ReqClient = new Requestclient();
-
-        ReqClient.Requestid = Req.Requestid;
-        ReqClient.Firstname = "Admin-rj";
-        ReqClient.Street = data.Street;
-        ReqClient.City = data.City;
-        ReqClient.State = data.State;
-        ReqClient.Zipcode = data.Zipcode;
-
-        db.Requestclients.Add(ReqClient);
-        await db.SaveChangesAsync();
-
-        TempData["CreateReq"] = "Request Created Successfully";
-        return RedirectToAction("AdminDashboard");
+        if (await _adminRepository.CreateReq(data))
+        {
+            TempData["CreateReq"] = "Request Created Successfully";
+            return RedirectToAction("AdminDashboard");
+        }
+        else
+        {
+            return View();
+        }
     }
 
     [HttpPost]
     public async Task<IActionResult> SendLink(CombineReq cr)
     {
-        var req = await db.Requests.Where(x => x.Firstname == cr.SendLink.Firstname).FirstOrDefaultAsync();
-
-        var emailLog = new Emaillog()
+        if (await _adminRepository.SendLink(cr))
         {
-            Emailtemplate = "Mail for Submitting Request",
-            Subjectname = "Hiii, " + cr.SendLink.Firstname + " " + cr.SendLink.Lastname,
-            Emailid = cr.SendLink.Email,
-            Confirmationnumber = cr.SendLink.Phonenumber,
-            Requestid = req.Requestid,
-            Createdate = DateTime.Now,
-            Sentdate = DateTime.Now,
-            Isemailsent = true,
-        };
-        db.Emaillogs.Add(emailLog);
-
-        ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "SendLink", "Send Mail to Patient for Submitting Request");
-
-        await db.SaveChangesAsync();
-
-        TempData["SendLink"] = "Mail Send to Patient for Submitting Request";
-        return RedirectToAction("AdminDashboard");
+            TempData["SendLink"] = "Mail Send to Patient for Submitting Request";
+            return RedirectToAction("AdminDashboard");
+        }
+        else
+        {
+            return View();
+        }
     }
 
     public IActionResult Logout()
@@ -453,41 +313,41 @@ public class AdminController : Controller
     //    return View(combineReqs);
     //}
 
-    public async Task<IActionResult> New()
-    {
-        ViewBag.New = await db.Requests.Where(x => x.Status == 1 && x.Isdeleted != true).CountAsync();
-       
-        var Newquery = from ReqClient in db.Requestclients
-                       join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-                       where Req.Status == 1 && Req.Isdeleted != true
-                       select new NewReq()
-                       {
-                           Requestclientid = ReqClient.Requestclientid,
-                           Requestid = Req.Requestid,
-                           Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
-                           Firstname = ReqClient.Firstname,
-                           Lastname = ReqClient.Lastname,
-                           DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
-                           Email = ReqClient.Email,
-                           Requestor = Req.Firstname + Req.Lastname,
-                           RequesterDate = Req.Createddate,
-                           Phonenumber = ReqClient.Phonenumber,
-                           Status = Req.Status,
-                           Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-                           Notes = ReqClient.Notes,
-                           MobileRequestor = Req.Phonenumber,
-                           RequestTypeId = Req.Requesttypeid,
-                       };
+    //public async Task<IActionResult> New()
+    //{
+    //    ViewBag.New = await db.Requests.Where(x => x.Status == 1 && x.Isdeleted != true).CountAsync();
 
-        var combineReqs = new CombineReq();
+    //    var Newquery = from ReqClient in db.Requestclients
+    //                   join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+    //                   where Req.Status == 1 && Req.Isdeleted != true
+    //                   select new NewReq()
+    //                   {
+    //                       Requestclientid = ReqClient.Requestclientid,
+    //                       Requestid = Req.Requestid,
+    //                       Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
+    //                       Firstname = ReqClient.Firstname,
+    //                       Lastname = ReqClient.Lastname,
+    //                       DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
+    //                       Email = ReqClient.Email,
+    //                       Requestor = Req.Firstname + Req.Lastname,
+    //                       RequesterDate = Req.Createddate,
+    //                       Phonenumber = ReqClient.Phonenumber,
+    //                       Status = Req.Status,
+    //                       Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
+    //                       Notes = ReqClient.Notes,
+    //                       MobileRequestor = Req.Phonenumber,
+    //                       RequestTypeId = Req.Requesttypeid,
+    //                   };
 
-        combineReqs.CaseTags = await db.Casetags.ToListAsync();
-        combineReqs.Physicians = await db.Physicians.ToListAsync();
-        combineReqs.Regions = await db.Regions.ToListAsync();
-        combineReqs.New = Newquery;
+    //    var combineReqs = new CombineReq();
 
-        return PartialView("/Views/Admin/_New.cshtml", combineReqs);
-    }
+    //    combineReqs.CaseTags = await db.Casetags.ToListAsync();
+    //    combineReqs.Physicians = await db.Physicians.ToListAsync();
+    //    combineReqs.Regions = await db.Regions.ToListAsync();
+    //    combineReqs.New = Newquery;
+
+    //    return PartialView("/Views/Admin/_New.cshtml", combineReqs);
+    //}
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 

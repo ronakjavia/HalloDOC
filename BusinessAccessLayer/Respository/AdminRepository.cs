@@ -4,22 +4,13 @@ using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin.MyProfile;
 using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 
 namespace BusinessAccessLayer.Respository
 {
-    public class AdminRepository:IAdminRepository
+    public class AdminRepository : IAdminRepository
     {
         private readonly HalloDocDbContext db;
-
         private readonly EmailConfiguration ec;
 
         public AdminRepository(HalloDocDbContext db, EmailConfiguration ec)
@@ -30,13 +21,6 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<CombineReq> AdminDashboard()
         {
-            //ViewBag.New = await db.Requests.Where(x => x.Status == 1 && x.Isdeleted != true).CountAsync();
-            //ViewBag.Pending = await db.Requests.Where(x => x.Status == 2 && x.Isdeleted != true).CountAsync();
-            //ViewBag.Active = await db.Requests.Where(x => x.Status == 3 && x.Isdeleted != true).CountAsync();
-            //ViewBag.Conclude = await db.Requests.Where(x => x.Status == 4 && x.Isdeleted != true).CountAsync();
-            //ViewBag.ToClose = await db.Requests.Where(x => x.Status == 5 && x.Isdeleted != true).CountAsync();
-            //ViewBag.UnPaid = await db.Requests.Where(x => x.Status == 6 && x.Isdeleted != true).CountAsync();
-
             var Newquery = from ReqClient in db.Requestclients
                            join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
                            where Req.Status == 1 && Req.Isdeleted != true
@@ -176,6 +160,9 @@ namespace BusinessAccessLayer.Respository
 
             var combineReqs = new CombineReq();
 
+            combineReqs.Physicians = await db.Physicians.ToListAsync();
+            combineReqs.Regions = await db.Regions.ToListAsync();
+            combineReqs.CaseTags = await db.Casetags.ToListAsync();
             combineReqs.New = Newquery;
             combineReqs.Pending = Pendingquery;
             combineReqs.Active = Activequery;
@@ -248,9 +235,6 @@ namespace BusinessAccessLayer.Respository
                 db.Admins.Update(admin);
                 await db.SaveChangesAsync();
 
-                //TempData["MyProfile"] = "MyProfile Updated Successfully";
-                //return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
-
                 return true;
             }
             else if (mpf.Profile.profilecount == 2)
@@ -282,9 +266,6 @@ namespace BusinessAccessLayer.Respository
                     await db.SaveChangesAsync();
                 }
 
-                //TempData["MyProfile"] = "MyProfile Updated Successfully";
-                //return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
-
                 return true;
             }
             else if (mpf.Profile.profilecount == 3)
@@ -300,9 +281,6 @@ namespace BusinessAccessLayer.Respository
                 db.Admins.Update(admin);
                 await db.SaveChangesAsync();
 
-                //TempData["MyProfile"] = "MyProfile Updated Successfully";
-                //return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
-
                 return true;
             }
             else if (mpf.Profile.profilecount == 4)
@@ -314,18 +292,10 @@ namespace BusinessAccessLayer.Respository
                 db.Aspnetusers.Update(aspnetuser);
                 await db.SaveChangesAsync();
 
-                //TempData["MyProfile"] = "MyProfile Updated Successfully";
-                //return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
-
                 return true;
             }
 
             return false;
-        }
-
-        public async Task<bool> CreateReq()
-        {
-            return true;
         }
 
         public async Task<bool> CreateReq(CreateReq data)
@@ -356,9 +326,6 @@ namespace BusinessAccessLayer.Respository
             db.Requestclients.Add(ReqClient);
             await db.SaveChangesAsync();
 
-            //TempData["CreateReq"] = "Request Created Successfully";
-            //return RedirectToAction("AdminDashboard");
-
             return true;
         }
 
@@ -383,18 +350,6 @@ namespace BusinessAccessLayer.Respository
 
             await db.SaveChangesAsync();
 
-            //TempData["SendLink"] = "Mail Send to Patient for Submitting Request";
-            //return RedirectToAction("AdminDashboard");
-
-            return true;
-        }
-
-        public async Task<bool> Logout()
-        {
-            //TempData["LogoutSuccess"] = "Logout Successfully";
-
-            //HttpContext.Session.Clear();
-            //return RedirectToAction("LoginPage", "Login");
             return true;
         }
 
@@ -644,7 +599,5 @@ namespace BusinessAccessLayer.Respository
 
         //    return PartialView("/Views/Admin/_New.cshtml", combineReqs);
         //}
-
-      3
     }
 }

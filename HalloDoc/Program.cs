@@ -11,7 +11,8 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<HalloDocDbContext>(Options => Options.UseNpgsql(builder.Configuration.GetConnectionString("dbcs")));
 builder.Services.AddScoped<IAdminRepository, AdminRepository>();
-//builder.Services.AddScoped<IActionsRepository, ActionsRepository>();
+builder.Services.AddScoped<IProviderLocationRepository, ProviderLocationRepository>();
+builder.Services.AddScoped<IActionsRepository, ActionsRepository>();
 
 builder.Services.AddHttpContextAccessor();
 

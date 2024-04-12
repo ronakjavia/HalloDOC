@@ -1,3 +1,5 @@
-﻿internal interface IActionsRepository
+﻿
+internal interface IActionsRepository
 {
+    Task<bool> ViewCase(int id);
 }

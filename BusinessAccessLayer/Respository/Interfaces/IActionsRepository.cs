@@ -1,6 +1,5 @@
 ﻿using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,16 +16,13 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         Task<ViewNotes> ViewNotes(int id);
 
-        Task<ViewNotes> ViewNotes(int id, ViewNotes data);
+        Task<bool> ViewNotes(int id, ViewNotes data);
 
         Task<bool> AssignCase(int id, string text, string region, int phy);
 
-        public Task<IActionResult> CancelCase(int id, string text, string select);
+        public Task<bool> CancelCase(int id, string text, string select);
 
-        public Task<bool> BlockCase(int id);
-
-        public Task<IActionResult> BlockCase(int id, string text);
-
+        public Task<bool> BlockCase(int id, string text);
         public Task<ViewUpload> ViewUploads(int id);
 
         public Task<bool> sendMail(int id, string[] FileName);
@@ -35,7 +31,9 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         public Task<Orders> Orders();
 
-        public Task<Orders> Orderss(string ProfessionType, string vendorName);
+        // public Task<Orders> Orderss(string ProfessionType);
+
+        public Task<Orders> Ordersss(string vendorName);
 
         public Task<bool> Orders(int id, Orders data);
 
@@ -56,6 +54,5 @@ namespace BusinessAccessLayer.Respository.Interfaces
         public Task<bool> CloseTheCase(int id);
 
         public Task<bool> AdminUpload(IFormFile Filename, int Requestid);
-
     }
 }

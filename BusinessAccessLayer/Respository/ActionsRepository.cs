@@ -4,7 +4,6 @@ using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace BusinessAccessLayer.Respository
@@ -23,9 +22,6 @@ namespace BusinessAccessLayer.Respository
         public async Task<ViewCase> ViewCase(int id)
         {
             var Req = db.Requests.Where(x => x.Requestid == id).FirstOrDefault();
-
-            //ViewBag.ReqStatus = Req.Status;
-            //ViewBag.ReqTypeId = Req.Requesttypeid;
 
             var ReqClient = db.Requestclients.Where(x => x.Requestid == id).SingleOrDefault();
             var viewCase = new ViewCase();
@@ -87,7 +83,7 @@ namespace BusinessAccessLayer.Respository
             return notes;
         }
 
-        public async Task<ViewNotes> ViewNotes(int id, ViewNotes data)
+        public async Task<bool> ViewNotes(int id, ViewNotes data)
         {
             var ReqClient = await db.Requestnotes.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
@@ -106,9 +102,7 @@ namespace BusinessAccessLayer.Respository
                 db.Requestnotes.Add(x);
                 await db.SaveChangesAsync();
 
-                //TempData["ViewNotes"] = "View Notes Added Successfully";
-                //return RedirectToAction("ViewNotes", new { id = id });
-                return data;
+                return true;
             }
             else
             {
@@ -117,8 +111,7 @@ namespace BusinessAccessLayer.Respository
                 db.Requestnotes.Update(ReqClient);
                 await db.SaveChangesAsync();
 
-                TempData["AdminNotes"] = "Admin Notes Updated Successfully";
-                return RedirectToAction("ViewNotes", "Admin");
+                return true;
             }
         }
 
@@ -164,16 +157,10 @@ namespace BusinessAccessLayer.Respository
                 db.Requestnotes.Add(ReqNote);
                 await db.SaveChangesAsync();
 
-                //TempData["AssignCase"] = "Case Assign Successfully";
-                //return RedirectToAction("AdminDashboard");
-
                 return true;
             }
             else
             {
-                //TempData["AssignCaseFailed"] = "Case Assigning Failed";
-                //return RedirectToAction("AdminDashboard");
-
                 return false;
             }
         }
@@ -202,23 +189,12 @@ namespace BusinessAccessLayer.Respository
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
 
-                //TempData["CancelCase"] = "Case Cancelled Successfully";
-                //return RedirectToAction("AdminDashboard");
-
                 return true;
             }
             else
             {
-                //TempData["CancelCaseFailed"] = "Cancel Case Failed";
-                //return RedirectToAction("AdminDashboard");
-
                 return false;
             }
-        }
-
-        public async Task<bool> BlockCase(int id)
-        {
-            return true;
         }
 
         public async Task<bool> BlockCase(int id, string text)
@@ -233,16 +209,10 @@ namespace BusinessAccessLayer.Respository
                 db.Requests.Update(ReqID);
                 await db.SaveChangesAsync();
 
-                //TempData["BlockCase"] = "Blocked Case Successfully";
-                //return RedirectToAction("AdminDashboard");
-
                 return true;
             }
             else
             {
-                //TempData["BlockCaseFailed"] = "Block Case Failed";
-                //return RedirectToAction("AdminDashboard");
-
                 return false;
             }
         }
@@ -258,8 +228,6 @@ namespace BusinessAccessLayer.Respository
                 Requestid = reqCli.Requestid,
                 requestwisefiles = reqFile,
             };
-
-            //ViewBag.ID = id;
 
             return data;
         }
@@ -286,9 +254,6 @@ namespace BusinessAccessLayer.Respository
 
             await db.SaveChangesAsync();
 
-            //TempData["MailSend"] = "Send Mail Successfully";
-            //return RedirectToAction("ViewUploads", new { id = id });
-
             return true;
         }
 
@@ -306,15 +271,11 @@ namespace BusinessAccessLayer.Respository
                     await db.SaveChangesAsync();
                 }
 
-                //TempData["DeleteFile"] = "File Deleted Successfully";
-                //return RedirectToAction("ViewUploads", new { id = id, });
-
                 return true;
 
             }
             catch (Exception e)
             {
-                //return StatusCode(500, $"An Error : {e.Message}");
                 return false;
             }
         }
@@ -329,31 +290,35 @@ namespace BusinessAccessLayer.Respository
             return orders;
         }
 
-        public async Task<Orders> Orderss(string ProfessionType, string vendorName)
+        //public async Task<Orderdetail> Orderss(string ProfessionType)
+        //{
+        //    var Orders = new Orderdetail();
+        //    if (ProfessionType != null)
+        //    {
+
+        //        var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
+        //        var vendors = await db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToListAsync();
+
+        //        Orders.Vendors = vendors;
+        //    }
+
+        //    return Orders;
+        //}
+
+        public async Task<Orders> Ordersss(string vendorName)
         {
-            //if (ProfessionType != null)
-            //{
-            //    var Orders = new Orderdetail();
-
-            //    var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
-            //    var vendors = await db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToListAsync();
-
-            //    Orders.Vendors = vendors;
-
-            //    return Orders;
-            //}
-            //else
-            //{
             var order = new Orders();
+            if (vendorName != null)
+            {
 
-            var data = await db.Healthprofessionals.Where(x => x.Vendorname == vendorName).FirstOrDefaultAsync();
+                var data = await db.Healthprofessionals.Where(x => x.Vendorname == vendorName).FirstOrDefaultAsync();
 
-            order.Faxnumber = data.Faxnumber;
-            order.Email = data.Email;
-            order.Businesscontact = data.Businesscontact;
+                order.Faxnumber = data.Faxnumber;
+                order.Email = data.Email;
+                order.Businesscontact = data.Businesscontact;
+            }
 
             return order;
-            //}
         }
 
         public async Task<bool> Orders(int id, Orders data)
@@ -372,9 +337,6 @@ namespace BusinessAccessLayer.Respository
 
             db.Orderdetails.Add(y);
             await db.SaveChangesAsync();
-
-            //TempData["Order"] = "Order Data Added Successfully";
-            //return RedirectToAction("AdminDashboard");
 
             return true;
         }
@@ -397,16 +359,10 @@ namespace BusinessAccessLayer.Respository
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
 
-                //TempData["Transfer"] = "Transfer Case Data Added Successfully";
-                //return RedirectToAction("AdminDashboard");
-
                 return true;
             }
             else
             {
-                //TempData["TransferFailed"] = "Transfer Case Data Adding Failed";
-                //return RedirectToAction("AdminDashboard");
-
                 return false;
             }
         }
@@ -431,16 +387,10 @@ namespace BusinessAccessLayer.Respository
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
 
-                //TempData["ClearCase"] = "Clear Case Data Added Successfully";
-                //return RedirectToAction("AdminDashboard");
-
                 return true;
             }
             else
             {
-                //TempData["ClearCaseFailed"] = "Clear Case Data Adding Failed";
-                //return RedirectToAction("AdminDashboard");
-
                 return false;
             }
         }
@@ -448,8 +398,6 @@ namespace BusinessAccessLayer.Respository
         public async Task<bool> SendAgreementCase(int id)
         {
             var Req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
-            //ViewBag.RequestTypeId = Req.Requesttypeid;
-
             return true;
         }
 
@@ -505,9 +453,6 @@ namespace BusinessAccessLayer.Respository
             db.Encounterformdetails.Add(encounter);
             await db.SaveChangesAsync();
 
-            //TempData["Encounter"] = "Encounter Case Data Added Successfully";
-            //return RedirectToAction("AdminDashboard");
-
             return true;
         }
 
@@ -539,9 +484,6 @@ namespace BusinessAccessLayer.Respository
             db.Requestclients.Update(reqcli);
             await db.SaveChangesAsync();
 
-            //TempData["CloseCase"] = "Close Case Updated Successfully";
-            //return RedirectToAction("CloseCase", new { id = id });
-
             return true;
         }
 
@@ -556,9 +498,6 @@ namespace BusinessAccessLayer.Respository
                 db.Requests.Update(ReqID);
                 await db.SaveChangesAsync();
             }
-
-            //TempData["CloseTheCase"] = "Case Closed Successfully";
-            //return RedirectToAction("CloseCase", new { id = id });
 
             return true;
         }
@@ -604,19 +543,13 @@ namespace BusinessAccessLayer.Respository
                 }
                 else if (file.Isdeleted != true)
                 {
-                    // toastr 
                     return true;
                 }
             }
 
-            //TempData["FileUpload"] = "File Upload Successfully";
-            //return RedirectToAction("ViewUploads", new { id = Requestid });
-
             return true;
 
         }
-
-
 
         //public Task<string> DownloadFile(string filename)
         //{
