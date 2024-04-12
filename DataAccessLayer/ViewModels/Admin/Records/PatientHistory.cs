@@ -8,9 +8,9 @@ namespace DataAccessLayer.ViewModels.Admin.Records
 {
     public class PatientHistory
     {
-        public int Requestid { get; set; }
+        public int Userid { get; set; }
 
-        public int Requestclientid { get; set; }
+        public int Aspnetuserid { get; set; }
 
         public string Firstname { get; set; }
 

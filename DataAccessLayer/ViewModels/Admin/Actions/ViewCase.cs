@@ -9,6 +9,8 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
 
         public int? Requestclientid { get; set; }
 
+        public int? Userid { get; set; }
+
         public string Notes { get; set; }
 
         public string Firstname { get; set; }

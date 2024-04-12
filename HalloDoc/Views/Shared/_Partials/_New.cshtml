@@ -185,6 +185,35 @@
             }
         </tbody>
     </table>
+    </table>
+
+    @{
+        int currentPage = ViewBag.CurrentPage;
+        int totalPages = ViewBag.TotalPages;
+    }
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="ms-auto" style="max-width:fit-content">
+            @if (currentPage > 1)
+            {
+                <a class="text-decoration-none btn btnn" asp-action="AdminDashboard" asp-controller="Admin" asp-route-page="1">First</a>
+                <a class="text-decoration-none btn btnn" asp-action="AdminDashboard" asp-controller="Admin" asp-route-page="@(currentPage - 1)">Previous</a>
+            }
+
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <a class="text-decoration-none btn btnn" asp-action="AdminDashboard" asp-controller="Admin" asp-route-page="@i" class="@(i == currentPage ? "selected" : "")">@i</a>
+            }
+
+            @if (currentPage < totalPages)
+            {
+                <a class="text-decoration-none btn btnn" asp-action="AdminDashboard" asp-controller="Admin" asp-route-page="@(currentPage + 1)">Next</a>
+                <a class="text-decoration-none btn btnn" asp-action="AdminDashboard" asp-controller="Admin" asp-route-page="@totalPages">Last</a>
+            }
+        </div>
+    }
+
 </div>
 
 <div id="sm">
@@ -251,8 +280,8 @@
 
             <span class="collapse navbar-collapse border-0" id="Id-@x.Requestid">
                 <div class="card card-body" style="background-color: #d5f6fd">
-                    <a class="ms-auto me-3 my-2" href="@Url.Action("ViewCase" , "AdminActions" , new{ id = x.Requestid })" 
-                    style=" width: fit-content;">
+                    <a class="ms-auto me-3 my-2" href="@Url.Action("ViewCase" , "AdminActions" , new{ id = x.Requestid })"
+                       style=" width: fit-content;">
                         <input class="rounded-5 px-3 py-1" type="button" value="View Case"
                                style="color: #7b50d0; border: 2px solid #7b50d0; font-size: 13px;" />
                     </a>
@@ -581,3 +610,4 @@
     });
 
 </script>
+

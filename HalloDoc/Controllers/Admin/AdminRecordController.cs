@@ -114,20 +114,20 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> PatientHistory()
         {
-            var req = from r in db.Requests
+            var User = from u in db.Users
                       select new PatientHistory
                       {
-                          Requestid = r.Requestid,
-                          Firstname = r.Firstname,
-                          Lastname = r.Lastname,
-                          Email = r.Email,
-                          PhoneNumber = r.Phonenumber,
+                          Userid = u.Userid,
+                          Firstname = u.Firstname,
+                          Lastname = u.Lastname,
+                          Email = u.Email,
+                          PhoneNumber = u.Mobile,
                       };
 
-            return View(req);
+            return View(User);
         }
 
-        public async Task<IActionResult> PatientRecords()
+        public async Task<IActionResult> PatientRecords(int id)
         {
             var req = from r in db.Requests
                       join s in db.Statuses
@@ -138,6 +138,7 @@ namespace HalloDoc.Controllers.Admin
                       on r.Physicianid equals p.Physicianid
                       into phyId
                       from x in phyId.DefaultIfEmpty()
+                      where r.Userid == id
                       select new PatientRecords
                       {
                           Requestid = r.Requestid,
@@ -199,6 +200,7 @@ namespace HalloDoc.Controllers.Admin
             var ReqClient = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
             var viewCase = new ViewCase();
 
+            viewCase.Userid = Req.Userid;
             viewCase.Physicians = db.Physicians.ToList();
             viewCase.Regions = db.Regions.ToList();
             viewCase.CaseTags = db.Casetags.ToList();
@@ -217,14 +219,16 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> AdminViewUpload(int id)
         {
-            Requestclient reqCli = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
-            List<Requestwisefile> reqFile = await db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToListAsync();
+            Request Req = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+            Requestclient ReqCli = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+            List<Requestwisefile> ReqFile = await db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToListAsync();
 
             ViewUpload data = new ViewUpload()
             {
-                Firstname = reqCli.Firstname + " " + reqCli.Lastname,
-                Requestid = reqCli.Requestid,
-                requestwisefiles = reqFile,
+                Userid = Req.Userid,
+                Firstname = ReqCli.Firstname + " " + ReqCli.Lastname,
+                Requestid = ReqCli.Requestid,
+                requestwisefiles = ReqFile,
             };
 
             ViewBag.ID = id;

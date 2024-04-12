@@ -1,4 +1,5 @@
-﻿@{
+﻿
+@{
     ViewData["Title"] = "Admin View Uploads Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
@@ -19,7 +20,7 @@
         <div class="d-flex justify-content-between mb-5 w-100 ">
             <h2 id="medical">Document</h2>
             <div id="back-btn" class="py-2 px-2 ">
-                <a asp-controller="AdminRecord" asp-action="PatientRecords">
+                <a href="@Url.Action("PatientRecords", "AdminRecord", new{id = Model.Userid})">
                     <button class="btn fw-bold mx-auto" id="back">
                         <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                              xmlns="http://www.w3.org/2000/svg">

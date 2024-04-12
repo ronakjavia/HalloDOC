@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Dashboard Page";
+    ViewData["Title"] = "Account Access Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* BOOTSTRAP ICON LINK *@
@@ -44,7 +44,7 @@
                                 @x.Name
                             </td>
                             <td>
-                                @x.Createddate
+                                @x.AccName
                             </td>
                             <td>
                                 <a href="@Url.Action("EditAccess", "AdminAccess", new{ id = @x.Roleid })">

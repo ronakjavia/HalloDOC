@@ -11,6 +11,7 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
     {
         public int Requestid { get; set; }
         public int Requestwisefileid { get; set; }
+        public int? Userid { get; set; }
         public DateTime? Createddate { get; set; }
         public string? Filename { get; set; }
         public string? Firstname { get; set; }

@@ -19,13 +19,15 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> Access()
         {
-            var ea = from role in db.Roles
+            var ea = from rl in db.Roles
+                     join atype in db.Accounttypes
+                     on rl.Accounttype equals atype.Id
                      select new AccessList
                      {
-                         Roleid = role.Roleid,
-                         Name = role.Name,
-                         AccId = role.Accounttype,
-                         Createddate = role.Createddate,
+                         Roleid = rl.Roleid,
+                         Name = rl.Name,
+                         AccName = atype.Accounttype1,
+                         Createddate = rl.Createddate,
                      };
 
 

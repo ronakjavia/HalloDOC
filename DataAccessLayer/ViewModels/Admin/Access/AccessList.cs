@@ -13,7 +13,7 @@ namespace DataAccessLayer.ViewModels.Admin.Access
 
         public string? Name { get; set; }
 
-        public short AccId { get; set; }
+        public string AccName { get; set; }
 
         public DateTime Createddate { get; set; }
 
