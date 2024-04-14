@@ -42,19 +42,15 @@ public class LoginController : Controller
                 TempData["LoginSuccess"] = "Login Successfully";
                 return RedirectToAction("AdminDashboard", "Admin");
             }
-            else
+            else if (username == "rj")
             {
                 TempData["LoginSuccess"] = "Login Successfully";
                 return RedirectToAction("Dashboard", "Dashboard");
             }
         }
 
-        else
-        {
-            TempData["LoginError"] = "Login Failed";
-            return View();
-        }
-
+        TempData["LoginError"] = "Login Failed";
+        return View();
     }
 
     public IActionResult ForgetPswd()
@@ -68,7 +64,7 @@ public class LoginController : Controller
     {
         var user = await db.Aspnetusers.Where(x => x.Email == viewuser.Email).SingleOrDefaultAsync();
 
-        if(user == null)
+        if (user == null)
         {
             TempData["ResetFailed"] = "Please Enter Valid Email";
             return RedirectToAction("ForgetPswd");

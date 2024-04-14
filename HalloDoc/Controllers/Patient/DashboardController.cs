@@ -99,7 +99,6 @@ public class DashboardController : Controller
         return RedirectToAction("Profile");
     }
 
-
     public IActionResult Logout()
     {
         TempData["LogoutSuccess"] = "Logout Successfully";
