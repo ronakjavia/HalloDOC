@@ -19,9 +19,9 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> SearchRecords()
         {
-            Records rec = await _recordRepository.SearchRecords();
+            Records records = await _recordRepository.SearchRecords();
 
-            return View(rec);
+            return View(records);
         }
 
         public async Task<IActionResult> DeleteRecord(int id)
@@ -32,9 +32,9 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> EmailLogs()
         {
-            var rec = await _recordRepository.EmailLogs();
+            var emailLogs = await _recordRepository.EmailLogs();
 
-            return View(rec);
+            return View(emailLogs);
         }
 
         public async Task<IActionResult> SMSLogs()
@@ -44,16 +44,16 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> PatientHistory()
         {
-            PatientHistory patientHistory = await _recordRepository.PatientHistory();
+            Records records = await _recordRepository.PatientHistory();
 
-            return View(patientHistory);
+            return View(records);
         }
 
         public async Task<IActionResult> PatientRecords(int id)
         {
-            PatientRecords patientRecords = await _recordRepository.PatientRecords(id);
+            Records records = await _recordRepository.PatientRecords(id);
 
-            return View(patientRecords);
+            return View(records);
         }
 
         public async Task<IActionResult> BlockHistory()

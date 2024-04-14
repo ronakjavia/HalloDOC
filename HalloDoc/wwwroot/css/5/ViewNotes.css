@@ -4,6 +4,20 @@ h3, h5 {
   color: #545454;
 }
 
+.navBtn:hover,
+#dashboard {
+    color: #00bafa;
+    font-weight: bold;
+    border-bottom: 2px solid #00bafa;
+    border-radius: 0%;
+}
+
+.navBtn {
+    font-family: 'Roboto';
+    border: none;
+    color: #707070;
+}
+
 .navBtn:hover{
   color: #00bafa;
   border-bottom: 2px solid #00bafa;

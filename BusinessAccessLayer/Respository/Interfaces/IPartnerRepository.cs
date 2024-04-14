@@ -1,5 +1,4 @@
-﻿using DataAccessLayer.ViewModels.Admin.MyProfile;
-using DataAccessLayer.ViewModels.Admin.Partners;
+﻿using DataAccessLayer.ViewModels.Admin.Partners;
 
 namespace BusinessAccessLayer.Respository.Interfaces
 {

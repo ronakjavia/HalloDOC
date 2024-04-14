@@ -32,12 +32,12 @@ namespace BusinessAccessLayer.Respository
                            Profession = hpt.Professionname,
                        };
 
-            var main = new PartnerMain();
+            var partnerMain = new PartnerMain();
 
-            main.Partners = prtn;
-            main.HealthProfessionType = _halloDocDbContext.Healthprofessionaltypes.ToList();
+            partnerMain.Partners = prtn;
+            partnerMain.HealthProfessionType = _halloDocDbContext.Healthprofessionaltypes.ToList();
 
-            return main;
+            return partnerMain;
         }
 
         public async Task<PartnerMain> Business()
@@ -95,7 +95,7 @@ namespace BusinessAccessLayer.Respository
             cb.Faxnumber = hp.Faxnumber;
             cb.Businesscontact = hp.Businesscontact;
             cb.Profession = hp.Profession;
-            cb.Street = hp.Address.Split(", ")[0];
+            cb.Street = (hp.Address != null)?hp.Address.Split(", ")[0]:"";
             cb.City = hp.City;
             cb.Region = hp.State;
             cb.Zipcode = hp.Zip;

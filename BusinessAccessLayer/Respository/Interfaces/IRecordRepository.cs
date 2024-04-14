@@ -11,9 +11,9 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         Task<Records> EmailLogs();
 
-        Task<PatientHistory> PatientHistory();
+        Task<Records> PatientHistory();
 
-        Task<PatientRecords> PatientRecords(int id);
+        Task<Records> PatientRecords(int id);
 
         Task<Records> BlockHistory();
 

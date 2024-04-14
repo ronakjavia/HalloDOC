@@ -1,6 +1,5 @@
 ﻿using System.Data;
 using System.Diagnostics;
-using System.Drawing.Printing;
 using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
@@ -34,9 +33,6 @@ public class AdminController : Controller
         ViewBag.ToClose = await _halloDocDbContext.Requests.Where(x => x.Status == 5 && x.Isdeleted != true).CountAsync();
         ViewBag.UnPaid = await _halloDocDbContext.Requests.Where(x => x.Status == 6 && x.Isdeleted != true).CountAsync();
 
-        ViewBag.CurrentPage = 1;
-        ViewBag.TotalPages = 10;
-
         CombineReq combineReq = await _adminRepository.AdminDashboard();
 
         return View(combineReq);
@@ -45,7 +41,8 @@ public class AdminController : Controller
     [HttpGet]
     public async Task<IActionResult> MyProfile(int id)
     {
-        return View();
+        Main main = await _adminRepository.MyProfile(id);
+        return View(main);
     }
 
     [HttpPost]

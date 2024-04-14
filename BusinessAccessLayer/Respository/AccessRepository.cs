@@ -49,13 +49,6 @@ namespace BusinessAccessLayer.Respository
             return access;
         }
 
-        //public async List<string> CreateAccessList(int accountType)
-        //{
-        //    var menu = await _halloDocDbContext.Menus.Where(x => x.Accounttype == accountType).ToListAsync();
-
-        //    return menu;
-        //}
-
         public async Task<bool> CreateAccess(string checkBox, short accId, string name, int userid)
         {
             var aspuserid = await _halloDocDbContext.Aspnetusers.Where(x => x.Id == Convert.ToString(userid)).FirstOrDefaultAsync();

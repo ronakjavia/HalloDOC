@@ -107,7 +107,7 @@ namespace BusinessAccessLayer.Respository
             return rec;
         }
 
-        public async Task<PatientHistory> PatientHistory()
+        public async Task<Records> PatientHistory()
         {
             var patientHistory = from u in _halloDocDbContext.Users
                        select new PatientHistory
@@ -119,12 +119,17 @@ namespace BusinessAccessLayer.Respository
                            PhoneNumber = u.Mobile,
                        };
 
-            return (PatientHistory)patientHistory;
+            Records records = new Records()
+            {
+                PatientHistory = patientHistory,
+            };
+
+            return records;
         }
 
-        public async Task<PatientRecords> PatientRecords(int id)
+        public async Task<Records> PatientRecords(int id)
         {
-            var req = from r in _halloDocDbContext.Requests
+            var patientRecords = from r in _halloDocDbContext.Requests
                       join s in _halloDocDbContext.Statuses
                       on r.Status equals s.Id
                       join reqtype in _halloDocDbContext.Requesttypes
@@ -147,7 +152,12 @@ namespace BusinessAccessLayer.Respository
                           FileCount = _halloDocDbContext.Requestwisefiles.Count(f => f.Requestid == r.Requestid && f.Isdeleted != true),
                       };
 
-            return (PatientRecords)req;
+            Records records = new Records()
+            {
+                PatientRecords = patientRecords,
+            };
+
+            return records;
         }
 
         public async Task<Records> BlockHistory()

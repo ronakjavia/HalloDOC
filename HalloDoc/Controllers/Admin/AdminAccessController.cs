@@ -29,7 +29,7 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> CreateAccess()
         {
-            Access access = await _accessRepository.Access();
+            Access access = await _accessRepository.CreateAccess();
 
             return View(access);
         }
@@ -48,13 +48,13 @@ namespace HalloDoc.Controllers.Admin
             return RedirectToAction("Access");
         }
 
-        //[HttpGet]
-        //public async Task<IActionResult> EditAccess(int id)
-        //{
-        //    CreateAccess createAccess = await _accessRepository.EditAccess(id);
+        [HttpGet]
+        public async Task<IActionResult> EditAccess(int id)
+        {
+            Access access = await _accessRepository.EditAccess(id);
 
-        //    return View(createAccess);
-        //}
+            return View(access);
+        }
 
         [HttpPost]
         public async Task<IActionResult> EditAccess(Access acc)
@@ -71,7 +71,7 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> AdminAccount()
         {
-            Access access = await _accessRepository.Access();
+            Access access = await _accessRepository.AdminAccount();
 
             return View(access);
         }
@@ -85,14 +85,14 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> UserAccess()
         {
-            Access access = await _accessRepository.Access();
+            Access access = await _accessRepository.UserAccess();
 
             return View(access);
         }
 
         public async Task<IActionResult> EditUserAccess(int id)
         {
-            Access access = await _accessRepository.Access();
+            Access access = await _accessRepository.EditUserAccess(id);
 
             return View(access);
         }

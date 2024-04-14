@@ -20,6 +20,5 @@ namespace BusinessAccessLayer.Respository.Interfaces
         Task<Access> UserAccess();
         Task<Access> EditUserAccess(int id);
         Task<bool> EditUserAccess(Access data);
-
     }
 }

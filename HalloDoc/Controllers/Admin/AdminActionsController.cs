@@ -4,15 +4,16 @@ using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Web.Helpers;
 
 namespace HalloDoc.Controllers.Admin
 {
     public class AdminActionsController : Controller
     {
         private readonly HalloDocDbContext _halloDocDbContext;
-        private readonly IActionsRepository _actionsRepository;
+        private readonly IActionsRepo _actionsRepository;
 
-        internal AdminActionsController(HalloDocDbContext halloDocDbContext, IActionsRepository actionsRepository)
+        public AdminActionsController(HalloDocDbContext halloDocDbContext, IActionsRepo actionsRepository)
         {
             _halloDocDbContext = halloDocDbContext;
             _actionsRepository = actionsRepository;
@@ -21,8 +22,9 @@ namespace HalloDoc.Controllers.Admin
         [HttpGet]
         public async Task<IActionResult> ViewCase(int id)
         {
-            TempData["ViewCase"] = "View Case Updated Successfully";
-            return RedirectToAction("ViewCase", new { id = id });
+            ViewCase viewCase = await _actionsRepository.ViewCase(id);
+
+            return View(viewCase);
         }
 
         [HttpPost]
@@ -120,7 +122,7 @@ namespace HalloDoc.Controllers.Admin
         {
             ViewBag.ID = id;
 
-            ViewUpload viewUpload = await _actionsRepository.ViewNotes(id);
+            ViewUpload viewUpload = await _actionsRepository.ViewUploads(id);
 
             return View(viewUpload);
         }
@@ -156,14 +158,14 @@ namespace HalloDoc.Controllers.Admin
             }
         }
 
-        //[HttpGet]
-        //public async Task<IActionResult> Orders()
-        //{
-            //Orders orders = await _actionsRepository.Orders();
-            //return View(orders);
-        //}
+        [HttpGet]
+        public async Task<IActionResult> Orders()
+        {
+            Orders orders = await _actionsRepository.Orders();
+            return View(orders);
+        }
 
-        [HttpPost]
+        [HttpGet]
         public async Task<IActionResult> Orderss(string ProfessionType)
         {
             if (ProfessionType != null)
@@ -177,18 +179,18 @@ namespace HalloDoc.Controllers.Admin
             }
         }
 
+        [HttpGet]
         public async Task<IActionResult> Ordersss(string vendorName)
         {
             if (vendorName != null)
             {
-                Orderdetail orderdetail = await _actionsRepository.Ordersss(vendorName);
-                return Json(orderdetail);
+                Orders order = await _actionsRepository.Ordersss(vendorName);
+                return Json(order);
             }
             else
             {
                 return View();
             }
-
         }
 
         [HttpPost]

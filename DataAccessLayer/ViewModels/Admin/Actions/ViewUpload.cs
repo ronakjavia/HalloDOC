@@ -17,9 +17,5 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
         public string? Firstname { get; set; }
         public List<Requestwisefile> requestwisefiles { get; set; }
 
-        public static implicit operator ViewUpload(ViewNotes v)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

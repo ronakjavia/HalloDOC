@@ -26,7 +26,7 @@
         <input hidden name="reqID" id="reqID" value="@Model.Requestid" />
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
             <a asp-controller="Admin" asp-action="AdminDashboard">
-                <button class="btn fw-bold mx-auto" id="back">
+                <button class="btn btnn fw-bold mx-auto">
                     <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                          xmlns="http://www.w3.org/2000/svg">
                         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -121,18 +121,18 @@
         $('#floatingInput12').val('');
 
         $.ajax({
-            type: 'POST',
+            type: 'GET',
             url: '/AdminActions/Orderss',
             data: {
                 ProfessionType: ProfessionType,
             },
-            success: function (vendors) {
+            success: function (data) {
 
                 $("#vendor").empty();
                 $("#vendor").append('<option value="0" selected>Select any Business</option>');
 
-                $.each(vendors, function (x) {
-                    $("#vendor").append('<option value=' + vendors[x] + '>' + vendors[x] + '</option>');
+                $.each(data.vendors, function (item) {
+                    $("#vendor").append('<option value=' + data.vendors[item] + '>' + data.vendors[item] + '</option>');
                 });
             },
         });
@@ -147,12 +147,14 @@
 
 
         $.ajax({
-            type: 'POST',
-            url: '/AdminActions/Orderss',
+            type: 'GET',
+            url: '/AdminActions/Ordersss',
             data: {
                 vendorName: vendor,
             },
             success: function (data) {
+                console.log(data);
+
                 $('#floatingInput111').val(data.businesscontact);
                 $('#floatingEmail').val(data.email);
                 $('#floatingInput12').val(data.faxnumber);

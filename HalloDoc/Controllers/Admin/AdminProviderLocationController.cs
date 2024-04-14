@@ -15,7 +15,7 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<ProviderLocation> ProviderLocation()
         {
-            ProviderLocation pl = new ProviderLocation();
+            ProviderLocation pl = await _providerLocationRepository.ProviderLocation();
 
             return pl;
         }

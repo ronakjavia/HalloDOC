@@ -42,7 +42,7 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> EditProvider(int id)
         {
-            Providers providers = await _providerRepository.Provider();
+            Providers providers = await _providerRepository.EditProvider(id);
             return View(providers);
         }
 
@@ -69,7 +69,7 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> CreateProvider(int aspid)
         {
-            Providers providers = await _providerRepository.Provider();
+            Providers providers = await _providerRepository.CreateProvider(aspid);
             return View(providers);
         }
 

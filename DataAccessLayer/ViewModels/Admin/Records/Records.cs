@@ -20,6 +20,10 @@ namespace DataAccessLayer.ViewModels.Admin.Records
         public IEnumerable<EmailLogs> EmailLogs { get; set; }
 
         public IEnumerable<BlockHistory> BlockHistory { get; set; }
+        
+        public IEnumerable<PatientHistory> PatientHistory { get; set; }
+        
+        public IEnumerable<PatientRecords> PatientRecords { get; set; }
 
     }
 }

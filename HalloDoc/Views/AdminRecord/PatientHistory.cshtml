@@ -1,4 +1,4 @@
-﻿@model IEnumerable<DataAccessLayer.ViewModels.Admin.Records.PatientHistory>;
+﻿@model DataAccessLayer.ViewModels.Admin.Records.Records;
 
 @{
     ViewData["Title"] = "Patient History Page";
@@ -53,7 +53,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var x in Model)
+                    @foreach (var x in Model.PatientHistory)
                     {
                         <tr class="text-center align-middle">
                             <td>

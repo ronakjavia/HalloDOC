@@ -13,7 +13,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BusinessAccessLayer.Respository
 {
-    public class ActionsRepo:IActionsRepo
+    public class ActionsRepo : IActionsRepo
     {
         private readonly HalloDocDbContext db;
         private readonly EmailConfiguration ec;
@@ -297,25 +297,25 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<Orderdetail> Orderss(string ProfessionType)
         {
-            var Orders = new Orderdetail();
+            var orderDetail = new Orderdetail();
             if (ProfessionType != null)
             {
 
                 var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
                 var vendors = await db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToListAsync();
 
-                Orders.Vendors = vendors;
+                orderDetail.Vendors = vendors;
             }
 
-            return Orders;
+            return orderDetail;
         }
 
         public async Task<Orders> Ordersss(string vendorName)
         {
             var order = new Orders();
+
             if (vendorName != null)
             {
-
                 var data = await db.Healthprofessionals.Where(x => x.Vendorname == vendorName).FirstOrDefaultAsync();
 
                 order.Faxnumber = data.Faxnumber;
