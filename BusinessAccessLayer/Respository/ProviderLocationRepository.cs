@@ -1,13 +1,7 @@
 ﻿using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.ViewModels.Admin;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessAccessLayer.Respository
 {

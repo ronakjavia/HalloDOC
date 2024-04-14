@@ -1,17 +1,14 @@
-﻿using AspNetCore;
-using BusinessAccessLayer.Respository;
-using BusinessAccessLayer.Respository.Interfaces;
-using DataAccessLayer.DataContext;
+﻿using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.ViewModels.Admin;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HalloDoc.Controllers.Admin
 {
-    public class ProviderLocationController : Controller
+    public class AdminProviderLocationController : Controller
     {
         private readonly IProviderLocationRepository _providerLocationRepository;
 
-        public ProviderLocationController(IProviderLocationRepository providerLocationRepository)
+        public AdminProviderLocationController(IProviderLocationRepository providerLocationRepository)
         {
             _providerLocationRepository = providerLocationRepository;
         }

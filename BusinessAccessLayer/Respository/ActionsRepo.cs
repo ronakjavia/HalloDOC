@@ -1,19 +1,24 @@
 ﻿using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
-using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin.Actions;
+using DataAccessLayer.ViewModels;
 using Microsoft.AspNetCore.Http;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 
 namespace BusinessAccessLayer.Respository
 {
-    public class ActionsRepository : IActionsRepository
+    public class ActionsRepo:IActionsRepo
     {
         private readonly HalloDocDbContext db;
         private readonly EmailConfiguration ec;
 
-        public ActionsRepository(HalloDocDbContext db, EmailConfiguration ec)
+        public ActionsRepo(HalloDocDbContext db, EmailConfiguration ec)
         {
             this.db = db;
             this.ec = ec;
@@ -42,7 +47,7 @@ namespace BusinessAccessLayer.Respository
             return viewCase;
         }
 
-        public async Task<ViewCase> ViewCase(int id, ViewCase viewuser)
+        public async Task<int> ViewCase(int id, ViewCase viewuser)
         {
             var ReqClient = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
@@ -55,7 +60,7 @@ namespace BusinessAccessLayer.Respository
                 await db.SaveChangesAsync();
             }
 
-            return viewuser;
+            return id;
         }
 
         public async Task<ViewNotes> ViewNotes(int id)
@@ -290,20 +295,20 @@ namespace BusinessAccessLayer.Respository
             return orders;
         }
 
-        //public async Task<Orderdetail> Orderss(string ProfessionType)
-        //{
-        //    var Orders = new Orderdetail();
-        //    if (ProfessionType != null)
-        //    {
+        public async Task<Orderdetail> Orderss(string ProfessionType)
+        {
+            var Orders = new Orderdetail();
+            if (ProfessionType != null)
+            {
 
-        //        var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
-        //        var vendors = await db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToListAsync();
+                var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
+                var vendors = await db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToListAsync();
 
-        //        Orders.Vendors = vendors;
-        //    }
+                Orders.Vendors = vendors;
+            }
 
-        //    return Orders;
-        //}
+            return Orders;
+        }
 
         public async Task<Orders> Ordersss(string vendorName)
         {
@@ -546,17 +551,7 @@ namespace BusinessAccessLayer.Respository
                     return true;
                 }
             }
-
-            return true;
-
+            return false;
         }
-
-        //public Task<string> DownloadFile(string filename)
-        //{
-        //    var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
-        //    //return PhysicalFile(path, "application/jpg", filename);
-
-        //    return path;
-        //}
     }
 }

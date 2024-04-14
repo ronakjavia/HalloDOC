@@ -173,6 +173,47 @@ namespace BusinessAccessLayer.Respository
             return combineReqs;
         }
 
+        public async Task<CombineReq> _Newww(int page=1, int pageSize=3)
+        {
+            var Newquery = from ReqClient in db.Requestclients
+                           join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
+                           where Req.Status == 1 && Req.Isdeleted != true
+                           select new NewReq()
+                           {
+                               Requestclientid = ReqClient.Requestclientid,
+                               Requestid = Req.Requestid,
+                               Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
+                               Firstname = ReqClient.Firstname,
+                               Lastname = ReqClient.Lastname,
+                               DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
+                               Email = ReqClient.Email,
+                               Requestor = Req.Firstname + Req.Lastname,
+                               RequesterDate = Req.Createddate,
+                               Phonenumber = ReqClient.Phonenumber,
+                               Status = Req.Status,
+                               Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
+                               Notes = ReqClient.Notes,
+                               MobileRequestor = Req.Phonenumber,
+                               RequestTypeId = Req.Requesttypeid,
+                           };
+
+            var combineReqs = new CombineReq();
+
+            // Pagination for NewReq
+            var model1 = Newquery;
+            var totalCount1 = model1.Count();
+            var totalPages1 = (int)Math.Ceiling((double)totalCount1 / pageSize);
+            var items1 = model1.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+            combineReqs.Physicians = await db.Physicians.ToListAsync();
+            combineReqs.Regions = await db.Regions.ToListAsync();
+            combineReqs.CaseTags = await db.Casetags.ToListAsync();
+            combineReqs.New = items1;
+            combineReqs.totalPages = totalPages1;
+
+            return combineReqs;
+        }
+
         public async Task<Main> MyProfile(int id)
         {
             var main = new Main();
@@ -562,42 +603,6 @@ namespace BusinessAccessLayer.Respository
 
 
         //    return View(combineReqs);
-        //}
-
-        //public async Task<IActionResult> New()
-        //{
-        //    //ViewBag.New = await db.Requests.Where(x => x.Status == 1 && x.Isdeleted != true).CountAsync();
-
-        //    var Newquery = from ReqClient in db.Requestclients
-        //                   join Req in db.Requests on ReqClient.Requestid equals Req.Requestid
-        //                   where Req.Status == 1 && Req.Isdeleted != true
-        //                   select new NewReq()
-        //                   {
-        //                       Requestclientid = ReqClient.Requestclientid,
-        //                       Requestid = Req.Requestid,
-        //                       Fullname = ReqClient.Firstname + " " + ReqClient.Lastname,
-        //                       Firstname = ReqClient.Firstname,
-        //                       Lastname = ReqClient.Lastname,
-        //                       DOB = ReqClient.Intdate + "-" + ReqClient.Strmonth + "-" + ReqClient.Intyear,
-        //                       Email = ReqClient.Email,
-        //                       Requestor = Req.Firstname + Req.Lastname,
-        //                       RequesterDate = Req.Createddate,
-        //                       Phonenumber = ReqClient.Phonenumber,
-        //                       Status = Req.Status,
-        //                       Address = ReqClient.Street + " " + ReqClient.City + " - " + ReqClient.Zipcode + ", " + ReqClient.State,
-        //                       Notes = ReqClient.Notes,
-        //                       MobileRequestor = Req.Phonenumber,
-        //                       RequestTypeId = Req.Requesttypeid,
-        //                   };
-
-        //    var combineReqs = new CombineReq();
-
-        //    combineReqs.CaseTags = await db.Casetags.ToListAsync();
-        //    combineReqs.Physicians = await db.Physicians.ToListAsync();
-        //    combineReqs.Regions = await db.Regions.ToListAsync();
-        //    combineReqs.New = Newquery;
-
-        //    return PartialView("/Views/Admin/_New.cshtml", combineReqs);
         //}
     }
 }

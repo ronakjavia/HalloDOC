@@ -25,5 +25,8 @@ namespace DataAccessLayer.ViewModels.Admin
 
         public SendLink SendLink { get; set; }
 
+        public int totalPages { get; set; }
+
+
     }
 }
