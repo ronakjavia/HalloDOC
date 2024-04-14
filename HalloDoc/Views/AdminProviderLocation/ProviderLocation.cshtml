@@ -1,18 +1,14 @@
 @model DataAccessLayer.ViewModels.Admin.ProviderLocation;
 @{
-    ViewData["Title"] = "Dashboard Page";
+    ViewData["Title"] = "Provider Location Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
-
-    @* BOOTSTRAP ICON LINK *@
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/5/ProviderLocation.css" />
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 
     @* MAP API *@
-    <link rel="stylesheet" type="text/css" href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps.css" />
+     <link rel="stylesheet" type="text/css" href="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps.css"/>
     <script src="https://api.tomtom.com/maps-sdk-for-web/cdn/6.x/6.25.0/maps/maps-web.min.js"></script>
 }
 
@@ -23,7 +19,7 @@
 <div id="map" style="width: 100vw; height: 79vh;"></div>
 
 <script>
-
+    
     var LatList = $('#Lat').val().split(", ");
     var LngList = $('#Lng').val().split(", ");
     var NmeList = $('#Nme').val().split(", ");

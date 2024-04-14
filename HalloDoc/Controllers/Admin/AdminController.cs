@@ -100,16 +100,6 @@ public class AdminController : Controller
         return RedirectToAction("LoginPage", "Login");
     }
 
-    public async Task<IActionResult> _Newww(int page = 1, int pageSize = 3)
-    {
-        CombineReq combineReq = await _adminRepository._Newww(page, pageSize);
-
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = combineReq.totalPages;
-
-        return PartialView("/Views/Admin/_Newww.cshtml", combineReq);
-    }
-
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 
     public IActionResult Error()

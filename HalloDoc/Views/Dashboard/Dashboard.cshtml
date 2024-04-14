@@ -1,4 +1,10 @@
-﻿@model List<DataAccessLayer.ViewModels.Patient.Dashboard>;
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+
+@model List<DataAccessLayer.ViewModels.Patient.Dashboard>;
 
 @{
     ViewData["Title"] = "Dashboard Page";

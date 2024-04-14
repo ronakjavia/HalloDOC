@@ -1,7 +1,7 @@
 ﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
-
 @{
     var userName = HttpContextAccessor.HttpContext.Session.GetString("UserName");
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
 }
 
 <!DOCTYPE html>
@@ -21,7 +21,7 @@
 
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/4/Dashboard.css" asp-append-version="true" />
-    
+
     @* BOOTSTRAP JS FILE *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
 
@@ -31,12 +31,13 @@
 </head>
 
 <body>
+
     <header>
         <nav class="navbar navbar-expand-md">
             <div class="container-fluid " id="headBtn">
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false"
-                    aria-label="Toggle navigation">
+                        data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="d-flex flex-row justify-content-between align-items-center" id="head">
@@ -47,7 +48,8 @@
                     </div>
                     <div class=" d-flex flex-row">
                         <div id="tag" class="my-auto">
-                            <a class="nav-link active" aria-current="page" href="#">Welcome <strong class="text-uppercase">@userName</strong>
+                            <a class="nav-link active" aria-current="page" href="#">
+                                Welcome <strong class="text-uppercase">@userName</strong>
                             </a>
                         </div>
                         &nbsp;
@@ -72,8 +74,8 @@
             </div>
         </nav>
         <div class="navbar navbar-expand-md">
-            <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarsExample04" >
-                <a class="text-decoration-none" asp-action="Dashboard" asp-controller="Dashboard">
+            <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarsExample04">
+                <a class="text-decoration-none" href="(" Dashboard", "Dashboard" , new{id=@userID})">
                     <button class="btn fs-5 fw-bold" id="tab1" type="button">
                         Dashboard
                     </button>
@@ -87,7 +89,7 @@
         </div>
     </header>
 
-    <partial name="_Toastr"/>
+    <partial name="_Toastr" />
     @RenderBody()
 
     <footer>

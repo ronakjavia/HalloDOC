@@ -13,11 +13,11 @@ namespace HalloDoc.Controllers.Admin
             _providerLocationRepository = providerLocationRepository;
         }
 
-        public async Task<ProviderLocation> ProviderLocation()
+        public async Task<IActionResult> ProviderLocation()
         {
-            ProviderLocation pl = await _providerLocationRepository.ProviderLocation();
+            ProviderLocation providerLocation = await _providerLocationRepository.ProviderLocation();
 
-            return pl;
+            return View(providerLocation);
         }
     }
 }
