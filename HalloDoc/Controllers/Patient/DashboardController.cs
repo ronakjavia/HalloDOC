@@ -2,11 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using DataAccessLayer.Models;
 using DataAccessLayer.DataContext;
-using DataAccessLayer.ViewModels;
-using DataAccessLayer.Models.CV;
-using Microsoft.EntityFrameworkCore;
 using DataAccessLayer.ViewModels.Patient;
-using Newtonsoft.Json;
 using BusinessAccessLayer.Respository.Interfaces;
 
 namespace HalloDoc.Controllers.Patient;
@@ -25,33 +21,20 @@ public class DashboardController : Controller
     }
 
 
-    public async Task<IActionResult> Dashboard(int id)
+    public IActionResult Dashboard(int Id)
     {
-        var result = await _halloDocDbContext.Requests
-                            .Where(r => r.Userid == Convert.ToInt32(id))
-                            .OrderByDescending(x => x.Createddate)
-                            .Select(r => new Dashboard
-                            {
-                                Requestid = r.Requestid,
-                                Createddate = Convert.ToString(r.Createddate),
-                                Status = r.Status,
-                                FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid && f.Isdeleted == false),
-                            })
-                            .ToListAsync();
-
-        //Dashboard dashboard = await _dashboardRepository.Dashboard(id);
-        return View(result);
-    }
-
-    public async Task<IActionResult> Document(int id)
-    {
-        Dashboard dashboard = await _dashboardRepository.Document(id);
-        var Req = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).Select(x => x.Firstname).SingleOrDefaultAsync();
-
-        ViewBag.id = id;
-        ViewBag.Name = Req;
+        var dashboard = _dashboardRepository.Dashboard(Id);
 
         return View(dashboard);
+    }
+
+    public IActionResult Document(int id)
+    {
+        ViewBag.id = id;
+        ViewBag.Name = _halloDocDbContext.Requests.Where(x => x.Requestid == id).Select(x => x.Firstname).SingleOrDefault();
+
+        var document = _dashboardRepository.Document(id);
+        return View(document);
     }
 
     [HttpGet]
@@ -66,7 +49,7 @@ public class DashboardController : Controller
     public async Task<IActionResult> Me(PatientReq viewuser)
     {
         TempData["Me"] = "Information Submitted Successfully";
-        return RedirectToAction("Dashboard");
+        return RedirectToAction("Me", viewuser);
     }
 
     [HttpGet]
@@ -81,7 +64,7 @@ public class DashboardController : Controller
     public async Task<IActionResult> SomeOneElse(PatientReq viewuser)
     {
         TempData["SomeOneElse"] = "Information Submitted Successfully";
-        return RedirectToAction("Dashboard");
+        return RedirectToAction("SOmeOneElse", viewuser);
     }
 
     [HttpGet]

@@ -3,9 +3,9 @@ using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Patient;
 using Microsoft.AspNetCore.Http;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
-using System.Web.Mvc;
+using System.Collections;
+using System.Collections.Generic;
 
 namespace BusinessAccessLayer.Respository
 {
@@ -18,41 +18,39 @@ namespace BusinessAccessLayer.Respository
             _halloDocDbContext = halloDocDbContext;
         }
 
-        //public async Task<Dashboard> Dashboard(int id)
-        //{
-        //    var result = await _halloDocDbContext.Requests
-        //                    .Where(r => r.Userid == Convert.ToInt32(id))
-        //                    .OrderByDescending(x => x.Createddate)
-        //                    .Select(r => new Dashboard
-        //                    {
-        //                        Requestid = r.Requestid,
-        //                        Createddate = Convert.ToString(r.Createddate),
-        //                        Status = r.Status,
-        //                        FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid && f.Isdeleted == false),
-        //                    })
-        //                    .ToListAsync();
+        public List<Dashboard> Dashboard(int Id)
+        {
+            List<Dashboard> result = _halloDocDbContext.Requests
+                             .Where(r => r.Userid == Convert.ToInt32(Id))
+                             .OrderByDescending(x => x.Createddate)
+                             .Select(r => new Dashboard
+                             {
+                                 Requestid = r.Requestid,
+                                 Createddate = Convert.ToString(r.Createddate),
+                                 Status = r.Status,
+                                 FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid && f.Isdeleted == false),
+                             })
+                             .ToList();
 
-        //    return result;
-        //}
+            return result;
+        }
 
-        public async Task<Dashboard> Document(int id)
+        public List<Dashboard> Document(int id)
         {
             var result = from req in _halloDocDbContext.Requests
-                         join reqFile in _halloDocDbContext.Requestwisefiles
-                         on req.Requestid equals reqFile.Requestid
-                         where reqFile.Requestid == id
-                         orderby reqFile.Createddate
-                         select new Dashboard
-                         {
-                             Requestid = reqFile.Requestid,
-                             Firstname = req.Firstname,
-                             Createddate = Convert.ToString(reqFile.Createddate),
-                             Filename = reqFile.Filename,
-                         };
+                     join reqFile in _halloDocDbContext.Requestwisefiles
+                     on req.Requestid equals reqFile.Requestid
+                     where reqFile.Requestid == id
+                     orderby reqFile.Createddate
+                     select new Dashboard
+                     {
+                         Requestid = reqFile.Requestid,
+                         Firstname = req.Firstname,
+                         Createddate = Convert.ToString(reqFile.Createddate),
+                         Filename = reqFile.Filename,
+                     };
 
-            //var Req = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).Select(x => x.Firstname).SingleOrDefaultAsync();
-
-            return (Dashboard)result;
+            return result;
         }
 
         public async Task<PatientReq> Me(int id)
@@ -80,7 +78,7 @@ namespace BusinessAccessLayer.Respository
             var Request = new Request();
             var Requestclient = new Requestclient();
 
-            //Request.Userid = Convert.ToInt32(CV.UserID());
+            Request.Userid = viewuser.Userid;
             Request.Requesttypeid = 1;
             Request.Firstname = viewuser.Firstname;
             Request.Lastname = viewuser.Lastname;
@@ -120,14 +118,13 @@ namespace BusinessAccessLayer.Respository
         public async Task<PatientReq> SomeOneElse()
         {
             var SomeOneElse = await _halloDocDbContext.Users
-                                //.Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
                                 .Select(r => new PatientReq
                                 {
                                     Firstname = r.Firstname,
                                     Lastname = r.Lastname,
                                     Phonenumber = r.Mobile,
                                     Email = r.Email,
-                                    //BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
+                                    BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
                                 })
                                 .FirstOrDefaultAsync();
 
@@ -140,7 +137,7 @@ namespace BusinessAccessLayer.Respository
             var Requestclient = new Requestclient();
 
             Request.Requesttypeid = 2;
-            //Request.Userid = Convert.ToInt32(CV.UserID());
+            Request.Userid = viewuser.Userid;
             Request.Firstname = viewuser.Firstname;
             Request.Lastname = viewuser.Lastname;
             Request.Email = viewuser.Email;
@@ -180,7 +177,6 @@ namespace BusinessAccessLayer.Respository
         public async Task<Profile> Profile()
         {
             var Profile = await _halloDocDbContext.Users
-                                //.Where(r => r.Userid == Convert.ToInt32(CV.UserID()))
                                 .Select(r => new Profile
                                 {
                                     Userid = r.Userid,

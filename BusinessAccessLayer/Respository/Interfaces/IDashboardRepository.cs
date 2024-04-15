@@ -10,8 +10,8 @@ namespace BusinessAccessLayer.Respository.Interfaces
 {
     public interface IDashboardRepository
     {
-        //Task<Dashboard> Dashboard(int id);
-        Task<Dashboard> Document(int id);
+        List<Dashboard> Dashboard(int Id);
+        List<Dashboard> Document(int id);
         Task<PatientReq> Me(int id);
         Task<bool> Me(PatientReq viewuser);
         Task<PatientReq> SomeOneElse();

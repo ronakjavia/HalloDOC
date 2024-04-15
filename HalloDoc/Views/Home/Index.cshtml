@@ -30,17 +30,17 @@
     <section>
         <form method="post">
             <div id="btn-grp" class="mt-5 d-flex flex-column align-items-center">
-                <a asp-area="" asp-controller="PatientReq" asp-action="SubmitReqScreen">
+                <a asp-controller="PatientReq" asp-action="SubmitReqScreen">
                     <button type="button" id="btn1" class="btn btn-info btns fw-bold ps-4 py-3 me-5 my-3">
                         Submit A Request
                     </button>
                 </a>
-                <a asp-area="" asp-controller="Login" asp-action="LoginPage">
+                <a href="@Url.Action("LoginPage", "Login")">
                     <button type="button" id="btn2" class="btn btns fw-bold ps-4 py-3 me-5 my-3">
                         Registered Patients
                     </button>
                 </a>
-                <a asp-area="" asp-controller="Login" asp-action="LoginPage">
+                <a asp-controller="Login" asp-action="LoginPage">
                     <button type="button" class="btn btn-warning btns fw-bold ps-4 py-3 me-5 my-3">
                         Admin Dashboard
                     </button>

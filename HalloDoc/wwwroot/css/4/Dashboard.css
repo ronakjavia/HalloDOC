@@ -81,6 +81,7 @@ h2>* {
 
 #tab1, #tab2:hover{
     color: #00bafa;
+    background-color: #ffffff;
     border: none;
     border-bottom: 2px solid #00bafa;
     border-radius: 0%;
@@ -90,6 +91,7 @@ h2>* {
     border: none;
     border-bottom: none;
     border-radius: 0%;
+    background-color: #ffffff;
 }
 
 footer {

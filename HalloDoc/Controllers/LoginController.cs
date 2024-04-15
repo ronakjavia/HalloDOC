@@ -25,7 +25,7 @@ public class LoginController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> LoginPage(Aspnetuser user)
+    public async Task<IActionResult> LoginPage(Aspnetuser user, int Id)
     {
         var _uname = await db.Aspnetusers.Where(x => x.Username == user.Username && x.Passwordhash == user.Passwordhash).FirstOrDefaultAsync();
 
@@ -45,7 +45,7 @@ public class LoginController : Controller
             else if (username == "rj")
             {
                 TempData["LoginSuccess"] = "Login Successfully";
-                return RedirectToAction("Dashboard", "Dashboard");
+                return RedirectToAction("Dashboard", "Dashboard", new { Id = _uname.Id });
             }
         }
 

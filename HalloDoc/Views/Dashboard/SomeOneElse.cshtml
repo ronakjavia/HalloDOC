@@ -1,3 +1,8 @@
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+
 @model DataAccessLayer.ViewModels.Patient.PatientReq;
 
 @{
@@ -49,6 +54,7 @@
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
         <form method="post" asp-action="SomeOneElse" enctype="multipart/form-data">
+            <input hidden value="@userID" asp-for="Userid" />
             <div>
                 <h3 class="mb-4">Patient Information</h3>
                 <div class="form-floating mb-3">
