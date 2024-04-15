@@ -144,7 +144,7 @@
                                     </button>
                                 </li>
                                 <li>
-                                    <button class="dropdown-item px-4 AgreementBtn" type="button" data-type="@x.RequestTypeId" data-bs-id="@x.Requestid">
+                                    <button class="dropdown-item px-4 AgreementBtn" type="button" data-type="@x.RequestTypeId" data-bs-id="@x.Requestid" data-iddd="@x.Requestid" data-email="@x.Email" data-mobile="@x.Phonenumber">
                                         <i class="bi bi-file-earmark-text pe-2"></i>
                                         Send Agreement
                                     </button>
@@ -289,6 +289,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
+                <input hidden value="@userID" id="userId" />
                 <div class="row d-flex justify-content-center">
                     <div class="col-12 mt-3">
                         <p>This Request will be transfered to Admin.</p>
@@ -345,12 +346,12 @@
 
                         </div>
                         <div class="form-floating mt-3">
-                            <input type="number" required="" class="form-control" id="floatingInput111"
+                            <input type="number" class="form-control" id="floatingInput111"
                                    placeholder="Phone Number" style="height: 50px; border: 1px solid #cfcfcf" />
                             <label for="floatingInput111">Phone Number</label>
                         </div>
                         <div class="form-floating mt-3">
-                            <input type="email" required="" class="form-control" id="floatingEmail" placeholder="email"
+                            <input type="email" class="form-control" id="floatingEmail" placeholder="email" 
                                    style="height: 50px; border: 1px solid #cfcfcf" />
                             <label for="floatingEmail">Email</label>
                         </div>
@@ -410,14 +411,14 @@
         $('.TransferSubmit').click(function () {
             var id = $('#requestid4').val();
             var textarea = $('#textarea').val();
-            var userid = @userID;
+            var userid = $('#userId').val();
 
             console.log(id);
             console.log(textarea);
 
             $.ajax({
                 type: 'POST',
-                url: '/ProviderActions/TransferCase',
+                url: '/ProviderActions/TransferCaseP',
                 data: {
                     id: id,
                     text: textarea,
@@ -456,7 +457,28 @@
                 $('#iconAgreement').css('background-color', '#007fc6');
             }
 
+            var email = $(this).data('email');
+            var mobile = $(this).data('mobile');
+
+            console.log(email);
+            console.log(mobile);
+
+            $('#floatingEmail').val(email);
+            $('#floatingInput111').val(mobile);
+
             $('#agreement').modal('show');
+        });
+
+        $('.SendAgreementBtn').click(function () {
+            var id = $(this).data('iddd');
+
+            $.ajax({
+                type: 'POST',
+                url: '/ProviderActions/SendAgreementCasePP',
+                data: {
+                    id: id,
+                },
+            });
         });
     })
 

@@ -2,9 +2,11 @@
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
+using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using System.Web.Mvc;
 
 namespace BusinessAccessLayer.Respository
 {
@@ -78,7 +80,7 @@ namespace BusinessAccessLayer.Respository
                 notes.Modifieddate = viewNotes.Modifieddate;
                 notes.Physiciannotes = viewNotes.Physiciannotes;
                 notes.Requestnotesid = viewNotes.Requestnotesid;
-            } 
+            }
             return notes;
         }
 
@@ -240,8 +242,34 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<bool> SendAgreementCaseP(int id)
         {
-            var Req = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
-            return true;
+            var req = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+            if (req != null)
+            {
+                var emailLog = new Emaillog()
+                {
+                    Emailtemplate = "Agreement Mail",
+                    Subjectname = "Hiii, " + req.Firstname + " " + req.Lastname,
+                    Emailid = req.Email,
+                    Confirmationnumber = req.Phonenumber,
+                    Requestid = req.Requestid,
+                    Createdate = DateTime.Now,
+                    Sentdate = DateTime.Now,
+                    Isemailsent = true,
+                };
+
+                _halloDocDbContext.Emaillogs.Add(emailLog);
+
+                _emailConfiguration.SendMail("tatva.dotnet.ronakjavia@outlook.com", "SendMail", "Mail for AgreementCase");
+
+                await _halloDocDbContext.SaveChangesAsync();
+
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         public async Task<EncounterCase> EncounterCaseP(int id)

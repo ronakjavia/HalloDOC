@@ -40,7 +40,7 @@ public class LoginController : Controller
             if (username == "admin-rj")
             {
                 TempData["LoginSuccess"] = "Login Successfully";
-                return RedirectToAction("AdminDashboard", "Admin");
+                return RedirectToAction("AdminDashboard", "Admin", new { Id = _uname.Id });
             }
             else if (username == "rj")
             {

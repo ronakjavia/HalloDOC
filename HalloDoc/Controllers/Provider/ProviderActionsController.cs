@@ -2,6 +2,7 @@
 using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
+using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -165,11 +166,21 @@ namespace HalloDoc.Controllers.Provider
 
         }
 
+        [HttpPost]
         public async Task<IActionResult> SendAgreementCaseP(int id)
         {
-            ViewBag.RequestTypeId = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).Select(x => x.Requesttypeid).SingleOrDefaultAsync();
+            if (id != null)
+            {
+                await _providerActionsRepo.SendAgreementCaseP(id);
 
-            return View();
+                TempData["MailSend"] = "Send Mail Successfully";
+                return RedirectToAction("ViewUploadsP", new { id = id });
+            }
+            else
+            {
+                TempData["MailSendFailed"] = "Mail Could not be Send";
+                return RedirectToAction("ViewUploadsP", new { id = id });
+            }
         }
 
         [HttpGet]
