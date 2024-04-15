@@ -137,8 +137,8 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <button class="dropdown-item px-4" type="button" data-bs-toggle="modal"
-                                            data-bs-target="#transfer" data-bs-id="@x.Requestid">
+                                    <button class="dropdown-item px-4 transferr" type="button" data-bs-toggle="modal"
+                                            data-bs-target="#transfer" data-bs-id="@x.Requestid" data-iddd="@x.Requestid">
                                         <i class="bi bi-card-checklist pe-2"></i>
                                         Transfer
                                     </button>
@@ -289,6 +289,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
+                <input type="hidden" name="requestid4" id="requestid4" />
                 <input hidden value="@userID" id="userId" />
                 <div class="row d-flex justify-content-center">
                     <div class="col-12 mt-3">
@@ -351,7 +352,7 @@
                             <label for="floatingInput111">Phone Number</label>
                         </div>
                         <div class="form-floating mt-3">
-                            <input type="email" class="form-control" id="floatingEmail" placeholder="email" 
+                            <input type="email" class="form-control" id="floatingEmail" placeholder="email"
                                    style="height: 50px; border: 1px solid #cfcfcf" />
                             <label for="floatingEmail">Email</label>
                         </div>
@@ -366,7 +367,7 @@
             </div>
             <div class="model-footer">
                 <div class="text-end mb-4 me-5 mt-5">
-                    <button type="submit" class="btn btnn SendAgreementBtn">
+                    <button type="submit" class="btn btnn" id="SendBtn">
                         Submit
                     </button>
                     &nbsp;
@@ -409,28 +410,26 @@
     // Transfer Case
     $(document).ready(function () {
         $('.TransferSubmit').click(function () {
-            var id = $('#requestid4').val();
+            var id = $('.transferr').data('iddd');
             var textarea = $('#textarea').val();
             var userid = $('#userId').val();
 
-            console.log(id);
-            console.log(textarea);
+            console.log(userid);
 
             $.ajax({
                 type: 'POST',
                 url: '/ProviderActions/TransferCaseP',
                 data: {
-                    id: id,
+                    Id: id,
                     text: textarea,
                     Userid: userid,
                 },
                 success: function (data) {
-                    alert("Transfered");
+                    $('.btn-close').click();
                     location.reload();
                 }
             });
 
-            $('.btn-close').click();
         });
     });
 
@@ -469,15 +468,19 @@
             $('#agreement').modal('show');
         });
 
-        $('.SendAgreementBtn').click(function () {
-            var id = $(this).data('iddd');
+        $('#SendBtn').click(function () {
+
+            var id = $('.AgreementBtn').data('iddd');
 
             $.ajax({
                 type: 'POST',
-                url: '/ProviderActions/SendAgreementCasePP',
+                url: '/ProviderActions/SendAgreementCaseP',
                 data: {
                     id: id,
                 },
+                success: function () {
+                    $('.btn-close').click();
+                }
             });
         });
     })

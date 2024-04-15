@@ -402,8 +402,34 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<bool> SendAgreementCase(int id)
         {
-            var Req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
-            return true;
+            var req = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+            if (req != null)
+            {
+                var emailLog = new Emaillog()
+                {
+                    Emailtemplate = "Agreement Mail",
+                    Subjectname = "Hiii, " + req.Firstname + " " + req.Lastname,
+                    Emailid = req.Email,
+                    Confirmationnumber = req.Phonenumber,
+                    Requestid = req.Requestid,
+                    Createdate = DateTime.Now,
+                    Sentdate = DateTime.Now,
+                    Isemailsent = true,
+                };
+
+                db.Emaillogs.Add(emailLog);
+
+                ec.SendMail("tatva.dotnet.ronakjavia@outlook.com", "SendMail", "Mail for AgreementCase");
+
+                await db.SaveChangesAsync();
+
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         public async Task<EncounterCase> EncounterCase(int id)

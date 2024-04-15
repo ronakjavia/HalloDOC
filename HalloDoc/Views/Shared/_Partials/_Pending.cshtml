@@ -180,7 +180,7 @@
                                     </button>
                                 </li>
                                 <li>
-                                    <button class="dropdown-item px-4 AgreementBtn" type="button" data-type="@x.RequestTypeId" data-bs-id="@x.Requestid">
+                                    <button class="dropdown-item px-4 AgreementBtn" type="button" data-type="@x.RequestTypeId" data-bs-id="@x.Requestid" data-iddd="@x.Requestid" data-email="@x.Email" data-mobile="@x.Phonenumber">
                                         <i class="bi bi-file-earmark-text pe-2"></i>
                                         Send Agreement
                                     </button>
@@ -492,7 +492,7 @@
             </div>
             <div class="model-footer">
                 <div class="text-end mb-4 me-5 mt-5">
-                    <button type="submit" class="btn btnn SendAgreementBtn">
+                    <button type="submit" class="btn btnn" id="SendBtn">
                         Submit
                     </button>
                     &nbsp;
@@ -624,7 +624,30 @@
                 $('#iconAgreement').css('background-color', '#007fc6');
             }
 
+            var email = $(this).data('email');
+            var mobile = $(this).data('mobile');
+
+            $('#floatingEmail').val(email);
+            $('#floatingInput111').val(mobile);
+
             $('#agreement').modal('show');
+        });
+
+        $('#SendBtn').click(function () {
+
+            var id = $('.AgreementBtn').data('iddd');
+
+            console.log(id);
+            $.ajax({
+                type: 'POST',
+                url: '/AdminActions/SendAgreementCase',
+                data: {
+                    id: id,
+                },
+                success: function(){
+                    $('.btn-close').click();
+                }
+            });
         });
     })
 

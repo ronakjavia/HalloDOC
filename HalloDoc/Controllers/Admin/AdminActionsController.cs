@@ -240,9 +240,16 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> SendAgreementCase(int id)
         {
-            ViewBag.RequestTypeId = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).Select(x => x.Requesttypeid).SingleOrDefaultAsync();
+            if (id != null)
+            {
+                await _actionsRepository.SendAgreementCase(id);
 
-            return View();
+                return View();
+            }
+            else
+            {
+                return View();
+            }
         }
 
         [HttpGet]

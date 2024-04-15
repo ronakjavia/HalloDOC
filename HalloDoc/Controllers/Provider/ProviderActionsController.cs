@@ -174,12 +174,12 @@ namespace HalloDoc.Controllers.Provider
                 await _providerActionsRepo.SendAgreementCaseP(id);
 
                 TempData["MailSend"] = "Send Mail Successfully";
-                return RedirectToAction("ViewUploadsP", new { id = id });
+                return View();
             }
             else
             {
                 TempData["MailSendFailed"] = "Mail Could not be Send";
-                return RedirectToAction("ViewUploadsP", new { id = id });
+                return View();
             }
         }
 
@@ -223,6 +223,8 @@ namespace HalloDoc.Controllers.Provider
             }
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> TransferCaseP(int Id, string text, int Userid)
         {
             if (Id != null)
