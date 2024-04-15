@@ -35,6 +35,7 @@ public class DashboardController : Controller
 
         var document = _dashboardRepository.Document(id);
         return View(document);
+
     }
 
     [HttpGet]
@@ -97,6 +98,8 @@ public class DashboardController : Controller
 
         if (Filename != null && Filename.Length > 0)
         {
+            _dashboardRepository.Upload(Filename, Requestid);
+
             TempData["FileUpload"] = "File Upload Successfully";
             return RedirectToAction("Document", new { id = Requestid });
         }

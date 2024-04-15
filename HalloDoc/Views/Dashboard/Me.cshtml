@@ -36,7 +36,7 @@
     <div class="d-flex justify-content-between mx-5 mt-5">
         <h2>Submit Information</h2>
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-            <a asp-controller="Dashboard" asp-action="Dashboard">
+            <a href="@Url.Action("Dashboard", "Dashboard", new{Id = userID})">
                 <button class="btn btnn fw-bold mx-auto">
                     <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                          xmlns="http://www.w3.org/2000/svg">

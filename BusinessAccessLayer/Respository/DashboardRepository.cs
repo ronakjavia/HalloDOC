@@ -28,7 +28,7 @@ namespace BusinessAccessLayer.Respository
                                  Requestid = r.Requestid,
                                  Createddate = Convert.ToString(r.Createddate),
                                  Status = r.Status,
-                                 FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid && f.Isdeleted == false),
+                                 FileCount = r.Requestwisefiles.Count(f => f.Requestid == r.Requestid && f.Isdeleted != true),
                              })
                              .ToList();
 
@@ -37,18 +37,18 @@ namespace BusinessAccessLayer.Respository
 
         public List<Dashboard> Document(int id)
         {
-            var result = from req in _halloDocDbContext.Requests
-                     join reqFile in _halloDocDbContext.Requestwisefiles
-                     on req.Requestid equals reqFile.Requestid
-                     where reqFile.Requestid == id
-                     orderby reqFile.Createddate
-                     select new Dashboard
-                     {
-                         Requestid = reqFile.Requestid,
-                         Firstname = req.Firstname,
-                         Createddate = Convert.ToString(reqFile.Createddate),
-                         Filename = reqFile.Filename,
-                     };
+            var result = (from req in _halloDocDbContext.Requests
+                         join reqFile in _halloDocDbContext.Requestwisefiles
+                         on req.Requestid equals reqFile.Requestid
+                         where reqFile.Requestid == id
+                         orderby reqFile.Createddate
+                         select new Dashboard
+                         {
+                             Requestid = reqFile.Requestid,
+                             Firstname = req.Firstname,
+                             Createddate = Convert.ToString(reqFile.Createddate),
+                             Filename = reqFile.Filename,
+                         }).ToList();
 
             return result;
         }

@@ -11,7 +11,7 @@ namespace DataAccessLayer.ViewModels.Admin.Provider
 
         public List<Role?> Roles { get; set; }
 
-        public List<int> List { get; set; }
+        public List<int?> List { get; set; }
 
         public List<int> IsNoti { get; set; }
 

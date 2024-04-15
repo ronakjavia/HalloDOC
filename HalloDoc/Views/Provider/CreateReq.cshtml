@@ -1,0 +1,137 @@
+﻿@model DataAccessLayer.ViewModels.Admin.CreateReq;
+
+@{
+    ViewData["Title"] = "Create Request Page";
+    Layout = "~/Views/Shared/_ProviderDashLayout.cshtml";
+
+    @* International No. *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+    
+    // JQUERY FILE
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+
+    @* CSS FILE *@
+    <link rel="stylesheet" href="~/css/5/CreateReq.css" asp-append-version="true" />
+
+    @* TOASTR FILE *@
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+
+}
+
+<div class="mx-auto">
+    <div class="d-flex justify-content-between mx-auto my-3 w-75">
+        <h3 cLass="mt-3">Submit Information</h3>
+        <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
+            <a asp-controller="Provider" asp-action="ProviderDash">
+                <button class="btn btnn fw-bold mx-auto" id="back">
+                    <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                        <g id="SVGRepo_iconCarrier">
+                            <path d="M14.657 18.657a1 1 0 0 1-.707-.293l-5.657-5.657a1 1 0 0 1 0-1.414l5.657-5.657a1 1 0 0 1 1.414 1.414L10.414 12l4.95 4.95a1 1 0 0 1-.707 1.707z">
+                            </path>
+                        </g>
+                    </svg>
+                    <span class="me-2">Back</span>
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <main id="main-section" class="m-4 py-4 px-5 mx-auto">
+        <form method="post" enctype="multipart/form-data" asp-action="CreateReq" asp-controller="Provider">
+            <div>
+                <h4 class="mb-4">Patient</h4>
+
+                <div class="row g-3">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Firstname" type="text" required class="form-control" id="floatingInput1"
+                               placeholder="FirstName" />
+                        <label for="floatingInput1">First Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Lastname" type="text" required class="form-control" id="floatingInput2"
+                               placeholder="LastName" />
+                        <label for="floatingInput2">Last Name</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="BirthDate" type="date" required class="form-control" id="floatingInput2"
+                               placeholder="LastName" />
+                        <label for="floatingInput2">Date of Birth</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Email" type="email" required class="form-control" id="checkEmail"
+                               placeholder="email" />
+                        <label for="Email">Email</label>
+                    </div>
+                    <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Phonenumber" type="tel" required class="form-control py-3 "
+                               id="floatingInput111">
+                    </div>
+                </div>
+            </div>
+
+            <div class="my-5">
+                <h4 class="mb-4">Patient Location</h4>
+                <div class="row g-3">
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Street" type="text" required class="form-control" id="floatingInput5"
+                               placeholder="Street" />
+                        <label for="floatingInput5">Street</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="City" type="text" required class="form-control" id="floatingInput6"
+                               placeholder="City" />
+                        <label for="floatingInput6">City</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="State" type="text" required class="form-control" id="floatingInput7"
+                               placeholder="State" />
+                        <label for="floatingInput7">State</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="Zipcode" type="number" required class="form-control" id="floatingInput8"
+                               placeholder="Zip Code" />
+                        <label for="floatingInput8">Zip Code</label>
+                    </div>
+                    <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
+                        <input asp-for="RoomSite" type="text" class="form-control" id="floatingInput9"
+                               placeholder="Room # / Suite (Optional)" />
+                        <label for="floatingInput9">Room # / Suite (Optional)</label>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h4 class="mb-4">Notes</h4>
+                
+                <div class="form-floating mb-3">
+                    <textarea asp-for="AdminNotes" class="form-control" placeholder="textarea" id="floatingTextarea" style="height: 150px"></textarea>
+                    <label class="text-wrap" for="floatingTextarea">
+                        Physician Notes (Optional)
+                    </label>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end mt-5">
+                <button type="submit" class="btn btn-white btnn fw-bold mx-1">
+                    Save
+                </button>
+                <button type="submit" class="btn btn-white btnn fw-bold mx-1">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </main>
+</div>
+
+
+<script>
+    const input = document.querySelector("#floatingInput111");
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+</script>

@@ -24,16 +24,45 @@ public class AdminController : Controller
         _halloDocDbContext = halloDocDbContext;
     }
 
-    public async Task<IActionResult> AdminDashboard()
+    public async Task<IActionResult> AdminDashboard(int Id)
     {
-        ViewBag.New = await _halloDocDbContext.Requests.Where(x => x.Status == 1 && x.Isdeleted != true).CountAsync();
-        ViewBag.Pending = await _halloDocDbContext.Requests.Where(x => x.Status == 2 && x.Isdeleted != true).CountAsync();
-        ViewBag.Active = await _halloDocDbContext.Requests.Where(x => x.Status == 3 && x.Isdeleted != true).CountAsync();
-        ViewBag.Conclude = await _halloDocDbContext.Requests.Where(x => x.Status == 4 && x.Isdeleted != true).CountAsync();
-        ViewBag.ToClose = await _halloDocDbContext.Requests.Where(x => x.Status == 5 && x.Isdeleted != true).CountAsync();
-        ViewBag.UnPaid = await _halloDocDbContext.Requests.Where(x => x.Status == 6 && x.Isdeleted != true).CountAsync();
+        ViewBag.New = await (from ReqClient in _halloDocDbContext.Requestclients
+                             join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
+                             join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
+                             where Req.Status == 1 && Req.Isdeleted != true && Req.Userid == Id
+                             select Req).CountAsync();
 
-        CombineReq combineReq = await _adminRepository.AdminDashboard();
+        ViewBag.Pending = await (from ReqClient in _halloDocDbContext.Requestclients
+                                 join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
+                                 join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
+                                 where Req.Status == 2 && Req.Isdeleted != true && Req.Userid == Id
+                                 select Req).CountAsync();
+
+        ViewBag.Active = await (from ReqClient in _halloDocDbContext.Requestclients
+                                join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
+                                join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
+                                where Req.Status == 3 && Req.Isdeleted != true && Req.Userid == Id
+                                select Req).CountAsync();
+
+        ViewBag.Conclude = await (from ReqClient in _halloDocDbContext.Requestclients
+                                  join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
+                                  join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
+                                  where Req.Status == 4 && Req.Isdeleted != true && Req.Userid == Id
+                                  select Req).CountAsync();
+        
+        ViewBag.ToClose = await (from ReqClient in _halloDocDbContext.Requestclients
+                                  join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
+                                  join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
+                                  where Req.Status == 5 && Req.Isdeleted != true && Req.Userid == Id
+                                  select Req).CountAsync();
+        
+        ViewBag.UnPaid = await (from ReqClient in _halloDocDbContext.Requestclients
+                                  join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
+                                  join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
+                                  where Req.Status == 6 && Req.Isdeleted != true && Req.Userid == Id
+                                  select Req).CountAsync();
+
+        CombineReq combineReq = await _adminRepository.AdminDashboard(Id);
 
         return View(combineReq);
     }

@@ -20,6 +20,8 @@ builder.Services.AddScoped<IAccessRepository, AccessRepository>();
 builder.Services.AddScoped<IRecordRepository, RecordRepository>();
 builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
 builder.Services.AddScoped<IPatientReqRepository, PatientReqRepository>();
+builder.Services.AddScoped<IProviderDashRepository, ProviderDashRepository>();
+builder.Services.AddScoped<IProviderActionsRepo, ProviderActionsRepo>();
 
 builder.Services.AddHttpContextAccessor();
 

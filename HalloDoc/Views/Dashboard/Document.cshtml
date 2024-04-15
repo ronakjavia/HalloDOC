@@ -1,3 +1,8 @@
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+
 @{
     ViewData["Title"] = "Document Page";
     Layout = "~/Views/Shared/_DashLayout.cshtml";
@@ -25,7 +30,7 @@
         <div class="d-flex justify-content-between mb-5 w-100 ">
             <h2 id="medical">Document</h2>
             <div id="back-btn" class="py-2 px-2 ">
-                <a asp-controller="Dashboard" asp-action="Dashboard">
+                <a href="@Url.Action("Dashboard", "Dashboard", new{Id = userID})">
                     <button class="btn btnn fw-bold mx-auto">
                         <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                              xmlns="http://www.w3.org/2000/svg">

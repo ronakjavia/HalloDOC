@@ -8,12 +8,12 @@ using System.Web.Helpers;
 
 namespace HalloDoc.Controllers.Admin
 {
-    public class AdminActionsController : Controller
+    public class ProviderActionsController : Controller
     {
         private readonly HalloDocDbContext _halloDocDbContext;
         private readonly IActionsRepo _actionsRepository;
 
-        public AdminActionsController(HalloDocDbContext halloDocDbContext, IActionsRepo actionsRepository)
+        public ProviderActionsController(HalloDocDbContext halloDocDbContext, IActionsRepo actionsRepository)
         {
             _halloDocDbContext = halloDocDbContext;
             _actionsRepository = actionsRepository;

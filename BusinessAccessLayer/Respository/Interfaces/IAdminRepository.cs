@@ -5,7 +5,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
 {
     public interface IAdminRepository
     {
-        Task<CombineReq> AdminDashboard();
+        Task<CombineReq> AdminDashboard(int Id);
         Task<Main> MyProfile(int id);
         Task<bool> MyProfile(Main mpf);
         Task<bool> CreateReq(CreateReq data);

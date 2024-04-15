@@ -47,6 +47,11 @@ public class LoginController : Controller
                 TempData["LoginSuccess"] = "Login Successfully";
                 return RedirectToAction("Dashboard", "Dashboard", new { Id = _uname.Id });
             }
+            else if (username == "Physician1")
+            {
+                TempData["LoginSuccess"] = "Login Successfully";
+                return RedirectToAction("ProviderDash", "Provider", new { Id = _uname.Id });
+            }
         }
 
         TempData["LoginError"] = "Login Failed";

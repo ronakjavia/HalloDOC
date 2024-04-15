@@ -1,0 +1,279 @@
+﻿@{
+    @* BOOTSTRAP CSS FILE *@
+    <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    @* TOASTR FILE *@
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+}
+
+
+<div class="table-responsive mx-4 mb-5" id="lg">
+    <table class="table table-lg status" id="Data3">
+        <thead>
+            <tr class="align-middle">
+                <td class="text-white align-middle" style="background-color: #646567;">Name</td>
+                <td class="text-white" style="background-color: #646567;">Phone</td>
+                <td class="text-white" style="background-color: #646567;">Address</td>
+                <td class="text-white" style="background-color: #646567;">Actions</td>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var x in Model.Active)
+            {
+                var background = "";
+                Guid Id = new Guid();
+
+                @switch (@x.RequestTypeId)
+                {
+                    case 1:
+                        background = "#5fbc61";
+                        break;
+
+                    case 2:
+                        background = "#ed9124";
+                        break;
+
+                    case 3:
+                        background = "#e26277";
+                        break;
+
+                    case 4:
+                        background = "#007fc6";
+                        break;
+                }
+
+                <tr>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Fullname</td>
+                    <td class="text-white ps-3 align-middle" id="phone" style="background-color: @background; ">
+                        <div>
+                            <button class="py-1 px-2 btn btn-white nums">
+                                <i class="bi bi-telephone"></i>
+                                <span class="ps-2">@x.Phonenumber</span>
+                            </button>
+                            <span>(Patient)</span>
+                        </div>
+                        @if (@x.RequestTypeId == 2)
+                        {
+                            <div class="mt-2">
+                                <button class="py-1 px-2 btn nums">
+                                    <i class="bi bi-telephone"></i>
+                                    <span class="ps-2">@x.MobileRequestor</span>
+                                </button>
+                                <span>(Friend/Family)</span>
+                            </div>
+                        }
+
+                        @if (@x.RequestTypeId == 3)
+                        {
+                            <div class="mt-2">
+                                <button class="py-1 px-2 btn nums">
+                                    <i class="bi bi-telephone"></i>
+                                    <span class="ps-2">@x.MobileRequestor</span>
+                                </button>
+                                <span>(Concierge)</span>
+                            </div>
+                        }
+
+                        @if (@x.RequestTypeId == 4)
+                        {
+                            <div class="mt-2">
+                                <button class="py-1 px-2 btn nums">
+                                    <i class="bi bi-telephone btn"></i>
+                                    <span class="ps-2">@x.MobileRequestor</span>
+                                </button>
+                                <span>(Business)</span>
+                            </div>
+                        }
+                    </td>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background; ">@x.Address</td>
+                    <td class="text-white ps-3 align-middle" style="background-color: @background;">
+                        <div class="dropdown p-1">
+                            <button class="btn nums text-white dropdown" type="button" data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                Actions
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="text-decoration-none"
+                                       href="@Url.Action("ViewCaseP" , "ProviderActions" , new{ id = x.Requestid })">
+                                        <button class="dropdown-item px-4" type="button">
+                                            <i class="bi bi-search pe-2"></i>
+                                            View Case
+                                        </button>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="text-decoration-none"
+                                       href="@Url.Action("ViewUploadsP" , "ProviderActions" , new{ id = x.Requestid, name = x.Firstname })">
+                                        <button class="dropdown-item px-4" type="button">
+                                            <i class="bi bi-file-earmark-arrow-up pe-2"></i>
+                                            View Uploads
+                                        </button>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="text-decoration-none"
+                                       href="@Url.Action("ViewNotesP" , "ProviderActions" , new{ id = x.Requestid })">
+                                        <button class="dropdown-item px-4" type="button">
+                                            <i class="bi bi-journal-text pe-2"></i>
+                                            View Notes
+                                        </button>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="text-decoration-none"
+                                       href="@Url.Action("OrdersP" , "ProviderActions" , new{id = x.Requestid})">
+                                        <button class="dropdown-item px-4" type="button">
+                                            <i class="bi bi-file-earmark-check pe-2"></i>
+                                            Orders
+                                        </button>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="text-decoration-none" href="@Url.Action("EncounterCaseP", "ProviderActions", new{ id = x.Requestid })">
+                                        <button class="dropdown-item px-4" type="button">
+                                            <i class="bi bi-file-earmark-text pe-2"></i>
+                                            Encounter
+                                        </button>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div id="sm">
+    @foreach (var x in Model.Active)
+    {
+        var background = "";
+        Guid Id = Guid.NewGuid();
+
+        @switch (@x.RequestTypeId)
+        {
+            case 1:
+                background = "#5fbc61";
+                break;
+
+            case 2:
+                background = "#ed9124";
+                break;
+
+            case 3:
+                background = "#e26277";
+                break;
+
+            case 4:
+                background = "#007fc6";
+                break;
+        }
+
+        <div class="text-start">
+            <span class="d-inline-flex w-100 border-0" style="background-color: #d5f6fd">
+                <button class="btn py-3 px-4 navbar-toggler w-100" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#Id-@x.Requestid" aria-expanded="false" aria-controls="Id-@x.Requestid">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="text-dark fw-bold">@x.Firstname, @x.Lastname</h5>
+                        <p>
+                            @if (@x.RequestTypeId == 1)
+                            {
+                                <span>Patient</span>
+                            }
+                            else if (@x.RequestTypeId == 2)
+                            {
+                                <span>Family/Friend</span>
+                            }
+                            else if (@x.RequestTypeId == 3)
+                            {
+                                <span>Concierge</span>
+                            }
+                            else if (@x.RequestTypeId == 4)
+                            {
+                                <span>Business</span>
+                            }
+                            <svg class="me-1" height="15" width="15" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle fill="@background" r="45" cx="50" cy="50" stroke="grey" stroke-width="3" />
+                            </svg>
+                        </p>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <h6 class="text-dark fw-bold">@x.Address</h6>
+                        <input type="button" class="btn btnn px-3 py-1 rounded-5" style="font-size: 13px" value="Map Location" />
+                    </div>
+                </button>
+            </span>
+
+            <hr class="pt-1 border-0 " style="background-color: #7c7c7c; opacity: 0.3" />
+
+            <span class="collapse navbar-collapse border-0" id="Id-@x.Requestid">
+                <div class="card card-body" style="background-color: #d5f6fd">
+                    <a class="ms-auto me-3 my-2" href="@Url.Action("ViewCaseP" , "ProviderActions" , new{ id = x.Requestid })"
+                       style=" width: fit-content;">
+                        <input class="rounded-5 px-3 py-1" type="button" value="View Case"
+                               style="color: #7b50d0; border: 2px solid #7b50d0; font-size: 13px;" />
+                    </a>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-calendar4" style="font-size: 15px"></i></span>
+                        Date of Birth: <span class="text-dark fw-bold">@x.DOB</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-envelope-open" style="font-size: 15px"></i></span>
+                        Email: <span class="text-dark fw-bold">@x.Email</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-telephone-fill" style="font-size: 15px"></i></span>
+                        Patient: <span class="text-dark fw-bold">@x.Phonenumber</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-journal-text" style="font-size: 15px"></i></span>
+                        Transfer Notes: <span class="text-dark fw-bold">@x.Notes</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-person-plus-fill" style="font-size: 15px"></i></span>
+                        Physician: <span class="text-dark fw-bold">@x.PhysicianName</span>
+                    </div>
+                    <div class="my-2">
+                        <span class="p-1 rounded-5" style="border: 2px solid #00bafa"><i class="bi bi-person" style="font-size: 15px"></i></span>
+                        Date of Service: <span class="text-dark fw-bold">@x.RequesterDate</span>
+                    </div>
+                    <div class="row gx-2 mx-auto">
+                        <a href="@Url.Action("ViewNotesP" , "ProviderActions" , new{ id = x.Requestid })" class="mt-3 mx-auto text-end col-sm-6 col-12 w-50">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="View Notes"
+                                   style="background-color: #00a10d; border: 2px solid #00a10d; font-size: 13px;" />
+                        </a>
+                        <a href="@Url.Action("ViewUploadsP" , "ProviderActions" , new{ id = x.Requestid, name = x.Firstname })" class="mt-3 mx-auto col-sm-6 col-12 w-50">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="View Upload"
+                                   style="background-color: #00a10d; border: 2px solid #00a10d; font-size: 13px;" />
+                        </a>
+                        <a href="@Url.Action("EncounterCaseP", "ProviderActions", new{ id = x.Requestid })" class="mt-3 mx-auto text-end col-sm-6 col-12 w-50">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="Encounter"
+                                   style="background-color: #00a10d; border: 2px solid #00a10d; font-size: 13px;" />
+                        </a>
+                        <a href="@Url.Action("OrdersP", "ProviderActions", new { id = x.Requestid })" class="mt-3 mx-auto col-sm-6 col-12 w-50">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="Orders"
+                                   style="background-color: #ee9125; border: 2px solid #ee9125; font-size: 13px;" />
+                        </a>
+                        <span class="mt-3 text-center">
+                            <input type="button" class="text-white rounded-5 px-3 py-1" value="Email"
+                                   style="background-color: #00a10d; border: 2px solid #00a10d; font-size: 13px;" />
+                        </span>
+                    </div>
+                </div>
+            </span>
+
+        </div>
+    }
+</div>
+
+<script type="text/javascript">
+
+    
+
+</script>
