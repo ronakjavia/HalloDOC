@@ -43,6 +43,7 @@
     </div>
     <main class="my-4 mx-auto w-75">
         <form method="post" asp-action="ViewNotesP" asp-controller="ProviderActions">
+            <input hidden asp-for="Userid" value="@userID"/>
             <div class="row gx-5 mb-3">
                 <div class="col-lg-6 col-md-12 col-sm-12 col-12">
                     <div class=" barr d-flex align-items-center">

@@ -14,6 +14,8 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
 
         public int Requestid { get; set; }
 
+        public int Userid{ get; set; }
+
         public int RequestTypeId { get; set; }
 
         public string? Strmonth { get; set; }
@@ -36,6 +38,6 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
 
         public string? Ip { get; set; }
 
-        public string Administrativenotes { get; set; }
+        public string? Administrativenotes { get; set; }
     }
 }

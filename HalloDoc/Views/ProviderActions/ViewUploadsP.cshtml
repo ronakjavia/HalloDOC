@@ -83,7 +83,7 @@
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
-                    <button class="btn fw-bold btnss" id="downloadAll" onclick="downloadAll()">
+                    <button class="btn fw-bold btnss" id="downloadAll">
                         Download All
                     </button>
                     &nbsp;
@@ -102,6 +102,7 @@
                 <table class="table table-md">
                     <thead>
                         <tr id="tr1" class="text-start">
+                            <input value="" hidden id="list" />
                             <th class="fs-5 fw-normal text-secondary">
                                 <input type="checkbox" id="select_all">
                             </th>
@@ -115,7 +116,7 @@
                         {
                             <tr class="text-start align-middle">
                                 <td>
-                                    <input class="checkbox form-check-input" value="@x.Requestwisefileid" type="checkbox">
+                                    <input class="checkbox form-check-input" name="check" value="@x.Requestwisefileid" type="checkbox">
                                 </td>
                                 <td>
                                     <span class="align-middle text-start fileName" id="@x.Requestwisefileid">@x.Filename</span>
@@ -168,21 +169,25 @@
         }
     });
 
-    function downloadAll() {
-        $('tbody tr').each(function () {
-            if ($(this).find('.form-check-input').prop('checked')) {
-                var downloadLink = $(this).find('.download-button').attr('href');
+    $('#downloadAll').click(function () {
+        var checkBox = $('#list').val();
 
-                var hiddenLink = document.createElement('a');
-                hiddenLink.href = downloadLink;
-                hiddenLink.target = '_blank';
-                hiddenLink.download = '';
-                document.body.appendChild(hiddenLink);
-                hiddenLink.click();
-                document.body.removeChild(hiddenLink);
+        $("input[name='check']:checked").each(function () {
+            checkBox += $(this).val() + ', ';
+        });
+
+        checkBox = checkBox.slice(0, -2);
+
+        console.log(checkBox);
+
+        $.ajax({
+            type: 'GET',
+            url: '/ProviderActions/DownloadAllFiles',
+            data: {
+                checkBox: checkBox,
             }
         });
-    }
+    });
 
     function deleteAll() {
         $('tbody tr').each(function () {

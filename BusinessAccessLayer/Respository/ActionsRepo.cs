@@ -4,11 +4,6 @@ using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using DataAccessLayer.ViewModels;
 using Microsoft.AspNetCore.Http;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 
 namespace BusinessAccessLayer.Respository
@@ -69,9 +64,23 @@ namespace BusinessAccessLayer.Respository
             var notes = new ViewNotes();
             var statuslog = await db.Requeststatuslogs.Where(x => x.Requestid == id).FirstOrDefaultAsync();
 
-            if (viewNotes != null)
+            if (viewNotes != null && statuslog != null)
             {
                 notes.Administrativenotes = statuslog.Notes;
+                notes.Requestid = id;
+                notes.Adminnotes = viewNotes.Adminnotes;
+                notes.Createdby = viewNotes.Createdby;
+                notes.Createddate = viewNotes.Createddate;
+                notes.Intdate = viewNotes.Intdate;
+                notes.Intyear = viewNotes.Intyear;
+                notes.Ip = viewNotes.Ip;
+                notes.Modifiedby = viewNotes.Modifiedby;
+                notes.Modifieddate = viewNotes.Modifieddate;
+                notes.Physiciannotes = viewNotes.Physiciannotes;
+                notes.Requestnotesid = viewNotes.Requestnotesid;
+            }
+            else if (viewNotes != null && statuslog == null)
+            {
                 notes.Requestid = id;
                 notes.Adminnotes = viewNotes.Adminnotes;
                 notes.Createdby = viewNotes.Createdby;
@@ -88,18 +97,20 @@ namespace BusinessAccessLayer.Respository
             return notes;
         }
 
-        public async Task<bool> ViewNotes(int id, ViewNotes data)
+        public async Task<bool> ViewNotes(int id, ViewNotes data, int userid)
         {
-            var ReqClient = await db.Requestnotes.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+            var reqNote = db.Requestnotes.Max(x => x.Requestid);
+            var user = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(userid)).SingleOrDefaultAsync();
+            var ReqClient = await db.Requestnotes.Where(x => x.Requestid == id).FirstOrDefaultAsync();
 
             if (ReqClient == null)
             {
                 int count = await db.Requestnotes.CountAsync();
                 var x = new Requestnote()
                 {
-                    Requestnotesid = count + 1,
+                    Requestnotesid = reqNote + 1,
                     Requestid = id,
-                    Createdby = "Admin",
+                    Createdby = user.Username,
                     Createddate = DateTime.Now,
                     Adminnotes = data.Adminnotes,
                 };
@@ -222,7 +233,7 @@ namespace BusinessAccessLayer.Respository
             }
         }
 
-        public async Task<ViewUpload> ViewUploads(int id)
+        public async Task<ViewUpload> ViewUploads(int id, string name)
         {
             Requestclient reqCli = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
             List<Requestwisefile> reqFile = await db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToListAsync();
@@ -295,19 +306,19 @@ namespace BusinessAccessLayer.Respository
             return orders;
         }
 
-        public async Task<Orderdetail> Orderss(string ProfessionType)
+        public async Task<Orders> Orderss(string ProfessionType)
         {
-            var orderDetail = new Orderdetail();
+            var orders = new Orders();
             if (ProfessionType != null)
             {
 
                 var ProfessionTypeId = await db.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
                 var vendors = await db.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToListAsync();
 
-                orderDetail.Vendors = vendors;
+                orders.Vendors = vendors;
             }
 
-            return orderDetail;
+            return orders;
         }
 
         public async Task<Orders> Ordersss(string vendorName)
@@ -454,7 +465,6 @@ namespace BusinessAccessLayer.Respository
             var reqclient = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
             var encounter = new Encounterformdetail();
 
-
             encounter.Requestid = id;
             encounter.Requestclientid = reqclient.Requestclientid;
             encounter.Abd = data.ABD;
@@ -553,7 +563,7 @@ namespace BusinessAccessLayer.Respository
                     var ReqFile = new Requestwisefile()
                     {
                         Requestid = Requestid,
-                        Filename = Filename.FileName,
+                        Filename = fileName,
                         Createddate = DateTime.Now,
                         Isdeleted = false,
                     };
@@ -579,5 +589,6 @@ namespace BusinessAccessLayer.Respository
             }
             return false;
         }
+
     }
 }

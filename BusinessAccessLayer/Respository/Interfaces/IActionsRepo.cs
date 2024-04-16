@@ -17,7 +17,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         Task<ViewNotes> ViewNotes(int id);
 
-        Task<bool> ViewNotes(int id, ViewNotes data);
+        Task<bool> ViewNotes(int id, ViewNotes data, int userid);
 
         Task<bool> AssignCase(int id, string text, string region, int phy);
 
@@ -25,7 +25,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         Task<bool> BlockCase(int id, string text);
 
-        Task<ViewUpload> ViewUploads(int id);
+        Task<ViewUpload> ViewUploads(int id, string name);
 
         Task<bool> sendMail(int id, string[] FileName);
 
@@ -33,7 +33,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         Task<Orders> Orders();
 
-        Task<Orderdetail> Orderss(string ProfessionType);
+        Task<Orders> Orderss(string ProfessionType);
 
         Task<Orders> Ordersss(string vendorName);
 

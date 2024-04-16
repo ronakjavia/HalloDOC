@@ -1,4 +1,9 @@
-﻿@model DataAccessLayer.ViewModels.Admin.Actions.CloseCase;
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+@model DataAccessLayer.ViewModels.Admin.Actions.CloseCase;
 
 @{
     ViewData["Title"] = "Close Case Page";
@@ -18,6 +23,8 @@
         <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
 
     @* JS FILE *@
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 }
 
@@ -26,7 +33,7 @@
         <div class="d-flex justify-content-between mb-5 w-100 ">
             <h3>Close Case</h3>
             <div id="back-btn" class="py-2 px-2 ">
-                <a asp-controller="Admin" asp-action="AdminDashboard">
+                <a href="@Url.Action("AdminDashboard", "Admin", new{Id = userID})">
                     <button class="btn fw-bold mx-auto" id="back">
                         <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                              xmlns="http://www.w3.org/2000/svg">

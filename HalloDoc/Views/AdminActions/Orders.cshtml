@@ -1,4 +1,9 @@
-﻿@model DataAccessLayer.ViewModels.Admin.Actions.Orders;
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+@model DataAccessLayer.ViewModels.Admin.Actions.Orders;
 @{
     ViewData["Title"] = "Orders Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -25,7 +30,7 @@
         <h3>Send Order</h3>
         <input hidden name="reqID" id="reqID" value="@Model.Requestid" />
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-            <a asp-controller="Admin" asp-action="AdminDashboard">
+            <a href="@Url.Action("AdminDashboard", "Admin", new{Id = userID})">
                 <button class="btn btnn fw-bold mx-auto">
                     <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                          xmlns="http://www.w3.org/2000/svg">
@@ -42,7 +47,7 @@
         </div>
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
-        <form method="post" asp-action="Orders" asp-controller="AdminActions">
+        <form method="post" id="myForm" asp-action="Orders" asp-controller="AdminActions">
             <div>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
@@ -98,14 +103,12 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end mt-3">
-                <button type="submit" class="btn btn-info mx-1">
+                <button type="submit" class="btn btn-info fw-bold mx-1">
                     Submit
                 </button>
-                <a asp-action="AdminDashboard" asp-controller="Admin">
-                    <button type="button" class="btn btn-info mx-1">
-                        Cancel
-                    </button>
-                </a>
+                <button type="button" class="btn btn-info fw-bold mx-1">
+                    Cancel
+                </button>
             </div>
         </form>
     </main>

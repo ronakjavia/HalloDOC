@@ -24,6 +24,8 @@
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="wwwroot\DownloadableZips\" />
+    <Folder Include="wwwroot\Files\DownloadableZipss\" />
     <Folder Include="wwwroot\Files\OnBoardingFile\" />
     <Folder Include="wwwroot\Files\UploadFiles\" />
     <Folder Include="wwwroot\Files\PhyFiles\" />

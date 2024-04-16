@@ -106,6 +106,42 @@
     </script>
 }
 
+@if (TempData["FileDownload"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.success('@TempData["FileDownload"]');
+    </script>
+}
+
+@if (TempData["FileDownloadFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["FileDownloadFailed"]');
+    </script>
+}
+
+@if (TempData["ZipDownload"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.success('@TempData["ZipDownload"]');
+    </script>
+}
+
+@if (TempData["ZipDownloadFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["ZipDownloadFailed"]');
+    </script>
+}
+
 @if (TempData["SendLink"] != null)
 {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

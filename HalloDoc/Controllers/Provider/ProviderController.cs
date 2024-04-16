@@ -10,6 +10,7 @@ using System.Diagnostics;
 
 namespace HalloDoc.Controllers.Provider
 {
+    [CheckAccess("Physician1")]
     public class ProviderController : Controller
     {
         private readonly HalloDocDbContext _halloDocDbContext;
@@ -53,19 +54,19 @@ namespace HalloDoc.Controllers.Provider
         }
 
         [HttpGet]
-        public async Task<IActionResult> MyProfile(int id)
+        public async Task<IActionResult> MyProfileP(int id)
         {
-            Main main = await _providerDashRepository.MyProfile(id);
+            Main main = await _providerDashRepository.MyProfileP(id);
             return View(main);
         }
 
         [HttpPost]
-        public async Task<IActionResult> MyProfile(Main mpf)
+        public async Task<IActionResult> MyProfileP(Main mpf)
         {
-            if (await _providerDashRepository.MyProfile(mpf))
+            if (await _providerDashRepository.MyProfileP(mpf))
             {
                 TempData["MyProfile"] = "MyProfile Updated Successfully";
-                return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
+                return RedirectToAction("MyProfileP", new { id = mpf.Profile.Aspnetuserid });
             }
             else
             {
@@ -73,17 +74,17 @@ namespace HalloDoc.Controllers.Provider
             }
         }
 
-        public async Task<IActionResult> CreateReq()
+        public async Task<IActionResult> CreateReqP()
         {
             return View();
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateReq(CreateReq data)
+        public async Task<IActionResult> CreateReqP(CreateReq data)
         {
             if (data != null)
             {
-                await _providerDashRepository.CreateReq(data);
+                await _providerDashRepository.CreateReqP(data);
 
                 TempData["CreateReq"] = "Request Created Successfully";
                 return RedirectToAction("ProviderDash");

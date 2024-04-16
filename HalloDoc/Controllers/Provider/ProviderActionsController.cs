@@ -6,9 +6,12 @@ using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.IO.Compression;
 
 namespace HalloDoc.Controllers.Provider
 {
+    [CheckAccess("Physician1")]
+
     public class ProviderActionsController : Controller
     {
         private readonly HalloDocDbContext _halloDocDbContext;
@@ -71,9 +74,9 @@ namespace HalloDoc.Controllers.Provider
         }
 
         [HttpGet]
-        public async Task<IActionResult> ViewUploadsP(int id)
+        public async Task<IActionResult> ViewUploadsP(int id, string name)
         {
-            ViewBag.ID = id;
+            ViewBag.ID = name;
 
             ViewUpload viewUpload = await _providerActionsRepo.ViewUploadsP(id);
 
@@ -126,8 +129,8 @@ namespace HalloDoc.Controllers.Provider
         {
             if (ProfessionType != null)
             {
-                Orderdetail orderdetail = await _providerActionsRepo.OrderssP(ProfessionType);
-                return Json(orderdetail);
+                Orders orders= await _providerActionsRepo.OrderssP(ProfessionType);
+                return Json(orders);
             }
             else
             {
@@ -245,6 +248,42 @@ namespace HalloDoc.Controllers.Provider
         {
             var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
             return PhysicalFile(path, "application/jpg", filename);
+        }
+
+        public async Task<IActionResult> DownloadAllFiles(string checkBox)
+        {
+            if (checkBox != null)
+            {
+                List<string> List = checkBox.Split(", ").ToList();
+
+                var zipFileName = $"Documents_{DateTime.Now:yyyyMMddHHmmss}.zip";
+                var zipFilePath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "DownloadableZips", zipFileName);
+
+                var zipDirectory = Path.GetDirectoryName(zipFilePath);
+                if (!Directory.Exists(zipDirectory))
+                {
+                    Directory.CreateDirectory(zipDirectory);
+                }
+
+                using (var zipArchive = ZipFile.Open(zipFilePath, ZipArchiveMode.Create))
+                {
+                    foreach (string x in List)
+                    {
+                        var documentPath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "UploadFiles", x);
+                        zipArchive.CreateEntryFromFile(documentPath, x);
+                    }
+                }
+
+                var zipFileBytes = await System.IO.File.ReadAllBytesAsync(zipFilePath);
+
+                TempData["ZipDownload"] = "Zip Download Successfully";
+                return File(zipFileBytes, "application/zip", zipFileName);
+            }
+            else
+            {
+                TempData["ZipDownloadFailed"] = "Zip Download Failed";
+                return BadRequest("Error downloading files");
+            }
         }
     }
 }

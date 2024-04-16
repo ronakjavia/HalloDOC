@@ -11,9 +11,9 @@ namespace BusinessAccessLayer.Respository.Interfaces
     public interface IProviderDashRepository
     {
         Task<CombineReq> ProviderDash(int Id);
-        Task<Main> MyProfile(int id);
-        Task<bool> MyProfile(Main mpf);
-        Task<bool> CreateReq(CreateReq data);
+        Task<Main> MyProfileP(int id);
+        Task<bool> MyProfileP(Main mpf);
+        Task<bool> CreateReqP(CreateReq data);
         Task<bool> SendLink(CombineReq cr);
 
     }

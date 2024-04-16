@@ -66,9 +66,23 @@ namespace BusinessAccessLayer.Respository
             var notes = new ViewNotes();
             var statuslog = await _halloDocDbContext.Requeststatuslogs.Where(x => x.Requestid == id).FirstOrDefaultAsync();
 
-            if (viewNotes != null)
+            if (viewNotes != null && statuslog != null)
             {
                 notes.Administrativenotes = statuslog.Notes;
+                notes.Requestid = id;
+                notes.Adminnotes = viewNotes.Adminnotes;
+                notes.Createdby = viewNotes.Createdby;
+                notes.Createddate = viewNotes.Createddate;
+                notes.Intdate = viewNotes.Intdate;
+                notes.Intyear = viewNotes.Intyear;
+                notes.Ip = viewNotes.Ip;
+                notes.Modifiedby = viewNotes.Modifiedby;
+                notes.Modifieddate = viewNotes.Modifieddate;
+                notes.Physiciannotes = viewNotes.Physiciannotes;
+                notes.Requestnotesid = viewNotes.Requestnotesid;
+            }
+            else if (viewNotes != null && statuslog == null)
+            {
                 notes.Requestid = id;
                 notes.Adminnotes = viewNotes.Adminnotes;
                 notes.Createdby = viewNotes.Createdby;
@@ -86,15 +100,16 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<bool> ViewNotesP(int id, ViewNotes data, int userid)
         {
+            var reqNote = _halloDocDbContext.Requestnotes.Max(x => x.Requestid);
             var user = await _halloDocDbContext.Aspnetusers.Where(x => x.Id == Convert.ToString(userid)).SingleOrDefaultAsync();
-            var ReqClient = await _halloDocDbContext.Requestnotes.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+            var ReqNotesId = await _halloDocDbContext.Requestnotes.Where(x => x.Requestid == id).FirstOrDefaultAsync();
 
-            if (ReqClient == null)
+            if (ReqNotesId == null)
             {
                 int count = await _halloDocDbContext.Requestnotes.CountAsync();
                 var x = new Requestnote()
                 {
-                    Requestnotesid = count + 1,
+                    Requestnotesid = reqNote + 1,
                     Requestid = id,
                     Createdby = user.Username,
                     Createddate = DateTime.Now,
@@ -108,9 +123,9 @@ namespace BusinessAccessLayer.Respository
             }
             else
             {
-                ReqClient.Physiciannotes = data.Physiciannotes;
+                ReqNotesId.Physiciannotes = data.Physiciannotes;
 
-                _halloDocDbContext.Requestnotes.Update(ReqClient);
+                _halloDocDbContext.Requestnotes.Update(ReqNotesId);
                 await _halloDocDbContext.SaveChangesAsync();
 
                 return true;
@@ -189,19 +204,19 @@ namespace BusinessAccessLayer.Respository
             return orders;
         }
 
-        public async Task<Orderdetail> OrderssP(string ProfessionType)
+        public async Task<Orders> OrderssP(string ProfessionType)
         {
-            var orderDetail = new Orderdetail();
+            var orders = new Orders();
             if (ProfessionType != null)
             {
 
                 var ProfessionTypeId = await _halloDocDbContext.Healthprofessionaltypes.Where(x => x.Professionname == ProfessionType).FirstOrDefaultAsync();
                 var vendors = await _halloDocDbContext.Healthprofessionals.Where(x => x.Profession == ProfessionTypeId.Healthprofessionalid).Select(x => x.Vendorname).ToListAsync();
 
-                orderDetail.Vendors = vendors;
+                orders.Vendors = vendors;
             }
 
-            return orderDetail;
+            return orders;
         }
 
         public async Task<Orders> OrdersssP(string vendorName)

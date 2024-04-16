@@ -1,4 +1,9 @@
-﻿@{
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+@{
     ViewData["Title"] = "View Uploads Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
@@ -13,13 +18,15 @@
 
     @* JS FILE *@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
 }
 <main class=" mx-auto">
     <div class="mx-5">
         <div class="d-flex justify-content-between mb-5 w-100 ">
             <h2 id="medical">Document</h2>
             <div id="back-btn" class="py-2 px-2 ">
-                <a asp-controller="Admin" asp-action="AdminDashboard">
+                <a href="@Url.Action("AdminDashboard", "Admin", new{Id = userID})">
                     <button class="btn btnn fw-bold mx-auto">
                         <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                              xmlns="http://www.w3.org/2000/svg">
@@ -74,7 +81,7 @@
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
-                    <button class="btn fw-bold btnss" id="downloadAll" onclick="downloadAll()">
+                    <button class="btn fw-bold btnss" id="downloadAll" @* onclick="downloadAll()" *@>
                         Download All
                     </button>
                     &nbsp;
@@ -93,6 +100,7 @@
                 <table class="table table-md">
                     <thead>
                         <tr id="tr1" class="text-start">
+                            <input value="" hidden id="list"/> 
                             <th class="fs-5 fw-normal text-secondary">
                                 <input type="checkbox" id="select_all">
                             </th>
@@ -106,7 +114,7 @@
                         {
                             <tr class="text-start align-middle">
                                 <td>
-                                    <input class="checkbox form-check-input" value="@x.Requestwisefileid" type="checkbox">
+                                    <input class="checkbox form-check-input" name="check" value="@x.Filename" type="checkbox">
                                 </td>
                                 <td>
                                     <span class="align-middle text-start fileName" id="@x.Requestwisefileid">@x.Filename</span>
@@ -159,21 +167,25 @@
         }
     });
 
-    function downloadAll() {
-        $('tbody tr').each(function () {
-            if ($(this).find('.form-check-input').prop('checked')) {
-                var downloadLink = $(this).find('.download-button').attr('href');
+    $('#downloadAll').click(function () {
+        var checkBox = $('#list').val();
 
-                var hiddenLink = document.createElement('a');
-                hiddenLink.href = downloadLink;
-                hiddenLink.target = '_blank';
-                hiddenLink.download = '';
-                document.body.appendChild(hiddenLink);
-                hiddenLink.click();
-                document.body.removeChild(hiddenLink);
+        $("input[name='check']:checked").each(function () {
+            checkBox += $(this).val() + ', ';
+        });
+
+        checkBox = checkBox.slice(0, -2);
+
+        console.log(checkBox);
+
+        $.ajax({
+            type: 'GET',
+            url: '/AdminActions/DownloadAllFiles',
+            data: {
+                checkBox: checkBox,
             }
         });
-    }
+    });
 
     function deleteAll() {
         $('tbody tr').each(function () {
@@ -182,7 +194,7 @@
 
                 var hiddenLink = document.createElement('a');
                 hiddenLink.href = deleteLink;
-                hiddenLink.target = '_blank';
+                hiddenLink.target = '_self';
                 hiddenLink.delete = '';
                 document.body.appendChild(hiddenLink);
                 hiddenLink.click();

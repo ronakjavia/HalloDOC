@@ -23,7 +23,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         Task<Orders> OrdersP();
 
-        Task<Orderdetail> OrderssP(string ProfessionType);
+        Task<Orders> OrderssP(string ProfessionType);
 
         Task<Orders> OrdersssP(string vendorName);
 

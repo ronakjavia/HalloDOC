@@ -1,4 +1,9 @@
-﻿@model DataAccessLayer.ViewModels.Admin.Actions.EncounterCase;
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+@model DataAccessLayer.ViewModels.Admin.Actions.EncounterCase;
 @{
     ViewData["Title"] = "ViewCase Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -24,7 +29,7 @@
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
         <h4 class="fw-bold">Encounter Form</h4>
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-            <a asp-controller="Admin" asp-action="AdminDashboard">
+            <a href="@Url.Action("AdminDashboard", "Admin", new{Id = userID})">
                 <button class="btn btnn fw-bold mx-auto">
                     <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                          xmlns="http://www.w3.org/2000/svg">

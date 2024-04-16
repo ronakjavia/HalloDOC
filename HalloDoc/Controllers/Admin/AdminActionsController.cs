@@ -4,25 +4,26 @@ using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Web.Helpers;
+using Microsoft.Extensions.Hosting;
+using System.IO.Compression;
 
 namespace HalloDoc.Controllers.Admin
 {
-    public class ProviderActionsController : Controller
+    public class AdminActionsController : Controller
     {
         private readonly HalloDocDbContext _halloDocDbContext;
-        private readonly IActionsRepo _actionsRepository;
+        private readonly IActionsRepo _actionsRepo;
 
-        public ProviderActionsController(HalloDocDbContext halloDocDbContext, IActionsRepo actionsRepository)
+        public AdminActionsController(HalloDocDbContext halloDocDbContext, IActionsRepo actionsRepo)
         {
             _halloDocDbContext = halloDocDbContext;
-            _actionsRepository = actionsRepository;
+            _actionsRepo = actionsRepo;
         }
 
         [HttpGet]
         public async Task<IActionResult> ViewCase(int id)
         {
-            ViewCase viewCase = await _actionsRepository.ViewCase(id);
+            ViewCase viewCase = await _actionsRepo.ViewCase(id);
 
             return View(viewCase);
         }
@@ -45,16 +46,16 @@ namespace HalloDoc.Controllers.Admin
         [HttpGet]
         public async Task<IActionResult> ViewNotes(int id)
         {
-            ViewNotes viewNotes = await _actionsRepository.ViewNotes(id);
+            ViewNotes viewNotes = await _actionsRepo.ViewNotes(id);
             return View(viewNotes);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ViewNotes(int id, ViewNotes data)
+        public async Task<IActionResult> ViewNotes(int id, ViewNotes data, int userid)
         {
 
-            if (await _actionsRepository.ViewNotes(id, data))
+            if (await _actionsRepo.ViewNotes(id, data, userid))
             {
                 TempData["ViewNotes"] = "View Notes Added Successfully";
                 return RedirectToAction("ViewNotes", new { id = id });
@@ -69,7 +70,7 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> AssignCase(int id, string text, string region, int phy)
         {
-            if (await _actionsRepository.AssignCase(id, text, region, phy))
+            if (await _actionsRepo.AssignCase(id, text, region, phy))
             {
                 TempData["AssignCase"] = "Case Assign Successfully";
                 return RedirectToAction("AdminDashboard");
@@ -84,7 +85,7 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> CancelCase(int id, string text, string select)
         {
-            if (await _actionsRepository.CancelCase(id, text, select))
+            if (await _actionsRepo.CancelCase(id, text, select))
             {
                 TempData["CancelCase"] = "Case Cancelled Successfully";
                 return RedirectToAction("AdminDashboard");
@@ -105,8 +106,10 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> BlockCase(int id, string text)
         {
-            if (await _actionsRepository.BlockCase(id, text))
+            if (id != null)
             {
+                await _actionsRepo.BlockCase(id, text);
+
                 TempData["BlockCase"] = "Blocked Case Successfully";
                 return RedirectToAction("AdminDashboard");
             }
@@ -118,11 +121,11 @@ namespace HalloDoc.Controllers.Admin
         }
 
         [HttpGet]
-        public async Task<IActionResult> ViewUploads(int id)
+        public async Task<IActionResult> ViewUploads(int id, string name)
         {
             ViewBag.ID = id;
 
-            ViewUpload viewUpload = await _actionsRepository.ViewUploads(id);
+            ViewUpload viewUpload = await _actionsRepo.ViewUploads(id, name);
 
             return View(viewUpload);
         }
@@ -130,7 +133,7 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> sendMail(int id, string[] FileName)
         {
-            if (await _actionsRepository.sendMail(id, FileName))
+            if (await _actionsRepo.sendMail(id, FileName))
             {
                 TempData["MailSend"] = "Send Mail Successfully";
                 return RedirectToAction("ViewUploads", new { id = id });
@@ -145,8 +148,10 @@ namespace HalloDoc.Controllers.Admin
         public async Task<IActionResult> DeleteFile(int id, string fileName)
         {
 
-            if (await _actionsRepository.DeleteFile(id, fileName))
+            if (id != null)
             {
+                await _actionsRepo.DeleteFile(id, fileName);
+
                 TempData["DeleteFile"] = "File Deleted Successfully";
                 return RedirectToAction("ViewUploads", new { id = id, });
 
@@ -161,7 +166,7 @@ namespace HalloDoc.Controllers.Admin
         [HttpGet]
         public async Task<IActionResult> Orders()
         {
-            Orders orders = await _actionsRepository.Orders();
+            Orders orders = await _actionsRepo.Orders();
             return View(orders);
         }
 
@@ -170,8 +175,8 @@ namespace HalloDoc.Controllers.Admin
         {
             if (ProfessionType != null)
             {
-                Orderdetail orderdetail = await _actionsRepository.Orderss(ProfessionType);
-                return Json(orderdetail);
+                Orders orders = await _actionsRepo.Orderss(ProfessionType);
+                return Json(orders);
             }
             else
             {
@@ -184,7 +189,7 @@ namespace HalloDoc.Controllers.Admin
         {
             if (vendorName != null)
             {
-                Orders order = await _actionsRepository.Ordersss(vendorName);
+                Orders order = await _actionsRepo.Ordersss(vendorName);
                 return Json(order);
             }
             else
@@ -196,10 +201,12 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> Orders(int id, Orders data)
         {
-            if (await _actionsRepository.Orders(id, data))
+            if (id != null)
             {
+                await _actionsRepo.Orders(id, data);
+
                 TempData["Order"] = "Order Data Added Successfully";
-                return RedirectToAction("AdminDashboard");
+                return RedirectToAction("Orders");
             }
             else
             {
@@ -211,7 +218,7 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> TransferCase(int id, string text, string select1, string select2)
         {
-            if (await _actionsRepository.TransferCase(id, text, select1, select2))
+            if (await _actionsRepo.TransferCase(id, text, select1, select2))
             {
                 TempData["Transfer"] = "Transfer Case Data Added Successfully";
                 return RedirectToAction("AdminDashboard");
@@ -226,7 +233,7 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> ClearCase(int id)
         {
-            if (await _actionsRepository.ClearCase(id))
+            if (await _actionsRepo.ClearCase(id))
             {
                 TempData["ClearCase"] = "Clear Case Data Added Successfully";
                 return RedirectToAction("AdminDashboard");
@@ -242,7 +249,7 @@ namespace HalloDoc.Controllers.Admin
         {
             if (id != null)
             {
-                await _actionsRepository.SendAgreementCase(id);
+                await _actionsRepo.SendAgreementCase(id);
 
                 return View();
             }
@@ -255,14 +262,14 @@ namespace HalloDoc.Controllers.Admin
         [HttpGet]
         public async Task<IActionResult> EncounterCase(int id)
         {
-            EncounterCase encounterCase = await _actionsRepository.EncounterCase(id);
+            EncounterCase encounterCase = await _actionsRepo.EncounterCase(id);
             return View(encounterCase);
         }
 
         [HttpPost]
         public async Task<IActionResult> EncounterCase(int id, EncounterCase data)
         {
-            if (await _actionsRepository.EncounterCase(id, data))
+            if (await _actionsRepo.EncounterCase(id, data))
             {
                 TempData["Encounter"] = "Encounter Case Data Added Successfully";
                 return RedirectToAction("AdminDashboard");
@@ -276,14 +283,14 @@ namespace HalloDoc.Controllers.Admin
         [HttpGet]
         public async Task<IActionResult> CloseCase(int id)
         {
-            CloseCase closeCase = await _actionsRepository.CloseCase(id);
+            CloseCase closeCase = await _actionsRepo.CloseCase(id);
             return View(closeCase);
         }
 
         [HttpPost]
         public async Task<IActionResult> CloseCase(int id, CloseCase data)
         {
-            if (await _actionsRepository.CloseCase(id, data))
+            if (await _actionsRepo.CloseCase(id, data))
             {
                 TempData["CloseCase"] = "Close Case Updated Successfully";
                 return RedirectToAction("CloseCase", new { id = id });
@@ -297,7 +304,7 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> CloseTheCase(int id)
         {
-            if (await _actionsRepository.CloseTheCase(id))
+            if (await _actionsRepo.CloseTheCase(id))
             {
                 TempData["CloseTheCase"] = "Case Closed Successfully";
                 return RedirectToAction("CloseCase", new { id = id });
@@ -314,11 +321,14 @@ namespace HalloDoc.Controllers.Admin
         {
             if (Filename != null && Filename.Length > 0)
             {
+                await _actionsRepo.AdminUpload(Filename, Requestid);
+
                 TempData["FileUpload"] = "File Upload Successfully";
                 return RedirectToAction("ViewUploads", new { id = Requestid });
             }
             else
             {
+                TempData["FileUploadFailed"] = "File Upload Failed";
                 return View();
             }
 
@@ -326,8 +336,54 @@ namespace HalloDoc.Controllers.Admin
 
         public IActionResult DownloadFile(string filename)
         {
-            var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
-            return PhysicalFile(path, "application/jpg", filename);
+            if (filename != null)
+            {
+                TempData["FileDownload"] = "File Download Successfully";
+
+                var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "UploadFiles", filename);
+                return PhysicalFile(path, "application/jpg", filename);
+            }
+            else
+            {
+                TempData["FileDownloadFailed"] = "File Download Failed";
+                return View();
+            }
+        }
+
+
+        public async Task<IActionResult> DownloadAllFiles(string checkBox)
+        {
+            if(checkBox != null) { 
+                List<string> List = checkBox.Split(", ").ToList();
+
+                var zipFileName = $"Documents_{DateTime.Now:yyyyMMddHHmmss}.zip";
+                var zipFilePath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "DownloadableZips", zipFileName);
+
+                var zipDirectory = Path.GetDirectoryName(zipFilePath);
+                if (!Directory.Exists(zipDirectory))
+                {
+                    Directory.CreateDirectory(zipDirectory);
+                }
+
+                using (var zipArchive = ZipFile.Open(zipFilePath, ZipArchiveMode.Create))
+                {
+                    foreach (string x in List)
+                    {
+                        var documentPath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "UploadFiles", x);
+                        zipArchive.CreateEntryFromFile(documentPath, x);
+                    }
+                }
+
+                var zipFileBytes = await System.IO.File.ReadAllBytesAsync(zipFilePath);
+
+                TempData["ZipDownload"] = "Zip Download Successfully";
+                return File(zipFileBytes, "application/zip", zipFileName);
+            }
+            else
+            {
+                TempData["ZipDownloadFailed"] = "Zip Download Failed";
+                return BadRequest("Error downloading files");
+            }
         }
     }
 }

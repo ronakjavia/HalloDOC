@@ -458,7 +458,7 @@ namespace BusinessAccessLayer.Respository
                     var phyFile = new Physicianfile()
                     {
                         Physicianid = Physicianid,
-                        Filename = Filename.FileName,
+                        Filename = fileName,
                         Createddate = DateTime.Now,
                         Aspnetuserid = "3",
                     };
@@ -539,7 +539,7 @@ namespace BusinessAccessLayer.Respository
                     var phyFile = new Onboardingfile()
                     {
                         Physicianid = Physicianid,
-                        Filename = Filename.FileName,
+                        Filename = fileName,
                         Filetype = OnBoard,
                     };
 
@@ -559,7 +559,7 @@ namespace BusinessAccessLayer.Respository
 
             if (phyFile != null)
             {
-                var FilePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "OnBoardingFile", phyFile);
+                var FilePath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "OnBoardingFile", phyFile);
 
                 return FilePath;
             }

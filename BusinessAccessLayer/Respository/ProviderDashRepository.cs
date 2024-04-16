@@ -125,7 +125,7 @@ namespace BusinessAccessLayer.Respository
             return combineReqs;
         }
 
-        public async Task<Main> MyProfile(int id)
+        public async Task<Main> MyProfileP(int id)
         {
             var main = new Main();
             var profile = new MyProfile();
@@ -168,7 +168,7 @@ namespace BusinessAccessLayer.Respository
             }
         }
 
-        public async Task<bool> MyProfile(Main mpf)
+        public async Task<bool> MyProfileP(Main mpf)
         {
             if (mpf.Profile.profilecount == 1)
             {
@@ -250,7 +250,7 @@ namespace BusinessAccessLayer.Respository
             return false;
         }
 
-        public async Task<bool> CreateReq(CreateReq data)
+        public async Task<bool> CreateReqP(CreateReq data)
         {
             var Req = new Request();
 

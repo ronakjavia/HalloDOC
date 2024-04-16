@@ -56,9 +56,11 @@
                     </div>
 
                     <p class="px-3 m-0 d-sm-none">Welcome <strong>@userName</strong></p>
-                    <button class="p-1 px-2 d-sm-none btn btn-outline-info">
-                        <i class="bi bi-box-arrow-right text-info"></i>
-                    </button>
+                    <a asp-action="Logout" asp-controller="Provider">
+                        <button class="p-1 px-2 d-sm-none btn btnn">
+                            <i class="bi bi-box-arrow-right text-info"></i>
+                        </button>
+                    </a>
 
                     <button onclick="darkmode()" class="m-3 p-1 px-2 btn btnn">
                         <svg width="20px" height="20px" viewBox="0 0 24 24" fill="currentcolor"
