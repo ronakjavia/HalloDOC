@@ -85,16 +85,14 @@
                             Dashboard
                         </button>
                     </a>
-                    <a href="@Url.Action("MyProfile", "Provider", new{id = userID})">
+                    <a href="@Url.Action("MyProfileP", "Provider", new{id = userID})">
                         <button class="btn px-2 fs-6 navBtn" style="font-family: Roboto; width:fit-content;" id="profile" type="button">
                             My Profile
                         </button>
                     </a>
-                    <a href="@Url.Action("Scheduling", "ProviderScheduling", new{id = userID})">
-                        <button class="btn fs-6 navBtn" style="font-family: Roboto" id="provider" type="button">
-                            Scheduling
-                        </button>
-                    </a>
+                    <button class="btn fs-6 navBtn" style="font-family: Roboto" id="provider" type="button">
+                        Scheduling
+                    </button>
                 </div>
             </div>
         </nav>

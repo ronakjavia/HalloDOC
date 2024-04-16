@@ -101,7 +101,7 @@ namespace BusinessAccessLayer.Respository
             _halloDocDbContext.Requestclients.Add(Requestclient);
             await _halloDocDbContext.SaveChangesAsync();
 
-            //viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
+            viewuser.UploadFile = UploadFile(viewuser.Filename, Request.Requestid);
 
             var requestwisefile = new Requestwisefile
             {
@@ -124,7 +124,7 @@ namespace BusinessAccessLayer.Respository
                                     Lastname = r.Lastname,
                                     Phonenumber = r.Mobile,
                                     Email = r.Email,
-                                    BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
+                                    //BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
                                 })
                                 .FirstOrDefaultAsync();
 
@@ -134,8 +134,10 @@ namespace BusinessAccessLayer.Respository
         public async Task<bool> SomeOneElse(PatientReq viewuser)
         {
             var Request = new Request();
+            var Req = await _halloDocDbContext.Requests.MaxAsync(x => x.Requestid);
             var Requestclient = new Requestclient();
 
+            Request.Requestid = Req + 1;
             Request.Requesttypeid = 2;
             Request.Userid = viewuser.Userid;
             Request.Firstname = viewuser.Firstname;
@@ -159,7 +161,7 @@ namespace BusinessAccessLayer.Respository
             _halloDocDbContext.Requestclients.Add(Requestclient);
             await _halloDocDbContext.SaveChangesAsync();
 
-            //viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Request.Requestid);
+            viewuser.UploadFile = UploadFile(viewuser.Filename, Request.Requestid);
 
             var requestwisefile = new Requestwisefile
             {
@@ -172,6 +174,22 @@ namespace BusinessAccessLayer.Respository
             await _halloDocDbContext.SaveChangesAsync();
 
             return true;
+        }
+        
+        public string UploadFile(IFormFile UploadFile, int Requestid)
+        {
+            string filePath = null;
+            if (UploadFile != null && UploadFile.Length > 0)
+            {
+                var fileName = Path.GetFileName(UploadFile.FileName);
+                filePath = Path.Combine(fileName);
+
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    UploadFile.CopyTo(fileStream);
+                }
+            }
+            return filePath;
         }
 
         public async Task<Profile> Profile()

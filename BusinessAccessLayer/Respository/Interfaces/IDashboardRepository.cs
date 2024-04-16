@@ -11,6 +11,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
         Task<bool> Me(PatientReq viewuser);
         Task<PatientReq> SomeOneElse();
         Task<bool> SomeOneElse(PatientReq viewuser);
+        string UploadFile(IFormFile UploadFile, int Requestid);
         Task<Profile> Profile();
         Task<bool> Profile(Profile viewuser);
         bool Upload(IFormFile Filename, int Requestid);

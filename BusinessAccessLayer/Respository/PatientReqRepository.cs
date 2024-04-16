@@ -3,6 +3,7 @@ using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Patient;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -25,13 +26,13 @@ namespace BusinessAccessLayer.Respository
             _emailConfiguration = emailConfiguration;
         }
 
-        //public async Task<JsonResult> CheckEmailAsync(string? email)
-        //{
-        //    var emailfind = await _halloDocDbContext.Aspnetusers.Where(x => x.Email == email).SingleOrDefaultAsync();
-        //    bool token = emailfind != null;
+        public async Task<bool> CheckEmailAsync(string? email)
+        {
+            var emailfind = await _halloDocDbContext.Aspnetusers.Where(x => x.Email == email).SingleOrDefaultAsync();
+            bool token = emailfind != null;
 
-        //    return JsonResult(token);
-        //}
+            return token;
+        }
 
         public async Task<bool> CreatePatientReq(PatientReq viewuser)
         {
@@ -106,7 +107,7 @@ namespace BusinessAccessLayer.Respository
             _halloDocDbContext.Requestclients.Add(ReqClient);
             await _halloDocDbContext.SaveChangesAsync();
 
-            //viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, ReqClient.Requestid);
+            viewuser.UploadFile = UploadFile(viewuser.Filename, ReqClient.Requestid);
 
             var data2 = new Requestwisefile()
             {
@@ -163,7 +164,7 @@ namespace BusinessAccessLayer.Respository
             await _halloDocDbContext.SaveChangesAsync();
 
 
-            //viewuser.UploadFile = UploadFiles.Upload(viewuser.Filename, Req.Requestid);
+            viewuser.UploadFile = UploadFile(viewuser.Filename, Req.Requestid);
 
             var data3 = new Requestwisefile()
             {
@@ -341,7 +342,21 @@ namespace BusinessAccessLayer.Respository
             await _halloDocDbContext.SaveChangesAsync();
 
             return true;
+        }
+        public string UploadFile(IFormFile UploadFile, int Requestid)
+        {
+            string filePath = null;
+            if (UploadFile != null && UploadFile.Length > 0)
+            {
+                var fileName = Path.GetFileName(UploadFile.FileName);
+                filePath = Path.Combine(fileName);
 
+                using (var fileStream = new FileStream(filePath, FileMode.Create))
+                {
+                    UploadFile.CopyTo(fileStream);
+                }
+            }
+            return filePath;
         }
     }
 }

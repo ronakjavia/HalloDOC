@@ -4,6 +4,7 @@ using DataAccessLayer.Models;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.ViewModels.Patient;
 using BusinessAccessLayer.Respository.Interfaces;
+using DataAccessLayer.ViewModels;
 
 namespace HalloDoc.Controllers.Patient;
 
@@ -64,8 +65,10 @@ public class DashboardController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SomeOneElse(PatientReq viewuser)
     {
+        await _dashboardRepository.SomeOneElse(viewuser);
+
         TempData["SomeOneElse"] = "Information Submitted Successfully";
-        return RedirectToAction("SOmeOneElse", viewuser);
+        return RedirectToAction("SomeOneElse", viewuser);
     }
 
     [HttpGet]
@@ -95,7 +98,6 @@ public class DashboardController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Upload(IFormFile Filename, int Requestid)
     {
-
         if (Filename != null && Filename.Length > 0)
         {
             _dashboardRepository.Upload(Filename, Requestid);
