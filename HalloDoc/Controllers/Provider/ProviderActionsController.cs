@@ -193,11 +193,11 @@ namespace HalloDoc.Controllers.Provider
         }
 
         [HttpPost]
-        public async Task<IActionResult> EncounterCaseP(int id, EncounterCase data)
+        public async Task<IActionResult> EncounterCaseP(int id, FormCollection x)
         {
             if (id != null)
             {
-                await _providerActionsRepo.EncounterCaseP(id, data);
+                await _providerActionsRepo.EncounterCaseP(id, x);
 
                 TempData["Encounter"] = "Encounter Case Data Added Successfully";
                 return RedirectToAction("ProviderDash");

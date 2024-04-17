@@ -33,13 +33,12 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         Task<EncounterCase> EncounterCaseP(int id);
 
-        Task<bool> EncounterCaseP(int id, EncounterCase data);
+        Task<bool> EncounterCaseP(int id, FormCollection x);
 
         Task<bool> IsFinalize(int id);
 
         Task<bool> ProviderUploadP(IFormFile Filename, int Requestid);
 
         Task<bool> TransferCaseP(int Id, string text, int Userid);
-
     }
 }

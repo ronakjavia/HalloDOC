@@ -47,10 +47,10 @@
         </div>
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
-        <form method="post" href="@Url.Action("EncounterCaseP", "ProviderActions", new{id = @Model.Requestid})">
+        <form method="post" id="myForm">
+                <input asp-for="Requestid" id="ReqId" value="@Model.Requestid" hidden/>
             <div>
                 <h2 class="text-info fw-bold mx-auto my-3 mb-5" style="width: fit-content">Medical Report-Confidentail</h2>
-
                 <div class="row gx-3 my-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="FirstName" type="text" required="" class="form-control dis"
@@ -254,8 +254,10 @@
                 <button type="submit" class="btn btn-info mx-1 fw-bold btnGrp" id="save2">
                     Save Changes
                 </button>
-
-                <button type="button" class="btn btn-danger mx-1" id="cancel">
+                <button type="button" class="btn btn-success mx-1 fw-bold btnGrp" id="final">
+                    Is Finalize
+                </button>
+                <button type="button" class="btn btn-danger mx-1 btnGrp" id="cancel">
                     Cancel
                 </button>
             </div>
@@ -269,16 +271,12 @@
     $(".dis").prop("disabled", true);
     $(".btnGrp").prop("hidden", true);
 
-    const editBtn = document.getElementById("edit2");
-    const saveBtn = document.getElementById("save2");
-
-    if (editBtn) {
-        editBtn.addEventListener('click', function () {
-            $(".dis").prop('disabled', false);
-            editBtn.style.display = "none";
-            $(".btnGrp").prop("hidden", false);
-        })
-    }
+    $('#edit2').click(function () {
+        $('#edit2').prop('hidden', true);
+        $(".dis").prop('disabled', false);
+        $('#final').prop('disabled', true);
+        $(".btnGrp").prop("hidden", false);
+    });
 
     const input = document.querySelector("#floatingInput111");
     const input1 = document.querySelector("#floatingInput1111");
@@ -289,8 +287,27 @@
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
     });
 
+    $('#myForm').click(function () {
+        var id = $('#ReqId').val();
+
+        var formData = $('#myForm').serialize();
+
+        $.ajax({
+            type: 'POST',
+            url: '/ProviderActions/EncounterCaseP',
+            data: {
+                formData
+            },
+            success: function () {
+                $('#final').prop('disabled', false);
+            },
+        });
+    });
+
     $('#cancel').click(function () {
         $('#input').val = null;
+        $(".dis").prop("disabled", true);
+        $(".btnGrp").prop("hidden", true);
     });
 
 </script>

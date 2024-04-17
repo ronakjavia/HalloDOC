@@ -2,11 +2,9 @@
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
-using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using System.Web.Mvc;
 
 namespace BusinessAccessLayer.Respository
 {
@@ -305,7 +303,7 @@ namespace BusinessAccessLayer.Respository
             return data;
         }
 
-        public async Task<bool> EncounterCaseP(int id, EncounterCase data)
+        public async Task<bool> EncounterCaseP(int id, FormCollection x)
         {
             var req = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
             var reqclient = await _halloDocDbContext.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
@@ -314,10 +312,10 @@ namespace BusinessAccessLayer.Respository
 
             encounter.Requestid = id;
             encounter.Requestclientid = reqclient.Requestclientid;
-            encounter.Abd = data.ABD;
-            encounter.Allergies = data.Allergies;
-            encounter.BpD = data.BloodPressureD;
-            encounter.BpS = data.BloodPressureS;
+            encounter.Abd = x["ABD"];
+            encounter.Allergies = x["Allergies"];
+            encounter.BpD = x["BloodPressureD"];
+            encounter.BpS = x["BloodPressureS"];
             encounter.Chest = data.Chest;
             encounter.Cv = data.CV;
             encounter.Diagnosis = data.Diagnosis;
