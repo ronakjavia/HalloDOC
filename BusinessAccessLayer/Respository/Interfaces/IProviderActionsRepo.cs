@@ -1,7 +1,7 @@
 ﻿using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Admin.Actions;
-using Microsoft.AspNetCore.Http; 
+using Microsoft.AspNetCore.Http;
 
 namespace BusinessAccessLayer.Respository.Interfaces
 {
@@ -34,6 +34,8 @@ namespace BusinessAccessLayer.Respository.Interfaces
         Task<EncounterCase> EncounterCaseP(int id);
 
         Task<bool> EncounterCaseP(int id, EncounterCase data);
+
+        Task<bool> IsFinalize(int id);
 
         Task<bool> ProviderUploadP(IFormFile Filename, int Requestid);
 

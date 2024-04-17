@@ -209,6 +209,23 @@ namespace HalloDoc.Controllers.Provider
         }
 
         [HttpPost]
+        public async Task<IActionResult> IsFinalize(int id)
+        {
+            if(id != null)
+            {
+                await _providerActionsRepo.IsFinalize(id);
+
+                TempData["IsFinalize"] = "Encounter Case Finalize Successfully";
+                return RedirectToAction("ProviderDash");
+            }
+            else
+            {
+                TempData["IsFinalizeFailed"] = "Failed Encounter Case Finalize";
+                return RedirectToAction("EncounterCaseP", new {id = id });
+            }
+        }
+
+        [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ProviderUploadP(IFormFile Filename, int Requestid)
         {

@@ -535,3 +535,20 @@
         toastr.error('@TempData["TransferCaseFailed"]');
     </script>
 }
+
+@if (TempData["IsFinalize"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.success('@TempData["IsFinalize"]');
+    </script>
+}
+@if (TempData["IsFinalizeFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["IsFinalizeeFailed"]');
+    </script>
+}

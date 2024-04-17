@@ -344,11 +344,24 @@ namespace BusinessAccessLayer.Respository
             return true;
         }
 
-        //public async Task<bool> IsFinalize(int id)
-        //{
-        //    //var encounter = await _halloDocDbContext.Encounterformdetails.Where(x =>)
-        //    return true;
-        //}
+        public async Task<bool> IsFinalize(int id)
+        {
+            var encounter = await _halloDocDbContext.Encounterformdetails.Where(x => x.Requestid == id && x.Isfinalize != true).SingleOrDefaultAsync();
+
+            if (encounter != null)
+            {
+                encounter.Isfinalize = true;
+
+                _halloDocDbContext.Encounterformdetails.Update(encounter);
+                await _halloDocDbContext.SaveChangesAsync();
+
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
 
         public async Task<bool> ProviderUploadP(IFormFile Filename, int Requestid)
         {

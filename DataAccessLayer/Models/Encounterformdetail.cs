@@ -104,6 +104,12 @@ public partial class Encounterformdetail
     [Column("isfinalize")]
     public bool? Isfinalize { get; set; }
 
+    [Column("createddate")]
+    public TimeOnly Createddate { get; set; }
+
+    [Column("createdby")]
+    public short Createdby { get; set; }
+
     [ForeignKey("Adminid")]
     [InverseProperty("Encounterformdetails")]
     public virtual Admin? Admin { get; set; }

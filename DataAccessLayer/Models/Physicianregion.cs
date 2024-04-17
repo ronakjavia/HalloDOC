@@ -17,7 +17,7 @@ public partial class Physicianregion
     public int Physicianid { get; set; }
 
     [Column("regionid")]
-    public int Regionid { get; set; }
+    public int? Regionid { get; set; }
 
     [ForeignKey("Physicianid")]
     [InverseProperty("Physicianregions")]
