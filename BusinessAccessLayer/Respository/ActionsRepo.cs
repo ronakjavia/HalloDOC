@@ -453,8 +453,9 @@ namespace BusinessAccessLayer.Respository
             data.LastName = req.Lastname;
             data.Email = req.Email;
             data.PhoneNumber = req.Phonenumber;
-            data.Date = DateTime.Now;
+            data.Date = DateTime.Now.Date;
             data.Location = reqclient.Street + ", " + reqclient.City + ", " + reqclient.State + " - " + reqclient.Zipcode;
+            data.DOB = new DateTime((int)reqclient.Intyear, Convert.ToInt32(reqclient.Strmonth.Trim()), (int)reqclient.Intdate);
 
             return data;
         }

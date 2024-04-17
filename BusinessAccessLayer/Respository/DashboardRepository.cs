@@ -38,17 +38,17 @@ namespace BusinessAccessLayer.Respository
         public List<Dashboard> Document(int id)
         {
             var result = (from req in _halloDocDbContext.Requests
-                         join reqFile in _halloDocDbContext.Requestwisefiles
-                         on req.Requestid equals reqFile.Requestid
-                         where reqFile.Requestid == id
-                         orderby reqFile.Createddate
-                         select new Dashboard
-                         {
-                             Requestid = reqFile.Requestid,
-                             Firstname = req.Firstname,
-                             Createddate = Convert.ToString(reqFile.Createddate),
-                             Filename = reqFile.Filename,
-                         }).ToList();
+                          join reqFile in _halloDocDbContext.Requestwisefiles
+                          on req.Requestid equals reqFile.Requestid
+                          where reqFile.Requestid == id
+                          orderby reqFile.Createddate
+                          select new Dashboard
+                          {
+                              Requestid = reqFile.Requestid,
+                              Firstname = req.Firstname,
+                              Createddate = Convert.ToString(reqFile.Createddate),
+                              Filename = reqFile.Filename,
+                          }).ToList();
 
             return result;
         }
@@ -63,10 +63,7 @@ namespace BusinessAccessLayer.Respository
                             Lastname = r.Lastname,
                             Email = r.Email,
                             Phonenumber = r.Mobile,
-                            Street = r.Street,
-                            City = r.City,
-                            State = r.State,
-                            Zipcode = r.Zipcode,
+                            BirthDate = new DateTime((int)r.Intyear, Convert.ToInt32(r.Strmonth.Trim()), (int)r.Intdate),
                         })
                         .FirstOrDefaultAsync();
 
@@ -115,20 +112,22 @@ namespace BusinessAccessLayer.Respository
             return true;
         }
 
-        public async Task<PatientReq> SomeOneElse()
+        public async Task<PatientReq> SomeOneElse(int Id)
         {
-            var SomeOneElse = await _halloDocDbContext.Users
+            var someOneElse = await _halloDocDbContext.Users
+                .Where(x => x.Userid == Convert.ToInt32(Id))
                                 .Select(r => new PatientReq
                                 {
                                     Firstname = r.Firstname,
                                     Lastname = r.Lastname,
                                     Phonenumber = r.Mobile,
                                     Email = r.Email,
-                                    //BirthDate = DateOnly.ParseExact(r.Intdate + "-" + r.Strmonth + "-" + r.Intyear, "dd-MM-yyyy"),
+                                    BirthDate = new DateTime((int)r.Intyear, Convert.ToInt32(r.Strmonth.Trim()), (int)r.Intdate),
+
                                 })
                                 .FirstOrDefaultAsync();
 
-            return SomeOneElse;
+            return someOneElse;
         }
 
         public async Task<bool> SomeOneElse(PatientReq viewuser)
@@ -154,9 +153,9 @@ namespace BusinessAccessLayer.Respository
             Requestclient.Address = viewuser.Street;
             Requestclient.Email = viewuser.Email;
             Requestclient.Firstname = viewuser.Firstname;
-            //Requestclient.Intdate = viewuser.BirthDate.Day;
-            //Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
-            //Requestclient.Intyear = viewuser.BirthDate.Year;
+            Requestclient.Intdate = viewuser.BirthDate.Day;
+            Requestclient.Strmonth = viewuser.BirthDate.Month.ToString();
+            Requestclient.Intyear = viewuser.BirthDate.Year;
 
             _halloDocDbContext.Requestclients.Add(Requestclient);
             await _halloDocDbContext.SaveChangesAsync();
@@ -175,14 +174,14 @@ namespace BusinessAccessLayer.Respository
 
             return true;
         }
-        
+
         public string UploadFile(IFormFile UploadFile, int Requestid)
         {
             string filePath = null;
             if (UploadFile != null && UploadFile.Length > 0)
             {
                 var fileName = Path.GetFileName(UploadFile.FileName);
-                filePath = Path.Combine(fileName);
+                filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "UploadFiles", fileName);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {
@@ -192,23 +191,26 @@ namespace BusinessAccessLayer.Respository
             return filePath;
         }
 
-        public async Task<Profile> Profile()
+        public async Task<Profile> Profile(int Id)
         {
-            var Profile = await _halloDocDbContext.Users
-                                .Select(r => new Profile
-                                {
-                                    Userid = r.Userid,
-                                    Firstname = r.Firstname,
-                                    Lastname = r.Lastname,
-                                    Phonenumber = r.Mobile,
-                                    Email = r.Email,
-                                    Street = r.Street,
-                                    State = r.State,
-                                    City = r.City,
-                                    Zipcode = r.Zipcode,
-                                })
-                                .FirstOrDefaultAsync();
-            return Profile;
+            var profile = await (from u in _halloDocDbContext.Users
+                                 where u.Userid == Id
+                                 select new Profile()
+                                 {
+                                     Userid = u.Userid,
+                                     Firstname = u.Firstname,
+                                     Lastname = u.Lastname,
+                                     Phonenumber = u.Mobile,
+                                     Email = u.Email,
+                                     Street = u.Street,
+                                     State = u.State,
+                                     City = u.City,
+                                     Zipcode = u.Zipcode,
+                                     Regions = _halloDocDbContext.Regions.ToList(),
+                                     BirthDate = new DateTime((int)u.Intyear, Convert.ToInt32(u.Strmonth.Trim()), (int)u.Intdate),
+                                 }).SingleOrDefaultAsync();
+
+            return profile;
         }
 
         public async Task<bool> Profile(Profile viewuser)
@@ -225,16 +227,16 @@ namespace BusinessAccessLayer.Respository
             x.Zipcode = viewuser.Zipcode;
             x.Createddate = DateTime.Now;
             x.Status = 2;
-            //x.Intdate = viewuser.BirthDate.Day;
-            //x.Strmonth = viewuser.BirthDate.Month.ToString();
-            //x.Intyear = viewuser.BirthDate.Year;
+            x.Intdate = viewuser.BirthDate.Day;
+            x.Strmonth = viewuser.BirthDate.Month.ToString();
+            x.Intyear = viewuser.BirthDate.Year;
+            x.Regionid = _halloDocDbContext.Regions.Where(x => x.Name == viewuser.State).Select(x => x.Regionid).SingleOrDefault();
 
             _halloDocDbContext.Users.Update(x);
             await _halloDocDbContext.SaveChangesAsync();
 
             return true;
         }
-
 
         public bool Upload(IFormFile Filename, int Requestid)
         {

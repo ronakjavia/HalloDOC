@@ -61,28 +61,28 @@
                         <label for="profession">Select Profession</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="VendorName" required class="form-select" id="vendor">
+                        <select asp-for="VendorName" required class="form-select dis" id="vendor">
                         </select>
                         <label for="vendor">Business</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Businesscontact" type="tel" required class="form-control py-3"
+                        <input asp-for="Businesscontact" type="tel" required class="form-control py-3 diss"
                                id="floatingInput111" placeholder="Business Contact" />
                         <label for="floatingInput111">Business Contact</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" required class="form-control" id="floatingEmail"
+                        <input asp-for="Email" type="email" required class="form-control diss" id="floatingEmail"
                                placeholder="email" />
                         <label for="floatingEmail">Email</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Faxnumber" type="number" class="form-control" id="floatingInput12"
+                        <input asp-for="Faxnumber" type="number" class="form-control diss" id="floatingInput12"
                                placeholder="Fax-Number" />
                         <label for="floatingInput12">Fax-Number</label>
                     </div>
                 </div>
                 <div class="form-floating my-3">
-                    <textarea asp-for="Prescription" required class="form-control" placeholder="textarea"
+                    <textarea asp-for="Prescription" required class="form-control diss" placeholder="textarea"
                               id="floatingTextarea" style="height: 100px;"></textarea>
                     <label class="text-wrap" for="floatingTextarea">
                         Prescription of Order details
@@ -90,7 +90,7 @@
                 </div>
                 <div class="row">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="Noofrefill" required class="form-select" id="floatingSelect">
+                        <select asp-for="Noofrefill" required class="form-select diss" id="floatingSelect">
                             <option value="0" selected>Select no. of Refills</option>
                             <option value="1">1</option>
                             <option value="2">2</option>
@@ -116,12 +116,18 @@
 
 <script type="text/javascript">
 
+    $('.dis').prop('disabled', true);
+    $('.diss').prop('disabled', true);
+
     $("#profession").change(function () {
-        var ProfessionType = $(this).val();
+        $('.dis').prop('disabled', true);
+        $('.diss').prop('disabled', true);
 
         $('#floatingInput111').val('');
         $('#floatingEmail').val('');
         $('#floatingInput12').val('');
+
+        var ProfessionType = $(this).val();
 
         $.ajax({
             type: 'GET',
@@ -134,9 +140,13 @@
                 $("#vendor").empty();
                 $("#vendor").append('<option value="0" selected>Select any Business</option>');
 
-                $.each(data.vendors, function (item) {
-                    $("#vendor").append('<option value=' + data.vendors[item] + '>' + data.vendors[item] + '</option>');
-                });
+                if (data.vendors.length > 0) {
+
+                    $.each(data.vendors, function (item) {
+                        $("#vendor").append('<option value=' + data.vendors[item] + '>' + data.vendors[item] + '</option>');
+                    });
+                    $('.dis').prop('disabled', false);
+                }
             },
         });
     })
@@ -162,7 +172,9 @@
                 $('#floatingEmail').val(data.email);
                 $('#floatingInput12').val(data.faxnumber);
 
-                $('#floatingInput111').attr('disabled')
+                $('#floatingInput111').attr('disabled');
+
+                $('.diss').prop('disabled', false);
             }
         });
     });

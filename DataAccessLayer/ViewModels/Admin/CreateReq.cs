@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using DataAccessLayer.Models;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,10 @@ namespace DataAccessLayer.ViewModels.Admin
 {
     public class CreateReq
     {
+        public List<Region> Regions { get; set; }
+
+
+
         public string AdminNotes { get; set; }
         
         public string PhysicianNotes { get; set; }

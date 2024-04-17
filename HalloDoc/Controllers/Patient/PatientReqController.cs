@@ -1,13 +1,9 @@
-using System.Collections;
 using System.Diagnostics;
-using System.Text.RegularExpressions;
 using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
-using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Patient;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers.Patient;
 
@@ -29,49 +25,76 @@ public class PatientReqController : Controller
 
     public async Task<IActionResult> CheckEmailAsync(string? email)
     {
-        var emailfind = await _halloDocDbContext.Aspnetusers.Where(x => x.Email == email).SingleOrDefaultAsync();
-        bool token = emailfind != null;
+        bool token = await _patientReqRepository.CheckEmailAsync(email);
 
         return Json(token);
     }
 
-    public IActionResult CreatePatientReq()
+    public async Task<IActionResult> CreatePatientReq()
     {
-        return View();
+        PatientReq patientReq = await _patientReqRepository.CreatePatientReq();
+        
+        return View(patientReq);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CreatePatientReq(PatientReq viewuser)
     {
-        TempData["SuccessReq"] = "Successfully Created Patient Request";
-        return RedirectToAction("SubmitReqScreen", "PatientReq");
+        if (viewuser != null)
+        {
+            await _patientReqRepository.CreatePatientReq(viewuser);
+
+            TempData["SuccessReq"] = "Successfully Created Patient Request";
+            return RedirectToAction("SubmitReqScreen", "PatientReq");
+        }
+        else
+        {
+            TempData["FailedReq"] = "Failed to Create Patient Request";
+            return RedirectToAction("CreatePatientReq");
+        }
     }
 
-    public IActionResult FriendReq()
+    public async Task<IActionResult> FriendReq()
     {
-        return View();
+        FamilyFriendReq familyFriendReq = await _patientReqRepository.FriendReq();
+        
+        return View(familyFriendReq);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> FriendReq(FamilyFriendReq viewuser)
     {
-        TempData["SuccessReq"] = "Successfully Created Family/Friend Request";
-        return RedirectToAction("SubmitReqScreen", "PatientReq");
+        if (viewuser != null)
+        {
+            await _patientReqRepository.FriendReq(viewuser);
+
+            TempData["SuccessReq"] = "Successfully Created Family/Friend Request";
+            return RedirectToAction("SubmitReqScreen", "PatientReq");
+        }
+        else
+        {
+            TempData["FailedReq"] = "Failed to Create Family/Friend Request";
+            return RedirectToAction("CreatePatientReq");
+        }
     }
 
-    public IActionResult ConciergeReq()
+    public async Task<IActionResult> ConciergeReq()
     {
-        return View();
+        ConciergeReq conciergeReq = await _patientReqRepository.ConciergeReq();
+
+        return View(conciergeReq);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ConciergeReq(ConciergeReq viewuser)
     {
-        if (await _patientReqRepository.ConciergeReq(viewuser))
+        if (viewuser != null)
         {
+            await _patientReqRepository.ConciergeReq(viewuser);
+
             TempData["SuccessReq"] = "Successfully Created Concierge Request";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }
@@ -82,17 +105,21 @@ public class PatientReqController : Controller
         }
     }
 
-    public IActionResult BusinessReq()
+    public async Task<IActionResult> BusinessReq()
     {
-        return View();
+        BusinessReq businessReq = await _patientReqRepository.BusinessReq();
+        
+        return View(businessReq);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> BusinessReq(BusinessReq viewuser)
     {
-        if (await _patientReqRepository.BusinessReq(viewuser))
+        if (viewuser != null)
         {
+            await _patientReqRepository.BusinessReq(viewuser);
+
             TempData["SuccessReq"] = "Successfully Created Business Request";
             return RedirectToAction("SubmitReqScreen", "PatientReq");
         }

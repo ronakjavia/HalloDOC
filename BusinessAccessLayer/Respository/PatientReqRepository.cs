@@ -5,13 +5,6 @@ using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Patient;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web.Helpers;
-using System.Web.Mvc;
 
 namespace BusinessAccessLayer.Respository
 {
@@ -34,11 +27,24 @@ namespace BusinessAccessLayer.Respository
             return token;
         }
 
+        public async Task<PatientReq> CreatePatientReq()
+        {
+            PatientReq patientReq = new PatientReq()
+            {
+                Regions = await _halloDocDbContext.Regions.ToListAsync(),
+            };
+
+            return patientReq;
+        }
+
         public async Task<bool> CreatePatientReq(PatientReq viewuser)
         {
             var Req = new Request();
-            var userCount = await _halloDocDbContext.Users.CountAsync();
+            var ReqCount = await _halloDocDbContext.Requests.MaxAsync(x => x.Requestid);
+            var userCount = await _halloDocDbContext.Users.MaxAsync(x => x.Userid);
+            var regionId = await _halloDocDbContext.Regions.Where(x => x.Name == viewuser.State).SingleOrDefaultAsync();
 
+            Req.Requestid = ReqCount + 1;
             Req.Requesttypeid = 1;
             Req.Firstname = viewuser.Firstname;
             Req.Lastname = viewuser.Lastname;
@@ -90,7 +96,7 @@ namespace BusinessAccessLayer.Respository
 
             var ReqClient = new Requestclient()
             {
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Firstname = viewuser.Firstname,
                 Lastname = viewuser.Lastname,
                 Email = viewuser.Email,
@@ -102,6 +108,7 @@ namespace BusinessAccessLayer.Respository
                 Intdate = viewuser.BirthDate.Day,
                 Strmonth = viewuser.BirthDate.Month.ToString(),
                 Intyear = viewuser.BirthDate.Year,
+                Regionid = regionId.Regionid,
             };
 
             _halloDocDbContext.Requestclients.Add(ReqClient);
@@ -111,7 +118,7 @@ namespace BusinessAccessLayer.Respository
 
             var data2 = new Requestwisefile()
             {
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Filename = viewuser.UploadFile,
                 Createddate = DateTime.Now,
             };
@@ -122,12 +129,25 @@ namespace BusinessAccessLayer.Respository
             return true;
         }
 
+        public async Task<FamilyFriendReq> FriendReq()
+        {
+            FamilyFriendReq familyFriendReq = new FamilyFriendReq()
+            {
+                Regions = await _halloDocDbContext.Regions.ToListAsync(),
+            };
+
+            return familyFriendReq;
+        }
+
         public async Task<bool> FriendReq(FamilyFriendReq viewuser)
         {
+            var ReqCount = await _halloDocDbContext.Requests.MaxAsync(x => x.Requestid);
+            var regionId = await _halloDocDbContext.Regions.Where(x => x.Name == viewuser.State).SingleOrDefaultAsync();
 
             // Family/Friend Data
             var Req = new Request()
             {
+                Requestid = ReqCount + 1,
                 Requesttypeid = 2,
                 Status = 2,
                 Firstname = viewuser.Firstname,
@@ -145,7 +165,7 @@ namespace BusinessAccessLayer.Respository
             // Patient Data
             var data2 = new Requestclient()
             {
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Notes = viewuser.Notes,
                 Firstname = viewuser.FF_FirstName,
                 Lastname = viewuser.FF_LastName,
@@ -158,6 +178,7 @@ namespace BusinessAccessLayer.Respository
                 Intdate = viewuser.BirthDate.Day,
                 Strmonth = viewuser.BirthDate.Month.ToString(),
                 Intyear = viewuser.BirthDate.Year,
+                Regionid = regionId.Regionid,
             };
 
             _halloDocDbContext.Requestclients.Add(data2);
@@ -168,7 +189,7 @@ namespace BusinessAccessLayer.Respository
 
             var data3 = new Requestwisefile()
             {
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Filename = viewuser.UploadFile,
                 Createddate = DateTime.Now,
             };
@@ -182,7 +203,7 @@ namespace BusinessAccessLayer.Respository
                 Subjectname = "Your HalloDOC Request have been Created",
                 Emailid = viewuser.Email,
                 Confirmationnumber = viewuser.Phonenumber,
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Createdate = DateTime.Now,
                 Sentdate = DateTime.Now,
                 Isemailsent = true,
@@ -196,8 +217,20 @@ namespace BusinessAccessLayer.Respository
             return true;
         }
 
+        public async Task<ConciergeReq> ConciergeReq()
+        {
+            ConciergeReq conciergeReq = new ConciergeReq()
+            {
+                Regions = await _halloDocDbContext.Regions.ToListAsync(),
+            };
+
+            return conciergeReq;
+        }
+
         public async Task<bool> ConciergeReq(ConciergeReq viewuser)
         {
+            var ReqCount = await _halloDocDbContext.Requests.MaxAsync(x => x.Requestid);
+
             // Concierge Data
             var Con = new Concierge()
             {
@@ -215,6 +248,7 @@ namespace BusinessAccessLayer.Respository
             // Concierge Data
             var Req = new Request()
             {
+                Requestid = ReqCount + 1,
                 Requesttypeid = 3,
                 Status = 3,
                 Firstname = viewuser.FirstName,
@@ -231,7 +265,7 @@ namespace BusinessAccessLayer.Respository
             // Patient Data
             var ReqClient = new Requestclient()
             {
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Notes = viewuser.Symptoms,
                 Firstname = viewuser.FirstName,
                 Lastname = viewuser.LastName,
@@ -247,7 +281,7 @@ namespace BusinessAccessLayer.Respository
 
             var ReqConcierge = new Requestconcierge()
             {
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Conciergeid = Con.Conciergeid,
             };
 
@@ -257,7 +291,7 @@ namespace BusinessAccessLayer.Respository
                 Subjectname = "Your HalloDOC Request have been Created",
                 Emailid = viewuser.Email,
                 Confirmationnumber = viewuser.PhoneNumber,
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Createdate = DateTime.Now,
                 Sentdate = DateTime.Now,
                 Isemailsent = true,
@@ -272,8 +306,20 @@ namespace BusinessAccessLayer.Respository
             return true;
         }
 
+        public async Task<BusinessReq> BusinessReq()
+        {
+            BusinessReq businessReq = new BusinessReq()
+            {
+                Regions = await _halloDocDbContext.Regions.ToListAsync(),
+            };
+
+            return businessReq;
+        }
+
         public async Task<bool> BusinessReq(BusinessReq viewuser)
         {
+            var ReqCount = await _halloDocDbContext.Requests.MaxAsync(x => x.Requestid);
+
             // Business Data
             var Busi = new Business()
             {
@@ -289,6 +335,7 @@ namespace BusinessAccessLayer.Respository
             // Business Data
             var Req = new Request()
             {
+                Requestid = ReqCount + 1,
                 Requesttypeid = 4,
                 Status = 2,
                 Firstname = viewuser.FirstName,
@@ -305,7 +352,7 @@ namespace BusinessAccessLayer.Respository
             // Patient Data
             var ReqClient = new Requestclient()
             {
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Notes = viewuser.Symptoms,
                 Firstname = viewuser.FirstName,
                 Lastname = viewuser.LastName,
@@ -329,7 +376,7 @@ namespace BusinessAccessLayer.Respository
                 Subjectname = "Your HalloDOC Request have been Created",
                 Emailid = viewuser.Email,
                 Confirmationnumber = viewuser.PhoneNumber,
-                Requestid = Req.Requestid,
+                Requestid = ReqCount + 1,
                 Createdate = DateTime.Now,
                 Sentdate = DateTime.Now,
                 Isemailsent = true,
@@ -343,6 +390,7 @@ namespace BusinessAccessLayer.Respository
 
             return true;
         }
+
         public string UploadFile(IFormFile UploadFile, int Requestid)
         {
             string filePath = null;

@@ -138,7 +138,7 @@ namespace BusinessAccessLayer.Respository
                 var phy = await _halloDocDbContext.Physicians.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
                 var aspnetuser = await _halloDocDbContext.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
                 var region = await _halloDocDbContext.Regions.Where(x => x.Regionid == phy.Regionid).FirstOrDefaultAsync();
-                List<int?> PhyList = await _halloDocDbContext.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
+                List<int> PhyList = await _halloDocDbContext.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
 
                 profile.Phyid = phy.Physicianid;
                 profile.Aspnetuserid = Convert.ToString(id);
@@ -248,6 +248,16 @@ namespace BusinessAccessLayer.Respository
             }
 
             return false;
+        }
+
+        public async Task<CreateReq> CreateReqP()
+        {
+            CreateReq createReq = new CreateReq()
+            {
+              Regions = await _halloDocDbContext.Regions.ToListAsync()
+            };
+
+            return createReq;
         }
 
         public async Task<bool> CreateReqP(CreateReq data)

@@ -1,4 +1,10 @@
-﻿@model DataAccessLayer.ViewModels.Admin.CreateReq;
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+
+@model DataAccessLayer.ViewModels.Admin.CreateReq;
 
 @{
     ViewData["Title"] = "Create Request Page";
@@ -26,7 +32,7 @@
     <div class="d-flex justify-content-between mx-auto my-3 w-75">
         <h3 cLass="mt-3">Submit Information</h3>
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-            <a asp-controller="Provider" asp-action="ProviderDash">
+            <a href="@Url.Action("ProviderDash", "Provider", new{Id = userID})">
                 <button class="btn btnn fw-bold mx-auto" id="back">
                     <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                          xmlns="http://www.w3.org/2000/svg">
@@ -90,9 +96,14 @@
                         <label for="floatingInput6">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="State" type="text" required class="form-control" id="floatingInput7"
-                               placeholder="State" />
-                        <label for="floatingInput7">State</label>
+                        <select asp-for="State" class="form-select" required id="floatingSelect7">
+                            <option value="0" selected>Select any one state</option>
+                            @foreach (var z in Model.Regions)
+                            {
+                                <option value="@z.Regionid">@z.Name</option>
+                            }
+                        </select>
+                        <label for="floatingSelect7">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Zipcode" type="number" required class="form-control" id="floatingInput8"

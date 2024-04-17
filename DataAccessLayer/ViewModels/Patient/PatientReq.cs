@@ -1,12 +1,17 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
+using DataAccessLayer.Models;
 
 namespace DataAccessLayer.ViewModels.Patient
 {
     public class PatientReq
     {
         // RequestClient Data
+
+        public List<Region> Regions { get; set; }
+
+
         public int? Userid { get; set; }
 
         public string? UserName { get; set; }
@@ -19,9 +24,7 @@ namespace DataAccessLayer.ViewModels.Patient
 
         public string Lastname { get; set; }
 
-        public DateOnly BirthDate { get; set; }
-
-        public DateTime BOD { get; set; }
+        public DateTime BirthDate { get; set; }
 
         public string Email { get; set; }
 
@@ -50,6 +53,7 @@ namespace DataAccessLayer.ViewModels.Patient
         public decimal? latitude { get; set; }
         
         public decimal? longitude { get; set; }
+
 
     }
 }

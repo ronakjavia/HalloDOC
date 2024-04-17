@@ -50,14 +50,16 @@ public class DashboardController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Me(PatientReq viewuser)
     {
+        await _dashboardRepository.Me(viewuser);
+
         TempData["Me"] = "Information Submitted Successfully";
         return RedirectToAction("Me", viewuser);
     }
 
     [HttpGet]
-    public async Task<IActionResult> SomeOneElse()
+    public async Task<IActionResult> SomeOneElse(int Id)
     {
-        PatientReq patientReq = await _dashboardRepository.SomeOneElse();
+        PatientReq patientReq = await _dashboardRepository.SomeOneElse(Id);
         return View(patientReq);
     }
 
@@ -72,9 +74,9 @@ public class DashboardController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Profile()
+    public async Task<IActionResult> Profile(int Id)
     {
-        Profile profile = await _dashboardRepository.Profile();
+        Profile profile = await _dashboardRepository.Profile(Id);
         return View(profile);
     }
 
@@ -82,6 +84,8 @@ public class DashboardController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Profile(Profile viewuser)
     {
+        await _dashboardRepository.Profile(viewuser);
+
         TempData["Profile"] = "Profile Updated Successfully";
         return RedirectToAction("Profile");
     }

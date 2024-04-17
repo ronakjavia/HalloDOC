@@ -101,6 +101,9 @@ public partial class Encounterformdetail
     [Column("requestid")]
     public int Requestid { get; set; }
 
+    [Column("isfinalize")]
+    public bool? Isfinalize { get; set; }
+
     [ForeignKey("Adminid")]
     [InverseProperty("Encounterformdetails")]
     public virtual Admin? Admin { get; set; }

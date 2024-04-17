@@ -73,14 +73,14 @@
             </div>
         </div>
     </nav>
-    <div class="navbar navbar-expand-md">
+    <div class="navbar navbar-expand-md" style="max-width: fit-content">
         <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarsExample04">
             <a class="text-decoration-none" href="@Url.Action("Dashboard", "Dashboard" , new{Id = userID})">
                 <button class="btn fs-5 fw-bold" id="tab1" type="button">
                     Dashboard
                 </button>
             </a>
-            <a class="text-decoration-none" asp-action="Profile" asp-controller="Dashboard">
+                <a class="text-decoration-none" href="@Url.Action("Profile", "Dashboard" , new{Id = userID})">
                 <button class="btn fs-5 fw-bold" id="tab2" type="button">
                     Profile
                 </button>

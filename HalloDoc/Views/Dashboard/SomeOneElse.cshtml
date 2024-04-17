@@ -59,7 +59,7 @@
                 <h3 class="mb-4">Patient Information</h3>
                 <div class="form-floating mb-3">
                     <textarea asp-for="Notes" class="form-control dis" placeholder="textarea"
-                              id="floatingTextarea"></textarea>
+                              id="floatingTextarea" style="height: 100px"></textarea>
                     <label asp-for="Notes" class="text-wrap" for="floatingTextarea">
                         Enter Brief Details of Symptons
                     </label>
@@ -162,12 +162,15 @@
 
 
 <script>
+
   const input = document.querySelector("#floatingInput111");
   const input1 = document.querySelector("#floatingInput1111");
+
   window.intlTelInput(input, {
     utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
   });
   window.intlTelInput(input1, {
     utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
   });
+
 </script>

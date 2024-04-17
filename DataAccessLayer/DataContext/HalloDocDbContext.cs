@@ -99,7 +99,9 @@ public partial class HalloDocDbContext : DbContext
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    { }
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseNpgsql("Host=localhost;Database=HalloDOC_DB;Username=postgres;Password=1111;Integrated Security=true;Pooling=true;");
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Accounttype>(entity =>
@@ -418,10 +420,6 @@ public partial class HalloDocDbContext : DbContext
             entity.HasKey(e => e.Shiftid).HasName("shift_pkey");
 
             entity.Property(e => e.Weekdays).IsFixedLength();
-
-            entity.HasOne(d => d.CreatedbyNavigation).WithMany(p => p.Shifts)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("shift_createdby_fkey");
 
             entity.HasOne(d => d.Physician).WithMany(p => p.Shifts)
                 .OnDelete(DeleteBehavior.ClientSetNull)

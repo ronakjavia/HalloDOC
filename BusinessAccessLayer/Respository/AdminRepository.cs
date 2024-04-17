@@ -1,4 +1,4 @@
-﻿ using BusinessAccessLayer.Respository.Interfaces;
+﻿using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin.MyProfile;

@@ -14,6 +14,22 @@ header {
   height: 88px;
 }
 
+.pswd{
+    display: flex;
+    justify-content: end;
+}
+
+i {
+    position: relative;
+    bottom: 45px;
+    right: 10px;
+    font-size: 20px;
+    width: fit-content;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+
 #dark {
   border: 1px solid #00bafa;
   border-radius: 4px;

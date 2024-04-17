@@ -1,10 +1,15 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
+using DataAccessLayer.Models;
 
 namespace DataAccessLayer.ViewModels.Patient
 {
     public class BusinessReq
     {
+        public List<Region> Regions { get; set; }
+
+
+
         public string BUP_FirstName { get; set; }
 
         public string BUP_LastName { get; set; }
@@ -30,7 +35,7 @@ namespace DataAccessLayer.ViewModels.Patient
 
         public string LastName { get; set; }
 
-        public DateOnly BirthDate { get; set; }
+        public DateTime BirthDate { get; set; }
 
         public string Email { get; set; }
 

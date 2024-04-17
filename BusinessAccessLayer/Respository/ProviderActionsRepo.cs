@@ -37,6 +37,7 @@ namespace BusinessAccessLayer.Respository
             viewCase.Firstname = ReqClient.Firstname;
             viewCase.Lastname = ReqClient.Lastname;
             viewCase.Email = ReqClient.Email;
+            viewCase.BirthDate = new DateTime((int)ReqClient.Intdate, Convert.ToInt32(ReqClient.Strmonth), (int)ReqClient.Intyear);
             viewCase.Phonenumber = ReqClient.Phonenumber;
             viewCase.Address = ReqClient.Street + ReqClient.City + " - " + ReqClient.Zipcode;
             viewCase.Region = ReqClient.State;
@@ -174,7 +175,7 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<bool> DeleteFileP(int id, string fileName)
         {
-            var filePath = "wwwroot/Files/UploadFiles/" + fileName;
+            var filePath = "wwwroot/Files/PhyFiles/" + fileName;
 
             if (id != null)
             {
@@ -297,7 +298,8 @@ namespace BusinessAccessLayer.Respository
             data.LastName = req.Lastname;
             data.Email = req.Email;
             data.PhoneNumber = req.Phonenumber;
-            data.Date = DateTime.Now;
+            data.Date = DateTime.Now.Date;
+            data.DOB = new DateTime((int)reqclient.Intyear, Convert.ToInt32(reqclient.Strmonth.Trim()), (int)reqclient.Intdate);
             data.Location = reqclient.Street + ", " + reqclient.City + ", " + reqclient.State + " - " + reqclient.Zipcode;
 
             return data;
@@ -342,6 +344,12 @@ namespace BusinessAccessLayer.Respository
             return true;
         }
 
+        //public async Task<bool> IsFinalize(int id)
+        //{
+        //    //var encounter = await _halloDocDbContext.Encounterformdetails.Where(x =>)
+        //    return true;
+        //}
+
         public async Task<bool> ProviderUploadP(IFormFile Filename, int Requestid)
         {
             if (Filename != null && Filename.Length > 0)
@@ -350,7 +358,7 @@ namespace BusinessAccessLayer.Respository
                             && x.Filename == Filename.FileName).SingleOrDefaultAsync();
 
                 var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
-                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "UploadFiles", fileName);
+                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "PhyFiles", fileName);
 
                 if (file == null)
                 {

@@ -117,8 +117,14 @@
                     <label for="floatingInput6">City</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="State" type="text" required class="form-control" id="floatingInput7" placeholder="State">
-                    <label asp-for="State" for="floatingInput7">State</label>
+                    <select asp-for="@Model.State" required class="form-select" id="floatingSelect12">
+                        <option value="0" selected>Select your state</option>
+                        @foreach (var m in Model.Regions)
+                        {
+                            <option value="@m.Name">@m.Name</option>
+                        }
+                    </select>
+                    <label for="floatingSelect12">State</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="ZipCode" type="number" required class="form-control"

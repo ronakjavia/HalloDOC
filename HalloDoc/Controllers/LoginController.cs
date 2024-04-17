@@ -1,21 +1,20 @@
 using System.Diagnostics;
-using DataAccessLayer.DataContext;
+using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace HalloDoc.Controllers;
 
 [CheckAccess2]
 public class LoginController : Controller
 {
-    private readonly HalloDocDbContext db;
+    private readonly ILoginRepository _loginRepository;
     private readonly EmailConfiguration _emailConfiguration;
 
-    public LoginController(HalloDocDbContext _db, EmailConfiguration emailConfiguration)
+    public LoginController(ILoginRepository loginRepository, EmailConfiguration emailConfiguration)
     {
-        db = _db;
+        _loginRepository = loginRepository;
         _emailConfiguration = emailConfiguration;
     }
 
@@ -27,30 +26,32 @@ public class LoginController : Controller
     [HttpPost]
     public async Task<IActionResult> LoginPage(Aspnetuser user, int Id)
     {
-        var _uname = await db.Aspnetusers.Where(x => x.Username == user.Username && x.Passwordhash == user.Passwordhash).FirstOrDefaultAsync();
+        string str = await _loginRepository.LoginPage(user, Id);
 
-        if (_uname != null)
+        if (str != null)
         {
-            var username = _uname.Username.ToString();
-            HttpContext.Session.SetString("UserName", username);
-            var U = await db.Users.FirstOrDefaultAsync(m => m.Aspnetuserid == _uname.Id.ToString());
-            HttpContext.Session.SetString("UserID", U.Userid.ToString());
-            HttpContext.Session.SetString("role", username);
+            var Username = str.Split(",")[0];
+            var AspId = str.Split(",")[1];
+            var UserId = str.Split(",")[2];
 
-            if (username == "admin-rj")
+            HttpContext.Session.SetString("UserName", Username);
+            HttpContext.Session.SetString("UserID", UserId);
+            HttpContext.Session.SetString("role", Username);
+
+            if (Username == "admin-rj")
             {
                 TempData["LoginSuccess"] = "Login Successfully";
-                return RedirectToAction("AdminDashboard", "Admin", new { Id = _uname.Id });
+                return RedirectToAction("AdminDashboard", "Admin", new { Id = UserId});
             }
-            else if (username == "rj")
+            else if (Username == "rj")
             {
                 TempData["LoginSuccess"] = "Login Successfully";
-                return RedirectToAction("Dashboard", "Dashboard", new { Id = _uname.Id });
+                return RedirectToAction("Dashboard", "Dashboard", new { Id = UserId });
             }
-            else if (username == "Physician1")
+            else if (Username == "Physician1")
             {
                 TempData["LoginSuccess"] = "Login Successfully";
-                return RedirectToAction("ProviderDash", "Provider", new { Id = _uname.Id });
+                return RedirectToAction("ProviderDash", "Provider", new { Id = UserId });
             }
         }
 
@@ -67,9 +68,9 @@ public class LoginController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ForgetPswd(Aspnetuser viewuser)
     {
-        var user = await db.Aspnetusers.Where(x => x.Email == viewuser.Email).SingleOrDefaultAsync();
+        Aspnetuser aspnetuser = await _loginRepository.ForgetPswd(viewuser);
 
-        if (user == null)
+        if (aspnetuser == null)
         {
             TempData["ResetFailed"] = "Please Enter Valid Email";
             return RedirectToAction("ForgetPswd");

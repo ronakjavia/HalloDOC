@@ -1,4 +1,9 @@
-﻿@model DataAccessLayer.ViewModels.Patient.Profile;
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+
+@model DataAccessLayer.ViewModels.Patient.Profile;
 
 @{
     ViewData["Title"] = "Profile Page";
@@ -30,7 +35,7 @@
     <div class="d-flex justify-content-between mx-5 mt-5">
         <h2>User Profile</h2>
         <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
-            <a asp-controller="Dashboard" asp-action="Dashboard">
+            <a href="@Url.Action("Dashboard", "Dashboard", new{Id = userID})">
                 <button class="btn btnn fw-bold mx-auto">
                     <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                          xmlns="http://www.w3.org/2000/svg">
@@ -105,9 +110,14 @@
                         <label for="floatingInput6">City</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 dis">
-                        <input asp-for="State" type="text" class="form-control dis" id="floatingInput7"
-                               placeholder="State" />
-                        <label for="floatingInput7">State</label>
+                        <select asp-for="@Model.State" required class="form-select dis" id="floatingSelect12">
+                            <option value="0" selected>Select your state</option>
+                            @foreach (var m in Model.Regions)
+                            {
+                                <option value="@m.Name">@m.Name</option>
+                            }
+                        </select>
+                        <label for="floatingSelect12">State</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Zipcode" type="number" pattern="[0-9]{3}-[0-9]{3}"
@@ -131,6 +141,9 @@
                 <button type="submit" class="btn btn-white btnn mx-1 submitBtn">
                     Update
                 </button>
+                <button type="reset" class="btn btn-white btnn mx-1 submitBtn" id="cancel">
+                    Cancel
+                </button>
             </div>
         </form>
     </main>
@@ -141,12 +154,20 @@
     $(".submitBtn").prop("hidden", true);
 
     const editBtn = document.getElementById("edit");
+    const cancelBtn = document.getElementById("cancel");
 
     editBtn.addEventListener('click', function (e) {
         $(".dis").prop('disabled', false);
         editBtn.style.display = "none";
         $(".submitBtn").prop("hidden", false);
     })
+    
+    cancelBtn.addEventListener('click', function (e) {
+        $(".dis").prop('disabled', true);
+        editBtn.style.display = "block";
+        $(".submitBtn").prop("hidden", true);
+    })
+
 
     const input = document.querySelector("#floatingInput111");
 

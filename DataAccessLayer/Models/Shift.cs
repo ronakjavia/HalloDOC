@@ -23,7 +23,7 @@ public partial class Shift
     public bool Isrepeat { get; set; }
 
     [Column("weekdays")]
-    [StringLength(7)]
+    [StringLength(128)]
     public string? Weekdays { get; set; }
 
     [Column("repeatupto")]
@@ -39,10 +39,6 @@ public partial class Shift
     [Column("ip")]
     [StringLength(20)]
     public string? Ip { get; set; }
-
-    [ForeignKey("Createdby")]
-    [InverseProperty("Shifts")]
-    public virtual Aspnetuser CreatedbyNavigation { get; set; } = null!;
 
     [ForeignKey("Physicianid")]
     [InverseProperty("Shifts")]

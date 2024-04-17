@@ -9,10 +9,10 @@ namespace BusinessAccessLayer.Respository.Interfaces
         List<Dashboard> Document(int id);
         Task<PatientReq> Me(int id);
         Task<bool> Me(PatientReq viewuser);
-        Task<PatientReq> SomeOneElse();
+        Task<PatientReq> SomeOneElse(int Id);
         Task<bool> SomeOneElse(PatientReq viewuser);
         string UploadFile(IFormFile UploadFile, int Requestid);
-        Task<Profile> Profile();
+        Task<Profile> Profile(int Id);
         Task<bool> Profile(Profile viewuser);
         bool Upload(IFormFile Filename, int Requestid);
 

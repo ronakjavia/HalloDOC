@@ -68,9 +68,6 @@ public partial class Aspnetuser
     [InverseProperty("ModifiedbyNavigation")]
     public virtual ICollection<Shiftdetail> Shiftdetails { get; set; } = new List<Shiftdetail>();
 
-    [InverseProperty("CreatedbyNavigation")]
-    public virtual ICollection<Shift> Shifts { get; set; } = new List<Shift>();
-
     [InverseProperty("Aspnetuser")]
     public virtual ICollection<User> Users { get; set; } = new List<User>();
 }

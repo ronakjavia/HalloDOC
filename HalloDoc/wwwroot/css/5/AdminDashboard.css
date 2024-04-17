@@ -25,6 +25,12 @@ header {
     border-radius: 0%;
 }
 
+.btn-check:checked{
+    color: #fff;
+    background-color: #00bafa;
+    border: 2px solid #00bafa;
+}
+
 .navBtn {
     border: none;
     color: #707070;

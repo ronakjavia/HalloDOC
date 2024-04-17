@@ -1,12 +1,17 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
+using DataAccessLayer.Models;
 
 namespace DataAccessLayer.ViewModels.Patient
 {
     public class FamilyFriendReq
     {
         // Family/Friend Data
+
+        public List<Region> Regions { get; set; }
+
+
+
         public string FF_FirstName { get; set; }
 
         public string FF_LastName { get; set; }
@@ -29,7 +34,7 @@ namespace DataAccessLayer.ViewModels.Patient
 
         public string Lastname { get; set; }
 
-        public DateOnly BirthDate { get; set; }
+        public DateTime BirthDate { get; set; }
 
         public string Email { get; set; }
 

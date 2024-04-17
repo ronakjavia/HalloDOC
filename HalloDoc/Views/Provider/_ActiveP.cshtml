@@ -17,6 +17,7 @@
                 <td class="text-white " style="background-color: #646567;">Name</td>
                 <td class="text-white" style="background-color: #646567;">Phone</td>
                 <td class="text-white" style="background-color: #646567;">Address</td>
+                <td class="text-white" style="background-color: #646567;">Status</td>
                 <td class="text-white" style="background-color: #646567;">Actions</td>
             </tr>
         </thead>
@@ -46,7 +47,7 @@
                 }
 
                 <tr class="align-middle">
-                    <td class="text-white ps-3 " style="background-color: @background; ">@x.Fullname</td>
+                    <td class="text-white ps-3 name" style="background-color: @background; ">@x.Fullname</td>
                     <td class="text-white ps-3 " id="phone" style="background-color: @background; ">
                         <div>
                             <button class="py-1 px-2 btn btn-white nums">
@@ -88,7 +89,9 @@
                             </div>
                         }
                     </td>
-                    <td class="text-white ps-3 " style="background-color: @background; ">@x.Address</td>
+                    <td class="text-white ps-3" style="background-color: @background; ">@x.Address</td>
+                    <td class="text-white ps-3 " style="background-color: @background; ">
+                    </td>
                     <td class="text-white ps-3 " style="background-color: @background;">
                         <div class="dropdown p-1">
                             <button class="btn nums text-white dropdown" type="button" data-bs-toggle="dropdown"
@@ -286,14 +289,14 @@
                         <input type="hidden" name="requestid" id="requestid" />
                         <div class="text-center mt-4 d-flex justify-content-evenly w-50 mx-auto">
 
-                            <input type="radio" class="btn-check btnn" name="options-outlined" id="HouseCall" autocomplete="off">
-                            <label class="btn btn-info fw-bold mx-2 my-auto" for="HouseCall">HouseCall</label>
+                            <input type="radio" class="btn-check" name="options-outlined" id="HouseCall" autocomplete="off">
+                            <label class="btn btnn fw-bold mx-2 my-auto House" for="HouseCall">HouseCall</label>
 
                             &nbsp;
 
-                            <input type="radio" class="btn-check btnn" name="options-outlined" id="Consult"
+                            <input type="radio" class="btn-check" name="options-outlined" id="Consult"
                                    autocomplete="off">
-                            <label class="btn btn-info fw-bold mx-2" for="Consult">
+                            <label class="btn btnn fw-bold mx-2 Consult" for="Consult">
                                 Consult
                             </label>
                         </div>
@@ -316,8 +319,6 @@
 </div>
 @* MODAL END *@
 
-@* href="@Url.Action("EncounterCaseP", "ProviderActions", new { id = x.Requestid })" *@
-
 <script type="text/javascript">
 
     const exampleModal = document.getElementById('encounter')
@@ -332,17 +333,36 @@
         })
     }
 
+    $('#HouseCall').click(function () {
+        $('.Consult').removeClass('text-white');
+        $('.Consult').removeClass('bg-info');
+
+        $('.House').addClass('text-white');
+        $('.House').addClass('bg-info');
+    });
+
+    $('#Consult').click(function () {
+        $('.House').removeClass('text-white');
+        $('.House').removeClass('bg-info');
+
+        $('.Consult').addClass('text-white');
+        $('.Consult').addClass('bg-info');
+    });
+
     document.getElementById('save').addEventListener('click', function () {
-        var selectedOption = document.querySelector('input[name="options-outlined"]:checked').id
+        var selectedOption = document.querySelector('input[name="options-outlined"]:checked').id;
+        var id = $('#requestid').val();
 
         if (selectedOption === 'HouseCall') {
-            console.log("if");
-            // window.location.href = '@Url.Action("EncounterCaseP", "ProviderActions")';
+            window.location.href = '/ProviderActions/EncounterCaseP/' + id;
+
         } else if (selectedOption === 'Consult') {
-            console.log("else if");
+
+            window.location.href = '/ProviderActions/EncounterCaseP/' + id;
+
         } else {
             console.log("else");
         }
-    })
+    });
 
 </script>

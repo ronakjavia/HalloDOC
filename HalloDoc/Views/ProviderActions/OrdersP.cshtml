@@ -10,20 +10,20 @@
     Layout = "~/Views/Shared/_ProviderDashLayout.cshtml";
 
     @* International No. *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
-        <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
 
     @* BOOTSTRAP ICON LINK *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
-        <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
-        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-              asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/5/ViewCase.css" asp-append-version="true" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+          asp-append-version="true" />
 }
 
 <div class="mx-auto">
@@ -62,28 +62,28 @@
                         <label for="profession">Select Profession</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="VendorName" required class="form-select" id="vendor">
+                        <select asp-for="VendorName" required class="form-select dis" id="vendor">
                         </select>
                         <label for="vendor">Business</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Businesscontact" type="tel" required class="form-control py-3"
+                        <input asp-for="Businesscontact" type="tel" required class="form-control py-3 diss"
                                id="floatingInput111" placeholder="Business Contact" />
                         <label for="floatingInput111">Business Contact</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Email" type="email" required class="form-control" id="floatingEmail"
+                        <input asp-for="Email" type="email" required class="form-control diss" id="floatingEmail"
                                placeholder="email" />
                         <label for="floatingEmail">Email</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Faxnumber" type="number" class="form-control" id="floatingInput12"
+                        <input asp-for="Faxnumber" type="number" class="form-control diss" id="floatingInput12"
                                placeholder="Fax-Number" />
                         <label for="floatingInput12">Fax-Number</label>
                     </div>
                 </div>
                 <div class="form-floating my-3">
-                    <textarea asp-for="Prescription" required class="form-control" placeholder="textarea"
+                    <textarea asp-for="Prescription" required class="form-control diss" placeholder="textarea"
                               id="floatingTextarea" style="height: 100px;"></textarea>
                     <label class="text-wrap" for="floatingTextarea">
                         Prescription of Order details
@@ -91,7 +91,7 @@
                 </div>
                 <div class="row">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="Noofrefill" required class="form-select" id="floatingSelect">
+                        <select asp-for="Noofrefill" required class="form-select diss" id="floatingSelect">
                             <option value="0" selected>Select no. of Refills</option>
                             <option value="1">1</option>
                             <option value="2">2</option>
@@ -104,10 +104,10 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end mt-3">
-                <button type="submit" class="btn btn-info mx-1">
+                <button type="submit" class="btn btn-info fw-bold mx-1">
                     Submit
                 </button>
-                <button type="button" class="btn btn-info mx-1" id="cancel">
+                <button type="button" class="btn btn-info fw-bold mx-1" id="cancel">
                     Cancel
                 </button>
             </div>
@@ -117,12 +117,19 @@
 
 <script type="text/javascript">
 
+    $('.dis').prop('disabled', true);
+    $('.diss').prop('disabled', true);
+
     $("#profession").change(function () {
-        var ProfessionType = $(this).val();
+
+        $('.dis').prop('disabled', true);
+        $('.diss').prop('disabled', true);
 
         $('#floatingInput111').val('');
         $('#floatingEmail').val('');
         $('#floatingInput12').val('');
+
+        var ProfessionType = $(this).val();
 
         $.ajax({
             type: 'GET',
@@ -135,9 +142,14 @@
                 $("#vendor").empty();
                 $("#vendor").append('<option value="0" selected>Select any Business</option>');
 
-                $.each(data.vendors, function (item) {
-                    $("#vendor").append('<option value=' + data.vendors[item] + '>' + data.vendors[item] + '</option>');
-                });
+                if (data.vendors.length > 0) {
+
+                    $.each(data.vendors, function (item) {
+                        $("#vendor").append('<option value=' + data.vendors[item] + '>' + data.vendors[item] + '</option>');
+                    });
+
+                    $('.dis').prop('disabled', false);
+                }
             },
         });
     })
@@ -163,17 +175,16 @@
                 $('#floatingEmail').val(data.email);
                 $('#floatingInput12').val(data.faxnumber);
 
-                $('#floatingInput111').attr('disabled')
+                $('#floatingInput111').attr('disabled');
+
+                $('.diss').prop('disabled', false);
             }
         });
     });
 
     const input = document.querySelector("#floatingInput111");
-    const input1 = document.querySelector("#floatingInput1111");
+
     window.intlTelInput(input, {
-        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
-    });
-    window.intlTelInput(input1, {
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
     });
 
