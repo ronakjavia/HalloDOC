@@ -27,39 +27,46 @@
                 </button>
             </a>
         </div>
-        <div class="table-responsive my-4">
-            <table class="table table-md">
-                <thead>
-                    <tr class="text-center align-middle">
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Name</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Account Type</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var x in Model.AccessList)
-                    {
+        @if (Model.Name != null)
+        {
+            <div class="table-responsive my-4">
+                <table class="table table-md">
+                    <thead>
                         <tr class="text-center align-middle">
-                            <td>
-                                @x.Name
-                            </td>
-                            <td>
-                                @x.AccName
-                            </td>
-                            <td>
-                                <a href="@Url.Action("EditAccess", "AdminAccess", new{ id = @x.Roleid })">
-                                    <button class="btn btnn">Edit</button>
-                                </a>
-                                &nbsp;
-                                &nbsp;
-                                <a href="@Url.Action("DeleteAccess" , "AdminAccess" , new{id = @x.Roleid})">
-                                    <button class="btn btnn">Delete</button>
-                                </a>
-                            </td>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Name</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Account Type</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in Model.AccessList)
+                        {
+                            <tr class="text-center align-middle">
+                                <td>
+                                    @x.Name
+                                </td>
+                                <td>
+                                    @x.AccName
+                                </td>
+                                <td>
+                                    <a href="@Url.Action("EditAccess", "AdminAccess", new{ id = @x.Roleid })">
+                                        <button class="btn btnn">Edit</button>
+                                    </a>
+                                    &nbsp;
+                                    &nbsp;
+                                    <a href="@Url.Action("DeleteAccess" , "AdminAccess" , new{id = @x.Roleid})">
+                                        <button class="btn btnn">Delete</button>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="w-100 text-center text-dark fs-5 fw-bold">No Document Found</p>
+        }
     </main>
 </div>

@@ -2,6 +2,7 @@
 using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Http;
+using System.Web.Mvc;
 
 namespace BusinessAccessLayer.Respository.Interfaces
 {
@@ -40,5 +41,10 @@ namespace BusinessAccessLayer.Respository.Interfaces
         Task<bool> ProviderUploadP(IFormFile Filename, int Requestid);
 
         Task<bool> TransferCaseP(int Id, string text, int Userid);
+
+        Task<ViewUpload> ConcludeCareP(int id);
+
+        Task<bool> AcceptP(int id, int Userid);
+
     }
 }

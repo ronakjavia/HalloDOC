@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Mvc;
 
 namespace BusinessAccessLayer.Respository.Interfaces
 {
@@ -56,5 +57,6 @@ namespace BusinessAccessLayer.Respository.Interfaces
         Task<bool> CloseTheCase(int id);
 
         Task<bool> AdminUpload(IFormFile Filename, int Requestid);
+
     }
 }

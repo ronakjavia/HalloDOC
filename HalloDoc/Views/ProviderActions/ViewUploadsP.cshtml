@@ -100,51 +100,58 @@
 
             </div>
 
-            <div class="table-responsive" id="table">
-                <table class="table table-md">
-                    <thead>
-                        <tr id="tr1" class="text-start">
-                            <input value="" hidden id="list" />
-                            <th class="fs-5 fw-normal text-secondary">
-                                <input type="checkbox" class="checkbox" id="select_all">
-                            </th>
-                            <th class="fs-5 fw-normal text-secondary">Documents</th>
-                            <th class="fs-5 fw-normal text-secondary text-center">Upload Date</th>
-                            <th class="fs-5 fw-normal text-secondary ">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var x in Model.requestwisefiles)
-                        {
-                            <tr class="text-start align-middle">
-                                <td>
-                                    <input class="checkbox form-check-input" name="check" value="@x.Filename" type="checkbox">
-                                </td>
-                                <td>
-                                    <span class="align-middle text-start fileName" id="@x.Filename">@x.Filename</span>
-                                </td>
-                                <td class="text-center">@x.Createddate</td>
-                                <td>
-                                    <a class="download-button"
-                                       href="@Url.Action("DownloadFileP" , "ProviderActions" , new{filename = x.Filename})">
-                                        <button class="btn btnn">
-                                            <i class="bi bi-cloud-download"></i>
-                                        </button>
-                                    </a>
-                                    &nbsp;
-                                    &nbsp;
-                                    <a class="delete-button"
-                                       href="@Url.Action("DeleteFileP" , "ProviderActions" , new{id = x.Requestid, fileName = x.Filename})">
-                                        <button class="btn btnn fw-bold">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </a>
-                                </td>
+            @if(Model.Filename != null)
+            {
+                <div class="table-responsive" id="table">
+                    <table class="table table-md">
+                        <thead>
+                            <tr id="tr1" class="text-start">
+                                <input value="" hidden id="list" />
+                                <th class="fs-5 fw-normal text-secondary">
+                                    <input type="checkbox" class="checkbox" id="select_all">
+                                </th>
+                                <th class="fs-5 fw-normal text-secondary">Documents</th>
+                                <th class="fs-5 fw-normal text-secondary text-center">Upload Date</th>
+                                <th class="fs-5 fw-normal text-secondary ">Actions</th>
                             </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                            @foreach (var x in Model.requestwisefiles)
+                            {
+                                <tr class="text-start align-middle">
+                                    <td>
+                                        <input class="checkbox form-check-input" name="check" value="@x.Filename" type="checkbox">
+                                    </td>
+                                    <td>
+                                        <span class="align-middle text-start fileName" id="@x.Filename">@x.Filename</span>
+                                    </td>
+                                    <td class="text-center">@x.Createddate</td>
+                                    <td>
+                                        <a class="download-button"
+                                           href="@Url.Action("DownloadFileP" , "ProviderActions" , new{filename = x.Filename})">
+                                            <button class="btn btnn">
+                                                <i class="bi bi-cloud-download"></i>
+                                            </button>
+                                        </a>
+                                        &nbsp;
+                                        &nbsp;
+                                        <a class="delete-button"
+                                           href="@Url.Action("DeleteFileP" , "ProviderActions" , new{id = x.Requestid, fileName = x.Filename})">
+                                            <button class="btn btnn fw-bold">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="w-100 text-center text-dark fs-5 fw-bold">No Document Found</p>
+            }
         </div>
     </div>
 </main>

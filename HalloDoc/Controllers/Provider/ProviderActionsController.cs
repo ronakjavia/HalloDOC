@@ -129,7 +129,7 @@ namespace HalloDoc.Controllers.Provider
         {
             if (ProfessionType != null)
             {
-                Orders orders= await _providerActionsRepo.OrderssP(ProfessionType);
+                Orders orders = await _providerActionsRepo.OrderssP(ProfessionType);
                 return Json(orders);
             }
             else
@@ -212,7 +212,7 @@ namespace HalloDoc.Controllers.Provider
         [HttpPost]
         public async Task<IActionResult> IsFinalize(int id)
         {
-            if(id != null)
+            if (id != null)
             {
                 await _providerActionsRepo.IsFinalize(id);
 
@@ -222,7 +222,7 @@ namespace HalloDoc.Controllers.Provider
             else
             {
                 TempData["IsFinalizeFailed"] = "Failed Encounter Case Finalize";
-                return RedirectToAction("EncounterCaseP", new {id = id });
+                return RedirectToAction("EncounterCaseP", new { id = id });
             }
         }
 
@@ -242,7 +242,6 @@ namespace HalloDoc.Controllers.Provider
                 return View();
             }
         }
-
 
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> TransferCaseP(int Id, string text, int Userid)
@@ -287,7 +286,7 @@ namespace HalloDoc.Controllers.Provider
                     foreach (string x in List)
                     {
                         var documentPath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "PhyFiles", x);
-                            zipArchive.CreateEntryFromFile(documentPath, x);
+                        zipArchive.CreateEntryFromFile(documentPath, x);
                     }
                 }
 
@@ -300,6 +299,35 @@ namespace HalloDoc.Controllers.Provider
             {
                 TempData["ZipDownloadFailed"] = "Zip Download Failed";
                 return BadRequest("Error downloading files");
+            }
+        }
+
+        public async Task<IActionResult> AcceptP(int id, int Userid)
+        {
+            if (id != null)
+            {
+                await _providerActionsRepo.AcceptP(id, Userid);
+
+                TempData["Accept"] = "Request Accepted Successfully";
+                return RedirectToAction("ProviderDash", "Provider", new { id = Userid });
+            }
+            else
+            {
+                TempData["AcceptFailed"] = "Failed to Accept Request";
+                return RedirectToAction("ProviderDash", "Provider", new { id = Userid });
+            }
+        }
+
+        public async Task<IActionResult> ConcludeCareP(int id)
+        {
+            if (id != null)
+            {
+                ViewUpload viewUpload = await _providerActionsRepo.ConcludeCareP(id);
+                return View(viewUpload);
+            }
+            else
+            {
+                return View();
             }
         }
     }

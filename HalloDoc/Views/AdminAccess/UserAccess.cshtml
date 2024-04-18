@@ -28,41 +28,48 @@
                 }
             </select>
         </div>
-        <div class="table-responsive my-4">
-            <table class="table table-md">
-                <thead>
-                    <tr class="text-center align-middle">
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Account Type <i class="bi bi-arrow-up ms-1"></i></th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Account POC</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Status</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Open Requests</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var x in Model.UserAccess)
-                    {
+        @if (Model.accountType != null)
+        {
+            <div class="table-responsive my-4">
+                <table class="table table-md">
+                    <thead>
                         <tr class="text-center align-middle">
-                            <td>
-                                @x.AccountType
-                            </td>
-                            <td>
-                                @x.AccountPOC
-                            </td>
-                            <td>@x.PhoneNumber</td>
-                            <td>@x.Status</td>
-                            <td>@x.OpenReq</td>
-                            <td>
-                                <a href="@Url.Action("EditUserAccess", "AdminAccess", new{ id = @x.AdminId})">
-                                    <button class="btn btnn">Edit</button>
-                                </a>
-                            </td>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Account Type <i class="bi bi-arrow-up ms-1"></i></th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Account POC</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Status</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Open Requests</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in Model.UserAccess)
+                        {
+                            <tr class="text-center align-middle">
+                                <td>
+                                    @x.AccountType
+                                </td>
+                                <td>
+                                    @x.AccountPOC
+                                </td>
+                                <td>@x.PhoneNumber</td>
+                                <td>@x.Status</td>
+                                <td>@x.OpenReq</td>
+                                <td>
+                                    <a href="@Url.Action("EditUserAccess", "AdminAccess", new{ id = @x.AdminId})">
+                                        <button class="btn btnn">Edit</button>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="w-100 text-center text-dark fs-5 fw-bold">No Document Found</p>
+        }
     </main>
 </div>
 

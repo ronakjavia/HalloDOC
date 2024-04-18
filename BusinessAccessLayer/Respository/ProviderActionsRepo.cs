@@ -373,7 +373,7 @@ namespace BusinessAccessLayer.Respository
             encounter.Createdby = phy.Physicianid;
             encounter.Isfinalize = false;
 
-            if(data.HouseConsult == 1)
+            if (data.HouseConsult == 1)
             {
                 req.Status = 4;
 
@@ -478,6 +478,40 @@ namespace BusinessAccessLayer.Respository
                 };
 
                 _halloDocDbContext.Requestnotes.Add(x);
+                await _halloDocDbContext.SaveChangesAsync();
+
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public async Task<ViewUpload> ConcludeCareP(int id)
+        {
+            Requestclient reqCli = await _halloDocDbContext.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+            List<Requestwisefile> reqFile = await _halloDocDbContext.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToListAsync();
+
+            ViewUpload data = new ViewUpload()
+            {
+                Firstname = reqCli.Firstname + " " + reqCli.Lastname,
+                Requestid = reqCli.Requestid,
+                requestwisefiles = reqFile,
+            };
+
+            return data;
+        }
+
+        public async Task<bool> AcceptP(int id, int Userid)
+        {
+            var req = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
+
+            if (req != null)
+            {
+                req.Status = 2;
+
+                _halloDocDbContext.Requests.Update(req);
                 await _halloDocDbContext.SaveChangesAsync();
 
                 return true;

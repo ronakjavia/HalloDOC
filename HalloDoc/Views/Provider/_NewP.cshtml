@@ -103,10 +103,12 @@
                             </button>
                             <ul class="dropdown-menu">
                                 <li>
-                                    <button class="dropdown-item px-4" type="button">
-                                        <i class="bi bi-card-checklist pe-2"></i>
-                                        Accept
-                                    </button>
+                                    <a class="text-decoration-none" href="@Url.Action("AcceptP", "ProviderActions", new{id = x.Requestid, Userid = userID})">
+                                        <button class="dropdown-item px-4" type="button">
+                                            <i class="bi bi-card-checklist pe-2"></i>
+                                            Accept
+                                        </button>
+                                    </a>
                                 </li>
                                 <li>
                                     <a class="text-decoration-none"
