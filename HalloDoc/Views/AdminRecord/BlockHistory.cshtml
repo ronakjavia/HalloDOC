@@ -38,53 +38,60 @@
                 <label for="number">Phone Number</label>
             </div>
         </div>
-        <div class="table-responsive my-4">
-            <table class="table table-md">
-                <thead>
-                    <tr class="text-center align-middle">
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Patient Name</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone Number</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Email</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Created Date<i class="bi bi-arrow-down" width="15px" height="15px"></i></th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Notes</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Is Active</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var x in Model.BlockHistory)
-                    {
+        @if (Model.BlockHistory != null)
+        {
+            <div class="table-responsive my-4">
+                <table class="table table-md">
+                    <thead>
                         <tr class="text-center align-middle">
-                            <td>
-                                @x.PatientName
-                            </td>
-                            <td>
-                                @x.PhoneNumber
-                            </td>
-                            <td>
-                                @x.Email
-                            </td>
-                            <td>
-                                @x.CreatedDate
-                            </td>
-                            <td>
-                                @x.Notes
-                            </td>
-                            <td>
-                                <input class="form-check-input" name="isActive" type="checkbox">
-                            </td>
-                            <td class="ps-4">
-                                <a href="@Url.Action("UnBlock", "AdminRecord", new{ id = @x.RequestId})">
-                                    <button class="btn btnn" type="button">
-                                        UnBlock
-                                    </button>
-                                </a>
-                            </td>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Patient Name</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone Number</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Email</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Created Date<i class="bi bi-arrow-down" width="15px" height="15px"></i></th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Notes</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Is Active</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Action</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in )
+                        {
+                            <tr class="text-center align-middle">
+                                <td>
+                                    @x.PatientName
+                                </td>
+                                <td>
+                                    @x.PhoneNumber
+                                </td>
+                                <td>
+                                    @x.Email
+                                </td>
+                                <td>
+                                    @x.CreatedDate
+                                </td>
+                                <td>
+                                    @x.Notes
+                                </td>
+                                <td>
+                                    <input class="form-check-input" name="isActive" type="checkbox">
+                                </td>
+                                <td class="ps-4">
+                                    <a href="@Url.Action("UnBlock", "AdminRecord", new{ id = @x.RequestId})">
+                                        <button class="btn btnn" type="button">
+                                            UnBlock
+                                        </button>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="w-100 text-center text-dark fs-5 fw-bold">No Block History Found</p>
+        }
     </main>
 </div>
 

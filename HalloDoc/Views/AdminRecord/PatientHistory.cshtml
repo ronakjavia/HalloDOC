@@ -40,49 +40,57 @@
                 <label for="number">Phone Number</label>
             </div>
         </div>
-        <div class="table-responsive my-4">
-            <table class="table table-md">
-                <thead>
-                    <tr class="text-center align-middle">
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">First Name</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Last Name</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Email</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone Number</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Address</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var x in Model.PatientHistory)
-                    {
+
+        @if (Model.PatientHistory != null)
+        {
+            <div class="table-responsive my-4">
+                <table class="table table-md">
+                    <thead>
                         <tr class="text-center align-middle">
-                            <td>
-                                @x.Firstname
-                            </td>
-                            <td>
-                                @x.Lastname
-                            </td>
-                            <td>
-                                @x.Email
-                            </td>
-                            <td>
-                                @x.PhoneNumber
-                            </td>
-                            <td>
-                                Address
-                            </td>
-                            <td class="ps-4">
-                                <a href="@Url.Action("PatientRecords", "AdminRecord", new{ id = x.Userid })">
-                                    <button class="btn btnn" type="button">
-                                        Explore
-                                    </button>
-                                </a>
-                            </td>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">First Name</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Last Name</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Email</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone Number</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Address</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in )
+                        {
+                            <tr class="text-center align-middle">
+                                <td>
+                                    @x.Firstname
+                                </td>
+                                <td>
+                                    @x.Lastname
+                                </td>
+                                <td>
+                                    @x.Email
+                                </td>
+                                <td>
+                                    @x.PhoneNumber
+                                </td>
+                                <td>
+                                    Address
+                                </td>
+                                <td class="ps-4">
+                                    <a href="@Url.Action("PatientRecords", "AdminRecord", new{ id = x.Userid })">
+                                        <button class="btn btnn" type="button">
+                                            Explore
+                                        </button>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="w-100 text-center text-dark fs-5 fw-bold">No Patient History Found</p>
+        }
     </main>
 </div>
 
@@ -93,14 +101,14 @@
             $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
         });
     });
-    
+
     $("#lname").on("keyup", function () {
         var value = $(this).val().toLowerCase();
         $("tbody tr").filter(function () {
             $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
         });
     });
-    
+
     $("#Email").on("keyup", function () {
         var value = $(this).val().toLowerCase();
         $("tbody tr").filter(function () {

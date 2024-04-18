@@ -52,49 +52,57 @@
                 </a>
             </div>
         </div>
-        <div class="table-responsive mx-4 mb-4">
-            <table class="table table-lg">
-                <thead>
-                    <tr class="align-middle text-center">
-                        <td class="text-white ps-4" style="background-color: #646567;">Profession</td>
-                        <td class="text-white ps-4" style="background-color: #646567;">Business Name</td>
-                        <td class="text-white ps-4" style="background-color: #646567;">Email</td>
-                        <td class="text-white ps-4" style="background-color: #646567;">Fax Number</td>
-                        <td class="text-white ps-4" style="background-color: #646567;">Phone Number</td>
-                        <td class="text-white ps-4" style="background-color: #646567;">Business Contact</td>
-                        <td class="text-white ps-4" style="background-color: #646567;">Actions</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var x in Model.Partners)
-                    {
-                        int z = 0;
 
+        @if (Model.Partners != null)
+        {
+            <div class="table-responsive mx-4 mb-4">
+                <table class="table table-lg">
+                    <thead>
                         <tr class="align-middle text-center">
-                            <td hidden>@x.Vendorid</td>
-                            <td class="ps-4">@x.Profession</td>
-                            <td class="ps-4">@x.BusinessName</td>
-                            <td class="ps-4">@x.Email</td>
-                            <td class="ps-4">@x.FaxNum</td>
-                            <td class="ps-4">@x.PhoneNum</td>
-                            <td class="ps-4">@x.BusinessContact</td>
-                            <td class="ps-4">
-                                <a href="@Url.Action("EditBusiness", "AdminPartner", new{ id = x.Vendorid })">
-                                    <button type="submit" class="btn btnn mx-1">
-                                        Edit
-                                    </button>
-                                </a>
-                                <a href="@Url.Action("DeleteBusiness", "AdminPartner", new{ id = x.Vendorid})">
-                                    <button type="button" class="btn btnn mx-1">
-                                        Delete
-                                    </button>
-                                </a>
-                            </td>
+                            <td class="text-white ps-4" style="background-color: #646567;">Profession</td>
+                            <td class="text-white ps-4" style="background-color: #646567;">Business Name</td>
+                            <td class="text-white ps-4" style="background-color: #646567;">Email</td>
+                            <td class="text-white ps-4" style="background-color: #646567;">Fax Number</td>
+                            <td class="text-white ps-4" style="background-color: #646567;">Phone Number</td>
+                            <td class="text-white ps-4" style="background-color: #646567;">Business Contact</td>
+                            <td class="text-white ps-4" style="background-color: #646567;">Actions</td>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in Model.Partners)
+                        {
+                            int z = 0;
+
+                            <tr class="align-middle text-center">
+                                <td hidden>@x.Vendorid</td>
+                                <td class="ps-4">@x.Profession</td>
+                                <td class="ps-4">@x.BusinessName</td>
+                                <td class="ps-4">@x.Email</td>
+                                <td class="ps-4">@x.FaxNum</td>
+                                <td class="ps-4">@x.PhoneNum</td>
+                                <td class="ps-4">@x.BusinessContact</td>
+                                <td class="ps-4">
+                                    <a href="@Url.Action("EditBusiness", "AdminPartner", new{ id = x.Vendorid })">
+                                        <button type="submit" class="btn btnn mx-1">
+                                            Edit
+                                        </button>
+                                    </a>
+                                    <a href="@Url.Action("DeleteBusiness", "AdminPartner", new{ id = x.Vendorid})">
+                                        <button type="button" class="btn btnn mx-1">
+                                            Delete
+                                        </button>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="w-100 text-center text-dark fs-5 fw-bold">No Partner Data Found</p>
+        }
     </main>
 </div>
 

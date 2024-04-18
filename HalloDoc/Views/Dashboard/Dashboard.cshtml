@@ -86,33 +86,41 @@
             </div>
             <div id="main-section" class="mt-4">
                 <div class="mt-2">
-                    <div class="table-responsive" id="table">
-                        <table class="table table-sm">
-                            <thead>
-                                <tr class="text-center">
-                                    <th class="fs-5 fw-normal text-secondary px-4">Created Dated</th>
-                                    <th class="fs-5 fw-normal text-secondary">Status</th>
-                                    <th class="fs-5 fw-normal text-secondary ">Documents</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var x in Model)
-                                {
+
+                    @if (Model != null)
+                    {
+                        <div class="table-responsive" id="table">
+                            <table class="table table-sm">
+                                <thead>
                                     <tr class="text-center">
-                                        <td class="px-5 align-middle">@x.Createddate.Split(" ")[0]</td>
-                                        <td class="align-middle">@x.Status</td>
-                                        <td>
-                                            <a href="@Url.Action("Document" , "Dashboard" , new { id = x.Requestid })">
-                                                <button class="btn btn-white btnn fw-bold">
-                                                    [@x.FileCount] Document(s)
-                                                </button>
-                                            </a>
-                                        </td>
+                                        <th class="fs-5 fw-normal text-secondary px-4">Created Dated</th>
+                                        <th class="fs-5 fw-normal text-secondary">Status</th>
+                                        <th class="fs-5 fw-normal text-secondary ">Documents</th>
                                     </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
+                                </thead>
+                                <tbody>
+                                    @foreach (var x in Model)
+                                    {
+                                        <tr class="text-center">
+                                            <td class="px-5 align-middle">@x.Createddate.Split(" ")[0]</td>
+                                            <td class="align-middle">@x.Status</td>
+                                            <td>
+                                                <a href="@Url.Action("Document" , "Dashboard" , new { id = x.Requestid })">
+                                                    <button class="btn btn-white btnn fw-bold">
+                                                        [@x.FileCount] Document(s)
+                                                    </button>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="w-100 text-center text-dark fs-5 fw-bold">No Document Found</p>
+                    }
                     <div id="sm">
                         @foreach (var x in Model)
                         {

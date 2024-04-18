@@ -35,78 +35,85 @@
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
 
-        <div class="table-responsive my-4">
-            <table class="table table-md">
-                <thead>
-                    <tr class="text-center align-middle">
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Client/Member</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Created Date<i class="bi bi-arrow-down" width="15px" height="15px"></i></th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Confirmation</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Provider Name</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Concluded Date</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Status</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Final Report</th>
-                        <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var x in Model.PatientRecords)
-                    {
+        @if (Model.PatientRecords != null)
+        {
+            <div class="table-responsive my-4">
+                <table class="table table-md">
+                    <thead>
                         <tr class="text-center align-middle">
-                            <td>
-                                @x.Firstname/@x.Requesttype
-                            </td>
-                            <td>
-                                @x.Createddate
-                            </td>
-                            <td>
-                                @x.Confirmationnumber
-                            </td>
-                            <td>
-                                @x.Physician
-                            </td>
-                            <td>
-                                Concluded Date
-                            </td>
-                            <td>
-                                @x.Status
-                            </td>
-                            <td>
-                                <button class="btn btnn">
-                                    View
-                                </button>
-                            </td>
-                            <td class="ps-4">
-                                <div class="dropdown p-1">
-                                    <button class="btn btnn dropdown" type="button" data-bs-toggle="dropdown"
-                                            aria-expanded="false">
-                                        Actions
-                                    </button>
-                                    <ul class="dropdown-menu py-2">
-                                        <li>
-                                            <a class="text-decoration-none"
-                                               href="@Url.Action("AdminViewCase" , "AdminRecord", new{id = @x.Requestid})">
-                                                <button class="dropdown-item px-4" type="button">
-                                                    View Case
-                                                </button>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a class="text-decoration-none"
-                                               href="@Url.Action("AdminViewUpload" , "AdminRecord", new{id = @x.Requestid})">
-                                                <button class="dropdown-item px-4" type="button">
-                                                    <button class="dropdown-item px-4" type="button">
-                                                        [@x.FileCount] Documents
-                                                    </button>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </td>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Client/Member</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Created Date<i class="bi bi-arrow-down" width="15px" height="15px"></i></th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Confirmation</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Provider Name</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Concluded Date</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Status</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Final Report</th>
+                            <th class="fs-5 fw-normal text-secondary" style="background-color: #e2e2e2;">Actions</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in )
+                        {
+                            <tr class="text-center align-middle">
+                                <td>
+                                    @x.Firstname/@x.Requesttype
+                                </td>
+                                <td>
+                                    @x.Createddate
+                                </td>
+                                <td>
+                                    @x.Confirmationnumber
+                                </td>
+                                <td>
+                                    @x.Physician
+                                </td>
+                                <td>
+                                    Concluded Date
+                                </td>
+                                <td>
+                                    @x.Status
+                                </td>
+                                <td>
+                                    <button class="btn btnn">
+                                        View
+                                    </button>
+                                </td>
+                                <td class="ps-4">
+                                    <div class="dropdown p-1">
+                                        <button class="btn btnn dropdown" type="button" data-bs-toggle="dropdown"
+                                                aria-expanded="false">
+                                            Actions
+                                        </button>
+                                        <ul class="dropdown-menu py-2">
+                                            <li>
+                                                <a class="text-decoration-none"
+                                                   href="@Url.Action("AdminViewCase" , "AdminRecord", new{id = @x.Requestid})">
+                                                    <button class="dropdown-item px-4" type="button">
+                                                        View Case
+                                                    </button>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="text-decoration-none"
+                                                   href="@Url.Action("AdminViewUpload" , "AdminRecord", new{id = @x.Requestid})">
+                                                    <button class="dropdown-item px-4" type="button">
+                                                        <button class="dropdown-item px-4" type="button">
+                                                            [@x.FileCount] Documents
+                                                        </button>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="w-100 text-center text-dark fs-5 fw-bold">No Patient Record Found</p>
+        }
     </main>
 </div>

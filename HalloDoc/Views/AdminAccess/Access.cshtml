@@ -27,7 +27,7 @@
                 </button>
             </a>
         </div>
-        @if (Model.Name != null)
+        @if (Model.AccessList != null)
         {
             <div class="table-responsive my-4">
                 <table class="table table-md">
@@ -39,7 +39,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (var x in Model.AccessList)
+                        @foreach (var x in Model.)
                         {
                             <tr class="text-center align-middle">
                                 <td>
@@ -66,7 +66,7 @@
         }
         else
         {
-            <p class="w-100 text-center text-dark fs-5 fw-bold">No Document Found</p>
+            <p class="w-100 text-center text-dark fs-5 fw-bold">No Access Data Found</p>
         }
     </main>
 </div>

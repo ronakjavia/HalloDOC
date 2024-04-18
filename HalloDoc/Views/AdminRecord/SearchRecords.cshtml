@@ -80,85 +80,93 @@
                 <button class="btn btnn">Search</button>
             </div>
         </div>
-        <div class="table-responsive my-4">
-            <table class="table table-md">
-                <thead>
-                    <tr class="text-center align-middle">
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Patient Name</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Requestor</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Date of Service</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Close Case Date<i class="bi bi-arrow-down" width="15px" height="15px"></i></th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Email</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone Number</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Address</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Zip</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Request Status</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Physician</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Physician Note</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Cancelled By Provider Note</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Admin Notes</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Patient Notes</th>
-                        <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Delete Permanently</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var x in Model.SearchRecord)
-                    {
+
+        @if (Model.SearchRecord != null)
+        {
+            <div class="table-responsive my-4">
+                <table class="table table-md">
+                    <thead>
                         <tr class="text-center align-middle">
-                            <td>
-                                @x.PatientName
-                            </td>
-                            <td>
-                                @x.RequestType
-                            </td>
-                            <td>
-                                @x.DateOfService
-                            </td>
-                            <td>
-                                close date
-                            </td>
-                            <td>
-                                @x.Email
-                            </td>
-                            <td>
-                                @x.PhoneNumber
-                            </td>
-                            <td>
-                                @x.Address
-                            </td>
-                            <td>
-                                @x.ZipCode
-                            </td>
-                            <td>
-                                @x.RequestStatus
-                            </td>
-                            <td>
-                                @x.PhysicianName
-                            </td>
-                            <td>
-                                @x.PhysicianNote
-                            </td>
-                            <td>
-                                @x.CancelledByProviderNote
-                            </td>
-                            <td>
-                                @x.AdminNote
-                            </td>
-                            <td>
-                                @x.PatientNote
-                            </td>
-                            <td class="ps-4">
-                                <a href="@Url.Action("DeleteRecord", "AdminRecord", new{ id = x.Requestid })">
-                                    <button class="btn btnn" type="button">
-                                        Delete
-                                    </button>
-                                </a>
-                            </td>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Patient Name</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Requestor</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Date of Service</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Close Case Date<i class="bi bi-arrow-down" width="15px" height="15px"></i></th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Email</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Phone Number</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Address</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Zip</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Request Status</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Physician</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Physician Note</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Cancelled By Provider Note</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Admin Notes</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Patient Notes</th>
+                            <th class="fs-6 fw-normal text-secondary" style="background-color: #e2e2e2;">Delete Permanently</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in )
+                        {
+                            <tr class="text-center align-middle">
+                                <td>
+                                    @x.PatientName
+                                </td>
+                                <td>
+                                    @x.RequestType
+                                </td>
+                                <td>
+                                    @x.DateOfService
+                                </td>
+                                <td>
+                                    close date
+                                </td>
+                                <td>
+                                    @x.Email
+                                </td>
+                                <td>
+                                    @x.PhoneNumber
+                                </td>
+                                <td>
+                                    @x.Address
+                                </td>
+                                <td>
+                                    @x.ZipCode
+                                </td>
+                                <td>
+                                    @x.RequestStatus
+                                </td>
+                                <td>
+                                    @x.PhysicianName
+                                </td>
+                                <td>
+                                    @x.PhysicianNote
+                                </td>
+                                <td>
+                                    @x.CancelledByProviderNote
+                                </td>
+                                <td>
+                                    @x.AdminNote
+                                </td>
+                                <td>
+                                    @x.PatientNote
+                                </td>
+                                <td class="ps-4">
+                                    <a href="@Url.Action("DeleteRecord", "AdminRecord", new{ id = x.Requestid })">
+                                        <button class="btn btnn" type="button">
+                                            Delete
+                                        </button>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="w-100 text-center text-dark fs-5 fw-bold">No Search Record Found</p>
+        }
     </main>
 </div>
 
