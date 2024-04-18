@@ -33,14 +33,13 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-md py-0 d-flex flex-column"
-             style="box-shadow: 2px 2px 20px rgb(179, 177, 177);">
-            <div class="container-fluid flex-nowrap p-0 border-bottom">
+        <nav class="navbar navbar-expand-md py-0 d-flex flex-column bg-white" id="navbar" style="box-shadow: 2px 2px 20px rgb(179, 177, 177);">
+            <div class="container-fluid p-0 border-bottom">
                 <div class="d-flex justify-content-center align-items-center">
                     <button class="navbar-toggler ms-2 border-info" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                            data-bs-target="#navbarsExample04" aria-controls="navbarsExample04"
                             aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon" style="width: 25px;"></span>
+                        <span class="navbar-toggler-icon"></span>
                     </button>
                     <a href="@Url.Action("AdminDashboard", "Admin", new{Id = userID})">
                         <img src="~/assets/logo.jpg" class="ps-3 logo" style="height: 70px;" alt="">
@@ -77,8 +76,8 @@
                 </div>
             </div>
 
-            <div class="navbar navbar-expand-md" id="navbar">
-                <div class="w-100 collapse navbar-collapse mx-5" id="navbarSupportedContent">
+            <div class="collapse navbar-collapse me-auto" style="max-width: 1000px" id="navbarsExample04">
+                <div class="w-100  navbar-nav mx-5">
                     <a class="text-decoration-none" href="@Url.Action("AdminDashboard", "Admin", new{Id = userID})">
                         <button class="btn fs-6 navBtn" style="font-family: Roboto" id="dashboard" type="button">
                             Dashboard

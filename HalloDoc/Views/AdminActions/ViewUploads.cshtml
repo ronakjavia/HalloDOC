@@ -27,7 +27,7 @@
             <h2 id="medical">Document</h2>
             <div id="back-btn" class="py-2 px-2 ">
                 <a href="@Url.Action("AdminDashboard", "Admin", new{Id = userID})">
-                    <button class="btn btnn fw-bold mx-auto">
+                    <button class="btn btnn fw-bold mx-auto" id="backk">
                         <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                              xmlns="http://www.w3.org/2000/svg">
                             <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -81,7 +81,7 @@
             <div class="d-flex justify-content-between mb-5 w-100 ">
                 <h3 id="medical">Document(s)</h3>
                 <div id="back-btn" class="py-2 px-2">
-                    <button class="btn fw-bold btnss" id="downloadAll" @* onclick="downloadAll()" *@>
+                    <button class="btn fw-bold btnss" id="downloadAll">
                         Download All
                     </button>
                     &nbsp;
@@ -100,9 +100,9 @@
                 <table class="table table-md">
                     <thead>
                         <tr id="tr1" class="text-start">
-                            <input value="" hidden id="list"/> 
+                            <input value="" hidden id="list" />
                             <th class="fs-5 fw-normal text-secondary">
-                                <input type="checkbox" id="select_all">
+                                <input type="checkbox" class="checkbox" id="select_all">
                             </th>
                             <th class="fs-5 fw-normal text-secondary">Documents</th>
                             <th class="fs-5 fw-normal text-secondary text-center">Upload Date</th>
@@ -117,7 +117,7 @@
                                     <input class="checkbox form-check-input" name="check" value="@x.Filename" type="checkbox">
                                 </td>
                                 <td>
-                                    <span class="align-middle text-start fileName" id="@x.Requestwisefileid">@x.Filename</span>
+                                    <span class="align-middle text-start fileName" id="@x.Filename">@x.Filename</span>
                                 </td>
                                 <td class="text-center">@x.Createddate</td>
                                 <td>
@@ -183,7 +183,10 @@
             url: '/AdminActions/DownloadAllFiles',
             data: {
                 checkBox: checkBox,
-            }
+            },
+            success: function (item) {
+                location.reload();
+            },
         });
     });
 
@@ -231,7 +234,6 @@
                 FileName: FileName,
             },
             success: function () {
-                console.log("success");
                 $('.checkbox').prop('checked', false);
             }
         });

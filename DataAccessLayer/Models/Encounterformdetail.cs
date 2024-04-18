@@ -104,11 +104,11 @@ public partial class Encounterformdetail
     [Column("isfinalize")]
     public bool? Isfinalize { get; set; }
 
-    [Column("createddate")]
-    public TimeOnly Createddate { get; set; }
-
     [Column("createdby")]
-    public short Createdby { get; set; }
+    public int Createdby { get; set; }
+
+    [Column("createddate", TypeName = "timestamp without time zone")]
+    public DateTime Createddate { get; set; }
 
     [ForeignKey("Adminid")]
     [InverseProperty("Encounterformdetails")]

@@ -25,7 +25,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         Task<bool> BlockCase(int id, string text);
 
-        Task<ViewUpload> ViewUploads(int id, string name);
+        Task<ViewUpload> ViewUploads(int id);
 
         Task<bool> sendMail(int id, string[] FileName);
 

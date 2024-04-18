@@ -108,7 +108,7 @@ namespace BusinessAccessLayer.Respository
         public async Task<Providers> EditProvider(int id)
         {
             var phy = await _halloDocDbContext.Physicians.Where(x => x.Physicianid == id).FirstOrDefaultAsync();
-            List<int?> List = await _halloDocDbContext.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
+            List<int> List = await _halloDocDbContext.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
             var asp = await _halloDocDbContext.Aspnetusers.Where(x => x.Id == phy.Aspnetuserid).FirstOrDefaultAsync();
             var pro = new Providers();
             var cp = new CreateProvider();

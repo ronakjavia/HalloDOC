@@ -47,6 +47,8 @@
     </div>
     <main id="main-section" class="m-4 p-4 mx-auto">
         <form method="post" asp-action="EncounterCase" asp-controller="AdminActions">
+            <input asp-for="Userid" value="@userID" hidden />
+
             <div>
                 <h2 class="text-info fw-bold mx-auto my-3 mb-5" style="width: fit-content">Medical Report-Confidentail</h2>
 

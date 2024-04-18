@@ -1,6 +1,7 @@
 ﻿using BusinessAccessLayer.Respository;
 using BusinessAccessLayer.Respository.Interfaces;
 using DataAccessLayer.DataContext;
+using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin;
 using DataAccessLayer.ViewModels.Admin.Actions;
 using Microsoft.AspNetCore.Mvc;
@@ -73,9 +74,9 @@ namespace HalloDoc.Controllers.Provider
         }
 
         [HttpGet]
-        public async Task<IActionResult> ViewUploadsP(int id, string name)
+        public async Task<IActionResult> ViewUploadsP(int id)
         {
-            ViewBag.ID = name;
+            ViewBag.ID = id;
 
             ViewUpload viewUpload = await _providerActionsRepo.ViewUploadsP(id);
 
@@ -85,7 +86,7 @@ namespace HalloDoc.Controllers.Provider
         [HttpPost]
         public async Task<IActionResult> sendMailP(int id, string[] FileName)
         {
-            if (id != null)
+            if (FileName != null)
             {
                 await _providerActionsRepo.sendMailP(id, FileName);
 
@@ -159,7 +160,7 @@ namespace HalloDoc.Controllers.Provider
                 await _providerActionsRepo.OrdersP(id, data);
 
                 TempData["Order"] = "Order Data Added Successfully";
-                return RedirectToAction("ProviderDash");
+                return View();
             }
             else
             {
@@ -193,14 +194,14 @@ namespace HalloDoc.Controllers.Provider
         }
 
         [HttpPost]
-        public async Task<IActionResult> EncounterCaseP(int id, FormCollection x)
+        public async Task<IActionResult> EncounterCaseP(int id, EncounterCase data)
         {
-            if (id != null)
+            if (id != null && id != 0)
             {
-                await _providerActionsRepo.EncounterCaseP(id, x);
+                await _providerActionsRepo.EncounterCaseP(id, data);
 
                 TempData["Encounter"] = "Encounter Case Data Added Successfully";
-                return RedirectToAction("ProviderDash");
+                return View(id);
             }
             else
             {
@@ -242,7 +243,7 @@ namespace HalloDoc.Controllers.Provider
             }
         }
 
-        [HttpPost]
+
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> TransferCaseP(int Id, string text, int Userid)
         {
@@ -262,11 +263,11 @@ namespace HalloDoc.Controllers.Provider
 
         public IActionResult DownloadFileP(string filename)
         {
-            var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", filename);
+            var path = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "PhyFiles", filename);
             return PhysicalFile(path, "application/jpg", filename);
         }
 
-        public async Task<IActionResult> DownloadAllFiles(string checkBox)
+        public async Task<IActionResult> DownloadAllFilesP(string checkBox)
         {
             if (checkBox != null)
             {
@@ -285,8 +286,8 @@ namespace HalloDoc.Controllers.Provider
                 {
                     foreach (string x in List)
                     {
-                        var documentPath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "UploadFiles", x);
-                        zipArchive.CreateEntryFromFile(documentPath, x);
+                        var documentPath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "PhyFiles", x);
+                            zipArchive.CreateEntryFromFile(documentPath, x);
                     }
                 }
 

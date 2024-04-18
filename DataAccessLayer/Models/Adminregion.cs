@@ -14,7 +14,7 @@ public partial class Adminregion
     public int Adminregionid { get; set; }
 
     [Column("regionid")]
-    public int? Regionid { get; set; }
+    public int Regionid { get; set; }
 
     [Column("adminid")]
     public int? Adminid { get; set; }

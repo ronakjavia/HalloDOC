@@ -17,7 +17,7 @@ namespace DataAccessLayer.ViewModels.Admin.Access
 
         public List<Role?> Roles { get; set; }
 
-        public List<int?> List { get; set; }
+        public List<int> List { get; set; }
 
         public AdminAccount AdminAccount { get; set; }
 

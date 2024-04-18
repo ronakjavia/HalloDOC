@@ -33,7 +33,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
 
         Task<EncounterCase> EncounterCaseP(int id);
 
-        Task<bool> EncounterCaseP(int id, FormCollection x);
+        Task<bool> EncounterCaseP(int id, EncounterCase data);
 
         Task<bool> IsFinalize(int id);
 

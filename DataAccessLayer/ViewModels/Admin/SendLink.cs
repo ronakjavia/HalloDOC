@@ -15,5 +15,7 @@ namespace DataAccessLayer.ViewModels.Admin
         public string Phonenumber { get; set; }
 
         public string Email { get; set; }
+
+        public int Userid { get; set; }
     }
 }

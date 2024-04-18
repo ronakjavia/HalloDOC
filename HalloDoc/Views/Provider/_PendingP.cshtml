@@ -6,18 +6,18 @@
 
 @{
     @* BOOTSTRAP CSS FILE *@
-    <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
+        <link rel="stylesheet" href="~/css/5/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/5/AdminDashboard.css" />
 
     @* TOASTR FILE *@
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
-    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
 
     @* LOCAL JS FILE *@
-    <script src="~/js/numValidation.js" asp-append-version="true"></script>
+        <script src="~/js/numValidation.js" asp-append-version="true"></script>
 
 }
 
@@ -423,14 +423,15 @@
                 data: {
                     Id: id,
                     text: textarea,
-                    Userid: userid,
+                    Userid: userid
                 },
-                success: function (data) {
+                success: function () {
                     $('.btn-close').click();
-                    location.reload();
-                }
+                },
+                error: function (err) {
+                    console.log(err.message);
+                },
             });
-
         });
     });
 
@@ -480,9 +481,10 @@
                     id: id,
                 },
                 success: function () {
-                    $('.btn-close').click();
                 }
             });
+
+            $('.btn-close').click();
         });
     })
 

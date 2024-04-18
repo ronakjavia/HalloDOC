@@ -8,7 +8,10 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
 {
     public class EncounterCase
     {
+        public int HouseConsult { get; set; }
         public bool Isfinalize { get; set; }
+        public int AdminID { get; set; }
+        public int? PhysicianID { get; set; }
         public int EncounterID { get; set; }
         public int? Requestid { get; set; }
         public int? RequestClientid { get; set; }
@@ -16,7 +19,7 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
         public string LastName { get; set; }
         public string? Location { get; set; }
         public DateTime DOB { get; set; }
-        public DateTime Date {  get; set; }
+        public DateTime Date { get; set; }
         public string? PhoneNumber { get; set; }
         public string? Email { get; set; }
         public string? HistoryOfP { get; set; }
@@ -43,6 +46,7 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
         public string? MedicationsDispensed { get; set; }
         public string? Procedures { get; set; }
         public string Followup { get; set; }
+        public string Userid { get; set; }
 
     }
 }

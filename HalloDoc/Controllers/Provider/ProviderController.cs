@@ -89,7 +89,7 @@ namespace HalloDoc.Controllers.Provider
                 await _providerDashRepository.CreateReqP(data);
 
                 TempData["CreateReq"] = "Request Created Successfully";
-                return RedirectToAction("ProviderDash");
+                return RedirectToAction("ProviderDash", new {id = data.Userid});
             }
             else
             {
@@ -98,14 +98,14 @@ namespace HalloDoc.Controllers.Provider
         }
 
         [HttpPost]
-        public async Task<IActionResult> SendLink(CombineReq cr)
+        public async Task<IActionResult> SendLinkP(CombineReq cr)
         {
             if (cr != null)
             {
-                await _providerDashRepository.SendLink(cr);
+                await _providerDashRepository.SendLinkP(cr);
 
                 TempData["SendLink"] = "Mail Send to Patient for Submitting Request";
-                return RedirectToAction("ProviderDash");
+                return RedirectToAction("ProviderDash", new { id = cr.SendLink.Userid });
             }
             else
             {

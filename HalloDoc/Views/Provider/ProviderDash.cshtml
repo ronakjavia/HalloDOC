@@ -1,4 +1,10 @@
-﻿@model DataAccessLayer.ViewModels.Admin.CombineReq;
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+
+@model DataAccessLayer.ViewModels.Admin.CombineReq;
 
 @{
     ViewData["Title"] = "Provider Dashboard Page";
@@ -295,8 +301,9 @@
                 </h1>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form method="post" asp-action="SendLink" asp-controller="ProviderDash">
+            <form method="post" asp-action="SendLinkP" asp-controller="Provider">
                 <div class="modal-body">
+                    <input hidden value="@userID" asp-for="@Model.SendLink.Userid"/>
                     <div class="row d-flex justify-content-center">
                         <div class="col-12 mt-3">
                             <div class="form-floating mb-3">

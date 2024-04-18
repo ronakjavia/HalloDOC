@@ -50,8 +50,9 @@
     </div>
 
     <main id="main-section" class="m-4 py-4 px-5 mx-auto">
-        <form method="post" enctype="multipart/form-data" asp-action="CreateReq" asp-controller="Provider">
+        <form method="post" enctype="multipart/form-data" asp-action="CreateReqP" asp-controller="Provider">
             <div>
+                <input asp-for="@Model.Userid" value="@userID"/>
                 <h4 class="mb-4">Patient</h4>
 
                 <div class="row g-3">

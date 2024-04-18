@@ -186,7 +186,7 @@ namespace BusinessAccessLayer.Respository
                 var admin = await _halloDocDbContext.Admins.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
                 var aspnetuser = await _halloDocDbContext.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
                 var region = await _halloDocDbContext.Regions.Where(x => x.Regionid == admin.Regionid).FirstOrDefaultAsync();
-                List<int?> AdminList = await _halloDocDbContext.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Regionid).ToListAsync();
+                List<int> AdminList = await _halloDocDbContext.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Regionid).ToListAsync();
 
                 profile.Adminid = admin.Adminid;
                 profile.Aspnetuserid = Convert.ToString(id);

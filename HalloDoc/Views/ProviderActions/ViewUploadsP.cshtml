@@ -3,33 +3,34 @@
 @{
     var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
 }
+
+@model DataAccessLayer.ViewModels.Admin.Actions.ViewUpload;
 @{
     ViewData["Title"] = "View Uploads Page";
     Layout = "~/Views/Shared/_ProviderDashLayout.cshtml";
 
     @* BOOTSTRAP ICON LINK *@
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
-    <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
 
     // TOASTR FILE
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
-          asp-append-version="true" />
+        <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 
     @* JS FILE *@
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 }
 <main class=" mx-auto">
-    <div class="mx-5">
+    <div class="mx-5 mt-5">
         <div class="d-flex justify-content-between mb-5 w-100 ">
             <h2 id="medical">Document</h2>
             <div id="back-btn" class="py-2 px-2 ">
                 <a href="@Url.Action("ProviderDash", "Provider", new{Id = userID})">
-                    <button class="btn btnn fw-bold mx-auto">
+                    <button class="btn btnn fw-bold mx-auto" id="backk">
                         <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                              xmlns="http://www.w3.org/2000/svg">
                             <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -56,7 +57,8 @@
 
             <form method="post" asp-action="ProviderUploadP" asp-controller="ProviderActions" enctype="multipart/form-data">
                 <div class="input-group d-flex flex-row mb-5">
-                    <input type="hidden" name="Requestid" value="@ViewBag.ID" />
+                    <input type="hidden" asp-for="Requestid" name="Requestid" />
+                    <input type="hidden" id="userid" value="@userID" />
                     <input name="Filename" type="file" class="form-control" id="inputGroupFile02" />
 
                     <button asp-for="Filename" type="submit"
@@ -104,7 +106,7 @@
                         <tr id="tr1" class="text-start">
                             <input value="" hidden id="list" />
                             <th class="fs-5 fw-normal text-secondary">
-                                <input type="checkbox" id="select_all">
+                                <input type="checkbox" class="checkbox" id="select_all">
                             </th>
                             <th class="fs-5 fw-normal text-secondary">Documents</th>
                             <th class="fs-5 fw-normal text-secondary text-center">Upload Date</th>
@@ -116,10 +118,10 @@
                         {
                             <tr class="text-start align-middle">
                                 <td>
-                                    <input class="checkbox form-check-input" name="check" value="@x.Requestwisefileid" type="checkbox">
+                                    <input class="checkbox form-check-input" name="check" value="@x.Filename" type="checkbox">
                                 </td>
                                 <td>
-                                    <span class="align-middle text-start fileName" id="@x.Requestwisefileid">@x.Filename</span>
+                                    <span class="align-middle text-start fileName" id="@x.Filename">@x.Filename</span>
                                 </td>
                                 <td class="text-center">@x.Createddate</td>
                                 <td>
@@ -169,7 +171,7 @@
         }
     });
 
-    $('#downloadAll').click(function () {
+    $('#downloadAll').click(function () { 
         var checkBox = $('#list').val();
 
         $("input[name='check']:checked").each(function () {
@@ -182,14 +184,19 @@
 
         $.ajax({
             type: 'GET',
-            url: '/ProviderActions/DownloadAllFiles',
+            url: '/ProviderActions/DownloadAllFilesP',
             data: {
                 checkBox: checkBox,
-            }
+            },
+            success: function (item) {
+                $('#backk').click();
+            },
         });
     });
 
     function deleteAll() {
+        console.log("delete");
+
         $('tbody tr').each(function () {
             if ($(this).find('.form-check-input').prop('checked')) {
                 var deleteLink = $(this).find('.delete-button').attr('href');
@@ -233,10 +240,9 @@
                 FileName: FileName,
             },
             success: function () {
-                console.log("success");
                 $('.checkbox').prop('checked', false);
             }
         });
     }
-
+    
 </script>

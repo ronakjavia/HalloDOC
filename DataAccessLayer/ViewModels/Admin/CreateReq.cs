@@ -12,7 +12,7 @@ namespace DataAccessLayer.ViewModels.Admin
     {
         public List<Region> Regions { get; set; }
 
-
+        public int Userid { get; set; }
 
         public string AdminNotes { get; set; }
         

@@ -120,11 +120,11 @@ namespace HalloDoc.Controllers.Admin
         }
 
         [HttpGet]
-        public async Task<IActionResult> ViewUploads(int id, string name)
+        public async Task<IActionResult> ViewUploads(int id)
         {
             ViewBag.ID = id;
 
-            ViewUpload viewUpload = await _actionsRepo.ViewUploads(id, name);
+            ViewUpload viewUpload = await _actionsRepo.ViewUploads(id);
 
             return View(viewUpload);
         }
@@ -132,8 +132,10 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> sendMail(int id, string[] FileName)
         {
-            if (await _actionsRepo.sendMail(id, FileName))
+            if (FileName != null)
             {
+                await _actionsRepo.sendMail(id, FileName);
+
                 TempData["MailSend"] = "Send Mail Successfully";
                 return RedirectToAction("ViewUploads", new { id = id });
             }
@@ -316,7 +318,7 @@ namespace HalloDoc.Controllers.Admin
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AdminUpload(IFormFile Filename, int Requestid)
+        public async Task<IActionResult> AdminUpload(IFormFile Filename, int Requestid)     
         {
             if (Filename != null && Filename.Length > 0)
             {
@@ -350,7 +352,7 @@ namespace HalloDoc.Controllers.Admin
         }
 
 
-        public async Task<IActionResult> DownloadAllFiles(string checkBox)
+        public async Task<IActionResult> DownloadAllFiles(string checkBox, int userid)
         {
             if(checkBox != null) { 
                 List<string> List = checkBox.Split(", ").ToList();

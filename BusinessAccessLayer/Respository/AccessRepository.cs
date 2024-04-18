@@ -84,7 +84,7 @@ namespace BusinessAccessLayer.Respository
         public async Task<Access> EditAccess(int id)
         {
             var role = await _halloDocDbContext.Roles.Where(x => x.Roleid == id).FirstOrDefaultAsync();
-            List<int?> roleList = await _halloDocDbContext.Rolemenus.Where(x => x.Roleid == id).Select(y => y.Menuid).ToListAsync();
+            List<int> roleList = await _halloDocDbContext.Rolemenus.Where(x => x.Roleid == id).Select(y => y.Menuid).ToListAsync();
             
             var access = new Access();
             var ca = new CreateAccess();
@@ -252,7 +252,7 @@ namespace BusinessAccessLayer.Respository
             data.Zipcode = admin.Zip;
             data.Regionid = admin.Regionid;
 
-            List<int?> List = await _halloDocDbContext.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Regionid).ToListAsync();
+            List<int> List = await _halloDocDbContext.Adminregions.Where(x => x.Adminid == admin.Adminid).Select(x => x.Regionid).ToListAsync();
 
             var acc = new Access()
             {

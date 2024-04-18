@@ -233,7 +233,7 @@ namespace BusinessAccessLayer.Respository
             }
         }
 
-        public async Task<ViewUpload> ViewUploads(int id, string name)
+        public async Task<ViewUpload> ViewUploads(int id)
         {
             Requestclient reqCli = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
             List<Requestwisefile> reqFile = await db.Requestwisefiles.Where(x => x.Requestid == id && x.Isdeleted != true).ToListAsync();
@@ -462,11 +462,13 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<bool> EncounterCase(int id, EncounterCase data)
         {
+            var admin = await db.Admins.Where(x => x.Aspnetuserid == data.Userid).SingleOrDefaultAsync();
             var req = await db.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
             var reqclient = await db.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
             var encounter = new Encounterformdetail();
 
             encounter.Requestid = id;
+            encounter.Adminid = admin.Adminid;
             encounter.Requestclientid = reqclient.Requestclientid;
             encounter.Abd = data.ABD;
             encounter.Allergies = data.Allergies;
@@ -491,6 +493,8 @@ namespace BusinessAccessLayer.Respository
             encounter.Skin = data.Skin;
             encounter.Temp = data.Temp;
             encounter.Treatmentplan = data.Treatment;
+            encounter.Createddate = DateTime.Now;
+            encounter.Createdby = (short)admin.Adminid;
 
             db.Encounterformdetails.Add(encounter);
             await db.SaveChangesAsync();

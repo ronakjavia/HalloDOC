@@ -138,7 +138,7 @@ namespace BusinessAccessLayer.Respository
                 var phy = await _halloDocDbContext.Physicians.Where(x => x.Aspnetuserid == Convert.ToString(id)).FirstOrDefaultAsync();
                 var aspnetuser = await _halloDocDbContext.Aspnetusers.Where(x => x.Id == Convert.ToString(id)).FirstOrDefaultAsync();
                 var region = await _halloDocDbContext.Regions.Where(x => x.Regionid == phy.Regionid).FirstOrDefaultAsync();
-                List<int?> PhyList = await _halloDocDbContext.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
+                List<int> PhyList = await _halloDocDbContext.Physicianregions.Where(x => x.Physicianid == phy.Physicianid).Select(x => x.Regionid).ToListAsync();
 
                 profile.Phyid = phy.Physicianid;
                 profile.Aspnetuserid = Convert.ToString(id);
@@ -262,8 +262,10 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<bool> CreateReqP(CreateReq data)
         {
+            var ReqId = await _halloDocDbContext.Requests.MaxAsync(x => x.Requestid);
             var Req = new Request();
 
+            Req.Requestid = ReqId+1;
             Req.Requesttypeid = 1;
             Req.Status = 1;
             Req.Firstname = data.Firstname;
@@ -278,7 +280,7 @@ namespace BusinessAccessLayer.Respository
 
             var ReqClient = new Requestclient();
 
-            ReqClient.Requestid = Req.Requestid;
+            ReqClient.Requestid = ReqId+1;
             ReqClient.Firstname = "Physician";
             ReqClient.Street = data.Street;
             ReqClient.City = data.City;
@@ -291,7 +293,7 @@ namespace BusinessAccessLayer.Respository
             return true;
         }
 
-        public async Task<bool> SendLink(CombineReq cr)
+        public async Task<bool> SendLinkP(CombineReq cr)
         {
             var req = await _halloDocDbContext.Requests.Where(x => x.Firstname == cr.SendLink.Firstname).FirstOrDefaultAsync();
 

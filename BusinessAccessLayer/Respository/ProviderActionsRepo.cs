@@ -3,8 +3,10 @@ using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels;
 using DataAccessLayer.ViewModels.Admin.Actions;
+using DataAccessLayer.ViewModels.Admin.MyProfile;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BusinessAccessLayer.Respository
 {
@@ -139,7 +141,7 @@ namespace BusinessAccessLayer.Respository
             ViewUpload data = new ViewUpload()
             {
                 Firstname = reqCli.Firstname + " " + reqCli.Lastname,
-                Requestid = reqCli.Requestid,
+                Requestid = id,
                 requestwisefiles = reqFile,
             };
 
@@ -164,7 +166,7 @@ namespace BusinessAccessLayer.Respository
 
             _halloDocDbContext.Emaillogs.Add(emailLog);
 
-            _emailConfiguration.SendDocMail("tatva.dotnet.ronakjavia@outlook.com", "SendMail", "Mail for Document(s)", FileName);
+            _emailConfiguration.SendDocMailP("tatva.dotnet.ronakjavia@outlook.com", "SendMail", "Mail for Document(s)", FileName);
 
             await _halloDocDbContext.SaveChangesAsync();
 
@@ -291,7 +293,9 @@ namespace BusinessAccessLayer.Respository
             var data = new EncounterCase();
             var req = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
             var reqclient = await _halloDocDbContext.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
+            var EnCase = await _halloDocDbContext.Encounterformdetails.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
+            data.Requestid = req.Requestid;
             data.FirstName = req.Firstname;
             data.LastName = req.Lastname;
             data.Email = req.Email;
@@ -300,22 +304,52 @@ namespace BusinessAccessLayer.Respository
             data.DOB = new DateTime((int)reqclient.Intyear, Convert.ToInt32(reqclient.Strmonth.Trim()), (int)reqclient.Intdate);
             data.Location = reqclient.Street + ", " + reqclient.City + ", " + reqclient.State + " - " + reqclient.Zipcode;
 
+            if (EnCase != null && EnCase.Isfinalize == false)
+            {
+                data.PhysicianID = EnCase.Physicianid;
+                data.RequestClientid = EnCase.Requestclientid;
+                data.ABD = EnCase.Abd;
+                data.Allergies = EnCase.Allergies;
+                data.BloodPressureD = EnCase.BpD;
+                data.BloodPressureS = EnCase.BpS;
+                data.Chest = EnCase.Chest;
+                data.CV = EnCase.Cv;
+                data.Diagnosis = EnCase.Diagnosis;
+                data.Extr = EnCase.Extr;
+                data.Heent = EnCase.Heent;
+                data.Hr = EnCase.Hr;
+                data.MedicationsDispensed = EnCase.Medicationdispensed;
+                data.Medications = EnCase.Medications;
+                data.Neuro = EnCase.Neuro;
+                data.Other = EnCase.Other;
+                data.O2 = EnCase.O2;
+                data.Pain = EnCase.Pain;
+                data.Procedures = EnCase.Procedure;
+                data.Skin = EnCase.Skin;
+                data.Temp = EnCase.Temp;
+                data.Treatment = EnCase.Treatmentplan;
+                data.HistoryOfP = EnCase.Injuryhistory;
+                data.HistoryOfMedical = EnCase.Medicalhistory;
+            }
+
             return data;
         }
 
-        public async Task<bool> EncounterCaseP(int id, FormCollection x)
+        public async Task<bool> EncounterCaseP(int id, EncounterCase data)
         {
+            var phy = await _halloDocDbContext.Physicians.Where(x => x.Firstname == data.Userid).FirstOrDefaultAsync();
             var req = await _halloDocDbContext.Requests.Where(x => x.Requestid == id).FirstOrDefaultAsync();
             var reqclient = await _halloDocDbContext.Requestclients.Where(x => x.Requestid == id).FirstOrDefaultAsync();
             var encounter = new Encounterformdetail();
 
 
             encounter.Requestid = id;
+            encounter.Physicianid = phy.Physicianid;
             encounter.Requestclientid = reqclient.Requestclientid;
-            encounter.Abd = x["ABD"];
-            encounter.Allergies = x["Allergies"];
-            encounter.BpD = x["BloodPressureD"];
-            encounter.BpS = x["BloodPressureS"];
+            encounter.Abd = data.ABD;
+            encounter.Allergies = data.Allergies;
+            encounter.BpD = data.BloodPressureD;
+            encounter.BpS = data.BloodPressureS;
             encounter.Chest = data.Chest;
             encounter.Cv = data.CV;
             encounter.Diagnosis = data.Diagnosis;
@@ -335,6 +369,18 @@ namespace BusinessAccessLayer.Respository
             encounter.Skin = data.Skin;
             encounter.Temp = data.Temp;
             encounter.Treatmentplan = data.Treatment;
+            encounter.Createddate = DateTime.Now;
+            encounter.Createdby = phy.Physicianid;
+            encounter.Isfinalize = false;
+
+            if(data.HouseConsult == 1)
+            {
+                req.Status = 4;
+
+                _halloDocDbContext.Requests.Update(req);
+                await _halloDocDbContext.SaveChangesAsync();
+            }
+
 
             _halloDocDbContext.Encounterformdetails.Add(encounter);
             await _halloDocDbContext.SaveChangesAsync();
@@ -344,7 +390,7 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<bool> IsFinalize(int id)
         {
-            var encounter = await _halloDocDbContext.Encounterformdetails.Where(x => x.Requestid == id && x.Isfinalize != true).SingleOrDefaultAsync();
+            var encounter = await _halloDocDbContext.Encounterformdetails.Where(x => x.Requestid == id && x.Isfinalize == false).SingleOrDefaultAsync();
 
             if (encounter != null)
             {
@@ -381,7 +427,7 @@ namespace BusinessAccessLayer.Respository
                     var ReqFile = new Requestwisefile()
                     {
                         Requestid = Requestid,
-                        Filename = Filename.FileName,
+                        Filename = fileName,
                         Createddate = DateTime.Now,
                         Isdeleted = false,
                     };

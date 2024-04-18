@@ -17,7 +17,6 @@
                 <td class="text-white " style="background-color: #646567;">Name</td>
                 <td class="text-white" style="background-color: #646567;">Phone</td>
                 <td class="text-white" style="background-color: #646567;">Address</td>
-                <td class="text-white" style="background-color: #646567;">Status</td>
                 <td class="text-white" style="background-color: #646567;">Actions</td>
             </tr>
         </thead>
@@ -90,8 +89,6 @@
                         }
                     </td>
                     <td class="text-white ps-3" style="background-color: @background; ">@x.Address</td>
-                    <td class="text-white ps-3 " style="background-color: @background; ">
-                    </td>
                     <td class="text-white ps-3 " style="background-color: @background;">
                         <div class="dropdown p-1">
                             <button class="btn nums text-white dropdown" type="button" data-bs-toggle="dropdown"
@@ -136,7 +133,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <button class="dropdown-item px-4" type="button" data-bs-toggle="modal"
+                                    <button class="dropdown-item px-4 enc" type="button" data-bs-toggle="modal"
                                             data-bs-target="#encounter" data-bs-id="@x.Requestid">
                                         <i class="bi bi-file-earmark-text pe-2"></i>
                                         Encounter
@@ -287,6 +284,7 @@
                 <div class="row d-flex justify-content-center">
                     <div class="col-12 mt-3">
                         <input type="hidden" name="requestid" id="requestid" />
+                        <input hidden name="HouseConsult" id="HouseConsult" />
                         <div class="text-center mt-4 d-flex justify-content-evenly w-50 mx-auto">
 
                             <input type="radio" class="btn-check" name="options-outlined" id="HouseCall" autocomplete="off">
@@ -354,10 +352,11 @@
         var id = $('#requestid').val();
 
         if (selectedOption === 'HouseCall') {
+            $('#HouseConsult').val(1);
             window.location.href = '/ProviderActions/EncounterCaseP/' + id;
 
         } else if (selectedOption === 'Consult') {
-
+            $('#HouseConsult').val(2);
             window.location.href = '/ProviderActions/EncounterCaseP/' + id;
 
         } else {

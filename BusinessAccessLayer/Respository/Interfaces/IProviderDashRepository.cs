@@ -10,7 +10,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
         Task<bool> MyProfileP(Main mpf);
         Task<CreateReq> CreateReqP();
         Task<bool> CreateReqP(CreateReq data);
-        Task<bool> SendLink(CombineReq cr);
+        Task<bool> SendLinkP(CombineReq cr);
 
     }
 }

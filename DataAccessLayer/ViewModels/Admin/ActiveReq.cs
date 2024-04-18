@@ -30,6 +30,7 @@ namespace DataAccessLayer.ViewModels.Admin
 
         // Request Table
         public string? Requestor { get; set; }
+        public int Status { get; set; }
         public DateTime? RequesterDate { get; set; }
 
         public string? MobileRequestor { get; set; }
@@ -40,5 +41,7 @@ namespace DataAccessLayer.ViewModels.Admin
         // Physician Table
         public int? PhysicianId { get; set; }
         public string? PhysicianName { get; set; }
+
+
     }
 }

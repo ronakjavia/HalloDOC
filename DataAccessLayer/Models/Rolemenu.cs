@@ -17,7 +17,7 @@ public partial class Rolemenu
     public int? Roleid { get; set; }
 
     [Column("menuid")]
-    public int? Menuid { get; set; }
+    public int Menuid { get; set; }
 
     [ForeignKey("Menuid")]
     [InverseProperty("Rolemenus")]
