@@ -4,22 +4,20 @@
     ViewData["Title"] = "Patient Request Page";
     Layout = "~/Views/Shared/_ReqLayout.cshtml";
 
-                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* International No. *@
-                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
-                <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+        <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* LOCAL JS FILE *@
-                <script src="~/js/numValidation.js" asp-append-version="true"></script>
-
-                <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 
     @* BOOTSTRAP CSS FILE *@
-                <link rel="stylesheet" href="~/css/3/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/3/bootstrap.min.css" />
 
     @* CSS FILE *@
-                <link rel="stylesheet" href="~/css/3/patientReq.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/3/patientReq.css" asp-append-version="true" />
 
 }
 <div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
@@ -74,10 +72,13 @@
                     <input asp-for="Email" type="email" required class="form-control" id="checkEmail"
                            placeholder="email" />
                     <label for="checkEmail">Email</label>
+                    <span class="fw-bold" id="span2"></span>
                 </div>
                 <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="Phonenumber" type="tel" required class="form-control py-3 "
                            id="floatingInput111">
+                    <label for="floatingInput111">Phone Number</label>
+                    <span hidden class="text-danger fw-bold mt-2 text-center" id="msg"></span>
                 </div>
             </div>
         </div>
@@ -90,6 +91,7 @@
                     <div class="pswd">
                         <i class="bi bi-eye-slash" id="togglePswd"></i>
                     </div>
+                    <span class="fw-bold" id="span1"></span>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="PassWord" type="password" class="form-control Pswd" onkeyup="ppd()" required id="confirm" />
@@ -118,7 +120,7 @@
                     <label for="floatingInput6">City</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                   <select asp-for="@Model.State" required class="form-select" id="floatingSelect12">
+                    <select asp-for="@Model.State" required class="form-select" id="floatingSelect12">
                         <option value="0" selected>Select your state</option>
                         @foreach (var m in Model.Regions)
                         {
@@ -139,6 +141,7 @@
                 </div>
             </div>
         </div>
+
         <div class="my-5">
             <h3 class="mb-4">Patient Contact Information</h3>
 
@@ -146,6 +149,7 @@
                 <input asp-for="Filename" type="file" name="Filename" required class="form-control" id="inputGroupFile02" />
             </div>
         </div>
+
         <div class="d-flex justify-content-end">
             <button type="submit" class="btn btn-white fw-bold btnn mx-1" id="submit">
                 Submit
@@ -160,7 +164,6 @@
 
 <script>
     $(document).ready(function () {
-
         $('#checkEmail').on('focusout', function () {
 
             var email = $(this).val();
@@ -178,11 +181,30 @@
                 }
             });
         });
+
+        $('#checkEmail').on('keyup', function () {
+
+        });
+    });
+
+    $('#password').keyup(function () {
+
+        if ($(this).val().length < 8) {
+            $('#span1').html("Password must contain atleast 8 Characters.");
+        }
+        else if ($(this).val().length > 15) {
+            $('#span1').html("Password Exceed 15 Characters.");
+        }
+        else {
+            $('#span1').html("");
+        }
     });
 
     function ppd() {
+
         var password = $("#password").val();
         var confirm_password = $("#confirm").val();
+
         if (password != confirm_password) {
             $("#confirm").css('border', "2px solid red");
             $('#span').html('Please match Confirm Password with Password');
@@ -197,12 +219,31 @@
     }
 
     const input = document.querySelector("#floatingInput111");
-    window.intlTelInput(input, {
+    const Msg = document.querySelector("#msg");
+
+    const num1 = window.intlTelInput(input, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        placeholderNumberType: 'FIXED_LINE',
+        strictMode: true,
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+    input.addEventListener('keyup', () => {
+        if (num1.isValidNumber()) {
+            $('#msg').attr('hidden');
+            $('#msg').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg').removeAttr('hidden');
+            $('#msg').html('Invalid number');
+        }
     });
 
     const Pswd = document.querySelector('#togglePswd')
     const pswd = document.querySelector('#password')
+
     Pswd.addEventListener('click', function (e) {
         const changeType = pswd.getAttribute('type') === 'password' ? 'text' : 'password'
         pswd.setAttribute('type', changeType)
@@ -212,6 +253,7 @@
 
     const Pswd1 = document.querySelector('#togglePswd1')
     const pswd1 = document.querySelector('#confirm')
+
     Pswd1.addEventListener('click', function (e) {
         const changeType1 = pswd1.getAttribute('type') === 'password' ? 'text' : 'password'
         pswd1.setAttribute('type', changeType1)
@@ -227,7 +269,7 @@
             alert("Pls Match Password and Confirm Password");
             event.preventDefault();
         }
-        else if(pswd == confirm) {
+        else if (pswd == confirm) {
             $('form').submit();
         }
     });

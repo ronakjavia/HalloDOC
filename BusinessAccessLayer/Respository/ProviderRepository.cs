@@ -480,8 +480,7 @@ namespace BusinessAccessLayer.Respository
                 var file = await _halloDocDbContext.Onboardingfiles.Where(x => x.Physicianid == Physicianid
                             && x.Filename == Filename.FileName).FirstOrDefaultAsync();
 
-                var fileName = Path.GetFileNameWithoutExtension(Filename.FileName);
-                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "OnBoardingFile", fileName);
+                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "OnBoardingFile", Filename.FileName);
 
                 if (file == null)
                 {
@@ -539,7 +538,7 @@ namespace BusinessAccessLayer.Respository
                     var phyFile = new Onboardingfile()
                     {
                         Physicianid = Physicianid,
-                        Filename = fileName,
+                        Filename = Filename.FileName,
                         Filetype = OnBoard,
                     };
 
@@ -559,11 +558,10 @@ namespace BusinessAccessLayer.Respository
 
             if (phyFile != null)
             {
-                var FilePath = Path.Combine(Environment.CurrentDirectory, "wwwroot", "Files", "OnBoardingFile", phyFile);
-
-                return FilePath;
+                return phyFile;
             }
-            return phyFile;
+
+            return null;
         }
     }
 }

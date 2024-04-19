@@ -1,4 +1,5 @@
-﻿using DataAccessLayer.ViewModels.Admin.Access;
+﻿using DataAccessLayer.Models;
+using DataAccessLayer.ViewModels.Admin.Access;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +12,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
     {
         Task<Access> Access();
         Task<Access> CreateAccess();
+        List<Menu> CreateAccessList(int accountType);
         Task<bool> CreateAccess(string checkBox, short accId, string name, int userid);
         Task<Access> EditAccess(int id);
         Task<bool> EditAccess(Access acc);

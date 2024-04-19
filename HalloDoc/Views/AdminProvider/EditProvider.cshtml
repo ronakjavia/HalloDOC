@@ -11,18 +11,18 @@
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
     @* International No. *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
-        <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/css/intlTelInput.css">
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* JS FILE *@
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 
     @* BOOTSTRAP ICON LINK *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
-        <link rel="stylesheet" href="~/css/5/Provider.css" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/5/Provider.css" />
 }
 
 <div class="mx-auto">
@@ -124,8 +124,9 @@
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.CProvider.Mobile" type="tel" class="form-control py-3 dis2" id="floatingInput111"
-                               placeholder="1234-567-890">
+                               placeholder="">
                         <label for="floatingInput111">Phone Number</label>
+                        <span hidden class="text-danger fw-bold mt-2 text-center" id="msg"></span>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.CProvider.MedicalLicense" type="tel" class="form-control py-3 dis2" id="floatingInput11"
@@ -218,9 +219,10 @@
                         <label for="floatingInput9">Zip Code</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.CProvider.AltMobile" type="tel" class="form-control py-3 dis3" placeholder="0123-456-789"
+                        <input asp-for="@Model.CProvider.AltMobile" type="tel" class="form-control py-3 dis3" placeholder=""
                                id="floatingInput1111">
                         <label for="floatingInput1111">Phone Number</label>
+                        <span hidden class="text-danger fw-bold mt-2 text-center" id="msg1"></span>
                     </div>
                     <div class="d-flex justify-content-end my-4">
                         <button type="button" class="btn btn-info mx-1 fw-bold" id="edit3">
@@ -947,7 +949,8 @@
                 success: function (data) {
                     console.log(data);
 
-                    $('#modelSrc1').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc1').append("<img class='mx-3 my-4' src='/Files/OnBoardingFile/" + data + "' width='400px' />");
+                    $('#modelSrc1').append("<h6 class='text-center mt-2'>" + data + "</h6>");
                 },
             });
         }
@@ -969,7 +972,8 @@
                 success: function (data) {
                     console.log(data);
 
-                    $('#modelSrc2').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc2').append("<img class='my-4 mx-3' src='/Files/OnBoardingFile/" + data + "' width='400px' />");
+                    $('#modelSrc2').append("<h6 class='text-center mt-2'>"+data+"</h6>");
                 },
             });
         }
@@ -991,7 +995,8 @@
                 success: function (data) {
                     console.log(data);
 
-                    $('#modelSrc3').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc3').append("<img class='my-4 mx-3' src='/Files/OnBoardingFile/" + data + "' width='400px' />");
+                    $('#modelSrc3').append("<h6 class='text-center mt-2'>"+data+"</h6>");
                 },
             });
         }
@@ -1013,7 +1018,8 @@
                 success: function (data) {
                     console.log(data);
 
-                    $('#modelSrc4').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc4').append("<img class='my-4 mx-3' src='/Files/OnBoardingFile/" + data + "' width='400px' />");
+                    $('#modelSrc4').append("<h6 class='text-center mt-2'>"+data+"</h6>");
                 },
             });
         }
@@ -1035,19 +1041,57 @@
                 success: function (data) {
                     console.log(data);
 
-                    $('#modelSrc5').append("<img src=" + data + " width='150px' height='150px' />");
+                    $('#modelSrc5').append("<img class='my-4 mx-3' src='/Files/OnBoardingFile/" + data + "' width='400px' />");
+                    $('#modelSrc5').append("<h6 class='text-center mt-2'>"+data+"</h6>");
                 },
             });
         }
     }
 
     const input = document.querySelector("#floatingInput111");
+    const Msg = document.querySelector("#msg");
+
     const input1 = document.querySelector("#floatingInput1111");
-    window.intlTelInput(input, {
+    const Msg1 = document.querySelector("#msg1");
+
+    const num1 = window.intlTelInput(input, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        placeholderNumberType: 'FIXED_LINE',
+        strictMode: true,
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
     });
-    window.intlTelInput(input1, {
+
+    const num2 = window.intlTelInput(input1, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        strictMode: true,
+        placeholderNumberType: 'FIXED_LINE',
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+    input.addEventListener('keyup', () => {
+        if (num1.isValidNumber()) {
+            $('#msg').attr('hidden');
+            $('#msg').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg').removeAttr('hidden');
+            $('#msg').html('Invalid number');
+        }
+    });
+
+    input1.addEventListener('keyup', () => {
+        if (num2.isValidNumber()) {
+            $('#msg1').attr('hidden');
+            $('#msg1').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg1').removeAttr('hidden');
+            $('#msg1').html('Invalid number');
+        }
     });
 
     // PASSWORD-EYE
@@ -1068,7 +1112,7 @@
         $.ajax({
             type: 'POST',
             url: '/AdminProvider/DeletePhysician',
-            data:{
+            data: {
                 id: id,
             },
         });

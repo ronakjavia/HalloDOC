@@ -72,6 +72,8 @@
                     <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Phonenumber" type="tel" required class="form-control py-3 "
                                id="floatingInput111">
+                        <label for="floatingInput111">Phone Number</label>
+                        <span hidden class="text-danger fw-bold mt-2 text-center" id="msg"></span>
                     </div>
                 </div>
             </div>
@@ -108,19 +110,12 @@
             </div>
             <div>
                 <h4 class="mb-4">Notes</h4>
-                @* Only Visible when admin is creating a req. *@
                 <div class="form-floating mb-3">
                     <textarea asp-for="AdminNotes" class="form-control" placeholder="textarea" id="floatingTextarea" style="height: 150px"></textarea>
                     <label class="text-wrap" for="floatingTextarea">
                         Admin Notes (Optional)
                     </label>
                 </div>
-                @* <div class="form-floating mb-3">    -> Only Visible when provider is creating a req.
-                    <textarea asp-for="AdminNotes" class="form-control" placeholder="textarea" id="floatingTextarea" style="height: 150px"></textarea>
-                    <label class="text-wrap" for="floatingTextarea">
-                        Physician Notes (Optional)
-                    </label>
-                </div> *@
             </div>
             <div class="d-flex justify-content-end mt-5">
                 <button type="submit" class="btn btn-white btnn fw-bold mx-1">
@@ -137,7 +132,28 @@
 
 <script>
     const input = document.querySelector("#floatingInput111");
-    window.intlTelInput(input, {
+    const Msg = document.querySelector("#msg");
+
+    const errorMap = ["Invalid number", "Invalid country code", "Too short", "Too long", "Invalid number"];
+
+    const num1 = window.intlTelInput(input, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        placeholderNumberType: 'FIXED_LINE',
+        strictMode: true,
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
     });
+
+    input.addEventListener('keyup', () => {
+        if (num1.isValidNumber()) {
+            $('#msg').attr('hidden');
+            $('#msg').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg').removeAttr('hidden');
+            $('#msg').html('Invalid number');
+        }
+    });
+
 </script>

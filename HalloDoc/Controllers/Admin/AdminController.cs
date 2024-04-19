@@ -24,43 +24,44 @@ public class AdminController : Controller
         _halloDocDbContext = halloDocDbContext;
     }
 
+    [HttpGet]
     public async Task<IActionResult> AdminDashboard(int Id)
     {
         ViewBag.New = await (from ReqClient in _halloDocDbContext.Requestclients
                              join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                              join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                             where Req.Status == 1 && Req.Isdeleted != true && Req.Userid == Id
+                             where Req.Status == 1 && Req.Isdeleted != true
                              select Req).CountAsync();
 
         ViewBag.Pending = await (from ReqClient in _halloDocDbContext.Requestclients
                                  join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                                  join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                 where Req.Status == 2 && Req.Isdeleted != true && Req.Userid == Id
+                                 where Req.Status == 2 && Req.Isdeleted != true
                                  select Req).CountAsync();
 
         ViewBag.Active = await (from ReqClient in _halloDocDbContext.Requestclients
                                 join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                                 join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                where Req.Status == 3 && Req.Isdeleted != true && Req.Userid == Id
+                                where Req.Status == 3 && Req.Isdeleted != true
                                 select Req).CountAsync();
 
         ViewBag.Conclude = await (from ReqClient in _halloDocDbContext.Requestclients
                                   join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                                   join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                  where Req.Status == 4 && Req.Isdeleted != true && Req.Userid == Id
+                                  where Req.Status == 4 && Req.Isdeleted != true
                                   select Req).CountAsync();
-        
+
         ViewBag.ToClose = await (from ReqClient in _halloDocDbContext.Requestclients
-                                  join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
-                                  join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                  where Req.Status == 5 && Req.Isdeleted != true && Req.Userid == Id
-                                  select Req).CountAsync();
-        
+                                 join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
+                                 join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
+                                 where Req.Status == 5 && Req.Isdeleted != true
+                                 select Req).CountAsync();
+
         ViewBag.UnPaid = await (from ReqClient in _halloDocDbContext.Requestclients
-                                  join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
-                                  join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                  where Req.Status == 6 && Req.Isdeleted != true && Req.Userid == Id
-                                  select Req).CountAsync();
+                                join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
+                                join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
+                                where Req.Status == 6 && Req.Isdeleted != true
+                                select Req).CountAsync();
 
         CombineReq combineReq = await _adminRepository.AdminDashboard(Id);
 
@@ -77,17 +78,21 @@ public class AdminController : Controller
     [HttpPost]
     public async Task<IActionResult> MyProfile(Main mpf)
     {
-        if (await _adminRepository.MyProfile(mpf))
+        if (mpf.Profile.Adminid != null)
         {
+            await _adminRepository.MyProfile(mpf);
+
             TempData["MyProfile"] = "MyProfile Updated Successfully";
             return RedirectToAction("MyProfile", new { id = mpf.Profile.Aspnetuserid });
         }
         else
         {
+            TempData["MyProfileFailed"] = "Failed to Update MyProfile";
             return View();
         }
     }
 
+    [HttpGet]
     public async Task<IActionResult> CreateReq()
     {
         return View();
@@ -96,13 +101,16 @@ public class AdminController : Controller
     [HttpPost]
     public async Task<IActionResult> CreateReq(CreateReq data)
     {
-        if (await _adminRepository.CreateReq(data))
+        if (data.Firstname != null)
         {
+            await _adminRepository.CreateReq(data);
+
             TempData["CreateReq"] = "Request Created Successfully";
-            return RedirectToAction("AdminDashboard");
+            return RedirectToAction("AdminDashboard", new { id = data.Userid });
         }
         else
         {
+            TempData["CreateReqFailed"] = "Failed to Create Request";
             return View();
         }
     }
@@ -110,13 +118,16 @@ public class AdminController : Controller
     [HttpPost]
     public async Task<IActionResult> SendLink(CombineReq cr)
     {
-        if (await _adminRepository.SendLink(cr))
+        if (cr.SendLink.Firstname != null)
         {
+            await _adminRepository.SendLink(cr);
+
             TempData["SendLink"] = "Mail Send to Patient for Submitting Request";
-            return RedirectToAction("AdminDashboard");
+            return RedirectToAction("AdminDashboard", new { id = cr.SendLink.Userid });
         }
         else
         {
+            TempData["SendLinkFailed"] = "Failed to Send Mail";
             return View();
         }
     }

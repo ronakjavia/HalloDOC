@@ -1,4 +1,10 @@
-﻿@model DataAccessLayer.ViewModels.Admin.CombineReq;
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+
+@{
+    var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
+}
+
+@model DataAccessLayer.ViewModels.Admin.CombineReq;
 @{
     ViewData["Title"] = "Dashboard Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -479,6 +485,7 @@ c-0.390625-0.390625-0.390625-1.0234375,0-1.4140625l2.4477539-2.4477539L39.202331
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form method="post" asp-action="SendLink" asp-controller="Admin">
+                <input asp-for="@Model.SendLink.Userid" hidden value="@userID"/>
                 <div class="modal-body">
                     <div class="row d-flex justify-content-center">
                         <div class="col-12 mt-3">

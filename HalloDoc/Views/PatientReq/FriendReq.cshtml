@@ -10,10 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* LOCAL JS FILE *@
-    <script src="~/js/numValidation.js" asp-append-version="true"></script>
-
-    <script src="~/js/PopUp.js" asp-append-version="true"></script>
-
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 
     @* BOOTSTRAP CSS FILE *@
     <link rel="stylesheet" href="~/css/3/bootstrap.min.css" />
@@ -88,6 +85,8 @@
                 <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="FF_PhoneNumber" type="tel" required="" class="form-control py-3 "
                            id="floatingInput111">
+                    <label for="floatingInput111">Phone Number</label>
+                    <span hidden class="text-danger fw-bold mt-2 text-center" id="msg"></span>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="FF_Email" type="email" required="" class="form-control" id="floatingEmail"
@@ -136,6 +135,8 @@
                 <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                     <input asp-for="Phonenumber" type="tel" required class="form-control py-3 "
                            id="floatingInput1111">
+                    <label for="floatingInput1111">Phone Number</label>
+                    <span hidden class="text-danger fw-bold mt-2 text-center" id="msg1"></span>
                 </div>
             </div>
         </div>
@@ -193,16 +194,54 @@
 </main>
 
 <script>
+    $(document).ready(function () {
+        $("#myModal").modal('show');
+    });
 
     const input = document.querySelector("#floatingInput111");
-    const input1 = document.querySelector("#floatingInput1111");
+    const Msg = document.querySelector("#msg");
 
-    window.intlTelInput(input, {
+    const input1 = document.querySelector("#floatingInput1111");
+    const Msg1 = document.querySelector("#msg1");
+
+    const num1 = window.intlTelInput(input, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        placeholderNumberType: 'FIXED_LINE',
+        strictMode: true,
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
     });
 
-    window.intlTelInput(input1, {
+    const num2 = window.intlTelInput(input1, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        strictMode: true,
+        placeholderNumberType: 'FIXED_LINE',
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+    input.addEventListener('keyup', () => {
+        if (num1.isValidNumber()) {
+            $('#msg').attr('hidden');
+            $('#msg').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg').removeAttr('hidden');
+            $('#msg').html('Invalid number');
+        }
+    });
+
+    input1.addEventListener('keyup', () => {
+        if (num2.isValidNumber()) {
+            $('#msg1').attr('hidden');
+            $('#msg1').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg1').removeAttr('hidden');
+            $('#msg1').html('Invalid number');
+        }
     });
 
 </script>

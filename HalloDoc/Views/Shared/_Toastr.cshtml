@@ -151,12 +151,30 @@
     </script>
 }
 
+@if (TempData["SendLinkFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["SendLinkFailed"]');
+    </script>
+}
+
 @if (TempData["CreateReq"] != null)
 {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script type="text/javascript">
         toastr.success('@TempData["CreateReq"]');
+    </script>
+}
+
+@if (TempData["CreateReqFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["CreateReqFailed"]');
     </script>
 }
 
@@ -169,12 +187,30 @@
     </script>
 }
 
+@if (TempData["MyProfileFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["MyProfileFailed"]');
+    </script>
+}
+
 @if (TempData["CreateAccess"] != null)
 {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script type="text/javascript">
         toastr.success('@TempData["CreateAccess"]');
+    </script>
+}
+
+@if (TempData["CreateAccessFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["CreateAccessFailed"]');
     </script>
 }
 
@@ -187,12 +223,30 @@
     </script>
 }
 
+@if (TempData["EditAccessFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["EditAccessFailed"]');
+    </script>
+}
+
 @if (TempData["DeleteAccess"] != null)
 {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script type="text/javascript">
-        toastr.error('@TempData["DeleteAccess"]');
+        toastr.success('@TempData["DeleteAccess"]');
+    </script>
+}
+
+@if (TempData["DeleteAccessFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["DeleteAccessFailed"]');
     </script>
 }
 
@@ -205,12 +259,30 @@
     </script>
 }
 
+@if (TempData["CreateAdminAccountFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["CreateAdminAccountFailed"]');
+    </script>
+}
+
 @if (TempData["EditUserAccess"] != null)
 {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script type="text/javascript">
         toastr.success('@TempData["EditUserAccess"]');
+    </script>
+}
+
+@if (TempData["EditUserAccessFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["EditUserAccessFailed"]');
     </script>
 }
 
@@ -223,6 +295,15 @@
     </script>
 }
 
+@if (TempData["ViewCaseFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["ViewCaseFailed"]');
+    </script>
+}
+
 @if (TempData["ViewNotes"] != null)
 {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -232,12 +313,12 @@
     </script>
 }
 
-@if (TempData["AdminNotes"] != null)
+@if (TempData["ViewNotesFailed"] != null)
 {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script type="text/javascript">
-        toastr.success('@TempData["AdminNotes"]');
+        toastr.error('@TempData["ViewNotesFailed"]');
     </script>
 }
 
@@ -340,12 +421,12 @@
     </script>
 }
 
-@if (TempData["TransferFailed"] != null)
+@if (TempData["OrderFailed"] != null)
 {
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script type="text/javascript">
-        toastr.error('@TempData["TransferFailed"]');
+        toastr.error('@TempData["OrderFailed"]');
     </script>
 }
 
@@ -355,6 +436,33 @@
     <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script type="text/javascript">
         toastr.success('@TempData["Transfer"]');
+    </script>
+}
+
+@if (TempData["TransferFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["TransferFailed"]');
+    </script>
+}
+
+@if (TempData["SendAgreement"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.success('@TempData["SendAgreement"]');
+    </script>
+}
+
+@if (TempData["SendAgreementFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["SendAgreementFailed"]');
     </script>
 }
 
@@ -382,6 +490,15 @@
     <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <script type="text/javascript">
         toastr.success('@TempData["Encounter"]');
+    </script>
+}
+
+@if (TempData["EncounterFailed"] != null)
+{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script type="text/javascript">
+        toastr.error('@TempData["EncounterFailed"]');
     </script>
 }
 

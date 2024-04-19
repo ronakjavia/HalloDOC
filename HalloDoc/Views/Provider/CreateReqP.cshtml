@@ -77,8 +77,10 @@
                         <label for="Email">Email</label>
                     </div>
                     <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="Phonenumber" type="tel" required class="form-control py-3 "
+                        <input asp-for="Phonenumber" type="tel" required class="form-control py-3" placeholder=""
                                id="floatingInput111">
+                        <label for="floatingInput111">Phone Number</label>
+                        <span hidden class="text-danger fw-bold mt-2 text-center" id="msg"></span>
                     </div>
                 </div>
             </div>
@@ -143,7 +145,25 @@
 
 <script>
     const input = document.querySelector("#floatingInput111");
-    window.intlTelInput(input, {
+    const Msg = document.querySelector("#msg");
+
+    const num1 = window.intlTelInput(input, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        placeholderNumberType: 'FIXED_LINE',
+        strictMode: true,
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+    input.addEventListener('keyup', () => {
+        if (num1.isValidNumber()) {
+            $('#msg').attr('hidden');
+            $('#msg').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg').removeAttr('hidden');
+            $('#msg').html('Invalid number');
+        }
     });
 </script>

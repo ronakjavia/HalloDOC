@@ -103,8 +103,9 @@
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.CProvider.Mobile" type="tel" required="" class="form-control py-3 dis2" id="floatingInput111"
-                               placeholder="1234-567-890">
+                               placeholder="">
                         <label for="floatingInput111">Phone Number</label>
+                        <span hidden class="text-danger fw-bold mt-2 text-center" id="msg"></span>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.CProvider.MedicalLicense" type="tel" required="" class="form-control py-3 dis2" id="floatingInput11"
@@ -165,9 +166,10 @@
                         <label for="floatingInput9">Zip Code</label>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
-                        <input asp-for="@Model.CProvider.AltMobile" type="tel" required="" class="form-control py-3 dis3" placeholder="0123-456-789"
+                        <input asp-for="@Model.CProvider.AltMobile" type="tel" required="" class="form-control py-3 dis3" placeholder=""
                                id="floatingInput1111">
                         <label for="floatingInput1111">Phone Number</label>
+                        <span hidden class="text-danger fw-bold mt-2 text-center" id="msg1"></span>
                     </div>
                 </div>
             </div>
@@ -343,14 +345,49 @@
     $('.views').prop('hidden', true);
 
     const input = document.querySelector("#floatingInput111");
-    const input1 = document.querySelector("#floatingInput1111");
+    const Msg = document.querySelector("#msg");
 
-    window.intlTelInput(input, {
+    const input1 = document.querySelector("#floatingInput1111");
+    const Msg1 = document.querySelector("#msg1");
+
+    const num1 = window.intlTelInput(input, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        placeholderNumberType: 'FIXED_LINE',
+        strictMode: true,
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
     });
 
-    window.intlTelInput(input1, {
+    const num2 = window.intlTelInput(input1, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        strictMode: true,
+        placeholderNumberType: 'FIXED_LINE',
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+    input.addEventListener('keyup', () => {
+        if (num1.isValidNumber()) {
+            $('#msg').attr('hidden');
+            $('#msg').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg').removeAttr('hidden');
+            $('#msg').html('Invalid number');
+        }
+    });
+
+    input1.addEventListener('keyup', () => {
+        if (num2.isValidNumber()) {
+            $('#msg1').attr('hidden');
+            $('#msg1').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg1').removeAttr('hidden');
+            $('#msg1').html('Invalid number');
+        }
     });
 
     // PASSWORD-EYE

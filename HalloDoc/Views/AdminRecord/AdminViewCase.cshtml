@@ -94,6 +94,7 @@
                         <input asp-for="Phonenumber" type="tel" class="form-control py-3" disabled
                                id="floatingInput111">
                         <label for="floatingInput111">Phone Number</label>
+                        <span hidden class="text-danger fw-bold mt-2 text-center" id="msg"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="Email" type="email" class="form-control" disabled id="floatingEmail"
@@ -101,16 +102,6 @@
                         <label for="floatingEmail">Email</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-4">
-                        @* @if (@ViewBag.ReqStatus != 1)
-                        {
-                            <button type="button" id="edit" class="btn btn-white btnn mx-1">
-                                Edit
-                            </button>
-                            <button type="submit" class="btn btn-white btnn mx-1 submitBtn">
-                                Update
-                            </button>
-                        }
-                        &nbsp; *@
                         <button type="submit" class="btn btn-info px-3">
                             <i class="bi bi-telephone-fill" disabled></i>
                         </button>
@@ -145,216 +136,33 @@
                     </div>
                 </div>
             </div>
-            @* <div class="d-flex justify-content-end">
-                @if (@ViewBag.ReqStatus == 1)
-                {
-                    <button type="button" class="btn btn-info mx-1" data-bs-target="#assigned" data-bs-toggle="modal">
-                        Assign
-                    </button>
-                }
-                <a asp-controller="AdminActions" asp-action="ViewNotes">
-                    <button type="button" class="btn btn-info mx-1">
-                        View Notes
-                    </button>
-                </a>
-                <button type="button" class="btn btn-danger mx-1" data-bs-toggle="modal" data-bs-target="#cancelled">
-                    Cancel
-                </button>
-            </div> *@
         </form>
     </main>
 </div>
 
-@* MODAL START - Assign Case*@
-@* <div class="modal" id="assigned" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header bg-info">
-                <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Assign Request</h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row d-flex justify-content-center">
-                    <div class="col-12 mt-3">
-                        <p>To assign this request, search and select another Physician.</p>
-                        <div class="form-floating">
-                            <select class="form-select mt-3 AssignSelect1">
-                                <option value="0" selected>Select any one Region</option>
-                                @foreach (var x in Model.Regions)
-                                {
-                                    <option value="@x.Name">@x.Name</option>
-                                }
-
-                            </select>
-                            <label for="floatingSelect">Narrow Search by Region</label>
-                        </div>
-                        <div class="form-floating mt-3">
-                            <select class="form-select AssignSelect2">
-                                <option selected>Select any one Physician</option>
-                                @foreach (var z in Model.Physicians)
-                                {
-                                    <option value="@z.Physicianid">@z.Firstname</option>
-                                }
-                            </select>
-                            <label for="floatingSelect">Select Physician</label>
-                        </div>
-                        <div class="form-floating mt-3">
-                            <textarea class="form-control AssignText"
-                                      style="height: 100px; border: 1px solid #cfcfcf"></textarea>
-                            <label for="floatingTextarea2">Description</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="model-footer">
-                <div class="text-end mb-4 me-5 mt-4">
-                    <button type="submit" class="btn btnn Assignsubmit">
-                        Submit
-                    </button>
-                    &nbsp;
-                    &nbsp;
-                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div> *@
-@* MODAL END *@
-
-@* MODAL START - Cancel Case *@
-@* <div class="modal" id="cancelled" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header bg-info">
-                <h1 class="modal-title fs-5 text-white" id="staticBackdropLabel">
-                    Confirm Cancellation
-                </h1>
-                <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="row d-flex justify-content-center">
-                    <div class="col-12 mt-2">
-                        <div class="mb-4">
-                            <h5>
-                                Patient Name : <span class="text-info fs-4"> Firstname </span>
-                            </h5>
-                        </div>
-                        <div class="form-floating">
-                            <select class="form-select SelectId" id="select">
-                                <option value="0" selected>Select any one option</option>
-                                @foreach (var y in Model.CaseTags)
-                                {
-                                    <option value="@y.Name">@y.Name</option>
-                                }
-                            </select>
-                            <label for="floatingSelect">Reasons for Cancellation</label>
-                        </div>
-                        <div class="form-floating mt-3">
-                            <textarea class="form-control TextId" id="text"
-                                      style="height: 100px; border: 1px solid #cfcfcf"></textarea>
-                            <label for="text">Provide Additional Notes</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="model-footer">
-                <div class="text-end mb-4 me-5 mt-4">
-                    <button type="submit" id="confirm" class="btn btnn ConfirmId">
-                        Confirm
-                    </button>
-                    &nbsp;
-                    &nbsp;
-                    <button data-bs-dismiss="modal" type="button" class="btn btnn">
-                        Cancel
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div> *@
-@* MODAL END *@
-
-
 <script>
 
-    // // Cancel Case
-    // $('.ConfirmId').click(function () {
-
-    //     var id = @Model.Requestid;
-    //     var textarea = $('.TextId').val();
-    //     var select = $('.SelectId').val();
-
-    //     console.log(id);
-    //     console.log(textarea);
-    //     console.log(select);
-
-    //     $.ajax({
-    //         type: 'POST',
-    //         url: '/AdminActions/CancelCase',
-    //         data: {
-    //             id: id,
-    //             text: textarea,
-    //             select: select,
-    //         },
-    //         success: function (data) {
-    //             alert("Cancelled");
-    //             location.reload();
-    //         }
-    //     });
-
-    //     $('.btn-close').click();
-    // });
-
-    // // Assign Case
-    // $('.Assignsubmit').click(function () {
-
-    //     var id = @Model.Requestid;
-    //     var textarea = $('.AssignText').val();
-    //     var select1 = $('.AssignSelect1').val();
-    //     var select2 = $('.AssignSelect2').val();
-
-    //     console.log(id);
-    //     console.log(textarea);
-    //     console.log(select1);
-    //     console.log(select2);
-
-    //     $.ajax({
-    //         type: 'POST',
-    //         url: '/AdminActions/AssignCase',
-    //         data: {
-    //             id: id,
-    //             text: textarea,
-    //             region: select1,
-    //             phy: select2,
-    //         },
-    //         success: function (data) {
-    //             alert("Assigned");
-    //             location.reload();
-    //         }
-    //     });
-
-    //     $('.btn-close').click();
-    // });
-
-    // // Edit & Updated Btns
-    // $(".dis").prop("disabled", true);
-    // $(".submitBtn").prop("hidden", true);
-
-    // const editBtn = document.getElementById("edit");
-
-    // if (editBtn) {
-    //     editBtn.addEventListener('click', function () {
-    //         $(".dis").prop('disabled', false);
-    //         editBtn.style.display = "none";
-    //         $(".submitBtn").prop("hidden", false);
-    //     })
-    // }
-
     const input = document.querySelector("#floatingInput111");
-    window.intlTelInput(input, {
+    const Msg = document.querySelector("#msg");
+
+    const num1 = window.intlTelInput(input, {
+        initialCountry: "IN",
+        showSelectedDialCode: true,
+        placeholderNumberType: 'FIXED_LINE',
+        strictMode: true,
         utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+
+    input.addEventListener('keyup', () => {
+        if (num1.isValidNumber()) {
+            $('#msg').attr('hidden');
+            $('#msg').html('');
+        } else {
+            const errorCode = num1.getValidationError();
+
+            $('#msg').removeAttr('hidden');
+            $('#msg').html('Invalid number');
+        }
     });
 
 </script>

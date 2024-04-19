@@ -23,7 +23,6 @@ namespace HalloDoc.Controllers.Admin
         public async Task<IActionResult> ViewCase(int id)
         {
             ViewCase viewCase = await _actionsRepo.ViewCase(id);
-
             return View(viewCase);
         }
 
@@ -33,12 +32,15 @@ namespace HalloDoc.Controllers.Admin
         {
             if (id != null)
             {
+                await _actionsRepo.ViewCase(id, viewuser);
+
                 TempData["ViewCase"] = "View Case Updated Successfully";
                 return RedirectToAction("ViewCase", new { id = id });
             }
             else
             {
-                return View();
+                TempData["ViewCaseFailed"] = "Failed to Update View Case";
+                return RedirectToAction("ViewCase", new { id = id });
             }
         }
 
@@ -53,15 +55,16 @@ namespace HalloDoc.Controllers.Admin
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ViewNotes(int id, ViewNotes data, int userid)
         {
-
-            if (await _actionsRepo.ViewNotes(id, data, userid))
+            if (id != null)
             {
-                TempData["ViewNotes"] = "View Notes Added Successfully";
+                await _actionsRepo.ViewNotes(id, data, userid);
+
+                TempData["ViewNotes"] = "Admin Notes Added Successfully";
                 return RedirectToAction("ViewNotes", new { id = id });
             }
             else
             {
-                TempData["AdminNotes"] = "Admin Notes Updated Successfully";
+                TempData["ViewNotesFailed"] = "Failed to Add Admin Notes";
                 return RedirectToAction("ViewNotes", "Admin");
             }
         }
@@ -69,8 +72,10 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> AssignCase(int id, string text, string region, int phy)
         {
-            if (await _actionsRepo.AssignCase(id, text, region, phy))
+            if (id != null)
             {
+                await _actionsRepo.AssignCase(id, text, region, phy);
+
                 TempData["AssignCase"] = "Case Assign Successfully";
                 return RedirectToAction("AdminDashboard");
             }
@@ -84,8 +89,10 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> CancelCase(int id, string text, string select)
         {
-            if (await _actionsRepo.CancelCase(id, text, select))
+            if (id != null)
             {
+                await _actionsRepo.CancelCase(id, text, select);
+
                 TempData["CancelCase"] = "Case Cancelled Successfully";
                 return RedirectToAction("AdminDashboard");
             }
@@ -211,16 +218,18 @@ namespace HalloDoc.Controllers.Admin
             }
             else
             {
-                return View();
+                TempData["OrderFailed"] = "Failed to Add Order Data";
+                return RedirectToAction("Orders");
             }
-
         }
 
         [HttpPost]
         public async Task<IActionResult> TransferCase(int id, string text, string select1, string select2)
         {
-            if (await _actionsRepo.TransferCase(id, text, select1, select2))
+            if (id != null)
             {
+                await _actionsRepo.TransferCase(id, text, select1, select2);
+
                 TempData["Transfer"] = "Transfer Case Data Added Successfully";
                 return RedirectToAction("AdminDashboard");
             }
@@ -234,8 +243,10 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> ClearCase(int id)
         {
-            if (await _actionsRepo.ClearCase(id))
+            if (id != null)
             {
+                await _actionsRepo.ClearCase(id);
+
                 TempData["ClearCase"] = "Clear Case Data Added Successfully";
                 return RedirectToAction("AdminDashboard");
             }
@@ -252,10 +263,12 @@ namespace HalloDoc.Controllers.Admin
             {
                 await _actionsRepo.SendAgreementCase(id);
 
+                TempData["SendAgreement"] = "Agreement Send Successfully";
                 return View();
             }
             else
             {
+                TempData["SendAgreementFailed"] = "Failed to Send Agreement";
                 return View();
             }
         }
@@ -270,13 +283,16 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> EncounterCase(int id, EncounterCase data)
         {
-            if (await _actionsRepo.EncounterCase(id, data))
+            if (id != null)
             {
+                await _actionsRepo.EncounterCase(id, data);
+
                 TempData["Encounter"] = "Encounter Case Data Added Successfully";
                 return RedirectToAction("AdminDashboard");
             }
             else
             {
+                TempData["EncounterFailed"] = "Failed to Add Encounter Case Data";
                 return View();
             }
         }
@@ -291,8 +307,10 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> CloseCase(int id, CloseCase data)
         {
-            if (await _actionsRepo.CloseCase(id, data))
+            if (id != null)
             {
+                await _actionsRepo.CloseCase(id, data);
+
                 TempData["CloseCase"] = "Close Case Updated Successfully";
                 return RedirectToAction("CloseCase", new { id = id });
             }
@@ -305,8 +323,10 @@ namespace HalloDoc.Controllers.Admin
         [HttpPost]
         public async Task<IActionResult> CloseTheCase(int id)
         {
-            if (await _actionsRepo.CloseTheCase(id))
+            if (id != null)
             {
+                await _actionsRepo.CloseTheCase(id);
+
                 TempData["CloseTheCase"] = "Case Closed Successfully";
                 return RedirectToAction("CloseCase", new { id = id });
             }
@@ -350,7 +370,6 @@ namespace HalloDoc.Controllers.Admin
                 return View();
             }
         }
-
 
         public async Task<IActionResult> DownloadAllFiles(string checkBox, int userid)
         {

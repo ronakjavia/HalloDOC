@@ -34,8 +34,9 @@
             </div>
             <div class="form-floating num col-lg-3 col-md-6 col-sm-12 col-12">
                 <input type="tel" class="form-control py-3" id="number"
-                       placeholder="Phone Number">
+                       placeholder="">
                 <label for="number">Phone Number</label>
+                <span hidden class="text-danger fw-bold mt-2 text-center" id="msg"></span>
             </div>
         </div>
         @if (Model.BlockHistory != null)
@@ -96,6 +97,7 @@
 </div>
 
 <script type="text/javascript">
+
     $("#fname").on("keyup", function () {
         var value = $(this).val().toLowerCase();
         $("tbody tr").filter(function () {

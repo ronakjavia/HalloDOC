@@ -98,9 +98,11 @@
 
         $('#menuList').empty();
 
+        console.log(AccountType);
+
         $.ajax({
             type: 'POST',
-            url: '/Admin/CreateAccessList',
+            url: '/AdminAccess/CreateAccessList',
             data: {
                 AccountType: AccountType,
             },
@@ -131,7 +133,7 @@
 
         $.ajax({
             type: 'POST',
-            url: '/Admin/CreateAccess',
+            url: '/AdminAccess/CreateAccess',
             data: {
                 name: name,
                 accId: accId,

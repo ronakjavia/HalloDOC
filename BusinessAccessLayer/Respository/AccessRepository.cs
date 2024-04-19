@@ -3,6 +3,7 @@ using DataAccessLayer.DataContext;
 using DataAccessLayer.Models;
 using DataAccessLayer.ViewModels.Admin.Access;
 using Microsoft.EntityFrameworkCore;
+using System.Web.Mvc;
 
 namespace BusinessAccessLayer.Respository
 {
@@ -49,6 +50,11 @@ namespace BusinessAccessLayer.Respository
             return access;
         }
 
+        public List<Menu> CreateAccessList(int accountType)
+        {
+            List<Menu> menu = _halloDocDbContext.Menus.Where(x => x.Accounttype == accountType).ToList();
+            return menu;
+        }
         public async Task<bool> CreateAccess(string checkBox, short accId, string name, int userid)
         {
             var aspuserid = await _halloDocDbContext.Aspnetusers.Where(x => x.Id == Convert.ToString(userid)).FirstOrDefaultAsync();
