@@ -126,10 +126,13 @@
                                     z = 1;
                                     Guid ID = Guid.NewGuid();
 
-                                    <input class="form-check-input me-2 check dis" checked name="check" type="checkbox" value="@x.Regionid" id="id-@ID">
-                                    <label class="form-check-label me-5" for="id-@ID">
-                                        @x.Abbreviation
-                                    </label>
+                                    <span style="display: inline-block">
+                                        <input class="form-check-input me-2 check dis" checked name="check" type="checkbox" value="@x.Regionid" id="id-@ID">
+                                        <label class="form-check-label me-5" for="id-@ID">
+                                            @x.Abbreviation
+                                        </label>
+                                    </span>
+
                                     break;
                                 }
                             }
@@ -138,10 +141,12 @@
                             {
                                 Guid Id1 = Guid.NewGuid();
 
-                                <input class="form-check-input me-2 check dis" name="check" type="checkbox" value="@x.Regionid" id="id-@Id1">
-                                <label class="form-check-label me-5" for="id-@Id1">
-                                    @x.Abbreviation
-                                </label>
+                                <span style="display: inline-block">
+                                    <input class="form-check-input me-2 check dis" name="check" type="checkbox" value="@x.Regionid" id="id-@Id1">
+                                    <label class="form-check-label me-5" for="id-@Id1">
+                                        @x.Abbreviation
+                                    </label>
+                                </span>
                             }
                         }
                     </div>

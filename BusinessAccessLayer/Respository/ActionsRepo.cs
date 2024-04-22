@@ -38,6 +38,7 @@ namespace BusinessAccessLayer.Respository
             viewCase.Phonenumber = ReqClient.Phonenumber;
             viewCase.Address = ReqClient.Street + ReqClient.City + " - " + ReqClient.Zipcode;
             viewCase.Region = ReqClient.State;
+            viewCase.BirthDate = new DateTime((int)ReqClient.Intyear, Convert.ToInt32(ReqClient.Strmonth), (int)ReqClient.Intdate);
 
             return viewCase;
         }
@@ -99,11 +100,11 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<bool> ViewNotes(int id, ViewNotes data, int userid)
         {
-            var reqNote = db.Requestnotes.Max(x => x.Requestid);
+            var reqNote = db.Requestnotes.Max(x => x.Requestnotesid);
             var user = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(userid)).SingleOrDefaultAsync();
             var ReqClient = await db.Requestnotes.Where(x => x.Requestid == id).FirstOrDefaultAsync();
 
-            if (ReqClient == null)
+            if (ReqClient != null)
             {
                 int count = await db.Requestnotes.CountAsync();
                 var x = new Requestnote()
@@ -243,6 +244,7 @@ namespace BusinessAccessLayer.Respository
                 Firstname = reqCli.Firstname + " " + reqCli.Lastname,
                 Requestid = reqCli.Requestid,
                 requestwisefiles = reqFile,
+                TotalFile = reqFile.Count,
             };
 
             return data;
@@ -360,17 +362,20 @@ namespace BusinessAccessLayer.Respository
         public async Task<bool> TransferCase(int id, string text, string select1, string select2)
         {
             var ReqID = await db.Requests.Where(x => x.Requestid == id).SingleOrDefaultAsync();
-
             var ReqClientId = await db.Requestclients.Where(x => x.Requestid == id).SingleOrDefaultAsync();
 
             var statusLog = new Requeststatuslog();
 
             if (ReqID != null)
             {
+                ReqID.Physicianid = Convert.ToInt16(select2);
+                db.Requests.Update(ReqID);
+                await db.SaveChangesAsync();
+
                 statusLog.Requestid = id;
                 statusLog.Status = 2;
                 statusLog.Createddate = DateTime.Now;
-                statusLog.Notes = "Admin transferred to " + select2 + " on " + statusLog.Createddate.Date + "at" + statusLog.Createddate.TimeOfDay;
+                statusLog.Notes = "Admin transferred to " + select2 + " on " + DateTime.Now.Date + "at" + DateTime.Now.TimeOfDay;
 
                 db.Requeststatuslogs.Add(statusLog);
                 await db.SaveChangesAsync();
@@ -516,6 +521,7 @@ namespace BusinessAccessLayer.Respository
                 data.Email = reqCli.Email;
                 data.Requestid = reqCli.Requestid;
                 data.requestwisefiles = reqFile;
+                data.TotalFile = reqFile.Count();
             }
             return data;
         }

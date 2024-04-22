@@ -24,7 +24,7 @@ namespace BusinessAccessLayer.Respository
         {
             var Newquery = from ReqClient in _halloDocDbContext.Requestclients
                            join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
-                           where Req.Status == 1 && Req.Isdeleted != true 
+                           where Req.Status == 2 && Req.Isdeleted != true && Req.Userid == Id && Req.Physicianid != null && Req.Accepteddate == null
                            select new NewReq()
                            {
                                Requestclientid = ReqClient.Requestclientid,
@@ -47,7 +47,7 @@ namespace BusinessAccessLayer.Respository
             var Pendingquery = from ReqClient in _halloDocDbContext.Requestclients
                                join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                                join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                               where Req.Status == 2 && Req.Isdeleted != true
+                               where Req.Status == 2 && Req.Isdeleted != true && Req.Userid == Id && Req.Physicianid != null && Req.Accepteddate != null
                                select new PendingReq()
                                {
                                    Requestid = Req.Requestid,
@@ -70,7 +70,7 @@ namespace BusinessAccessLayer.Respository
             var Activequery = from ReqClient in _halloDocDbContext.Requestclients
                               join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                               join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                              where Req.Status == 3 && Req.Isdeleted != true
+                              where Req.Status == 3 && Req.Isdeleted != true && Req.Userid == Id && Req.Physicianid != null
                               select new ActiveReq()
                               {
                                   Requestid = Req.Requestid,
@@ -93,7 +93,7 @@ namespace BusinessAccessLayer.Respository
             var Concludequery = from ReqClient in _halloDocDbContext.Requestclients
                                 join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                                 join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                where Req.Status == 4 && Req.Isdeleted != true
+                                where Req.Status == 4 && Req.Isdeleted != true && Req.Userid == Id && Req.Physicianid != null
                                 select new ConcludeReq()
                                 {
                                     Requestid = Req.Requestid,

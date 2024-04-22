@@ -22,9 +22,9 @@
     <link rel="stylesheet" href="~/css/3/patientReq.css" asp-append-version="true" />
 
 }
-<div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
+<div id="back-btn" class="d-flex justify-content-end py-2 px-2 my-3">
     <a asp-controller="PatientReq" asp-action="SubmitReqScreen">
-        <button class="btn btnn fw-bold mx-auto">
+        <button class="btn btnn fw-bold mx-auto" style="width:fit-content">
             <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                  xmlns="http://www.w3.org/2000/svg">
                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -39,29 +39,30 @@
     </a>
 </div>
 
-<main id="main-section" class="m-4 p-4 mx-auto">
+<main id="main-section" class="my-5 mx-4 p-4 mx-auto">
     <form method="post" enctype="multipart/form-data" asp-action="CreatePatientReq" asp-controller="PatientReq">
         <div>
             <h3 class="mb-4">Patient Information</h3>
             <div class="form-floating mb-3">
-                <textarea asp-for="Notes" class="form-control" placeholder="textarea" id="floatingTextarea"></textarea>
+                <textarea asp-for="Notes" class="form-control" style="height: 100px" placeholder="textarea" id="floatingTextarea"></textarea>
                 <label asp-for="Notes" class="text-wrap" for="floatingTextarea">
                     Enter Brief Details of Symptons
                 </label>
             </div>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Firstname" type="text" required class="form-control" id="floatingInput1"
+                    <input asp-for="Firstname" type="text" class="form-control" id="floatingInput1"
                            placeholder="FirstName" />
                     <label for="floatingInput1">First Name</label>
+                    <span asp-validation-for="Firstname" class="text-danger"></span>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Lastname" type="text" required class="form-control" id="floatingInput2"
+                    <input asp-for="Lastname" type="text" class="form-control" id="floatingInput2"
                            placeholder="LastName" />
                     <label for="floatingInput2">Last Name</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="BirthDate" type="date" required class="form-control" id="floatingInput3"
+                    <input asp-for="BirthDate" type="date" class="form-control" id="floatingInput3"
                            placeholder="LastName" />
                     <label for="floatingInput3">Date of Birth</label>
                 </div>
@@ -71,13 +72,13 @@
             <h3 class="mb-4">Patient Contact Information</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Email" type="email" required class="form-control" id="checkEmail"
+                    <input asp-for="Email" type="email" class="form-control" id="checkEmail"
                            placeholder="email" />
                     <label for="checkEmail">Email</label>
                     <span class="fw-bold" id="span2"></span>
                 </div>
                 <div class=" form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Phonenumber" type="tel" required class="form-control py-3 "
+                    <input asp-for="Phonenumber" type="tel" class="form-control py-3 "
                            id="floatingInput111">
                     <label for="floatingInput111">Phone Number</label>
                     <span hidden class="text-danger fw-bold mt-2 text-center" id="msg"></span>
@@ -85,10 +86,10 @@
             </div>
         </div>
 
-        <div id="hiddendiv" class="my-4" style="display: none">
+        <div id="hiddendiv" class="my-4">
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="PassWord" type="password" class="form-control" required id="password" />
+                    <input asp-for="PassWord" type="password" class="form-control" id="password" />
                     <label for="password">Password</label>
                     <div class="pswd">
                         <i class="bi bi-eye-slash" id="togglePswd"></i>
@@ -96,7 +97,7 @@
                     <span class="fw-bold" id="span1"></span>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="PassWord" type="password" class="form-control Pswd" onkeyup="ppd()" required id="confirm" />
+                    <input asp-for="PassWord" type="password" class="form-control Pswd" onkeyup="ppd()" id="confirm" />
                     <label for="confirm">Confirm Password</label>
                     <div class="pswd">
                         <i class="bi bi-eye-slash" id="togglePswd1"></i>
@@ -106,23 +107,21 @@
             </div>
         </div>
 
-        </div>
-
         <div>
             <h3 class="mb-4">Patient Location</h3>
             <div class="row g-3">
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Street" type="text" class="form-control" required id="floatingInput5"
+                    <input asp-for="Street" type="text" class="form-control" id="floatingInput5"
                            placeholder="Street" />
                     <label for="floatingInput5">Street</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="City" type="text" class="form-control" required id="floatingInput6"
+                    <input asp-for="City" type="text" class="form-control" id="floatingInput6"
                            placeholder="City" />
                     <label for="floatingInput6">City</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <select asp-for="@Model.State" required class="form-select" id="floatingSelect12">
+                    <select asp-for="@Model.State" class="form-select" id="floatingSelect12">
                         <option value="0" selected>Select your state</option>
                         @foreach (var m in Model.Regions)
                         {
@@ -132,7 +131,7 @@
                     <label for="floatingSelect12">State</label>
                 </div>
                 <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                    <input asp-for="Zipcode" type="number" class="form-control" required id="floatingInput8"
+                    <input asp-for="Zipcode" type="number" class="form-control" id="floatingInput8"
                            placeholder="Zip Code" />
                     <label for="floatingInput8">Zip Code</label>
                 </div>
@@ -148,11 +147,11 @@
             <h3 class="mb-4">Patient Contact Information</h3>
 
             <div class="input-group d-flex flex-row mb-3">
-                <input asp-for="Filename" type="file" name="Filename" required class="form-control" id="inputGroupFile02" />
+                <input asp-for="Filename" type="file" name="Filename" class="form-control" id="inputGroupFile02" />
             </div>
         </div>
 
-        <div class="d-flex justify-content-end">
+        <div class="d-flex justify-content-end mb-5">
             <button type="submit" class="btn btn-white fw-bold btnn mx-1" id="submit">
                 Submit
             </button>
@@ -166,6 +165,13 @@
 
 <script>
     $(document).ready(function () {
+        $("#myModal").modal('show');
+    });
+
+    $(document).ready(function () {
+
+        $('#hiddendiv').prop('hidden', true);
+
         $('#checkEmail').on('focusout', function () {
 
             var email = $(this).val();
@@ -174,18 +180,15 @@
                 type: 'POST',
                 data: { email: email },
                 success: function (data) {
+                    console.log(data);
                     if (!data.token) {
-                        $('#hiddendiv').show();
+                        $('#hiddendiv').prop('hidden', false);
                     }
                     else {
-                        $('#hiddendiv').hide();
+                        $('#hiddendiv').prop('hidden', true);
                     }
                 }
             });
-        });
-
-        $('#checkEmail').on('keyup', function () {
-
         });
     });
 

@@ -143,12 +143,12 @@
                         <label for="floatingInput9">Room # / Suite (Optional)</label>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-4">
-                        <button type="button" class="btn btnn px-3 " disabled onclick="getLocation()">
-                            <i class="bi bi-geo-alt"></i> Map
-                        </button>
-                        <p id="map"></p>
-                        <input asp-for="latitude" id="latitude" type="hidden" />
-                        <input asp-for="longitude" id="longitude" type="hidden" />
+                        <a href="http://maps.google.com/?q={@Model.Address}, {@Model.Region}"
+                           target="_blank">
+                            <button type="button" class="btn btnn px-3 mt-auto">
+                                <i class="bi bi-geo-alt"></i> Map
+                            </button>
+                        </a>
                     </div>
                 </div>
             </div>

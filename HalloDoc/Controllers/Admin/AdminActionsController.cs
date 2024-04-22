@@ -94,13 +94,13 @@ namespace HalloDoc.Controllers.Admin
                 await _actionsRepo.CancelCase(id, text, select);
 
                 TempData["CancelCase"] = "Case Cancelled Successfully";
-                return RedirectToAction("AdminDashboard");
             }
             else
             {
                 TempData["CancelCaseFailed"] = "Cancel Case Failed";
-                return RedirectToAction("AdminDashboard");
             }
+
+            return Ok();
         }
 
         [HttpGet]
@@ -117,13 +117,13 @@ namespace HalloDoc.Controllers.Admin
                 await _actionsRepo.BlockCase(id, text);
 
                 TempData["BlockCase"] = "Blocked Case Successfully";
-                return RedirectToAction("AdminDashboard");
             }
             else
             {
                 TempData["BlockCaseFailed"] = "Block Case Failed";
-                return RedirectToAction("AdminDashboard");
             }
+
+            return Ok();
         }
 
         [HttpGet]
@@ -231,13 +231,14 @@ namespace HalloDoc.Controllers.Admin
                 await _actionsRepo.TransferCase(id, text, select1, select2);
 
                 TempData["Transfer"] = "Transfer Case Data Added Successfully";
-                return RedirectToAction("AdminDashboard");
+
             }
             else
             {
                 TempData["TransferFailed"] = "Transfer Case Data Adding Failed";
-                return RedirectToAction("AdminDashboard");
             }
+
+            return Ok();
         }
 
         [HttpPost]
@@ -248,13 +249,13 @@ namespace HalloDoc.Controllers.Admin
                 await _actionsRepo.ClearCase(id);
 
                 TempData["ClearCase"] = "Clear Case Data Added Successfully";
-                return RedirectToAction("AdminDashboard");
             }
             else
             {
                 TempData["ClearCaseFailed"] = "Clear Case Data Adding Failed";
-                return RedirectToAction("AdminDashboard");
             }
+
+            return Ok();
         }
 
         public async Task<IActionResult> SendAgreementCase(int id)
@@ -288,13 +289,13 @@ namespace HalloDoc.Controllers.Admin
                 await _actionsRepo.EncounterCase(id, data);
 
                 TempData["Encounter"] = "Encounter Case Data Added Successfully";
-                return RedirectToAction("AdminDashboard");
             }
             else
             {
                 TempData["EncounterFailed"] = "Failed to Add Encounter Case Data";
-                return View();
             }
+
+            return Ok();
         }
 
         [HttpGet]
@@ -312,12 +313,13 @@ namespace HalloDoc.Controllers.Admin
                 await _actionsRepo.CloseCase(id, data);
 
                 TempData["CloseCase"] = "Close Case Updated Successfully";
-                return RedirectToAction("CloseCase", new { id = id });
             }
             else
             {
-                return View();
+                TempData["CloseCaseFailed"] = "Failed to Updated Close Case";
             }
+
+            return Ok();
         }
 
         [HttpPost]
@@ -332,13 +334,14 @@ namespace HalloDoc.Controllers.Admin
             }
             else
             {
-                return View();
+                TempData["CloseTheCaseFailed"] = "Failed to Closed Case";
+                return RedirectToAction("CloseCase", new { id = id });
             }
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AdminUpload(IFormFile Filename, int Requestid)     
+        public async Task<IActionResult> AdminUpload(IFormFile Filename, int Requestid)
         {
             if (Filename != null && Filename.Length > 0)
             {
@@ -373,7 +376,8 @@ namespace HalloDoc.Controllers.Admin
 
         public async Task<IActionResult> DownloadAllFiles(string checkBox, int userid)
         {
-            if(checkBox != null) { 
+            if (checkBox != null)
+            {
                 List<string> List = checkBox.Split(", ").ToList();
 
                 var zipFileName = $"Documents_{DateTime.Now:yyyyMMddHHmmss}.zip";

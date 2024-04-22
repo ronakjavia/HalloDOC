@@ -3,6 +3,8 @@
 @{
     var userID = HttpContextAccessor.HttpContext.Session.GetString("UserID");
 }
+
+@model DataAccessLayer.ViewModels.Admin.Actions.ViewUpload;
 @{
     ViewData["Title"] = "View Uploads Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
@@ -51,7 +53,6 @@
                 </p>
             </div>
 
-
             <form method="post" asp-action="AdminUpload" asp-controller="AdminActions" enctype="multipart/form-data">
                 <div class="input-group d-flex flex-row mb-5">
                     <input type="hidden" name="Requestid" value="@ViewBag.ID" />
@@ -96,7 +97,11 @@
 
             </div>
 
-            @if (Model.Filename != null)
+            @if (Model.TotalFile == 0)
+            {
+                <p class="w-100 text-center fs-5 fw-bold">No Document Found</p>
+            }
+            else
             {
                 <div class="table-responsive" id="table">
                     <table class="table table-md">
@@ -143,11 +148,6 @@
                         </tbody>
                     </table>
                 </div>
-            }
-
-            else
-            {
-                <p class="w-100 text-center text-dark fs-5 fw-bold">No Document Found</p>
             }
         </div>
     </div>
@@ -231,8 +231,6 @@
                 }
             });
         });
-
-        console.log(FileName);
 
         $.ajax({
             type: 'POST',

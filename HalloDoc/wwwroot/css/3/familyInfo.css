@@ -2,107 +2,114 @@
 
 body,
 html {
-  font-family: 'Roboto';
-  color: #777777;
+    font-family: 'Roboto';
+    color: #777777;
 }
+
 h3* {
-  color: #545454;
+    color: #545454;
 }
+
 header {
-  box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.2);
-  height: 88px;
+    box-shadow: 0 4px 2px -2px rgba(0, 0, 0, 0.2);
+    height: 88px;
 }
 
 #dark {
-  border: 1px solid #00bafa;
-  border-radius: 4px;
-  margin-right: 20px;
-  width: auto;
+    margin-right: 20px;
+    width: auto;
 }
 
 #back {
-  color: #00bafa;
-  border: 0.1em solid #00bafa;
+    color: #00bafa;
+    border: 0.1em solid #00bafa;
 }
 
 main {
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-  margin: auto;
-  border-radius: 15px;
-  width: 95vw;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    margin: auto;
+    border-radius: 15px;
+    width: 95vw;
 }
 
 .form-floating textarea {
-  overflow: hidden;
+    overflow: hidden;
 }
 
 textarea::placeholder {
-  color: #000000;
+    color: #000000;
 }
 
 .num > * {
-  width: 100%;
-  z-index: 5;
-}
-.btnn {
-  border: 0.15em solid #00bafa;
-  color: #00bafa;
+    width: 100%;
+    z-index: 5;
 }
 
-.btnn:hover {
-  color: #ffffff;
-  background-color: #00bafa;
+.btnn {
+    border-radius: 4px;
+    border: 0.15em solid #00bafa;
+    color: #00bafa;
 }
+
+    .btnn:hover {
+        color: #ffffff;
+        background-color: #00bafa;
+    }
 
 .uploadBtn {
-  color: #ffffff;
-  background-color: #00bafa;
-  border: 2px solid #00bafa;
-}
-.uploadBtn:hover {
-  background-color: #16acdf;
-  color: #ffffff;
-  border: 2px solid #16acdf;
+    color: #ffffff;
+    background-color: #00bafa;
+    border: 2px solid #00bafa;
 }
 
+    .uploadBtn:hover {
+        background-color: #16acdf;
+        color: #ffffff;
+        border: 2px solid #16acdf;
+    }
+
 footer {
-  height: 33px;
-  background-color: #111111;
-  position: fixed;
-  bottom: 0;
-  padding-right: 15px;
-  width: 100vw;
-  z-index: 10;
+    height: 33px;
+    background-color: #111111;
+    position: fixed;
+    bottom: 0;
+    padding-right: 15px;
+    width: 100vw;
+    z-index: 10;
 }
 
 .foot {
-  font-size: 13px;
+    font-size: 13px;
 }
 
 #terms {
-  border-right: 1px solid #aaaaaa;
-  height: 20px;
+    border-right: 1px solid #aaaaaa;
+    height: 20px;
 }
 
 i {
-  color: #f7ac01;
-  font-size: 70px;
+    color: #f7ac01;
+    font-size: 70px;
 }
+
 .modal-body div button {
-  background-color: #ffffff;
-  border: 2px solid #00bafa;
-  color: #00bafa;
-  font-weight: bold;
+    background-color: #ffffff;
+    border: 2px solid #00bafa;
+    color: #00bafa;
+    font-weight: bold;
 }
-.modal-body div button:hover {
-  color: #ffffff;
-  background-color: #00bafa;
-}
+
+    .modal-body div button:hover {
+        color: #ffffff;
+        background-color: #00bafa;
+    }
+
 .modal-body p {
-  text-align: justify;
+    text-align: justify;
 }
+
 @media only screen and (max-width: 500px) {
-  #upload {
-    display: none;
-  }
+    #upload {
+        display: none;
+    }
 }

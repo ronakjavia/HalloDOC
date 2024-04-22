@@ -70,7 +70,9 @@ namespace DataAccessLayer.ViewModels
                 smtpClient.Send(message);
             }
             return true;
-        }public async Task<Boolean> SendDocMail(String To, String Subject, String Body, string[] FileName)
+        }
+        
+        public async Task<Boolean> SendDocMail(String To, String Subject, String Body, string[] FileName)
         {
             ServicePointManager.ServerCertificateValidationCallback =
                 (sender, certificate, chain, sslPolicyErrors) => true;

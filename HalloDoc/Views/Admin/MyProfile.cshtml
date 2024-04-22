@@ -10,6 +10,7 @@
 
     @* JS FILE *@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="~/js/Email.js"></script>
 
     @* BOOTSTRAP ICON LINK *@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
@@ -34,36 +35,37 @@
             <input hidden id="profilecount" asp-for="@Model.Profile.profilecount" />
             <input hidden id="Aspnetuserid" asp-for="@Model.Profile.Aspnetuserid" />
             <input hidden asp-for="@Model.Profile.Adminid" id="Adminid" />
+
             <div>
                 <h4 class="mb-4">Account Information</h4>
                 <div class="row g-3">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mb-4">
                         <input asp-for="@Model.Profile.UserName" type="text" class="form-control dis1" id="floatingInput1"
-                               placeholder="UserName" />
+                               placeholder="UserName" name="Uname" />
                         <label for="floatingInput1">User Name</label>
+                        <span id="uname" class="text-danger"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0 mt-xl-3 mt-lg-3">
                         <input asp-for="@Model.Profile.Password" type="password" class="form-control" id="floatingPassword"
                                placeholder="password" />
                         <label for="floatingPassword">Password</label>
-
                         <input hidden id="input4" value="4" />
-
                         <div id="pswd">
                             <i class="bi bi-eye-slash" id="togglePswd"></i>
                         </div>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0 mb-lg-0 mb-md-4">
-                        <select asp-for="@Model.Profile.Status" class="form-select dis1" id="floatingSelect">
+                        <select asp-for="@Model.Profile.Status" class="form-select dis1" id="floatingSelect" name="Status">
                             <option value="0" selected>Select any one Status</option>
                             <option value="1">New</option>
                             <option value="2">Active</option>
                             <option value="3">Not Active</option>
                         </select>
                         <label for="floatingSelect">Status</label>
+                        <span id="status" class="text-danger"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12 mt-0">
-                        <select asp-for="@Model.Profile.Roleid" class="form-select dis1" id="floatingSelect2">
+                        <select asp-for="@Model.Profile.Roleid" class="form-select dis1" id="floatingSelect2" name="Role">
                             <option value="0" selected>Select any one Role</option>
                             @foreach (var z in Model.Roles)
                             {
@@ -71,12 +73,13 @@
                             }
                         </select>
                         <label for="floatingSelect2">Role</label>
+                        <span id="role" class="text-danger"></span>
                     </div>
                     <div class="d-flex justify-content-end my-4">
                         <button type="button" class="btn btn-primary mx-1" id="edit1">
                             Edit
                         </button>
-                        <button type="submit" class="btn btn-info mx-1 fw-bold btnGrp1" id="save1">
+                        <button type="button" class="btn btn-info mx-1 fw-bold btnGrp1" id="save1" onclick="validatePswd()">
                             Save Changes
                         </button>
                         <button type="button" class="btn btn-danger mx-1 btnGrp1" id="cancel1">
@@ -94,23 +97,27 @@
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.Profile.Firstname" type="text" class="form-control dis2" id="floatingInput3"
-                               placeholder="FirstName" />
+                               placeholder="FirstName" name="Fname" />
                         <label for="floatingInput3">First Name</label>
+                        <span id="fname" class="text-danger"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.Profile.Lastname" type="text" class="form-control dis2" id="floatingInput4"
-                               placeholder="LastName" />
+                               placeholder="LastName" name="Lname" />
                         <label for="floatingInput4">Last Name</label>
+                        <span id="lname" class="text-danger"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.Profile.Email" type="email" class="form-control dis2" id="floatingEmail1"
-                               placeholder="email" />
+                               placeholder="email" name="Email" />
                         <label for="floatingEmail1">Email</label>
+                        <span id="email" class="text-danger"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.Profile.Email" type="email" class="form-control dis2" id="floatingEmail2"
                                placeholder="confirmemail" />
                         <label for="floatingEmail2">Confirm Email</label>
+                        <span id="cemail" class="text-danger"></span>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.Profile.Mobile" type="tel" class="form-control py-3 dis2" placeholder=""
@@ -130,10 +137,13 @@
                                     z = 1;
                                     Guid Id = Guid.NewGuid();
 
-                                    <input class="form-check-input me-2 dis2" checked name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
-                                    <label class="form-check-label me-5" for="id-@Id">
-                                        @x.Abbreviation
-                                    </label>
+                                    <span style="display: inline-block">
+                                        <input class="form-check-input me-2 dis2" checked name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
+                                        <label class="form-check-label me-4" for="id-@Id">
+                                            @x.Abbreviation
+                                        </label>
+                                    </span>
+
                                     break;
                                 }
                             }
@@ -141,11 +151,12 @@
                             @if (z == 0)
                             {
                                 Guid Id1 = Guid.NewGuid();
-
-                                <input class="form-check-input me-2 dis2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id1">
-                                <label class="form-check-label me-5" for="id-@Id1">
-                                    @x.Abbreviation
-                                </label>
+                                <span style="display: inline-block">
+                                    <input class="form-check-input me-2 dis2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id1">
+                                    <label class="form-check-label me-4" for="id-@Id1">
+                                        @x.Abbreviation
+                                    </label>
+                                </span>
                             }
                         }
                     </div>
@@ -153,7 +164,7 @@
                         <button type="button" class="btn btn-primary mx-1" id="edit2">
                             Edit
                         </button>
-                        <button type="submit" class="btn btn-info mx-1 fw-bold btnGrp2" id="save2">
+                        <button type="button" class="btn btn-info mx-1 fw-bold btnGrp2" id="save2">
                             Save Changes
                         </button>
                         <button type="button" class="btn btn-danger mx-1 btnGrp2" id="cancel2">
@@ -168,21 +179,24 @@
                 <div class="row g-3 gy-4">
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.Profile.Address1" type="text" class="form-control dis3" id="floatingInput5"
-                               placeholder="address1" />
+                               placeholder="address1" name="Add1" />
                         <label for="floatingInput5">Address 1</label>
+                        <span id="add1" class="text-danger"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.Profile.Address2" type="text" class="form-control dis3" id="floatingInput6"
-                               placeholder="address2" />
+                               placeholder="address2" name="Add1" />
                         <label for="floatingInput6">Address 2</label>
+                        <span id="add2" class="text-danger"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.Profile.City" type="text" class="form-control dis3" id="floatingInput7"
-                               placeholder="city" />
+                               placeholder="city" name="City" />
                         <label for="floatingInput7">City</label>
+                        <span id="city" class="text-danger"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <select asp-for="@Model.Profile.Regionid" class="form-select dis3" id="floatingSelect3">
+                        <select asp-for="@Model.Profile.Regionid" class="form-select dis3" id="floatingSelect3" name="Region">
                             <option value="0" selected>Select any one state</option>
                             @foreach (var z in Model.Regions)
                             {
@@ -190,11 +204,13 @@
                             }
                         </select>
                         <label for="floatingSelect3">State</label>
+                        <span id="region" class="text-danger"></span>
                     </div>
                     <div class="form-floating col-lg-6 col-md-12 col-sm-12 col-12">
-                        <input asp-for="@Model.Profile.Zipcode" type="number" class="form-control dis3" id="floatingInput9"
+                        <input asp-for="@Model.Profile.Zipcode" type="number" class="form-control dis3" id="floatingInput9" name="Zip"
                                placeholder="zipcode" />
                         <label for="floatingInput9">Zip Code</label>
+                        <span id="zip" class="text-danger"></span>
                     </div>
                     <div class="form-floating num col-lg-6 col-md-12 col-sm-12 col-12">
                         <input asp-for="@Model.Profile.AltMobile" type="tel" class="form-control py-3 dis3" id="floatingInput1111">
@@ -236,7 +252,13 @@
 
     $('#save1').click(function () {
         $('#profilecount').val(1);
-        $('#formprofile').submit();
+
+        if (Validate() == true && validateEmail() == true) {
+            $('#formprofile').submit();
+        }
+        else {
+            return false;
+        }
     });
 
     $('#cancel1').click(function () {
@@ -274,7 +296,13 @@
         $('#check').val(checkBox);
 
         $('#profilecount').val(2);
-        $('#formprofile').submit();
+
+        if (Validate() == true && validateEmail() == true) {
+            $('#formprofile').submit();
+        }
+        else {
+            return false;
+        }
     });
 
     $('#cancel2').click(function () {
@@ -302,8 +330,92 @@
 
     $('#save3').click(function () {
         $('#profilecount').val(3);
-        $('#formprofile').submit();
+
+        if (Validate() == true && validateEmail() == true) {
+            $('#formprofile').submit();
+        }
+        else {
+            return false;
+        }
     });
+
+    function Validate() {
+        if (document.formprofile.Uname.value == "") {
+            document.getElementById('uname').innerHTML = 'Please provide your username.';
+            document.formprofile.Uname.focus();
+            return false;
+        }
+        if (document.formprofile.Status.value == "") {
+            document.getElementById('status').innerHTML = 'Please provide your Status.';
+            document.formprofile.Status.focus();
+            return false;
+        }
+        if (document.formprofile.Role.value == "") {
+            document.getElementById('role').innerHTML = 'Please provide your role.';
+            document.formprofile.Role.focus();
+            return false;
+        }
+        if (document.formprofile.Fname.value == "") {
+            document.getElementById('fname').innerHTML = 'Please provide your firstname.';
+            document.formprofile.Fname.focus();
+            return false;
+        }
+        if (document.formprofile.Lname.value == "") {
+            document.getElementById('lname').innerHTML = 'Please provide your lastname.';
+            document.formprofile.Lname.focus();
+            return false;
+        }
+        if (document.formprofile.Email.value == "") {
+            document.getElementById('email').innerHTML = 'Please provide your email.';
+            document.formprofile.Email.focus();
+            return false;
+        }
+        if (document.formprofile.Number.value == "") {
+            document.getElementById('msg').innerHTML = 'Please provide your phone number.';
+            document.formprofile.Number.focus();
+            return false;
+        }
+        if (document.formprofile.Add1.value == "") {
+            document.getElementById('add1').innerHTML = 'Please provide your add1.';
+            document.formprofile.Add1.focus();
+            return false;
+        }
+        if (document.formprofile.Add2.value == "") {
+            document.getElementById('add2').innerHTML = 'Please provide your add2.';
+            document.formprofile.Add2.focus();
+            return false;
+        }
+        if (document.formprofile.City.value == "") {
+            document.getElementById('city').innerHTML = 'Please provide your city.';
+            document.formprofile.City.focus();
+            return false;
+        }
+        if (document.formprofile.Region.value == "") {
+            document.getElementById('region').innerHTML = 'Please provide your region.';
+            document.formprofile.Region.focus();
+            return false;
+        }
+        if (document.form1.Zip.value == "") {
+            document.getElementById('zip').innerHTML = 'Please provide your zipcode.';
+            document.formprofile.Zip.focus();
+            return false;
+        }
+        else {
+            document.getElementById('uname').innerHTML = '';
+            document.getElementById('status').innerHTML = '';
+            document.getElementById('role').innerHTML = '';
+            document.getElementById('fname').innerHTML = '';
+            document.getElementById('lname').innerHTML = '';
+            document.getElementById('email').innerHTML = '';
+            document.getElementById('msg').innerHTML = '';
+            document.getElementById('add1').innerHTML = '';
+            document.getElementById('add2').innerHTML = '';
+            document.getElementById('city').innerHTML = '';
+            document.getElementById('region').innerHTML = '';
+            document.getElementById('zip').innerHTML = '';
+            return true;
+        }
+    }
 
     const input = document.querySelector("#floatingInput111");
     const Msg = document.querySelector("#msg");

@@ -26,26 +26,25 @@ namespace HalloDoc.Controllers.Provider
         {
             ViewBag.New = await (from ReqClient in _halloDocDbContext.Requestclients
                                  join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
-                                 join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                 where Req.Status == 1 && Req.Isdeleted != true
+                                 where Req.Status == 2 && Req.Isdeleted != true && Req.Userid == Id && Req.Physicianid != null && Req.Accepteddate == null
                                  select Req).CountAsync();
 
             ViewBag.Pending = await (from ReqClient in _halloDocDbContext.Requestclients
                                      join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                                      join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                     where Req.Status == 2 && Req.Isdeleted != true
+                                     where Req.Status == 2 && Req.Isdeleted != true && Req.Userid == Id && Req.Physicianid != null && Req.Accepteddate != null
                                      select Req).CountAsync();
 
             ViewBag.Active = await (from ReqClient in _halloDocDbContext.Requestclients
                                     join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                                     join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                    where Req.Status == 3 && Req.Isdeleted != true
+                                    where Req.Status == 3 && Req.Isdeleted != true && Req.Userid == Id && Req.Physicianid != null
                                     select Req).CountAsync();
 
             ViewBag.Conclude = await (from ReqClient in _halloDocDbContext.Requestclients
                                       join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                                       join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
-                                      where Req.Status == 4 && Req.Isdeleted != true
+                                      where Req.Status == 4 && Req.Isdeleted != true && Req.Userid == Id && Req.Physicianid != null
                                       select Req).CountAsync();
 
             CombineReq combineReq = await _providerDashRepository.ProviderDash(Id);

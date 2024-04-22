@@ -15,6 +15,7 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
         public DateTime? Createddate { get; set; }
         public string? Filename { get; set; }
         public string? Firstname { get; set; }
+        public int TotalFile {  get; set; }
         public List<Requestwisefile> requestwisefiles { get; set; }
 
     }

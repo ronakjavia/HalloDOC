@@ -344,10 +344,10 @@ namespace BusinessAccessLayer.Respository
                 Sentdate = DateTime.Now,
                 Isemailsent = true,
             };
-            _halloDocDbContext.Emaillogs.Add(emailLog);
 
             _emailConfiguration.SendMail("tatva.dotnet.ronakjavia@outlook.com", "SendLink", "Send Mail to Patient for Submitting Request");
 
+            _halloDocDbContext.Emaillogs.Add(emailLog);
             await _halloDocDbContext.SaveChangesAsync();
 
             return true;

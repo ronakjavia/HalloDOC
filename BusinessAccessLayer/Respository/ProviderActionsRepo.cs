@@ -37,7 +37,7 @@ namespace BusinessAccessLayer.Respository
             viewCase.Firstname = ReqClient.Firstname;
             viewCase.Lastname = ReqClient.Lastname;
             viewCase.Email = ReqClient.Email;
-            viewCase.BirthDate = new DateTime((int)ReqClient.Intdate, Convert.ToInt32(ReqClient.Strmonth), (int)ReqClient.Intyear);
+            viewCase.BirthDate = new DateTime((int)ReqClient.Intyear, Convert.ToInt32(ReqClient.Strmonth), (int)ReqClient.Intdate);
             viewCase.Phonenumber = ReqClient.Phonenumber;
             viewCase.Address = ReqClient.Street + ReqClient.City + " - " + ReqClient.Zipcode;
             viewCase.Region = ReqClient.State;
@@ -143,6 +143,7 @@ namespace BusinessAccessLayer.Respository
                 Firstname = reqCli.Firstname + " " + reqCli.Lastname,
                 Requestid = id,
                 requestwisefiles = reqFile,
+                TotalFile = reqFile.Count,
             };
 
             return data;
@@ -498,6 +499,7 @@ namespace BusinessAccessLayer.Respository
                 Firstname = reqCli.Firstname + " " + reqCli.Lastname,
                 Requestid = reqCli.Requestid,
                 requestwisefiles = reqFile,
+                TotalFile = reqFile.Count,
             };
 
             return data;
@@ -509,7 +511,7 @@ namespace BusinessAccessLayer.Respository
 
             if (req != null)
             {
-                req.Status = 2;
+                req.Accepteddate = DateTime.Now;
 
                 _halloDocDbContext.Requests.Update(req);
                 await _halloDocDbContext.SaveChangesAsync();

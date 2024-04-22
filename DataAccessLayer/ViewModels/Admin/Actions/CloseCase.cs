@@ -18,5 +18,8 @@ namespace DataAccessLayer.ViewModels.Admin.Actions
         public string Email { get; set; }
 
         public List<Requestwisefile> requestwisefiles { get; set; }
+
+        public int TotalFile { get; set; }
+
     }
 }

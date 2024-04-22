@@ -1,7 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
 using DataAccessLayer.Models;
+using Newtonsoft.Json.Serialization;
 
 namespace DataAccessLayer.ViewModels.Patient
 {
@@ -20,6 +20,7 @@ namespace DataAccessLayer.ViewModels.Patient
 
         public string Notes { get; set; }
 
+        [Required(ErrorMessage = "Firstname is Required")]
         public string Firstname { get; set; }
 
         public string Lastname { get; set; }

@@ -5,6 +5,7 @@
 }
 
 @model DataAccessLayer.ViewModels.Admin.Actions.ViewUpload;
+
 @{
     ViewData["Title"] = "View Uploads Page";
     Layout = "~/Views/Shared/_ProviderDashLayout.cshtml";
@@ -24,6 +25,7 @@
     @* JS FILE *@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 }
+
 <main class=" mx-auto">
     <div class="mx-5 mt-5">
         <div class="d-flex justify-content-between mb-5 w-100 ">
@@ -81,12 +83,12 @@
                 </div>
             </form>
 
-            @if (Model.Filename != null)
+            @if (Model.TotalFile > 0)
             {
                 <div class="table-responsive" id="table">
                     <table class="table table-md">
                         <thead>
-                            <tr id="tr1" class="text-start">
+                            <tr id="tr1" class="align-middle text-center">
                                 <th class="fs-5 fw-normal text-secondary">Documents</th>
                                 <th class="fs-5 fw-normal text-secondary ">Actions</th>
                             </tr>
@@ -94,7 +96,7 @@
                         <tbody>
                             @foreach (var x in Model.requestwisefiles)
                             {
-                                <tr class="text-start align-middle">
+                                <tr class="text-center align-middle">
                                     <td>
                                         <span class="align-middle text-start fileName" id="@x.Filename">@x.Filename</span>
                                     </td>
@@ -114,16 +116,18 @@
             }
             else
             {
-                <p class="w-100 text-center text-dark fs-5 fw-bold">No Document Found</p>
+                <p class="w-100 text-center fs-5 fw-bold">No Document Found</p>
             }
 
-            <div class="float-end w-100 mt-4">
+            <div class=" w-100 mt-4">
                 <div class="form-floating my-3">
                     <textarea class="form-control" placeholder="Leave a comment here"
                               id="floatingTextarea2" style="height: 100px"></textarea>
                     <label for="floatingTextarea2">Provider Notes</label>
                 </div>
-                <button type="button" class="btn btnn mx-1 mb-3 float-end fw-bold">
+            </div>
+            <div class="ms-auto" style="max-width:fit-content">
+                <button type="button" class="btn btnn mx-1 mb-3 ms-auto fw-bold">
                     Conclude Care
                 </button>
             </div>

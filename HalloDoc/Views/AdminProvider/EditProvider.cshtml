@@ -155,10 +155,13 @@
                                     z = 1;
                                     Guid Id = Guid.NewGuid();
 
-                                    <input class="form-check-input me-2 dis2" checked name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
-                                    <label class="form-check-label me-5" for="id-@Id">
-                                        @x.Abbreviation
-                                    </label>
+                                    <span style="display: inline-block">
+                                        <input class="form-check-input me-2 dis2" checked name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
+                                        <label class="form-check-label me-5" for="id-@Id">
+                                            @x.Abbreviation
+                                        </label>
+                                    </span>
+
                                     break;
                                 }
                             }
@@ -167,10 +170,12 @@
                             {
                                 Guid Id1 = Guid.NewGuid();
 
-                                <input class="form-check-input me-2 dis2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id1">
-                                <label class="form-check-label me-5" for="id-@Id1">
-                                    @x.Abbreviation
-                                </label>
+                                <span style="display: inline-block">
+                                    <input class="form-check-input me-2 dis2" name="check" type="checkbox" value="@x.Regionid" id="id-@Id1">
+                                    <label class="form-check-label me-5" for="id-@Id1">
+                                        @x.Abbreviation
+                                    </label>
+                                </span>
                             }
                         }
                     </div>
@@ -973,7 +978,7 @@
                     console.log(data);
 
                     $('#modelSrc2').append("<img class='my-4 mx-3' src='/Files/OnBoardingFile/" + data + "' width='400px' />");
-                    $('#modelSrc2').append("<h6 class='text-center mt-2'>"+data+"</h6>");
+                    $('#modelSrc2').append("<h6 class='text-center mt-2'>" + data + "</h6>");
                 },
             });
         }
@@ -996,7 +1001,7 @@
                     console.log(data);
 
                     $('#modelSrc3').append("<img class='my-4 mx-3' src='/Files/OnBoardingFile/" + data + "' width='400px' />");
-                    $('#modelSrc3').append("<h6 class='text-center mt-2'>"+data+"</h6>");
+                    $('#modelSrc3').append("<h6 class='text-center mt-2'>" + data + "</h6>");
                 },
             });
         }
@@ -1019,7 +1024,7 @@
                     console.log(data);
 
                     $('#modelSrc4').append("<img class='my-4 mx-3' src='/Files/OnBoardingFile/" + data + "' width='400px' />");
-                    $('#modelSrc4').append("<h6 class='text-center mt-2'>"+data+"</h6>");
+                    $('#modelSrc4').append("<h6 class='text-center mt-2'>" + data + "</h6>");
                 },
             });
         }
@@ -1042,7 +1047,7 @@
                     console.log(data);
 
                     $('#modelSrc5').append("<img class='my-4 mx-3' src='/Files/OnBoardingFile/" + data + "' width='400px' />");
-                    $('#modelSrc5').append("<h6 class='text-center mt-2'>"+data+"</h6>");
+                    $('#modelSrc5').append("<h6 class='text-center mt-2'>" + data + "</h6>");
                 },
             });
         }

@@ -73,10 +73,6 @@ i {
     height: 20px;
 }
 
-#back {
-    visibility: hidden;
-}
-
 @media only screen and (max-width: 767px) {
     section {
         background-color: rgb(255, 255, 255);
@@ -96,11 +92,10 @@ i {
     }
 
     #back {
-        visibility: visible;
         position: relative;
+        max-width: fit-content;
         text-decoration: none;
         color: #00bafa;
-        border: 0.1em solid #00bafa;
         border-radius: 4px;
         padding: 5px 10px;
     }

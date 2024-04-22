@@ -20,7 +20,6 @@
                 <td class="text-white ps-4" style="background-color: #646567;">Phone</td>
                 <td class="text-white ps-4" style="background-color: #646567;">Address</td>
                 <td class="text-white ps-4" style="background-color: #646567;">Notes</td>
-                @* <td class="text-white ps-4" style="background-color: #646567;">Chat With</td> *@
                 <td class="text-white ps-4" style="background-color: #646567;">Actions</td>
             </tr>
         </thead>
@@ -50,7 +49,7 @@
                 }
                 <tr class="align-middle">
                     <td class="text-white ps-4 " id="Nameee" style="background-color: @background; ">
-                        @x.Firstname
+                        @x.Fullname
                     </td>
                     <td class="text-white ps-4 " style="background-color: @background; ">
                         @x.DOB
@@ -547,12 +546,9 @@
                     text: textarea,
                 },
                 success: function (data) {
-                    alert("Blocked");
                     location.reload();
                 }
             });
-
-            $('.btn-close').click();
         });
     });
 

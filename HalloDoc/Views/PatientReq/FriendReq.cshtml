@@ -18,6 +18,7 @@
     @* CSS FILE *@
     <link rel="stylesheet" href="~/css/3/familyInfo.css" asp-append-version="true" />
 }
+
 <!-- POPUP MENU  -->
 
 <div class="modal" id="myModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
@@ -50,9 +51,9 @@
     </div>
 </div>
 
-<div id="back-btn" class="d-flex justify-content-end py-2 px-2 ">
+<div id="back-btn" class="d-flex justify-content-end py-2 px-2 my-3">
     <a asp-controller="PatientReq" asp-action="SubmitReqScreen">
-        <button class="btn btnn fw-bold mx-auto">
+        <button class="btn btnn fw-bold mx-auto" style="width:fit-content">
             <svg fill="currentcolor" width="24px" height="24px" viewBox="0 0 20 25"
                  xmlns="http://www.w3.org/2000/svg">
                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -67,7 +68,7 @@
     </a>
 </div>
 
-<main class="m-4 p-4 mx-auto">
+<main class="mx-4 my-5 p-4 mx-auto">
     <form method="post" enctype="multipart/form-data" asp-action="FriendReq" asp-controller="PatientReq">
         <div>
             <h3 class="mb-4">Family/Friend Information</h3>
@@ -124,6 +125,7 @@
                 </div>
             </div>
         </div>
+
         <div class="my-5">
             <h3 class="mb-4">Patient Contact Information</h3>
             <div class="row g-3">
@@ -140,6 +142,7 @@
                 </div>
             </div>
         </div>
+
         <div>
             <h3 class="mb-4">Patient Location</h3>
             <div class="row g-3">
@@ -182,7 +185,7 @@
             </div>
         </div>
 
-        <div class="d-flex justify-content-end">
+        <div class="d-flex justify-content-end mb-5">
             <button type="submit" class="btn btn-white fw-bold btnn mx-1">
                 Submit
             </button>

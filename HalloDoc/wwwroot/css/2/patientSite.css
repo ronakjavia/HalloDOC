@@ -5,15 +5,22 @@ header {
     text-align: center;
 }
 
-
-.dark {
-    border: 0.15em solid #00bafa;
-    border-radius: 4px;
-    margin-top: 20px;
-    margin-right: 20px;
+#dark {
+    margin: 16px 24px 0px 0px;
     width: auto;
-    height: fit-content;
 }
+
+.btnn {
+    color: #00bafa;
+    border-radius: 4px;
+    background-color: #ffffff;
+    border: 0.15em solid #00bafa;
+}
+
+    .btnn:hover {
+        color: #ffffff;
+        background-color: #00bafa;
+    }
 
 section {
     height: 60vh;
@@ -72,6 +79,7 @@ footer {
 #bckImg{
     display: none;
 }
+
 @media only screen and (max-width:1250px) {
     #back {
         width: 5vw;

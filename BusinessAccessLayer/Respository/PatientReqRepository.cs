@@ -19,7 +19,7 @@ namespace BusinessAccessLayer.Respository
             _emailConfiguration = emailConfiguration;
         }
 
-        public async Task<bool> CheckEmailAsync(string? email)
+        public async Task<bool> CheckEmail(string? email)
         {
             var emailfind = await _halloDocDbContext.Aspnetusers.Where(x => x.Email == email).SingleOrDefaultAsync();
             bool token = emailfind != null;
@@ -52,7 +52,7 @@ namespace BusinessAccessLayer.Respository
             Req.Phonenumber = viewuser.Phonenumber;
             Req.Isurgentemailsent = true;
             Req.Createddate = DateTime.Now;
-            Req.Status = 3;
+            Req.Status = 1;
 
             _halloDocDbContext.Requests.Add(Req);
             await _halloDocDbContext.SaveChangesAsync();
@@ -149,7 +149,7 @@ namespace BusinessAccessLayer.Respository
             {
                 Requestid = ReqCount + 1,
                 Requesttypeid = 2,
-                Status = 2,
+                Status = 1,
                 Firstname = viewuser.Firstname,
                 Lastname = viewuser.Lastname,
                 Email = viewuser.Email,
@@ -250,7 +250,7 @@ namespace BusinessAccessLayer.Respository
             {
                 Requestid = ReqCount + 1,
                 Requesttypeid = 3,
-                Status = 3,
+                Status = 1,
                 Firstname = viewuser.FirstName,
                 Lastname = viewuser.LastName,
                 Email = viewuser.Email,
@@ -337,7 +337,7 @@ namespace BusinessAccessLayer.Respository
             {
                 Requestid = ReqCount + 1,
                 Requesttypeid = 4,
-                Status = 2,
+                Status = 1,
                 Firstname = viewuser.FirstName,
                 Lastname = viewuser.LastName,
                 Email = viewuser.Email,
@@ -396,8 +396,8 @@ namespace BusinessAccessLayer.Respository
             string filePath = null;
             if (UploadFile != null && UploadFile.Length > 0)
             {
-                var fileName = Path.GetFileName(UploadFile.FileName);
-                filePath = Path.Combine(fileName);
+                var fileName = Path.GetFileNameWithoutExtension(UploadFile.FileName);
+                filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Files", "UploadFiles", fileName);
 
                 using (var fileStream = new FileStream(filePath, FileMode.Create))
                 {

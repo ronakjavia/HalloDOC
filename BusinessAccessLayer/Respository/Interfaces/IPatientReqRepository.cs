@@ -5,7 +5,7 @@ namespace BusinessAccessLayer.Respository.Interfaces
 {
     public interface IPatientReqRepository
     {
-        Task<bool> CheckEmailAsync(string? email);
+        Task<bool> CheckEmail(string? email);
         Task<PatientReq> CreatePatientReq();
         Task<bool> CreatePatientReq(PatientReq viewuser);
         Task<FamilyFriendReq> FriendReq();

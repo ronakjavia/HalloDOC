@@ -18,13 +18,14 @@
 
     @* BOOTSTRAP JS FILE *@
     <script src="~/js/bootstrap.bundle.min.js"></script>
-    
+
     @* TOASTR FILE *@
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" asp-append-version="true" />
 
 }
 
 <form method="post">
+    
     <h2 class="text-dark">Login To Your Account</h2>
     <div class="w-50 mt-5 mx-auto">
         <div class="form-floating ">
@@ -37,7 +38,7 @@
         <div>
             <div class="form-floating">
                 <input asp-for="Passwordhash" type="password" class="form-control " id="floatingPassword"
-                    placeholder="Password" />
+                       placeholder="Password" />
                 <label asp-for="Passwordhash" for="floatingPassword"> Password </label>
             </div>
             <div id="pswd">

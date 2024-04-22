@@ -32,81 +32,81 @@
 
 <body>
 
-<header>
-    <nav class="navbar navbar-expand-md">
-        <div class="container-fluid " id="headBtn">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="d-flex flex-row justify-content-between align-items-center" id="head">
-                <div>
-                    <a asp-area="" asp-controller="Dashboard" asp-action="Dashboard">
-                        <img id="logo" src="~/assets/logo.jpg" alt="logo" />
-                    </a>
-                </div>
-                <div class=" d-flex flex-row">
-                    <div id="tag" class="my-auto">
-                        <a class="nav-link active" aria-current="page" href="#">
-                            Welcome <strong class="text-uppercase">@userName</strong>
+    <header>
+        <nav class="navbar navbar-expand-md" style="background-color: Window">
+            <div class="container-fluid " id="headBtn">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="d-flex flex-row justify-content-between align-items-center" id="head">
+                    <div>
+                        <a asp-area="" asp-controller="Dashboard" asp-action="Dashboard">
+                            <img id="logo" src="~/assets/logo.jpg" alt="logo" />
                         </a>
                     </div>
-                    &nbsp;
-                    &nbsp;
-                    <div class="me-3">
-                        <a asp-action="Logout" asp-controller="Dashboard">
-                            <button id="log" type="submit" class="btn btnn fw-bold">
-                                Logout
+                    <div class=" d-flex flex-row">
+                        <div id="tag" class="my-auto">
+                            <a class="nav-link active" aria-current="page" href="#">
+                                Welcome <strong class="text-uppercase">@userName</strong>
+                            </a>
+                        </div>
+                        &nbsp;
+                        &nbsp;
+                        <div class="me-3">
+                            <a asp-action="Logout" asp-controller="Dashboard">
+                                <button id="log" type="submit" class="btn btnn fw-bold">
+                                    Logout
+                                </button>
+                                <button id="ii" type="submit" class="btn btn-white btnn">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                </button>
+                            </a>
+                        </div>
+                        <div class="dark">
+                            <button id="btnSwitch" onclick="darkmode()" class="btn border-0">
+                                <img width="25px" src="~/assets/dark mode.svg" alt="DarkMode" />
                             </button>
-                            <button id="ii" type="submit" class="btn btn-white btnn">
-                                <i class="bi bi-box-arrow-right"></i>
-                            </button>
-                        </a>
-                    </div>
-                    <div class="dark">
-                        <button id="btnSwitch" onclick="darkmode()" class="btn border-0">
-                            <img width="25px" src="~/assets/dark mode.svg" alt="DarkMode" />
-                        </button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </nav>
-    <div class="navbar navbar-expand-md" style="max-width: fit-content">
-        <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarsExample04">
-            <a class="text-decoration-none" href="@Url.Action("Dashboard", "Dashboard" , new{Id = userID})">
-                <button class="btn fs-5 fw-bold" id="tab1" type="button">
-                    Dashboard
-                </button>
-            </a>
+        </nav>
+        <div class="navbar navbar-expand-md" style="max-width: fit-content">
+            <div class="nav nav-tabs w-100 collapse navbar-collapse mx-5" id="navbarsExample04">
+                <a class="text-decoration-none" href="@Url.Action("Dashboard", "Dashboard" , new{Id = userID})">
+                    <button class="btn fs-5 fw-bold" id="tab1" type="button">
+                        Dashboard
+                    </button>
+                </a>
                 <a class="text-decoration-none" href="@Url.Action("Profile", "Dashboard" , new{Id = userID})">
-                <button class="btn fs-5 fw-bold" id="tab2" type="button">
-                    Profile
+                    <button class="btn fs-5 fw-bold" id="tab2" type="button">
+                        Profile
+                    </button>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <partial name="_Toastr" />
+
+    @RenderBody()
+
+    <footer>
+        <div class="float-end">
+            <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none" id="terms">
+                <button type="button" class="btn foot fw-bold text-secondary">
+                    Terms of Conditions
+                </button>
+            </a>
+            <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none">
+                <button type="button" class="btn foot fw-bold text-secondary">
+                    Privacy Policy
                 </button>
             </a>
         </div>
-    </div>
-</header>
-
-<partial name="_Toastr" />
-
-@RenderBody()
-
-<footer>
-    <div class="float-end">
-        <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none" id="terms">
-            <button type="button" class="btn foot fw-bold text-secondary">
-                Terms of Conditions
-            </button>
-        </a>
-        <a asp-area="" asp-controller="" asp-action="" class="text-decoration-none">
-            <button type="button" class="btn foot fw-bold text-secondary">
-                Privacy Policy
-            </button>
-        </a>
-    </div>
-</footer>
+    </footer>
 </body>
 
 </html>

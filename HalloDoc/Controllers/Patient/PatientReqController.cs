@@ -23,9 +23,9 @@ public class PatientReqController : Controller
         return View();
     }
 
-    public async Task<IActionResult> CheckEmailAsync(string? email)
+    public async Task<IActionResult> CheckEmail(string? email)
     {
-        bool token = await _patientReqRepository.CheckEmailAsync(email);
+        bool token = await _patientReqRepository.CheckEmail(email);
 
         return Json(token);
     }

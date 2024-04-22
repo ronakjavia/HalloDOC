@@ -15,8 +15,6 @@ header {
 }
 
 #dark {
-  border: 1px solid #00bafa;
-  border-radius: 4px;
   margin-right: 20px;
   width: auto;
 }
@@ -54,13 +52,36 @@ textarea::placeholder {
   z-index: 5;
 }
 .btnn {
-  border: 0.15em solid #00bafa;
-  color: #00bafa;
+    border: 0.15em solid #00bafa;
+    color: #00bafa;
+    border-radius: 4px;
 }
 
 .btnn:hover {
   color: #ffffff;
   background-color: #00bafa;
+}
+
+
+i {
+    color: #f7ac01;
+    font-size: 70px;
+}
+
+.modal-body div button {
+    background-color: #ffffff;
+    border: 2px solid #00bafa;
+    color: #00bafa;
+    font-weight: bold;
+}
+
+    .modal-body div button:hover {
+        color: #ffffff;
+        background-color: #00bafa;
+    }
+
+.modal-body p {
+    text-align: justify;
 }
 
 footer {

@@ -14,18 +14,18 @@
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/intlTelInput.min.js"></script>
 
     @* BOOTSTRAP ICON LINK *@
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css" />
 
     @* BOOTSTRAP CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/4/bootstrap.min.css" />
 
     @* CSS FILE *@
-        <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/4/Document.css" asp-append-version="true" />
 
     @* JS FILE *@
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
           asp-append-version="true" />
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 }
 
 <main class="mx-auto w-75">
@@ -52,49 +52,48 @@
         <div id="main-section2" class="mt-4 mb-5 px-5 py-3">
             <div class="my-3">
                 <h6>PATIENT NAME</h6>
-                <input hidden name="reqId" id="reqId" value="@Model.Requestid"/>
+                <input hidden name="reqId" id="reqId" value="@Model.Requestid" />
                 <h3 class="my-3 text-info">@Model.FirstName</h3>
                 <h5 class="mt-4 fw-bold">Documents</h5>
             </div>
 
-            <div class="table-responsive rounded-1 mt-2 mb-4" id="table">
-                <table class="table table-md">
-                    <thead>
-                        <tr id="tr1" class="text-start">
-                            <th class="fs-5 fw-normal bg-secondary">Documents</th>
-                            <th class="fs-5 fw-normal bg-secondary text-center">Upload Date</th>
-                            <th class="fs-5 fw-normal bg-secondary ">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if (Model.requestwisefiles == null)
-                        {
-
-                        }
-                        else
-                        {
-                            
-                        @foreach (var x in Model.requestwisefiles)
-                        {
-                            <tr class="text-start">
-                                <td>
-                                    <span class="align-middle text-start">@x.Filename-@x.Requestid</span>
-                                </td>
-                                <td class="align-middle text-center">@x.Createddate</td>
-                                <td class="">
-                                    <a class="download-button"
-                                       href="@Url.Action("DownloadFile" , "AdminActions" , new{filename = x.Filename})">
-                                        <button class="btn btnn">
-                                            <i class="bi bi-cloud-download"></i>
-                                        </button>
-                                    </a>
-                                </td>
+            @if (Model.TotalFile > 0)
+            {
+                <div class="table-responsive rounded-1 mt-2 mb-4" id="table">
+                    <table class="table table-md">
+                        <thead>
+                            <tr id="tr1" class="text-start">
+                                <th class="fs-5 fw-normal bg-secondary">Documents</th>
+                                <th class="fs-5 fw-normal bg-secondary text-center">Upload Date</th>
+                                <th class="fs-5 fw-normal bg-secondary ">Actions</th>
                             </tr>
-                        }
-                        }
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                            @foreach (var x in Model.requestwisefiles)
+                            {
+                                <tr class="text-start">
+                                    <td>
+                                        <span class="align-middle text-start">@x.Filename-@x.Requestid</span>
+                                    </td>
+                                    <td class="align-middle text-center">@x.Createddate</td>
+                                    <td class="">
+                                        <a class="download-button"
+                                           href="@Url.Action("DownloadFile" , "AdminActions" , new{filename = x.Filename})">
+                                            <button class="btn btnn">
+                                                <i class="bi bi-cloud-download"></i>
+                                            </button>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="w-100 text-center fs-5 fw-bold">No Document Found</p>
+            }
 
             <form method="post" asp-action="CloseCase" asp-controller="Admin">
                 <div>
@@ -163,7 +162,7 @@
             $(".submitBtns").prop("hidden", false);
         });
     }
-   
+
     $('#closeBtn').click(function (e) {
         e.preventDefault();
         var id = $('#reqId').val();
@@ -181,12 +180,12 @@
 
 </script>
 <script>
-  const input = document.querySelector("#floatingInput111");
-  const input1 = document.querySelector("#floatingInput1111");
-  window.intlTelInput(input, {
-    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
-  });
-  window.intlTelInput(input1, {
-    utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
-  });
+    const input = document.querySelector("#floatingInput111");
+    const input1 = document.querySelector("#floatingInput1111");
+    window.intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
+    window.intlTelInput(input1, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js",
+    });
 </script>

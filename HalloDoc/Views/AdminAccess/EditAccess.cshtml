@@ -50,8 +50,8 @@
     <main id="main-section" class="m-4 py-4 px-5 mx-auto">
         <form method="post" href="@Url.Action("EditAccess", "AdminAccess")">
             <input hidden asp-for="@Model.CreateAccess.CheckBoxList" id="check" />
-            <input hidden asp-for="@Model.CreateAccess.Roleid"/>
-            <input hidden asp-for="@Model.CreateAccess.Username" value="@userName"/>
+            <input hidden asp-for="@Model.CreateAccess.Roleid" />
+            <input hidden asp-for="@Model.CreateAccess.Username" value="@userName" />
             <div>
                 <h4 class="mb-4">Details</h4>
 
@@ -86,10 +86,12 @@
                                 z = 1;
                                 Guid Id = Guid.NewGuid();
 
-                                <input class="form-check-input me-2 my-1 dis2" checked name="check" type="checkbox" value="@x.Menuid" id="id-@Id">
-                                <label class="form-check-label me-5 my-1" for="id-@Id">
-                                    @x.Name
-                                </label>
+                                <span style="display: inline-block">
+                                    <input class="form-check-input me-2 my-1 dis2" checked name="check" type="checkbox" value="@x.Menuid" id="id-@Id">
+                                    <label class="form-check-label me-5 my-1" for="id-@Id">
+                                        @x.Name
+                                    </label>
+                                </span>
 
                                 break;
                             }
@@ -99,10 +101,12 @@
                         {
                             Guid Id1 = Guid.NewGuid();
 
-                            <input class="form-check-input me-2 my-1 dis2" name="check" type="checkbox" value="@x.Menuid" id="id-@Id1">
-                            <label class="form-check-label me-5 my-1" for="id-@Id1">
-                                @x.Name
-                            </label>
+                            <span style="display: inline-block">
+                                <input class="form-check-input me-2 my-1 dis2" name="check" type="checkbox" value="@x.Menuid" id="id-@Id1">
+                                <label class="form-check-label me-5 my-1" for="id-@Id1">
+                                    @x.Name
+                                </label>
+                            </span>
                         }
                     }
                 </span>

@@ -122,10 +122,12 @@
                         {
                             Guid Id = Guid.NewGuid();
 
-                            <input class="form-check-input me-2 check" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
-                            <label class="form-check-label me-5" for="id-@Id">
-                                @x.Abbreviation
-                            </label>
+                            <span style="display: inline-block">
+                                <input class="form-check-input me-2 check" name="check" type="checkbox" value="@x.Regionid" id="id-@Id">
+                                <label class="form-check-label me-5" for="id-@Id">
+                                    @x.Abbreviation
+                                </label>
+                            </span>
                         }
                     </div>
                 </div>
@@ -238,10 +240,10 @@
                                 <p class="d-inline">Independent Contractor Agreement</p>
                             </td>
                             <td class="bg-transparent">
-                                    <div class="file btn btnn position-relative overflow-hidden">
-                                        <span class="d-none d-xl-inline d-lg-inline">Upload</span>
+                                <div class="file btn btnn position-relative overflow-hidden">
+                                    <span class="d-none d-xl-inline d-lg-inline">Upload</span>
                                     <input asp-for="@Model.CProvider.IsAgreementDoc" type="file" name="Filename" id="File1" class="position-absolute opacity-0 start-0 end-0" onchange="checkbox(1)" />
-                                    </div>
+                                </div>
                                 &nbsp;
                                 <div id="view-1" class="btn btnn position-relative overflow-hidden views">
                                     <span class="d-none d-xl-inline d-lg-inline" onclick="view(1)">View</span>

@@ -29,7 +29,6 @@ public class AdminController : Controller
     {
         ViewBag.New = await (from ReqClient in _halloDocDbContext.Requestclients
                              join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
-                             join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
                              where Req.Status == 1 && Req.Isdeleted != true
                              select Req).CountAsync();
 
@@ -123,7 +122,7 @@ public class AdminController : Controller
             await _adminRepository.SendLink(cr);
 
             TempData["SendLink"] = "Mail Send to Patient for Submitting Request";
-            return RedirectToAction("AdminDashboard", new { id = cr.SendLink.Userid });
+            return RedirectToAction("AdminDashboard", new { Id = cr.SendLink.Userid });
         }
         else
         {

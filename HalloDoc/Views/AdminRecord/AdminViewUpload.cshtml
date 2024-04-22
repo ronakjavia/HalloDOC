@@ -1,4 +1,6 @@
-﻿@{
+﻿@model DataAccessLayer.ViewModels.Admin.Actions.ViewUpload;
+
+@{
     ViewData["Title"] = "Admin View Uploads Page";
     Layout = "~/Views/Shared/_AdminDashLayout.cshtml";
 
@@ -62,7 +64,7 @@
 
             </div>
 
-            @if (Model.requestwisefiles != null)
+            @if (Model.TotalFile > 0)
             {
                 <div class="table-responsive" id="table">
                     <table class="table table-md">
@@ -111,7 +113,7 @@
             }
             else
             {
-                <p class="w-100 text-center text-dark fs-5 fw-bold">No Document Found</p>
+                <p class="w-100 text-center fs-5 fw-bold">No Document Found</p>
             }
         </div>
     </div>
