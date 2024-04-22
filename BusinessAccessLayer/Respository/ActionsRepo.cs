@@ -106,7 +106,6 @@ namespace BusinessAccessLayer.Respository
 
             if (ReqClient != null)
             {
-                int count = await db.Requestnotes.CountAsync();
                 var x = new Requestnote()
                 {
                     Requestnotesid = reqNote + 1,

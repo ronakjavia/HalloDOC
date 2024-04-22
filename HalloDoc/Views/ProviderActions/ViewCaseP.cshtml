@@ -152,7 +152,7 @@
                 </div>
             </div>
             <div class="d-flex justify-content-end">
-                <a asp-controller="ProviderActions" asp-action="ViewNotesP">
+                <a href="@Url.Action("ViewNotesP", "ProviderActions", new{id = Model.Requestid})">
                     <button type="button" class="btn btn-info mx-1">
                         View Notes
                     </button>
@@ -164,9 +164,6 @@
         </form>
     </main>
 </div>
-
-
-
 
 <script>
 

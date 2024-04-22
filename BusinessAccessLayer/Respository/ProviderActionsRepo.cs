@@ -101,13 +101,12 @@ namespace BusinessAccessLayer.Respository
 
         public async Task<bool> ViewNotesP(int id, ViewNotes data, int userid)
         {
-            var reqNote = _halloDocDbContext.Requestnotes.Max(x => x.Requestid);
+            var reqNote = _halloDocDbContext.Requestnotes.Max(x => x.Requestnotesid);
             var user = await _halloDocDbContext.Aspnetusers.Where(x => x.Id == Convert.ToString(userid)).SingleOrDefaultAsync();
             var ReqNotesId = await _halloDocDbContext.Requestnotes.Where(x => x.Requestid == id).FirstOrDefaultAsync();
 
             if (ReqNotesId == null)
             {
-                int count = await _halloDocDbContext.Requestnotes.CountAsync();
                 var x = new Requestnote()
                 {
                     Requestnotesid = reqNote + 1,

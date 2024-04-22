@@ -77,13 +77,12 @@ namespace HalloDoc.Controllers.Admin
                 await _actionsRepo.AssignCase(id, text, region, phy);
 
                 TempData["AssignCase"] = "Case Assign Successfully";
-                return RedirectToAction("AdminDashboard");
             }
             else
             {
                 TempData["AssignCaseFailed"] = "Case Assigning Failed";
-                return RedirectToAction("AdminDashboard");
             }
+            return Ok();
         }
 
         [HttpPost]
