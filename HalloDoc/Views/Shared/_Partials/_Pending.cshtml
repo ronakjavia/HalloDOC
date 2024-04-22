@@ -508,8 +508,6 @@
                         select2: select2,
                     },
                     success: function(){
-                        console.log("hi");
-
                         window.location.reload();
                     }
                 });
@@ -597,7 +595,6 @@
                 $('#msg').html('');
             } else {
                 const errorCode = num1.getValidationError();
-
                 $('#msg').removeAttr('hidden');
                 $('#msg').html('Invalid number');
             }

@@ -47,6 +47,7 @@ public class AdminController : Controller
         ViewBag.Conclude = await (from ReqClient in _halloDocDbContext.Requestclients
                                   join Req in _halloDocDbContext.Requests on ReqClient.Requestid equals Req.Requestid
                                   join phy in _halloDocDbContext.Physicians on Req.Physicianid equals phy.Physicianid
+                                  into LeftJoin from p in LeftJoin.DefaultIfEmpty()
                                   where Req.Status == 4 && Req.Isdeleted != true
                                   select Req).CountAsync();
 

@@ -485,13 +485,10 @@
                         text: textarea,
                         select: select,
                     },
-                    success: function (data) {
-                        alert("Cancelled");
+                    success: function () {
                         location.reload();
                     }
                 });
-
-                $('.btn-close').click();
             }
         });
 
@@ -517,8 +514,6 @@
                         location.reload();
                     }
                 });
-
-                $('.btn-close').click();
             }
         });
 
@@ -552,4 +547,3 @@
     });
 
 </script>
-

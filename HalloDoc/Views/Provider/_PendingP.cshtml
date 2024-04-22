@@ -413,10 +413,6 @@
             var textarea = $('#textarea').val();
             var userid = $('#userId').val();
 
-            console.log(userid);
-            console.log(textarea);
-            console.log(id);
-
             $.ajax({
                 type: 'POST',
                 url: '/ProviderActions/TransferCaseP',
@@ -426,10 +422,7 @@
                     Userid: userid
                 },
                 success: function () {
-                    $('.btn-close').click();
-                },
-                error: function (err) {
-                    console.log(err.message);
+                    window.location.reload();
                 },
             });
         });
@@ -461,9 +454,6 @@
             var email = $(this).data('email');
             var mobile = $(this).data('mobile');
 
-            console.log(email);
-            console.log(mobile);
-
             $('#floatingEmail').val(email);
             $('#floatingInput111').val(mobile);
 
@@ -481,10 +471,9 @@
                     id: id,
                 },
                 success: function () {
+                    window.location.reload();
                 }
             });
-
-            $('.btn-close').click();
         });
     })
 
