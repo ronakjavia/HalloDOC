@@ -104,7 +104,7 @@ namespace BusinessAccessLayer.Respository
             var user = await db.Aspnetusers.Where(x => x.Id == Convert.ToString(userid)).SingleOrDefaultAsync();
             var ReqClient = await db.Requestnotes.Where(x => x.Requestid == id).FirstOrDefaultAsync();
 
-            if (ReqClient != null)
+            if (ReqClient == null)
             {
                 var x = new Requestnote()
                 {

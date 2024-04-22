@@ -139,7 +139,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <button class="dropdown-item px-4 BlockBtn" type="button" data-bs-id="@x.Requestid" data-name="@x.Firstname">
+                                    <button class="dropdown-item px-4 BlockBtn" type="button" data-bs-target="#block" data-id="@x.Requestid" data-name="@x.Firstname">
                                         <svg fill="currentcolor" width="20px" height="20px" viewBox="-0.84 -3.84 45 45"
                                              version="1.1" xmlns="http://www.w3.org/2000/svg">
                                             <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
@@ -408,9 +408,6 @@
                             <h4>Patient Name : <span class="text-info" id="name"></span></h4>
                         </div>
                         <div class="form-floating mt-3">
-
-                            <input type="hidden" name="requestid3" id="requestid3" />
-
                             <textarea class="form-control" id="blocktext"
                                       style="height: 100px; border: 1px solid #cfcfcf"></textarea>
                             <label for="blocktext">Reason for Block Request</label>
@@ -459,16 +456,6 @@
         })
     }
 
-    if (exampleModal3) {
-        exampleModal3.addEventListener('show.bs.modal', event => {
-            let button = event.relatedTarget
-            let recipient = button.getAttribute('data-bs-id');
-            let modalBodyInput = exampleModal3.querySelector('#requestid3')
-
-            modalBodyInput.value = recipient
-        })
-    }
-
     $(document).ready(function () {
         // Cancel Case
         $('.AssignConfirm').click(function () {
@@ -486,7 +473,7 @@
                         select: select,
                     },
                     success: function () {
-                        location.reload();
+                        window.location.reload();
                     }
                 });
             }
@@ -500,6 +487,8 @@
             var select1 = $('#assignselect1').val();
             var select2 = $('#assignselect2').val();
 
+            console.log(id);
+
             if (select1 != 0 && select2 != 0) {
                 $.ajax({
                     type: 'POST',
@@ -510,8 +499,8 @@
                         region: select1,
                         phy: select2,
                     },
-                    success: function (data) {
-                        location.reload();
+                    success: function () {
+                        window.location.reload();
                     }
                 });
             }
@@ -521,7 +510,6 @@
         $('.BlockBtn').click(function () {
             var name = $(this).data('name');
 
-            console.log(name);
             $('#name').text(name);
 
             $('#block').modal('show');
@@ -529,8 +517,10 @@
 
         $('.BlockSubmit').click(function () {
 
-            var id = $('#requestid3').val();
+            var id = $('.BlockBtn').data('id');
             var textarea = $('#blocktext').val();
+
+            console.log(id);
 
             $.ajax({
                 type: 'POST',
@@ -540,7 +530,7 @@
                     text: textarea,
                 },
                 success: function (data) {
-                    location.reload();
+                    window.location.reload();
                 }
             });
         });
